@@ -1998,13 +1998,14 @@ textarea{width:100%;min-height:110px;font:14px 'IBM Plex Mono',monospace;backgro
 
 /* ================= SECRET CODES ================= */
 function chash(s){s=String(s).toUpperCase().replace(/[^A-Z0-9]/g,'');let h=5381;for(let i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36)}
-const CODE_HASH={'113rzkv':'__L2__','bywrt0':'__IV__','hfpy3p':'__ALL__','78ik7x':'__CASH__','1sv5pwy':'__FAM__','7gyzq2':'__D12__'};
+const CODE_HASH={'o95pfz':'__RV__','113rzkv':'__L2__','bywrt0':'__IV__','hfpy3p':'__ALL__','78ik7x':'__CASH__','1sv5pwy':'__FAM__','7gyzq2':'__D12__'};
 const CODES={
  '__L2__':()=>{const was=S.l2;S.l2=true;if(!S.cur)S.role='log';award('promoted');return was?L('Level 2 was already unlocked.','El Nivel 2 ya estaba desbloqueado.'):L('Level 2 unlocked: Logistics Coordinator.','Nivel 2 desbloqueado: Coordinador de logística.')},
  '__IV__':()=>{S.lessons=LESSONS.map((_,i)=>i);S.lessons2=LESSONS2.map((_,i)=>i);return L('All interviews marked as done.','Todas las entrevistas quedaron completas.')},
  '__ALL__':()=>{S.l2=true;if(!S.cur)S.role='log';award('promoted');S.lessons=LESSONS.map((_,i)=>i);S.lessons2=LESSONS2.map((_,i)=>i);return L('Everything available is unlocked (Levels 3 and 4 are not built yet).','Todo lo disponible quedó desbloqueado (los Niveles 3 y 4 aún no existen).')},
  '__CASH__':()=>{S.cash+=500;return L('+$500 added.','Se sumaron $500.')},
  '__FAM__':()=>{Object.values(S.family).forEach(f=>{if(!f.left){f.st='ok';f.sd=0}});S.mood=2;S.rentMiss=0;return L('Family healthy and rent up to date.','Familia sana y arriendo al día.')},
+ '__RV__':()=>{if(S.cur)return L('Finish the current shift first. The review appears when you clock in.','Primero termina el turno actual. El repaso aparece al marcar entrada.');S.notebook=shuffle(Object.keys(REVIEW)).slice(0,3).map(id=>({id,n:1,day:S.day-1}));return L('3 topics added to your notebook. Clock in to see the review.','Se agregaron 3 temas a tu cuaderno. Marca entrada para ver el repaso.')},
  '__D12__':()=>{if(S.cur)return L('Finish the current shift first.','Primero termina el turno actual.');S.day=Math.max(S.day,12);return L('Jumped to day 12. Finish it to see the promotion.','Saltaste al día 12. Termínalo para ver el ascenso.')}
 };
 function runCode(raw){const h=chash(raw),k=CODE_HASH[h];if(!k)return null;const msg=CODES[k]();S.cheat=true;save();return msg}
