@@ -757,7 +757,7 @@ function stageMode(m){stage.className=m;if(m==='off')return;sizeStage();
  drawScene(RM?30:performance.now()/1000)}
 
 /* ================= header ================= */
-const NAV=[['home',['Desk','Escritorio']],['train',['Interview','Entrevista']],['guide',['Guide','Guía']],['shop',['Shop','Tienda']],['rewards',['Rewards','Recompensas']],['glossary',['Words','Palabras']],['save',['Save','Guardar']],['codes',['Codes','Códigos']]];
+const NAV=[['home',['Desk','Escritorio']],['train',['Interview','Entrevista']],['guide',['Guide','Guía']],['shop',['Shop','Tienda']],['rewards',['Rewards','Premios']],['glossary',['Words','Palabras']],['save',['Save','Guardar']],['codes',['Codes','Códigos']]];
 const clockText=t=>{const mins=6*60+Math.floor(t/SHIFT_SECS*720);return String(Math.floor(mins/60)).padStart(2,'0')+':'+String(mins%60).padStart(2,'0')};
 function hud(){
  document.body.classList.toggle('ingame',!!S&&!['title','slots','newgame','credits','ending','story'].includes(view));
@@ -777,7 +777,7 @@ $('#goHome').onclick=()=>go('home');
 function go(v){if(view==='shift'&&v!=='shift')stopTimer();view=v;closePhone();closeGuideDrawer();render();window.scrollTo(0,0)}
 function render(){
  stageMode(['title','slots','newgame','credits','story'].includes(view)?'title':view==='home'?'home':view==='shift'?(S&&S.cur&&S.cur.kind==='log'?'shift ops':'shift'):'off');
- hud();({guide:vGuide,story:vStory,title:vTitle,slots:vSlots,newgame:vNew,credits:vCredits,ending:vEnding,home:vHome,train:vTrain,lesson:vLesson,shift:vShift,endday:vEndDay,shop:vShop,rewards:vRewards,glossary:vGloss,save:vSave,codes:vCodes})[view]();syncAudio();snap()}
+ hud();({guide:vGuide,story:vStory,title:vTitle,slots:vSlots,newgame:vNew,credits:vCredits,ending:vEnding,home:vHome,train:vTrain,lesson:vLesson,shift:vShift,endday:vEndDay,shop:vShop,rewards:vRewards,glossary:vGloss,save:vSave,codes:vCodes,review:vReview})[view]();syncAudio();snap()}
 
 /* ================= TITLE / SLOTS ================= */
 const menuCss=`<style>.tt{min-height:100vh;display:grid;place-items:center;padding:24px 16px}
@@ -905,7 +905,7 @@ ${famCss}
  $('#toIv')&&($('#toIv').onclick=()=>{ivLevel=LOG?2:1;const LS=LOG?LESSONS2:LESSONS,DN=LOG?S.lessons2:S.lessons;lessonIdx=LS.findIndex((x,i)=>!DN.includes(i));if(lessonIdx<0)lessonIdx=0;ivLine=0;ivPhase='talk';ivPick=null;A.select();go('lesson')});
  $('#toRew')&&($('#toRew').onclick=()=>go('rewards'));
  $('#exam')&&($('#exam').onclick=()=>modal(`<h2>${L('Take the exam?','¿Presentar el examen?')}</h2><p>${L('It costs $400 of your savings. Your family will still need food and rent tomorrow.','Cuesta $400 de tus ahorros. Mañana tu familia igual necesitará comida y arriendo.')}</p>`,L('Pay and take it','Pagar y presentarlo'),()=>{S.cash-=GOAL;S.won=true;save();A.good();go('ending')},L('Not yet','Todavía no')));
- $('#startShift')&&($('#startShift').onclick=()=>{A.select();S.morning=null;if(!S.cur)newDay();else S.cur.arrive=true;go('shift')});
+ $('#startShift')&&($('#startShift').onclick=()=>{A.select();S.morning=null;if(!S.cur){if(startReview())return;newDay()}else S.cur.arrive=true;go('shift')});
 }
 function nextEvent(){if(S.day<=1)return 'normal';const k=(S.day*7919)%100;return k<50?'normal':k<65?'rush':k<85?'audit':'urgent'}
 
@@ -1269,6 +1269,7 @@ function decide(dec){
  if(perfect){const v=Math.round(5*E.pay);pay+=v;s.ledger.perfect+=v;parts.push('+$'+v+' '+L('perfect','perfecto'))}
  if(c.urgent&&ok&&s.time-s.urgentStart<=90){pay+=10;s.ledger.bonus+=10;parts.push('+$10 '+L('urgent','urgente'))}
  s.ledger.pay+=pay;S.cash=Math.max(0,S.cash+pay);
+ c.errors.filter(e=>!found.includes(e)).forEach(e=>noteMiss(e.id));
  if(ok&&dec==='reject')found.forEach(e=>{S.byType[e.id]=(S.byType[e.id]||0)+1;S.found++});
  c.errors.forEach(e=>unlockTerms([e.term]));if(!ok)unlockTerms(['citation']);
  S.cases++;addXP(pts);
@@ -1328,6 +1329,10 @@ function whyOk(c,id){
  try{return W[k]?W[k]():L('It matches the order summary.','Coincide con el order summary.')}catch(e){return L('It matches the order summary.','Coincide con el order summary.')}
 }
 
+function replyHTML(e,r,s){const os=replyOpts(e,s.i+S.day*7),d=r.reply!=null,o=d?os[r.reply]:null;
+ return `<div class="memo"><span>${L('Reply to the exporter: choose the right email (+$3)','Responde al exportador: elige el correo correcto (+$3)')}</span>
+ ${os.map((x,k)=>`<button class="rop ${d?(x.ok?'ok':k===r.reply?'no':''):''}" data-rp="${k}" ${d?'disabled':''}>${esc(x.t)}</button>`).join('')}
+ ${d?`<p style="margin:6px 0 0"><b>${o.ok?L('Good choice.','Buena elección.'):L('Not that one.','Ese no.')}</b> ${o.ok?L('Polite, professional and it names the exact problem.','Educado, profesional y nombra el problema exacto.'):o.why==='rude'?L('The idea may be right, but the tone is rude. In a remote job, tone matters as much as content.','La idea puede ser correcta, pero el tono es grosero. En un trabajo remoto el tono importa tanto como el contenido.'):L('Polite, but it describes a different problem. The exporter would fix the wrong thing.','Educado, pero describe otro problema. El exportador arreglaría lo que no era.')} ${sayBtn(os.find(x=>x.ok).t)}</p>`:''}</div>`}
 function vFeedback(){
  const s=S.cur,c=s.cases[s.i],r=s.res[s.i];stopTimer();
  const head=!c.errors.length?(r.dec==='approve'?[L('Cleared for departure','Listo para salir'),L('This package was clean and you approved it.','El paquete estaba limpio y lo aprobaste.'),'ok']:[L('False alarm','Falsa alarma'),L('This package was clean. Rejecting it delayed a good shipment.','El paquete estaba limpio. Rechazarlo retrasó un buen envío.'),'no'])
@@ -1343,16 +1348,18 @@ function vFeedback(){
 .ec{border-top:1px solid #d9ccab;padding:14px 0 4px}.ec h3{font-size:20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .pill{font-size:12.5px;padding:1px 8px;font-family:Inter;font-weight:700;color:#fff}.pill.y{background:var(--ok)}.pill.n{background:var(--no)}
 .memo{background:#e9dfc4;padding:10px 12px;margin-top:8px;font-size:15px}.memo span{display:block;font-size:12.5px;color:#7a705f;margin-bottom:3px}
-.lbx{font-size:13px;color:#7a705f;margin:2px 0 6px}</style>
+.lbx{font-size:13px;color:#7a705f;margin:2px 0 6px}
+.rop{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;font:500 15px Inter;border:2px solid #2a241c;border-radius:6px;background:#f6eed8;color:#2a241c;min-height:44px;cursor:pointer;box-shadow:none}.rop.ok{background:#cfe9d3;border-color:var(--ok)}.rop.no{background:#f3cfc8;border-color:var(--no)}</style>
 <div class="wrap fb"><div class="memoP">
  <div class="vh ${head[2]}"><div><h1>${head[0]}</h1><p style="margin:4px 0 0">${head[1]}</p></div><div class="pay">${r.parts.map(esc).join('<br>')}<br><span style="font-size:15px">+${r.pts} XP</span></div></div>
  ${c.errors.map(e=>{const hit=r.found.includes(e.id);return `<div class="ec"><h3>${esc(e.name[ix()])} <span class="pill ${hit?'y':'n'}">${hit?L('Found','Encontrado'):L('Missed','Se te pasó')}</span></h3>
   <p class="lbx">${L('Where','Dónde')}: ${[...new Set(e.f.map(label))].join(', ')}</p><p style="margin:0">${esc(e.x[ix()])}</p>
-  <div class="memo"><span>${L('How you would write it to the team','Cómo lo escribirías al equipo (en inglés)')}</span>${esc(e.memo)}</div></div>`}).join('')}
+  ${r.ok&&r.dec==='reject'&&e.id===r.found[0]?replyHTML(e,r,s):`<div class="memo"><span>${L('How you would write it to the team','Cómo lo escribirías al equipo (en inglés)')} ${sayBtn(e.memo)}</span>${esc(e.memo)}</div>`}</div>`}).join('')}
  ${r.falseF.length?`<div class="ec"><h3>${L('Flags on correct values','Marcaste valores correctos')} <span class="pill n">-5 XP, -$2</span></h3>${r.falseF.map(f=>`<div class="memo"><span>${esc(label(f))}: ${esc(c.d[f])}</span>${esc(whyOk(c,f))}</div>`).join('')}</div>`:''}
  ${!c.errors.length&&r.dec==='approve'?`<div class="ec"><h3>${L('Email you would send','Correo que enviarías (en inglés)')}</h3><div class="memo"><span>${L('To the customer','Al cliente')}</span>We confirm that your order has been delivered to the airline. Flight ${c.flight}, AWB ${c.awb}, ${c.boxes} boxes, ${m1(c.gross)} kg gross. Please find attached the commercial invoice and packing list.</div></div>`:''}
  <div style="display:flex;justify-content:flex-end;margin-top:16px"><button class="btn" id="nx">${s.i<s.cases.length-1?L('Next package','Siguiente paquete')+' &rarr;':L('End of day','Fin del día')}</button></div>
 </div></div>`;
+ app.querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>{if(r.reply!=null)return;r.reply=+b.dataset.rp;const o=replyOpts(c.errors.find(e=>e.id===r.found[0]),s.i+S.day*7)[r.reply];if(o.ok){S.cash+=3;s.ledger.pay+=3;s.ledger.bonus+=3;r.parts.push(L('+$3 good email','+$3 buen correo'));addXP(5);A.coin()}else A.bad();save();vFeedback()});
  $('#nx').onclick=()=>{A.paper();
   if(s.i<s.cases.length-1){
    pendingMsg=!r.ok?(c.errors.length?L(`${S.name}, customs flagged ${c.flight}: ${c.errors[0].name[0].toLowerCase()}. That's a $5 citation. Double-check before you stamp.`,`${S.name}, la aduana reportó el ${c.flight}: ${c.errors[0].name[1].toLowerCase()}. Son $5 de multa. Revisa bien antes de sellar.`):L(`${S.name}, that package was clean and now the flight is delayed. $5 citation.`,`${S.name}, ese paquete estaba limpio y ahora el vuelo va retrasado. $5 de multa.`)):pick(TIPS)[ix()];
@@ -1823,7 +1830,7 @@ ${calcCss}
  document.querySelectorAll('.mon tr[data-fi]').forEach(tr=>tr.onclick=()=>{F.fi=+tr.dataset.fi;A.tick();document.querySelectorAll('.mon tr[data-fi]').forEach(x=>{x.classList.toggle('sel',+x.dataset.fi===F.fi);x.querySelector('input').checked=+x.dataset.fi===F.fi});$('#selF').textContent=B.flights[F.fi].code;est();save()});
  $('#pkIn').onchange=e=>{F.pk=e.target.value===''?null:+e.target.value;A.tick();save()};
  document.querySelectorAll('.mon .tm').forEach(t=>t.onclick=ev=>{ev.stopPropagation();toast(t.dataset.es)});
- $('#book').onclick=()=>confirmBooking();$('#guideBtn').onclick=openGuideDrawer;
+ addSay(app.querySelector('.mail'),'.mh');$('#book').onclick=()=>confirmBooking();$('#guideBtn').onclick=openGuideDrawer;
  const rb=$('#radioBtn');if(rb)rb.onclick=()=>{const o=['march','cumbia','lofi'];S.station2=o[(o.indexOf(S.station2)+1)%3];G.music=true;save();hud();syncAudio();toast('Radio: '+{march:'Border March',cumbia:'Cumbia FM',lofi:'Lo-fi Terminal'}[S.station2])};
  wireCalc($('.ofm'));
  startTimer();
@@ -1843,6 +1850,7 @@ function confirmBooking(){const s=S.cur;if(!s||s.phase!=='inspect')return;const 
  if(B.urgent&&success&&s.time-s.urgentStart<=90){pay+=10;s.ledger.bonus+=10;parts.push('+$10 '+L('urgent','urgente'))}
  s.ledger.pay+=pay;S.cash=Math.max(0,S.cash+pay);S.cases++;addXP(pts);
  ['booking','cut-off','cold chain'].forEach(t=>unlockTerms([t]));iss.forEach(k=>unlockTerms([{cap:'offload',cold:'cold chain',late:'transit time',cut:'cut-off'}[k]]));
+ iss.forEach(noteMiss);if(!chOK)noteMiss('weight');if(!pickOK)noteMiss('cut');
  s.res[s.i]={ok:success,perfect,pts,pay,parts,dec:'book',iss,pickOK,chOK,cheapest,fi:F.fi,pk:F.pk,ch};
  sceneEvent(success?'go':'held',B);A.stamp();
  setTimeout(()=>{const bx=$('#box');if(bx){bx.classList.remove('in');bx.classList.add('out')}},200);
@@ -1879,6 +1887,7 @@ Kind regards,
 ${S.name}`:'')}</div>
  <div style="display:flex;justify-content:flex-end;margin-top:16px"><button class="btn" id="nx">${s.i<s.cases.length-1?L('Next booking','Siguiente reserva')+' &rarr;':L('End of day','Fin del día')}</button></div>
 </div></div>`;
+ addSay(app.querySelector('.memoP .memo'),'span');
  $('#nx').onclick=()=>{A.paper();
   if(s.i<s.cases.length-1){pendingMsg=!r.ok?L(`${S.name}, ${B.ex.n} called: their cargo did not fly. That's a citation. Check every rule before you confirm.`,`${S.name}, llamaron de ${B.ex.n}: su carga no voló. Eso es una multa. Revisa todas las reglas antes de confirmar.`):pick([['Check the space left before the price.','Revisa el espacio disponible antes que el precio.'],['A connection without cold room is never a bargain.','Una conexión sin cuarto frío nunca es una ganga.'],['Count the truck time backwards from the cut-off.','Cuenta el tiempo del camión hacia atrás desde el corte.']])[ix()];
    s.i++;s.form={ch:'',fi:null,pk:null};s.phase='inspect';s.arrive=true;s.urgentStart=null;save();go('shift')}
@@ -2009,9 +2018,58 @@ function vCodes(){
  $('#cdGo').onclick=go1;$('#cdIn').onkeydown=e=>{if(e.key==='Enter')go1()};
 }
 
+
+/* ================= STAGE 1: NOTEBOOK, REVIEW, EMAIL REPLIES, LISTEN ================= */
+// Each review question: q (English), o options (first = correct, shuffled at display), x explanation [en,es]
+const REVIEW={
+ qty:{n:['Stem count mismatch','Diferencia en tallos'],q:'The invoice shows 4,000 stems of Freedom, but the packing list shows 3,875. What do you do?',o:['Flag the packing list and ask the exporter to correct it','Approve: small differences are normal','Change the invoice yourself to 3,875'],x:['The packing list and the invoice must agree line by line. Inspectors count boxes against the packing list.','La lista de empaque y la factura deben coincidir línea por línea. Los inspectores cuentan contra la lista de empaque.']},
+ gross:{n:['Gross weight mismatch','Diferencia en peso bruto'],q:'The AWB says 640 kg gross. The packing list says 580 kg. Which document must match the packing list?',o:['The air waybill (AWB)','Only the DEX','None: the AWB weight is always estimated'],x:['The airline weighs the cargo and compares it with the AWB and the packing list. They must match.','La aerolínea pesa la carga y la compara con la guía aérea y la lista de empaque. Deben coincidir.']},
+ charge:{n:['Freight on the wrong weight','Flete sobre el peso equivocado'],q:'Gross weight is 500 kg and volumetric weight is 620 kg. What is the chargeable weight?',o:['620 kg, the higher of the two','500 kg, the real weight','560 kg, the average'],x:['Airlines charge the higher of gross and volumetric weight (L x W x H / 6,000 per box).','Las aerolíneas cobran el mayor entre el peso bruto y el volumétrico (L x A x H / 6.000 por caja).']},
+ incoterm:{n:['Sea Incoterm on an air shipment','Incoterm marítimo en un envío aéreo'],q:'Which Incoterm can you use for an air shipment?',o:['CPT','FOB','CIF'],x:['FAS, FOB, CFR and CIF are for sea and inland waterway only. For air use FCA, CPT, CIP, DAP, DPU or DDP.','FAS, FOB, CFR y CIF son solo para transporte marítimo y fluvial. Para aéreo se usan FCA, CPT, CIP, DAP, DPU o DDP.']},
+ dexfob:{n:['DEX value is not FOB','El valor de la DEX no es FOB'],q:'A CPT invoice totals USD 12,000, with USD 1,500 of freight. What value goes on the DEX?',o:['USD 10,500 (FOB value)','USD 12,000 (invoice total)','USD 13,500 (total plus freight)'],x:['The DEX declares the FOB value: invoice total minus international freight and insurance.','La DEX declara el valor FOB: total de la factura menos flete internacional y seguro.']},
+ hs:{n:['Wrong HS code','Código HS equivocado'],q:'Fresh cut roses are classified under which HS code?',o:['0603.11','0306.17','0803.90'],x:['Chapter 06 is live plants and cut flowers; 0603.11 is roses. 0306 is crustaceans and 0803 is bananas.','El capítulo 06 es plantas vivas y flores; 0603.11 son rosas. 0306 son crustáceos y 0803 bananos.']},
+ math:{n:['Invoice line does not add up','Una línea de la factura no da'],q:'An invoice line says 2,500 stems x USD 0.32 = USD 850.00. Is it correct?',o:['No, it should be USD 800.00','Yes, it is correct','No, it should be USD 750.00'],x:['Always recompute quantity x unit price. 2,500 x 0.32 = 800.00.','Siempre recalcula cantidad x precio unitario. 2.500 x 0,32 = 800,00.']},
+ consignee:{n:['Consignee name differs','El nombre del consignatario no coincide'],q:'Who is the consignee on an export air waybill?',o:['The buyer who receives the goods','The exporter who sends the goods','The airline that carries the goods'],x:['The consignee is the receiver (the buyer). Its name must be identical on every document.','El consignatario es quien recibe (el comprador). Su nombre debe ser idéntico en todos los documentos.']},
+ pieces:{n:['Number of pieces differs','El número de piezas no coincide'],q:'The packing list shows 42 boxes. How many pieces should the AWB show?',o:['42','1, because it is one shipment','It depends on the weight'],x:['In flower exports each box is one piece. The AWB pieces must equal the number of boxes.','En exportación de flores cada caja es una pieza. Las piezas de la guía deben ser iguales al número de cajas.']},
+ cipins:{n:['CIP without insurance','CIP sin seguro'],q:'Under CIP (Incoterms 2020), what must the seller provide?',o:['Insurance for at least 110% of the value, ICC (A) cover','No insurance at all','Insurance only if the buyer asks'],x:['CIP obliges the seller to insure at least 110% of the value with ICC (A) cover.','CIP obliga al vendedor a asegurar mínimo el 110 % del valor con cobertura ICC (A).']},
+ dest:{n:['Wrong destination airport','Aeropuerto de destino equivocado'],q:'The buyer is in Miami and the AWB destination says JFK. What is the problem?',o:['The cargo would fly to New York instead of Miami','None: both airports are in the U.S.','Only the freight rate changes'],x:['The AWB destination must be the buyer\'s airport. A wrong code sends the cargo to the wrong city.','El destino de la guía debe ser el aeropuerto del comprador. Un código equivocado manda la carga a otra ciudad.']},
+ cap:{n:['Not enough space on the flight','El vuelo no tiene espacio'],q:'Your chargeable weight is 900 kg and the flight has 700 kg of space left. What happens?',o:['Part of the cargo is offloaded: choose another flight','Nothing, airlines always find space','The airline flies it free'],x:['If the space left is below your chargeable weight, cargo is offloaded and roses wait in the heat.','Si el espacio libre es menor que tu peso cobrable, la carga se queda en tierra y las rosas esperan al calor.']},
+ cold:{n:['No cold room','Sin cuarto frío'],q:'Fresh roses must stay at 2-4 °C. Which flight option is acceptable?',o:['A flight with a cold room (YES)','The cheapest flight, whatever the cold room','A flight without a cold room if it is short'],x:['Perishables need the cold chain all the way. No cold room means the flowers arrive damaged.','Los perecederos necesitan cadena de frío todo el tiempo. Sin cuarto frío las flores llegan dañadas.']},
+ late:{n:['Arrives after the deadline','Llega después del límite'],q:'The buyer needs the cargo before Tomorrow 08:00. A flight arrives Tomorrow 09:30. Can you book it?',o:['No, it arrives after the deadline','Yes, 90 minutes late is fine','Yes, if it is cheaper'],x:['The arrival time must be before the buyer\'s deadline. Flowers for a market cannot be late.','La hora de llegada debe ser antes del límite del comprador. Las flores para el mercado no pueden llegar tarde.']},
+ cut:{n:['Missed the cut-off','No llega al corte'],q:'Cargo is ready at 13:00, the truck takes 2 h and the cut-off is 14:30. Can you make it?',o:['No: 13:00 + 2 h = 15:00, after the cut-off','Yes, the cut-off is only a suggestion','Yes, the flight departs later'],x:['Pickup time + truck time must be at or before the cut-off, not the departure time.','Hora de recogida + tiempo de camión debe ser antes o igual al corte, no a la salida del vuelo.']},
+ weight:{n:['Wrong chargeable weight','Peso cobrable equivocado'],q:'30 boxes of 100 x 40 x 30 cm, 18 kg each. What is the chargeable weight?',o:['600 kg','540 kg','3,600 kg'],x:['Volumetric per box = 100 x 40 x 30 / 6,000 = 20 kg. 30 x 20 = 600 kg, higher than gross 540 kg.','Volumétrico por caja = 100 x 40 x 30 / 6.000 = 20 kg. 30 x 20 = 600 kg, mayor que el bruto de 540 kg.']}
+};
+function noteMiss(id){if(!REVIEW[id])return;S.notebook=S.notebook||[];const e=S.notebook.find(x=>x.id===id);if(e){e.n++;e.day=S.day}else S.notebook.push({id,n:1,day:S.day})}
+function dueReview(){return (S.notebook||[]).filter(x=>x.day<S.day).sort((a,b)=>b.n-a.n).slice(0,3)}
+let rv=null;
+function startReview(){const due=dueReview();if(!due.length)return false;rv={items:due.map(d=>({id:d.id,o:shuffle(REVIEW[d.id].o.map((t,i)=>({t,ok:i===0})))})),i:0,pick:null,right:0};go('review');return true}
+function vReview(){const it=rv.items[rv.i],R=REVIEW[it.id],done=rv.pick!==null;
+ app.innerHTML=`<style>.rvw{padding:28px 16px 60px;max-width:760px}.rvw .qc{background:var(--paper);color:#2a241c;padding:22px;box-shadow:0 6px 0 #0d0c11;margin-top:14px}
+.rvw .qc h2{font-size:22px;margin:4px 0 14px;line-height:1.35}.rvw .op{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;font:600 16px Inter;border:3px solid #2a241c;border-radius:6px;background:#efe4c8;color:#2a241c;min-height:48px;cursor:pointer}
+.rvw .op:disabled,.rop:disabled{opacity:1;cursor:default}.rvw .op.ok{background:#cfe9d3;border-color:var(--ok)}.rvw .op.no{background:#f3cfc8;border-color:var(--no)}.rvw .ex{background:#e9dfc4;padding:10px 12px;margin-top:10px}</style>
+<div class="wrap rvw"><div class="boss"><div class="face">${sp('boss',5)}</div><div><b>Juan</b><br>${esc(L('Before you open the booth: let\'s review what went wrong recently. Answer in English.','Antes de abrir: repasemos lo que te falló hace poco. Las preguntas van en inglés.'))}</div></div>
+<div class="qc"><div class="small" style="color:#7a705f">${L('Notebook review','Repaso del cuaderno')} ${rv.i+1}/${rv.items.length} · ${esc(R.n[ix()])} ${sayBtn(R.q)}</div><h2>${esc(R.q)}</h2>
+${it.o.map((o,k)=>`<button class="op ${done?(o.ok?'ok':k===rv.pick?'no':''):''}" data-k="${k}" ${done?'disabled':''}>${esc(o.t)}</button>`).join('')}
+${done?`<div class="ex"><b>${it.o[rv.pick].ok?L('Correct. Removed from your notebook.','Correcto. Sale de tu cuaderno.'):L('Not yet. It stays in your notebook.','Todavía no. Se queda en tu cuaderno.')}</b><br>${esc(R.x[ix()])}</div>
+<div style="display:flex;justify-content:flex-end;margin-top:14px"><button class="btn" id="rvNx">${rv.i<rv.items.length-1?L('Next question','Siguiente pregunta'):L('Open the booth','Abrir la caseta')} &rarr;</button></div>`:''}
+</div></div>`;
+ app.querySelectorAll('.op').forEach(b=>b.onclick=()=>{if(rv.pick!==null)return;rv.pick=+b.dataset.k;const ok=it.o[rv.pick].ok;
+  if(ok){rv.right++;S.notebook=(S.notebook||[]).filter(x=>x.id!==it.id);addXP(10);A.good()}else{const e=(S.notebook||[]).find(x=>x.id===it.id);if(e)e.day=S.day;A.bad()}save();vReview()});
+ $('#rvNx')&&($('#rvNx').onclick=()=>{A.paper();if(rv.i<rv.items.length-1){rv.i++;rv.pick=null;vReview()}else{const n=rv.right;rv=null;if(n)toast(L(`Review done: ${n} right, +${n*10} XP`,`Repaso listo: ${n} bien, +${n*10} XP`));newDay();go('shift')}});
+}
+// Listen: reads English text aloud with the device voice (works offline on most phones)
+function sayBtn(t){return 'speechSynthesis' in window?`<button class="say" data-say="${esc(t)}" title="Listen" aria-label="Listen">&#128266;</button>`:''}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-say]');if(!b)return;e.stopPropagation();try{const sy=speechSynthesis;sy.cancel();const u=new SpeechSynthesisUtterance(b.dataset.say);u.lang='en-US';u.rate=.95;const v=sy.getVoices().find(v=>/^en(-|_)US/i.test(v.lang))||sy.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;sy.speak(u)}catch(_){}},true);
+document.head.insertAdjacentHTML('beforeend',`<style>.say{display:inline-grid;place-items:center;width:34px;height:34px;min-height:34px;padding:0;margin-left:6px;border-radius:50%;border:2px solid #2a241c;background:#f2b84b;color:#2a241c;font-size:16px;cursor:pointer;vertical-align:middle;box-shadow:none}</style>`);
+// Email replies: pick the professional, correct email to the exporter
+const WRONGMEMO={qty:'The stem count on the packing list does not match the invoice. Could you please correct it?',gross:'The gross weight on the AWB does not match the packing list. Kindly ask the agent to fix it.',charge:'The AWB uses the gross weight instead of the volumetric weight. Please confirm the freight with the airline.',incoterm:'The invoice shows a sea-only Incoterm. Please update it to the agreed term.',dexfob:'The DEX declares the invoice total instead of the FOB value. Please correct the declared value.',hs:'The HS code on the invoice is not the code for this product. Please correct it.',math:'One invoice line does not add up. Please check quantity x unit price.',consignee:'The consignee name differs between documents. Please use the exact name from the order.',pieces:'The number of pieces on the AWB does not match the boxes. Please correct it.',cipins:'This is a CIP sale but no insurance is shown. Please add the insurance cover.',dest:'The AWB destination airport is not the buyer\'s airport. Please correct it before check-in.'};
+const RUDE=['You made a mistake AGAIN. Fix your documents now or we will cancel the order.','Your documents are wrong. This is not my problem, figure it out.','Documents bad. Send new ones fast.'];
+function replyOpts(e,seed){const others=Object.keys(WRONGMEMO).filter(k=>k!==e.id),w=others[seed%others.length];const a=[{t:e.memo,ok:1},{t:WRONGMEMO[w],ok:0,why:'other'},{t:RUDE[seed%RUDE.length],ok:0,why:'rude'}],r=seed%3;return a.slice(r).concat(a.slice(0,r))}
+function addSay(box,lab){if(!box)return;const s=lab?box.querySelector(lab):null,t=(box.innerText||box.textContent).replace(s?(s.innerText||s.textContent):'','').trim();(s||box).insertAdjacentHTML('beforeend',sayBtn(t))}
+
 /* ================= boot ================= */
 document.documentElement.lang=G.lang;
-function snap(){window.claude?.hot?.snapshot?.(()=>({view:['shift','endday','lesson','ending','story'].includes(view)?'home':view,active:G.active,pressed}))}
+function snap(){window.claude?.hot?.snapshot?.(()=>({view:['shift','endday','lesson','ending','story','review'].includes(view)?'home':view,active:G.active,pressed}))}
 const start=d=>{if(d&&d.view&&d.view!=='title'&&G.slots[d.active]){G.active=d.active;S=G.slots[G.active];pressed=true;view=['slots','newgame','credits'].includes(d.view)?d.view:d.view}
  if(view!=='title'&&!S&&!['slots','newgame','credits'].includes(view))view='title';render()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
