@@ -1,5 +1,5 @@
 // Trade Desk offline cache. Change VERSION when you upload a new game version.
-const VERSION='trade-desk-v33';
+const VERSION='trade-desk-v34';
 const FILES=['./','./index.html','./manifest.webmanifest','./fonts.css','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./favicon.png',
  './fonts/pixelify-sans-latin-500-normal.woff2','./fonts/pixelify-sans-latin-700-normal.woff2','./fonts/inter-latin-400-normal.woff2','./fonts/inter-latin-600-normal.woff2','./fonts/inter-latin-700-normal.woff2','./fonts/ibm-plex-mono-latin-500-normal.woff2','./fonts/ibm-plex-mono-latin-600-normal.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
