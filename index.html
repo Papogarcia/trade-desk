@@ -1456,11 +1456,11 @@ ${famCss}
   ${Ls.card?`<p>${L('New postcard unlocked in Rewards.','Nueva postal desbloqueada en Recompensas.')}</p>`:''}</div>
  <div class="home2"><h2>${L('Home, at night','En casa, de noche')}</h2>${familyRow(true)}
   <p class="small muted" style="margin:10px 0 0">${L('Mood','Ánimo')}: ${moodTxt()} &middot; ${L('Savings','Ahorros')}: $${m0(S.cash)}</p>
-  <div id="bills">${items.map(([k,n,p,def,h])=>`<label class="bill"><input type="checkbox" data-b="${k}" data-p="${p}" ${def?'checked':''}><span><b>${esc(n)}</b><br><span class="small muted">${esc(h)}</span></span><span class="pr">$${p}</span></label>`).join('')}</div>
+  <div id="bills">${items.map(([k,n,p,def,h])=>`<label class="bill"><input type="checkbox" data-b="${k}" data-p="${p}" ${def&&S.cash>0?'checked':''}><span><b>${esc(n)}</b><br><span class="small muted">${esc(h)}</span></span><span class="pr">$${p}</span></label>`).join('')}</div>
   <div class="sum2"><span>${L('Left after bills','Te queda')}</span><span id="left"></span></div><div class="warn small" id="warn"></div>
   <button class="btn" id="sleep" style="width:100%;margin-top:10px">${L('Pay and go to sleep','Pagar y dormir')}</button></div>
 </div>`;
- const upd=()=>{const tot=[...document.querySelectorAll('[data-b]')].filter(x=>x.checked).reduce((a,x)=>a+ +x.dataset.p,0);const left=S.cash-tot;$('#left').textContent=(left<0?'-':'')+'$'+Math.abs(left);$('#left').style.color=left<0?'#ff8a7a':'var(--gold)';$('#sleep').disabled=left<0;$('#warn').textContent=left<0?L('Not enough money. Uncheck something.','No alcanza. Quita algo.'):''};
+ const upd=()=>{const tot=[...document.querySelectorAll('[data-b]')].filter(x=>x.checked).reduce((a,x)=>a+ +x.dataset.p,0);const left=S.cash-tot;$('#left').textContent=(left<0?'-':'')+'$'+Math.abs(left);$('#left').style.color=left<0?'#ff8a7a':'var(--gold)';const bad=tot>0&&left<0;$('#sleep').disabled=bad;$('#warn').textContent=bad?L('Not enough money. Uncheck something.','No alcanza. Quita algo.'):(S.cash<0&&tot===0?L('You are in debt: tonight you can\'t pay anything. Earn money tomorrow to catch up.','Estás endeudado: esta noche no puedes pagar nada. Gana dinero mañana para ponerte al día.'):'')};
  document.querySelectorAll('[data-b]').forEach(x=>x.onchange=()=>{A.tick();upd()});upd();
  $('#sleep').onclick=()=>{const paid={};document.querySelectorAll('[data-b]').forEach(x=>paid[x.dataset.b]=x.checked);applyBills(paid)};
 }
