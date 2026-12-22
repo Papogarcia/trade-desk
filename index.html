@@ -773,7 +773,7 @@ function hud(){
  $('#snd').innerHTML=(G.mute?'&#128263;':'&#128266;')+'<span class="hbl"> '+L('Volume','Volumen')+'</span>';$('#snd').classList.toggle('off',G.mute);
  $('#menuBtn').innerHTML='&#9776;<span class="hbl"> '+L('Menu','Menú')+'</span>';
  if(!S)return;const r=rankOf(S.xp),cur=S.cur;
- $('#hud').innerHTML=`<span class="chip">${L('Day','Día')} <b>${S.day}</b></span>${cur&&view==='shift'?`<span class="chip" id="clockChip">&#9719; <b id="clock">${clockText(cur.time)}</b></span>`:''}<span class="chip">$ <b>${m0(S.cash)}</b></span><span class="chip">${esc(S.name)}</span>`;
+ $('#hud').innerHTML=`<span class="chip">${L('Day','Día')} <b>${S.day}</b></span>${cur&&view==='shift'?`<span class="chip" id="clockChip">&#9719; <b id="clock">${clockText(cur.time)}</b></span>`:''}<span class="chip">$ <b>${m0(S.cash)}</b></span>${cur&&['shift','endday'].includes(view)?moodChip():''}<span class="chip">${esc(S.name)}</span>`;
  $('#nav').innerHTML=NAV.map(([k,n])=>`<button data-go="${k}" class="${view===k||(view==='lesson'&&k==='train')||((view==='shift'||view==='endday')&&k==='home')?'on':''}">${n[ix()]}</button>`).join('');
  document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{A.select();go(b.dataset.go)})}
 function syncAudio(){A.ambient(view==='shift'&&!!S&&!!S.cur);A.play(G.music&&!G.mute,S&&S.owned.includes('radio')?S.station2:(S&&S.role==='log'&&['shift','home'].includes(view)?'lofi':'march'))}
@@ -1038,11 +1038,12 @@ function vLesson(){clearInterval(ivTimer);
 /* ================= DAY LOOP ================= */
 const PAPERS=['sum','inv','pl','awb','dex'];
 // Packages per day grow with experience: days 1-2 → 1, 3-4 → 2, 5-7 → 3, 8-10 → 4, 11-12 → 5, then the full day.
+function coolDown(){S.anger=Math.max(0,(S.anger||0)-30)}
 function quotaFor(d){return d<=2?1:d<=4?2:d<=7?3:d<=10?4:d<=12?5:99}
 function newDay(){
  const ev=nextEvent(),E=EVENTS[ev],lvl=rankOf(S.xp);
  const LOG=S.role==='log'&&S.l2,ck=LOG?'carry2':'carry';const carry=(S[ck]||[]).slice(0,E.cases);carry.forEach(c=>{delete c.urgent});S[ck]=[];
- if(LOG&&S.l2Start==null)S.l2Start=S.day;
+ coolDown();if(LOG&&S.l2Start==null)S.l2Start=S.day;
  const nDay=LOG?S.day-S.l2Start+1:S.day,n=Math.min(E.cases,quotaFor(nDay)),qm=Math.max(1,5/n);carry.splice(n);
  const cases=carry.concat(Array.from({length:Math.max(0,n-carry.length)},()=>LOG?genBooking():makeCase(lvl,E.audit,S.day<=2)));
  if(!LOG&&!S.tutDone&&(S.day<=3||S.tutForce)&&!carry.length){cases[0]=makeTutCase();S.tutForce=false}
@@ -1306,7 +1307,7 @@ function decide(dec){
  if(ok&&dec==='reject')found.forEach(e=>{S.byType[e.id]=(S.byType[e.id]||0)+1;S.found++});
  c.errors.forEach(e=>unlockTerms([e.term]));if(!ok)unlockTerms(['citation']);
  S.cases++;addXP(pts);
- s.res[s.i]={ok,perfect,pts,pay,parts,dec,found:found.map(e=>e.id),falseF,wrongReason};
+ s.res[s.i]={ok,perfect,pts,pay,parts,dec,found:found.map(e=>e.id),falseF,wrongReason};if(!c.tut)try{moodAfter(s.res[s.i])}catch(_){}
  s.phase='feedback';save();ok?(perfect?A.good():A.coin()):A.bad();
  render();window.scrollTo(0,0);
 }
@@ -1884,7 +1885,7 @@ function confirmBooking(){const s=S.cur;if(!s||s.phase!=='inspect')return;const 
  s.ledger.pay+=pay;S.cash=Math.max(0,S.cash+pay);S.cases++;addXP(pts);
  ['booking','cut-off','cold chain'].forEach(t=>unlockTerms([t]));iss.forEach(k=>unlockTerms([{cap:'offload',cold:'cold chain',late:'transit time',cut:'cut-off'}[k]]));
  iss.forEach(noteMiss);if(!chOK)noteMiss('weight');if(!pickOK)noteMiss('cut');
- s.res[s.i]={ok:success,perfect,pts,pay,parts,dec:'book',iss,pickOK,chOK,cheapest,fi:F.fi,pk:F.pk,ch};
+ s.res[s.i]={ok:success,perfect,pts,pay,parts,dec:'book',iss,pickOK,chOK,cheapest,fi:F.fi,pk:F.pk,ch};try{moodAfter(s.res[s.i])}catch(_){}
  sceneEvent(success?'go':'held',B);A.stamp();
  setTimeout(()=>{const bx=$('#box');if(bx){bx.classList.remove('in');bx.classList.add('out')}},200);
  s.phase='feedback';save();success?(perfect?A.good():A.coin()):A.bad();render();window.scrollTo(0,0)}
@@ -2205,14 +2206,16 @@ function meanOf(id){const k=id.replace(/\.l\d+\./,'.l.');return MEAN[k]}
 function showMean(el){const m=meanOf(el.dataset.f);if(!m)return;A.tick();document.querySelectorAll('.mean').forEach(x=>x.remove());const r=el.getBoundingClientRect(),d=document.createElement('div');d.className='mean';d.innerHTML=esc(m[ix()]);document.body.appendChild(d);
  const w=d.offsetWidth,x=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2)),y=r.top-d.offsetHeight-10;d.style.left=x+'px';d.style.top=(y<8?r.bottom+10:y)+'px';setTimeout(()=>d.remove(),4200)}
 // How to play
-function vHowto(){const back=S&&S.cur?'shift':S?'home':'title';
+let howLv=0;function vHowto(){const back=S&&S.cur?'shift':S?'home':'title';const lv=howLv||(S&&S.role==='log'&&S.l2?2:1);
  app.innerHTML=`<style>.hw{padding:26px 16px 60px;max-width:900px}.hw h1{font-size:clamp(30px,4.5vw,44px)}.hwg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
 .hwc{background:var(--paper);color:#2a241c;padding:16px;box-shadow:0 6px 0 #0d0c11}.hwc h3{font-size:19px;margin:10px 0 6px}.hwc p{margin:0;font-size:15px;line-height:1.45}
 .mini{background:#fbf5e4;border:2px solid #2a241c;padding:8px 10px;font:500 13px 'IBM Plex Mono',monospace;height:96px;position:relative}.mini .r{display:flex;justify-content:space-between;border-bottom:1px dashed #c9bd9f;padding:3px 0}
 .mini .g{background:#cfe9d3}.mini .x{background:#d9483b;color:#fff;padding:0 4px}.mini .y{outline:3px solid #f2b84b;outline-offset:1px}
 .mini .stp{position:absolute;right:10px;top:22px;transform:rotate(-14deg);border:3px solid #c0392b;color:#c0392b;font:700 17px 'Pixelify Sans';padding:2px 8px;background:rgba(255,255,255,.4)}
 .mini .stp.ok{border-color:#2e8b57;color:#2e8b57}.hwn{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#e0577a;color:#fff;font:700 15px 'Pixelify Sans'}</style>
-<div class="wrap hw"><h1>${L('How to play','Cómo se juega')}</h1><p class="muted">${L('Your job: stop wrong export papers before the plane takes off.','Tu trabajo: detener los papeles de exportación con errores antes de que despegue el avión.')}</p>
+<div class="wrap hw"><h1>${L('How to play','Cómo se juega')}</h1>
+<div class="seg" style="margin:10px 0 6px">${[[1,L('Level 1 · Documents','Nivel 1 · Documentos')],[2,L('Level 2 · Logistics','Nivel 2 · Logística')]].map(([n,t])=>`<button class="${lv===n?'btn':'btn2'}" data-hl="${n}" style="min-height:42px">${t}</button>`).join('')}</div>
+${lv===2?howL2():`<p class="muted">${L('Your job: stop wrong export papers before the plane takes off.','Tu trabajo: detener los papeles de exportación con errores antes de que despegue el avión.')}</p>
 <div class="hwg">
 <div class="hwc"><div class="mini"><div class="r g"><span>Order summary</span><span>4,000</span></div><div class="r"><span>Invoice</span><span>4,000</span></div><div class="r"><span>Packing list</span><span class="y">3,875</span></div></div><h3><span class="hwn">1</span> ${L('Compare','Compara')}</h3><p>${L('The green <b>order summary</b> is always right. Compare every number in the other papers with it.','El <b>order summary</b> verde siempre está bien. Compara cada número de los otros papeles con él.')}</p></div>
 <div class="hwc"><div class="mini"><div class="r"><span>Stems</span><span class="x">3,875</span></div><div class="r"><span>Boxes</span><span>16</span></div><div class="r"><span>Gross kg</span><span>288.0</span></div></div><h3><span class="hwn">2</span> ${L('Flag','Marca')}</h3><p>${L('<b>Tap</b> the value that does not match. It turns red. Hold a value pressed to see what it means.','<b>Toca</b> el valor que no coincide y se pone rojo. Mantén presionado un valor para ver qué significa.')}</p></div>
@@ -2222,9 +2225,20 @@ function vHowto(){const back=S&&S.cur?'shift':S?'home':'title';
 • ${L('Each correct package pays money. Your family needs rent, food and medicine every night.','Cada paquete correcto paga dinero. Tu familia necesita arriendo, comida y medicinas cada noche.')}<br>
 • ${L('Rejecting without the right reason gives a fine. Juan wants the exact error flagged.','Rechazar sin el motivo correcto da multa. Juan quiere el error exacto marcado.')}<br>
 • ${L('Stuck? The <b>Guide</b> (key G) explains every document and calculation. Juan also sends hints the first days.','¿Atascado? La <b>Guía</b> (tecla G) explica cada documento y cálculo. Juan también manda pistas los primeros días.')}<br>
-• ${L('Level 2 (Logistics) unlocks after day 12: you book flights instead of checking papers.','El Nivel 2 (Logística) se desbloquea después del día 12: reservas vuelos en vez de revisar papeles.')}</p></div>
+• ${L('Level 2 (Logistics) unlocks after day 12: you book flights instead of checking papers.','El Nivel 2 (Logística) se desbloquea después del día 12: reservas vuelos en vez de revisar papeles.')}</p></div>`}
 <div style="display:flex;justify-content:flex-end;margin-top:16px"><button class="btn" id="hwBack">${back==='shift'?L('Back to the desk','Volver al escritorio'):L('Got it','Entendido')} &rarr;</button></div></div>`;
- $('#hwBack').onclick=()=>{A.select();go(back)}}
+ $('#hwBack').onclick=()=>{A.select();howLv=0;go(back)};app.querySelectorAll('[data-hl]').forEach(b=>b.onclick=()=>{A.select();howLv=+b.dataset.hl;vHowto()})}
+function howL2(){return `<p class="muted">${L('Your job: book the right flight for each export, at the best price, without missing the cut-off.','Tu trabajo: reservar el vuelo correcto para cada exportación, al mejor precio y sin perder el corte.')}</p>
+<div class="hwg">
+<div class="hwc"><div class="mini"><div class="r"><span>30 boxes · 100×40×30</span></div><div class="r"><span>Volumetric</span><span>20 kg/box</span></div><div class="r"><span>Chargeable</span><span class="y">600 kg</span></div></div><h3><span class="hwn">1</span> ${L('Weigh','Calcula')}</h3><p>${L('Read the exporter\'s email. <b>Chargeable weight</b> = the higher of gross and volumetric (L×W×H ÷ 6000 per box).','Lee el correo del exportador. <b>Peso cobrable</b> = el mayor entre el bruto y el volumétrico (L×A×H ÷ 6000 por caja).')}</p></div>
+<div class="hwc"><div class="mini"><div class="r"><span>LA 4521</span><span>cold NO</span></div><div class="r g"><span>AV 8930</span><span>cold YES</span></div><div class="r"><span>CM 112</span><span class="x">late</span></div></div><h3><span class="hwn">2</span> ${L('Choose','Elige')}</h3><p>${L('Pick a flight with <b>space</b> for your weight, <b>cold room YES</b>, arriving <b>before the deadline</b>. Among the valid ones, the cheapest pays a bonus.','Elige un vuelo con <b>espacio</b> para tu peso, <b>cuarto frío SÍ</b> y que llegue <b>antes del límite</b>. Entre los válidos, el más barato paga bono.')}</p></div>
+<div class="hwc"><div class="mini"><div class="r"><span>Ready</span><span>13:00</span></div><div class="r"><span>Truck</span><span>+1 h</span></div><div class="r"><span>Cut-off</span><span class="y">14:30 ✓</span></div></div><h3><span class="hwn">3</span> ${L('Pick up and confirm','Recoge y confirma')}</h3><p>${L('Choose the truck <b>pickup time</b>: pickup + truck time must be at or before the cut-off. Then tap <b>CONFIRM BOOKING</b>.','Elige la hora de <b>recogida</b>: recogida + tiempo de camión debe ser antes o igual al corte. Luego toca <b>CONFIRMAR RESERVA</b>.')}</p></div>
+</div>
+<div class="hwc" style="margin-top:14px"><h3 style="margin-top:0">${L('Good to know','Bueno saber')}</h3><p>
+• ${L('The cut-off is the time the cargo must be at the airline\'s warehouse, earlier than the departure.','El corte es la hora en que la carga debe estar en la bodega de la aerolínea, antes de la salida del vuelo.')}<br>
+• ${L('All times are Bogotá time.','Todas las horas están en hora de Bogotá.')}<br>
+• ${L('A wrong chargeable weight costs $3; cargo that does not fly costs $5.','Un peso cobrable equivocado cuesta $3; una carga que no vuela cuesta $5.')}<br>
+• ${L('The logistics Guide (key G) has the formulas and a truck-time calculator.','La Guía de logística (tecla G) tiene las fórmulas y una calculadora de tiempos de camión.')}</p></div>`}
 document.head.insertAdjacentHTML('beforeend',`<style>
 .nstep{background:#2b2633;border:2px solid #f2b84b;color:#f3ead3;border-radius:6px;padding:8px 12px;margin:8px 0;font-size:15px;line-height:1.4}
 .nsl{display:inline-block;background:#f2b84b;color:#15131b;font:700 13px 'Pixelify Sans';padding:2px 8px;border-radius:4px;margin-right:6px;vertical-align:1px}
@@ -2243,6 +2257,77 @@ function volModal(){A.init();const row=(id,lab,val)=>`<div class="vrow"><label f
  upd('vM','volM');upd('vS','volS');upd('vV','volV');
  lay.querySelector('#vMus').onclick=e=>{G.music=!G.music;if(G.music&&G.mute)G.mute=false;saveG();syncAudio();hud();e.target.textContent=G.music?L('Music on','Música sí'):L('Music off','Música no');e.target.classList.toggle('on',G.music&&!G.mute)};
  lay.querySelector('#vMute').onclick=e=>{G.mute=!G.mute;saveG();syncAudio();hud();e.target.textContent=G.mute?L('Muted','Silenciado'):L('Mute all','Silenciar todo');e.target.classList.toggle('on',G.mute)}}
+
+/* ================= JUAN'S MOOD ================= */
+SP.bossMad=["...hhhhhh...","..hhhhhhhh..","..hkssssskh.","..skkgsgkks.","..sglgsglgs.","..sssssssss.","..smmmmmmss.","..smwwwwmss.","...smmmms...","..nnnwtwnnn.",".nnnnwtwnnnn","nnnnnntnnnnn"];
+PAL.bossMad=Object.assign({},PAL.boss,{s:'#e27a62',k:'#2a1712',m:'#5e1414',w:'#ffffff'});
+const moodLv=()=>{const a=S.anger||0;return a>=75?3:a>=45?2:a>=20?1:0};
+const MOODFACE=['&#128522;','&#128528;','&#128544;','&#129324;'];
+function moodChip(){const lv=moodLv();return `<span class="chip mood m${lv}" title="Juan"><span class="mlab">Juan </span>${MOODFACE[lv]}</span>`}
+const MADLINES={
+ 1:[['Are you asleep or what, {n}? It was RIGHT THERE.','¿Usted está dormido o qué, {n}? Estaba AHÍ MISMO.'],
+    ['Did you check that with your eyes closed?','¿Eso lo revisó con los ojos cerrados?'],
+    ['My grandma checks papers better. And she can\'t read.','Mi abuela revisa mejor. Y eso que no sabe leer.'],
+    ['Coffee. Drink some coffee. NOW.','Café. Tómese un café. YA.'],
+    ['Wow. Impressive. Impressively BAD.','Uy. Impresionante. Impresionantemente MALO.'],
+    ['Do I pay you to look at the ceiling?','¿Yo le pago para que mire el techo?']],
+ 2:[['{n}!!! The client is calling ME! ME! At LUNCH TIME!','¡¡¡{n}!!! ¡El cliente me está llamando a MÍ! ¡A MÍ! ¡En mi HORA DE ALMUERZO!'],
+    ['Even my dog does this better, and he eats the papers!','¡Hasta mi perro lo hace mejor, y eso que se come los papeles!'],
+    ['Who hired you?! ...Oh. It was me. I hate myself.','¡¿Quién lo contrató?! …Ah, fui yo. Me odio.'],
+    ['Do you KNOW how much that costs?! MORE THAN YOU!','¡¿Usted SABE cuánto cuesta eso?! ¡MÁS QUE USTED!'],
+    ['I\'m going to frame this mistake and hang it by the coffee machine.','Voy a enmarcar este error y colgarlo al lado de la cafetera.'],
+    ['READ. THE. SUMMARY. It\'s GREEN for a REASON!','LEA. EL. RESUMEN. ¡Es VERDE por una RAZÓN!']],
+ 3:[['THAT\'S IT! I\'M SENDING YOU TO COUNT BOXES IN THE RAIN!','¡SE ACABÓ! ¡LO MANDO A CONTAR CAJAS BAJO LA LLUVIA!'],
+    ['MY BLOOD PRESSURE! SOMEONE BRING ME MY PILLS!','¡MI PRESIÓN! ¡QUE ALGUIEN ME TRAIGA LAS PASTILLAS!'],
+    ['I\'M THIS CLOSE TO REPLACING YOU WITH A PIGEON!','¡ESTOY A ESTO DE REEMPLAZARLO POR UNA PALOMA!'],
+    ['ONE MORE AND YOU\'RE WORKING AT THE AIRPORT BATHROOMS!','¡UNO MÁS Y SE VA A TRABAJAR A LOS BAÑOS DEL AEROPUERTO!'],
+    ['I HAD HAIR BEFORE YOU STARTED HERE, {n}!','¡YO TENÍA PELO ANTES DE QUE USTED LLEGARA, {n}!'],
+    ['AAAAAAAAAAAAAAAAAAAAH!!!','¡¡¡AAAAAAAAAAAAAAAAAAAAH!!!']]};
+const HAPPY=[['Hmph. Not bad. Don\'t get used to it.','Mmm. Nada mal. No se acostumbre.'],['Look at you, working. Who would have thought.','Mírelo, trabajando. Quién lo hubiera creído.'],['Good. Maybe I won\'t fire you today.','Bien. A lo mejor hoy no lo echo.'],['Finally! A miracle at El Dorado!','¡Por fin! ¡Un milagro en El Dorado!'],['Okay, okay, that was decent. Keep going.','Ya, ya, eso estuvo decente. Siga así.']];
+const CALM=[['Better. I\'m calming down... a little. Don\'t push it.','Mejor. Me estoy calmando… un poquito. No abuse.'],['Ok. I can breathe again. Barely.','Ok. Ya puedo respirar. Más o menos.'],['That\'s more like it. My blood pressure thanks you.','Así sí. Mi presión se lo agradece.']];
+const WARN=[['FORMAL WARNING! I\'m taking $10 from your pay. Buy yourself some glasses!','¡LLAMADO DE ATENCIÓN! Le descuento $10 del pago. ¡Cómprese unas gafas!'],['THAT\'S IT! -$10! That\'s for my therapist!','¡SE ACABÓ! ¡-$10! ¡Eso es para mi psicólogo!']];
+const TRUST=[['You know what, {n}? You remind me of myself when I started. Don\'t tell anyone I said that.','¿Sabe qué, {n}? Usted me recuerda a mí cuando empecé. No le diga a nadie que le dije eso.'],
+ ['Between us: the good coffee is on the 3rd floor. Now you know. Don\'t share it.','Entre nos: el café bueno está en el tercer piso. Ya lo sabe. No lo comparta.'],
+ ['If you keep this up, I\'ll recommend you to the director. I mean it.','Si sigue así, lo voy a recomendar con el director. Lo digo en serio.'],
+ ['I trust your eyes more than mine now. And I wear glasses.','Ya confío más en sus ojos que en los míos. Y eso que uso gafas.'],
+ ['Today I\'m leaving the booth in your hands. I\'m going for an empanada.','Hoy le dejo la caseta en sus manos. Yo me voy por una empanada.'],
+ ['Do you know why I\'m hard on you? Because you\'re good. Don\'t make me say it again.','¿Sabe por qué soy duro con usted? Porque es bueno. No me haga repetirlo.'],
+ ['The client asked for you by name. BY NAME, {n}. I\'m almost proud.','El cliente preguntó por usted por su nombre. POR SU NOMBRE, {n}. Casi me siento orgulloso.'],
+ ['Keep going like this and one day you\'ll have my office. Not soon. But one day.','Siga así y algún día tendrá mi oficina. No pronto. Pero algún día.']];
+const pickL=a=>a[Math.floor(Math.random()*a.length)][ix()].replace(/\{n\}/g,S.name);
+function moodAfter(r){if(!r)return;const before=moodLv();let d;S.pstreak=r.perfect?(S.pstreak||0)+1:0;
+ if(!r.ok)d=r.dec==='approve'?32:26;else if(!r.perfect)d=10;else d=-15;const ff=Array.isArray(r.falseF)?r.falseF.length:(+r.falseF||0);if(r.ok&&ff)d+=6*ff;
+ S.anger=Math.max(0,Math.min(100,(S.anger||0)+d));const lv=moodLv();
+ if(S.anger>=100&&S.warnDay!==S.day){S.warnDay=S.day;S.cash-=10;S.anger=65;save();setTimeout(()=>bossPop(3,pickL(WARN)),450);return}
+ save();
+ if(d>0&&lv>0){const t=pickL(MADLINES[lv]);setTimeout(()=>bossPop(lv,t),450)}
+ else if(d<0&&before>=2&&lv<before){const t=pickL(CALM);setTimeout(()=>bossPop(0,t),450)}
+ else if(d<0&&lv===0&&(S.pstreak===3||S.pstreak===5||S.pstreak===7||(S.pstreak>=10&&S.pstreak%4===2))){S.anger=0;save();const t=pickL(TRUST);setTimeout(()=>bossPop('t',t),450)}
+ else if(d<0&&Math.random()<.3){const t=pickL(HAPPY);setTimeout(()=>bossPop(0,t),450)}}
+function bossPop(lv,text){document.querySelectorAll('.bpop').forEach(x=>x.remove());const d=document.createElement('div');d.className='bpop l'+lv;
+ d.innerHTML=`<div class="bpf">${spr(lv>=2?SP.bossMad:SP.boss,lv>=2?PAL.bossMad:PAL.boss,lv>=3?7:6)}${lv>=2?'<span class="steam s1"></span><span class="steam s2"></span>':''}${lv==='t'?'<span class="heart">&#10084;</span>':''}</div><div class="bpt"><b>JUAN${lv==='t'?' <i>· '+L('between us','entre nos')+'</i>':''}</b><span>${esc(text)}</span></div>`;
+ document.body.appendChild(d);d.onclick=()=>d.remove();
+ if(lv==='t'){A.good();setTimeout(()=>A.coin(),250);if(typeof confetti==='function')confetti()}else if(lv>=1){A.bad();if(lv>=2){const dk=$('#desk')||app;dk.classList.remove('shake');void dk.offsetWidth;dk.classList.add('shake')}}else A.good();
+ let k=0;const n=Math.min(14,Math.round(text.length/4)),iv=setInterval(()=>{if(k++>=n){clearInterval(iv);return}if(lv>=2){A.voice();setTimeout(()=>A.voice(),40)}else A.voice()},lv>=2?70:95);
+ setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),300)},lv==='t'?5200:lv>=2?3600:2600)}
+document.head.insertAdjacentHTML('beforeend',`<style>
+.chip.mood.m1{background:#4a3f2a}.chip.mood.m2{background:#5a2f25;color:#ffd2c4}.chip.mood.m3{background:#7a1f1f;color:#fff;animation:moodp .6s ease-in-out infinite}
+@keyframes moodp{50%{transform:scale(1.08)}}
+.bpop{position:fixed;left:50%;top:calc(90px + env(safe-area-inset-top));transform:translateX(-50%);z-index:110;display:flex;gap:12px;align-items:center;background:#15131b;border:4px solid #f2b84b;border-radius:10px;padding:10px 16px 10px 10px;box-shadow:0 8px 0 #0d0c11;max-width:min(520px,calc(100vw - 20px));animation:bpin .25s ease-out;cursor:pointer}
+.bpop.l1{border-color:#e9a03b}.bpop.l2{border-color:#e0573b;background:#2a1412}.bpop.l3{border-color:#ff2d2d;background:#3a0f0f;animation:bpin .25s ease-out,bshake .12s linear 6 .25s}
+.bpop.lt{border-color:#f2b84b;background:linear-gradient(#2b2416,#1d1810);box-shadow:0 0 0 4px #f2b84b55,0 8px 0 #0d0c11}.bpop.lt .bpf{background:#f2b84b}.bpt i{font-style:normal;color:#cfc4a8;font-size:13px;letter-spacing:0}
+.heart{position:absolute;right:-8px;top:-12px;color:#e0577a;font-size:22px;animation:heartb .8s ease-in-out infinite}@keyframes heartb{50%{transform:scale(1.3)}}
+.bpop.out{opacity:0;transform:translateX(-50%) translateY(-12px);transition:.3s}
+.bpf{position:relative;flex:none;background:#7fc6e8;border:3px solid #0d0c11;border-radius:6px;line-height:0}.bpop.l2 .bpf,.bpop.l3 .bpf{background:#e0573b}
+.bpt{display:flex;flex-direction:column;gap:2px;color:#f3ead3;flex:1;min-width:0}
+.bpop{width:max-content}@media(max-width:440px){header .wrap{gap:5px}.hud{gap:4px}.hud .chip{padding:4px 6px;font-size:13px}.hb{min-width:32px;padding:4px 6px;font-size:14px}.logo svg{width:20px;height:20px}}
+@media(max-width:700px){.bpop{width:calc(100vw - 20px)}.chip.mood .mlab{display:none}.bpt span{font-size:15px}.bpop.l3 .bpt span{font-size:16px}}.bpt b{font-family:'Pixelify Sans';color:#f2b84b;letter-spacing:1px}.bpt span{font:600 17px/1.3 Inter}.bpop.l3 .bpt span{font-size:19px;text-transform:uppercase}
+.steam{position:absolute;top:-10px;width:10px;height:10px;background:#fff;opacity:.85;animation:steam 1s ease-out infinite}.steam.s1{left:8px}.steam.s2{right:8px;animation-delay:.5s}
+@keyframes steam{0%{transform:translateY(6px) scale(.6);opacity:.9}100%{transform:translateY(-18px) scale(1.3);opacity:0}}
+@keyframes bpin{0%{transform:translateX(-50%) scale(.6);opacity:0}100%{transform:translateX(-50%) scale(1);opacity:1}}
+@keyframes bshake{0%,100%{margin-left:0}25%{margin-left:-6px}75%{margin-left:6px}}
+</style>`);
+
 /* ================= boot ================= */
 document.documentElement.lang=G.lang;
 function snap(){window.claude?.hot?.snapshot?.(()=>({view:['shift','endday','lesson','ending','story','review'].includes(view)?'home':view,active:G.active,pressed}))}
