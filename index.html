@@ -516,10 +516,10 @@ const ERR=[
   return{f:['awb.to'],x:[`The AWB sends the cargo to ${APT[other]}, but the buyer receives it in ${APT[c.im.apt]}.`,`La guía manda la carga a ${APT[other]}, pero el comprador la recibe en ${APT[c.im.apt]}.`],
   memo:`The destination on the AWB is ${APT[other]}. It should be ${APT[c.im.apt]}. This is urgent: please correct it before booking is confirmed.`}}}
 ];
-function makeCase(level,audit){
+function makeCase(level,audit,easy){
  const c=genCase(),roll=Math.random();
  const n=audit?(roll<.1?0:roll<.55?1:2):(roll<.22?0:(roll<(level>=2?.62:.75)?1:2));
- const pool=shuffle(ERR.filter(e=>e.ok(c)));const used=new Set(),ids=[];
+ const pool=shuffle(ERR.filter(e=>e.ok(c)&&(!easy||EASY_ERR.includes(e.id))));const used=new Set(),ids=[];
  for(const e of pool){if(c.errors.length>=n)break;if(e.excl&&ids.includes(e.excl))continue;if(ids.some(i=>ERR.find(x=>x.id===i).excl===e.id))continue;
   const r=e.apply(c,c.d);if(r.f.some(f=>used.has(f)))continue;r.f.forEach(f=>used.add(f));ids.push(e.id);c.errors.push(Object.assign({id:e.id,name:e.name,term:e.term},r))}
  return c;
@@ -781,7 +781,7 @@ $('#goHome').onclick=()=>go('home');
 function go(v){if(view==='shift'&&v!=='shift')stopTimer();view=v;closePhone();closeGuideDrawer();render();window.scrollTo(0,0)}
 function render(){
  stageMode(['title','slots','newgame','credits','story'].includes(view)?'title':view==='home'?'home':view==='shift'?(S&&S.cur&&S.cur.kind==='log'?'shift ops':'shift'):'off');
- hud();({guide:vGuide,story:vStory,title:vTitle,slots:vSlots,newgame:vNew,credits:vCredits,ending:vEnding,home:vHome,train:vTrain,lesson:vLesson,shift:vShift,endday:vEndDay,shop:vShop,rewards:vRewards,glossary:vGloss,save:vSave,codes:vCodes,review:vReview})[view]();syncAudio();snap()}
+ hud();({guide:vGuide,story:vStory,title:vTitle,slots:vSlots,newgame:vNew,credits:vCredits,ending:vEnding,home:vHome,train:vTrain,lesson:vLesson,shift:vShift,endday:vEndDay,shop:vShop,rewards:vRewards,glossary:vGloss,save:vSave,codes:vCodes,review:vReview,howto:vHowto})[view]();syncAudio();snap()}
 
 /* ================= TITLE / SLOTS ================= */
 const menuCss=`<style>.tt{min-height:100vh;display:grid;place-items:center;padding:24px 16px}
@@ -801,6 +801,7 @@ function vTitle(){
   <div class="logoT">TRADE<br>DESK</div><div class="sub">${L('A customs and export simulator','Un simulador de exportación y aduanas')}</div>
   ${!pressed?`<button class="press" id="press">${L('Tap to start','Toca para empezar')}</button>`:`<div class="menu">
    <button class="btn" id="play">${L('Play','Jugar')}</button>
+   <button class="btn2" id="howBtn">${L('How to play','Cómo se juega')}</button>
    <div class="seg" role="group" aria-label="Language"><button class="btn2 ${es()?'on':''}" data-lang="es">Español</button><button class="btn2 ${!es()?'on':''}" data-lang="en">English</button></div>
    <div class="seg" role="group" aria-label="Motion"><button class="btn2 ${G.motion!==false?'on':''}" data-mot="1">${L('Animation on','Animación sí')}</button><button class="btn2 ${G.motion===false?'on':''}" data-mot="0">${L('Animation off','Animación no')}</button></div>
    <button class="btn2" id="voiceBtn">&#128266; ${L('English voice','Voz en inglés')}</button>
@@ -809,7 +810,7 @@ function vTitle(){
    <button class="btn2" id="cred">${L('Credits','Créditos')}</button></div>`}
  </div></div>`;
  const pr=$('#press');if(pr){pr.onclick=()=>{pressed=true;A.init();A.select();render()};return}
- $('#play').onclick=()=>{A.select();go('slots')};$('#cred').onclick=()=>go('credits');$('#story').onclick=()=>{A.select();playStory('title')};
+ $('#play').onclick=()=>{A.select();go('slots')};$('#howBtn').onclick=()=>{A.select();go('howto')};$('#cred').onclick=()=>go('credits');$('#story').onclick=()=>{A.select();playStory('title')};
  $('#voiceBtn')&&($('#voiceBtn').onclick=()=>{A.select();voiceModal()});
  document.querySelectorAll('[data-mot]').forEach(b=>b.onclick=()=>{G.motion=b.dataset.mot==='1';RM=!G.motion;document.documentElement.classList.toggle('calm',RM);saveG();A.select();render()});
  document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{G.lang=b.dataset.lang;document.documentElement.lang=G.lang;saveG();A.select();render()});
@@ -834,9 +835,10 @@ function vNew(){
  <form id="nf"><input class="nm" id="nmIn" maxlength="16" autocomplete="off" placeholder="${L('Your name','Tu nombre')}" aria-label="${L('Your name','Tu nombre')}">
  <p class="small" style="text-align:left;margin:14px 0 6px">${L('Your family (optional, you can change it later)','Tu familia (opcional, puedes cambiarlo después)')}</p>
  <div class="famIn">${FAM.map(([k,n])=>`<label>${n[ix()]}<input id="fn_${k}" maxlength="14" autocomplete="off" placeholder="${k==='dog'?'Firulais':L('Name','Nombre')}"></label>`).join('')}</div>
+ <label class="vet" style="display:flex;gap:10px;align-items:flex-start;text-align:left;background:var(--wall);padding:10px 12px;border-radius:6px;margin-top:14px;cursor:pointer"><input type="checkbox" id="vetIn" ${G.storySeen?'checked':''} style="width:22px;height:22px;flex:none;margin-top:2px;accent-color:#f2b84b"><span><b>${L('I have played before','Ya he jugado antes')}</b><br><span class="small muted">${L('Skip the story, the interview and the guided package. You start at the desk directly.','Saltar la historia, la entrevista y el paquete guiado. Empiezas directo en el escritorio.')}</span></span></label>
  <div class="mrow"><button type="button" class="btn2" id="back">${L('Back','Volver')}</button><button class="btn" type="submit">${L('Start working','Empezar a trabajar')}</button></div></form></div></div>`;
  $('#nmIn').focus();
- $('#nf').onsubmit=e=>{e.preventDefault();const nm=$('#nmIn').value.replace(/\s+/g,' ').trim().slice(0,16)||'Trader';const fns={};FAM.forEach(([k])=>{const v=($('#fn_'+k).value||'').replace(/\s+/g,' ').trim().slice(0,14);if(v)fns[k]=v});S=Object.assign(blank(),{name:nm,introSeen:!!G.storySeen,famNames:fns});G.slots[G.active]=S;saveG();A.good();if(G.storySeen)go('home');else playStory('home')};
+ $('#nf').onsubmit=e=>{e.preventDefault();const nm=$('#nmIn').value.replace(/\s+/g,' ').trim().slice(0,16)||'Trader';const fns={};FAM.forEach(([k])=>{const v=($('#fn_'+k).value||'').replace(/\s+/g,' ').trim().slice(0,14);if(v)fns[k]=v});const vet=$('#vetIn').checked;S=Object.assign(blank(),{name:nm,introSeen:!!G.storySeen||vet,famNames:fns},vet?{lessons:LESSONS.map((_,i)=>i),tutDone:true,coach:true,ivSkipped:true}:{});G.slots[G.active]=S;if(vet)G.storySeen=true;saveG();A.good();if(G.storySeen)go('home');else playStory('home')};
  $('#back').onclick=()=>go('slots');
 }
 function vCredits(){
@@ -890,7 +892,7 @@ ${famCss}
  <div class="small muted">${esc(RANKS[r][1])} &middot; ${m0(S.xp)} XP ${next?'&middot; '+m0(next[0]-S.xp)+L(' XP to ',' XP para ')+esc(next[1]):''}</div>
  <div class="bar"><i style="width:${pct}%"></i></div>
  <div class="cta">
-  ${trained?`<button class="btn" id="startShift">${cur?L('Resume shift','Seguir el turno'):L('Clock in','Marcar entrada')}</button>`:`<button class="btn" id="toIv">${LOG?L('Logistics interview','Entrevista de logística'):L('Interview with Juan','Entrevista con Juan')} (${(LOG?S.lessons2:S.lessons).length}/${(LOG?LESSONS2:LESSONS).length})</button>${(LOG?S.lessons2:S.lessons).length<(LOG?LESSONS2:LESSONS).length?`<button class="btn2" id="toSkip">${L('Skip interview','Saltar entrevista')}</button>`:''}`}
+  ${trained?`<button class="btn" id="startShift">${cur?L('Resume shift','Seguir el turno'):L('Clock in','Marcar entrada')}</button><button class="btn2" id="howH">${L('How to play','Cómo se juega')}</button>`:`<button class="btn" id="toIv">${LOG?L('Logistics interview','Entrevista de logística'):L('Interview with Juan','Entrevista con Juan')} (${(LOG?S.lessons2:S.lessons).length}/${(LOG?LESSONS2:LESSONS).length})</button>${(LOG?S.lessons2:S.lessons).length<(LOG?LESSONS2:LESSONS).length?`<button class="btn2" id="toSkip">${L('Skip interview','Saltar entrevista')}</button>`:''}`}
   ${trained?`<button class="btn2" id="toTrain">${L('Review topics','Repasar temas')}</button>`:''}
   ${unclaimed?`<button class="btn2" id="toRew">${unclaimed} ${L('rewards to claim','premios por reclamar')}</button>`:''}
   ${S.cash>=GOAL&&!S.won?`<button class="btn" id="exam" style="background:var(--gold);color:#15131b;box-shadow:0 4px 0 #9b6f1c">${L('Take the English exam ($400)','Presentar el examen de inglés ($400)')}</button>`:''}
@@ -908,6 +910,7 @@ ${famCss}
  $('#famEd').onclick=editFamily;
  $('#toTrain')&&($('#toTrain').onclick=()=>go('train'));
  document.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{if(S.cur){toast(L('Finish today\'s shift first.','Termina primero el turno de hoy.'));return}S.role=b.dataset.role;A.select();save();render()});
+ $('#howH')&&($('#howH').onclick=()=>{A.select();go('howto')});
  $('#toSkip')&&($('#toSkip').onclick=()=>{ivLevel=LOG?2:1;skipIvModal()});
  $('#toIv')&&($('#toIv').onclick=()=>{ivLevel=LOG?2:1;const LS=LOG?LESSONS2:LESSONS,DN=LOG?S.lessons2:S.lessons;lessonIdx=LS.findIndex((x,i)=>!DN.includes(i));if(lessonIdx<0)lessonIdx=0;ivLine=0;ivPhase='talk';ivPick=null;A.select();go('lesson')});
  $('#toRew')&&($('#toRew').onclick=()=>go('rewards'));
@@ -1036,14 +1039,14 @@ function newDay(){
  const LOG=S.role==='log'&&S.l2,ck=LOG?'carry2':'carry';const carry=(S[ck]||[]).slice(0,E.cases);carry.forEach(c=>{delete c.urgent});S[ck]=[];
  if(LOG&&S.l2Start==null)S.l2Start=S.day;
  const nDay=LOG?S.day-S.l2Start+1:S.day,n=Math.min(E.cases,quotaFor(nDay)),qm=Math.max(1,5/n);carry.splice(n);
- const cases=carry.concat(Array.from({length:Math.max(0,n-carry.length)},()=>LOG?genBooking():makeCase(lvl,E.audit)));
+ const cases=carry.concat(Array.from({length:Math.max(0,n-carry.length)},()=>LOG?genBooking():makeCase(lvl,E.audit,S.day<=2)));
  if(!LOG&&!S.tutDone&&(S.day<=3||S.tutForce)&&!carry.length){cases[0]=makeTutCase();S.tutForce=false}
  S.cur={ev,cases,qm,i:0,tab:'sum',flags:[],res:[],phase:'inspect',time:S.late?40:0,wasLate:S.late,urgentStart:null,carried:carry.length,ledger:{ok:0,perfect:0,cit:0,bonus:0,pay:0},arrive:true,intro:true,posn:null,zs:PAPERS.slice(),kind:LOG?'log':'docs',form:{ch:'',fi:null,pk:null}};
  S.late=false;save();
 }
 const wide=()=>matchMedia('(min-width:900px)').matches;
 function startTimer(){stopTimer();timer=setInterval(()=>{const s=S&&S.cur;if(!s||view!=='shift'||s.phase!=='inspect'||$('#layer').children.length)return;
- s.time++;setSky(s.time/SHIFT_SECS);const el=$('#clock');if(el)el.textContent=clockText(s.time);const left=SHIFT_SECS-s.time;
+ s.time++;setSky(s.time/SHIFT_SECS);try{hintTick(s);if(s.kind==='log')nextStep2()}catch(_){}const el=$('#clock');if(el)el.textContent=clockText(s.time);const left=SHIFT_SECS-s.time;
  const ch=$('#clockChip');if(ch)ch.classList.toggle('late',left<=60);if(left<=30&&left>0)A.tick();
  const c=s.cases[s.i];if(c&&c.urgent&&s.urgentStart!==null){const u=$('#urg');const rem=90-(s.time-s.urgentStart);if(u)u.textContent=rem>0?rem+L('s left for the bonus',' s para el bono'):L('Bonus time is over','Se acabó el tiempo del bono')}
  if(s.time%5===0)save();if(left<=0)timeUp()},1000)}
@@ -1180,7 +1183,7 @@ ${calcCss}
   <button class="btn" id="guideBtn">${L('Guide','Guía')} (G)</button>
   ${W?`<button class="btn2" id="tidy">${L('Tidy up','Ordenar')}</button>`:''}
   ${S.owned.includes('radio')?`<button class="btn2" id="radioBtn">${L('Radio','Radio')}</button>`:''}${S.owned.includes('scan')?`<button class="btn2" id="scanBtn">${L('Scanner','Escáner')}</button>`:''}
-  <span class="hint">${W?L('Drag papers by their top bar. Tap dotted values to flag them.','Arrastra los papeles por su barra. Toca los valores punteados para marcarlos.'):L('Tap dotted values to flag them.','Toca los valores punteados para marcarlos.')}${es()?' '+L('','Toca un título subrayado para ver su traducción.'):''}</span></div>
+  <span class="hint">${W?L('Drag papers by their top bar. Tap dotted values to flag them.','Arrastra los papeles por su barra. Toca los valores punteados para marcarlos.'):L('Tap dotted values to flag them.','Toca los valores punteados para marcarlos.')}${es()?' '+L('','Toca un título subrayado para ver su traducción. Mantén presionado un valor para ver qué significa.'):''}</span></div>
  ${W?`<div class="surf" id="surf">
    ${S.owned.includes('lamp')?'<div class="lampglow"></div>':''}
    ${deco.map(x=>`<span class="deco" style="left:${x.pos[0]}%;top:${x.pos[1]}%">${sp(x.sp,6)}</span>`).join('')}
@@ -1220,17 +1223,19 @@ function wirePaper(el){const id=el.dataset.p,s=S.cur,ph=el.querySelector('.ph');
   ph.onpointerup=()=>{ph.onpointermove=null;save()}};
  wireFlags(el)}
 function wireFlags(root){const s=S.cur;
- root.querySelectorAll('.f').forEach(e=>{const tog=()=>{const id=e.dataset.f;s.flags=s.flags.includes(id)?s.flags.filter(x=>x!==id):[...s.flags,id];A.tick();save();repaint(id.split('.')[0])};e.onclick=tog;e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();tog()}}});
+ root.querySelectorAll('.f').forEach(e=>{const tog=()=>{const id=e.dataset.f;s.flags=s.flags.includes(id)?s.flags.filter(x=>x!==id):[...s.flags,id];A.tick();save();repaint(id.split('.')[0])};let lpT=null,lpF=false;e.onpointerdown=()=>{lpF=false;clearTimeout(lpT);lpT=setTimeout(()=>{lpF=true;showMean(e)},480)};e.onpointerup=e.onpointerleave=e.onpointercancel=()=>clearTimeout(lpT);e.oncontextmenu=ev=>ev.preventDefault();e.onclick=()=>{if(lpF){lpF=false;return}tog()};e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();tog()}}});
  root.querySelectorAll('.tm').forEach(t=>t.onclick=ev=>{ev.stopPropagation();toast(t.dataset.es)})}
 function repaint(pid){const s=S.cur,c=s.cases[s.i];
  if($('#surf')){const el=$('#surf').querySelector(`.paper[data-p="${pid}"]`);const tmp=document.createElement('div');tmp.innerHTML=paperHTML(pid,c,s.flags);const nw=tmp.firstElementChild;
   nw.style.cssText=el.style.cssText;nw.className=el.className;el.replaceWith(nw);wirePaper(nw)}else paintStack();flagInfo()}
 function paintStack(){const s=S.cur,c=s.cases[s.i];
  $('#tabs').innerHTML=PAPERS.map(id=>{const n=s.flags.filter(f=>f.startsWith(id+'.')).length;const lab={sum:L('Summary','Resumen'),inv:L('Invoice','Factura'),pl:L('Packing list','Empaque'),awb:'AWB',dex:'DEX'}[id];return `<button class="${s.tab===id?'on':''}" data-t="${id}">${lab}${n?` <span class="cnt">${n}</span>`:''}</button>`}).join('');
- $('#docArea').innerHTML=paperHTML(s.tab,c,s.flags,true);
+ $('#docArea').innerHTML=paperHTML(s.tab,c,s.flags,true);s.seen=s.seen||[];if(!s.seen.includes(s.tab))s.seen.push(s.tab);
  document.querySelectorAll('#tabs [data-t]').forEach(b=>b.onclick=()=>{if(s.tab!==b.dataset.t){A.paper();s.tab=b.dataset.t;paintStack()}});
- wireFlags($('#docArea'))}
-function flagInfo(){const n=S.cur.flags.length;$('#flagInfo').innerHTML=n?L(`<b style="color:#fff">${n}</b> value(s) flagged. Tap again to unflag.`,`<b style="color:#fff">${n}</b> valor(es) marcado(s). Toca otra vez para desmarcar.`):L('Flag wrong values, then drag a stamp onto a document.','Marca los valores malos y arrastra un sello hasta un documento.')}
+ wireFlags($('#docArea'));flagInfo()}
+function flagInfo(){const s=S.cur,n=s.flags.length,el=$('#flagInfo');if(!el)return;
+ let miss='';if(!$('#surf')){s.seen=s.seen||[];const m=PAPERS.filter(p=>p!=='sum'&&!s.seen.includes(p));if(m.length)miss=' <span style="color:#f2b84b">'+L('Still to check: ','Te falta revisar: ')+m.map(p=>({inv:L('Invoice','Factura'),pl:L('Packing list','Empaque'),awb:'AWB',dex:'DEX'})[p]).join(', ')+'.</span>'}
+ el.innerHTML='<span class="nsl">'+L('What now?','¿Qué hago ahora?')+'</span> '+(n?L(`${n} flagged. Finish checking the other papers, then stamp <b>REJECTED</b>.`,`Llevas ${n} marcado(s). Termina de revisar los demás papeles y luego sella <b>REJECTED</b>.`):L('Compare each paper with the green <b>order summary</b>. Tap any value that does not match. All good? Stamp <b>APPROVED</b>.','Compara cada papel con el <b>order summary</b> verde. Toca el valor que no coincida. ¿Todo bien? Sella <b>APPROVED</b>.'))+miss}
 addEventListener('keydown',e=>{if(view!=='shift'||!S||!S.cur||S.cur.phase!=='inspect'||$('#layer').children.length||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
  if(e.key==='g'||e.key==='G'){$('#gdrawer')?closeGuideDrawer():openGuideDrawer();return}
  if(S.cur.kind==='log')return;
@@ -1818,7 +1823,7 @@ ${calcCss}
  <div class="otop"><div><span class="evb">${esc(E.n[ix()])}</span> <span class="small">${L('Booking','Reserva')} ${s.i+1} / ${s.cases.length} &middot; ${B.org} &rsaquo; ${B.im.apt}</span><h1>${L('Logistics desk','Mesa de logística')} &middot; ${esc(B.ex.n)}</h1></div>
  <div class="dots">${s.cases.map((x,i)=>`<i class="${i<s.i?(s.res[i]&&s.res[i].ok?'ok':'no'):i===s.i?'on':''}"></i>`).join('')}</div></div>
  ${B.urgent?`<div class="urgent">${L('URGENT BOOKING','RESERVA URGENTE')} &middot; <span id="urg">${Math.max(0,90-(s.time-s.urgentStart))}${L('s left for the bonus',' s para el bono')}</span></div>`:''}
- <div class="otools"><button class="btn" id="guideBtn">${L('Guide','Guía')} (G)</button>${S.owned.includes('radio')?`<button class="btn2" id="radioBtn">Radio</button>`:''}<span class="hint">${L('Read the request, pick the flight, schedule the truck, confirm.','Lee la solicitud, elige el vuelo, programa el camión y confirma.')}${es()?' '+L('','Toca un título subrayado para ver su traducción.'):''}</span></div>
+ <div class="otools"><button class="btn" id="guideBtn">${L('Guide','Guía')} (G)</button>${S.owned.includes('radio')?`<button class="btn2" id="radioBtn">Radio</button>`:''}<span class="hint">${L('Read the request, pick the flight, schedule the truck, confirm.','Lee la solicitud, elige el vuelo, programa el camión y confirma.')}${es()?' '+L('','Toca un título subrayado para ver su traducción. Mantén presionado un valor para ver qué significa.'):''}</span></div>
  <div class="obg">
   <div class="mail"><div class="mh">From: logistics@${B.ex.n.split(' ')[0].toLowerCase()}.example<br>To: ${esc(S.name.toLowerCase().replace(/\s+/g,'.'))}@desk.example<br><b>Subject: Booking request ${B.ref} – ${B.boxes} boxes to ${B.im.apt}</b></div>
    <div class="mb">Hi ${esc(S.name)},<br><br>Please book air freight for this shipment:<br>
@@ -1846,7 +1851,7 @@ ${calcCss}
  document.querySelectorAll('.mon tr[data-fi]').forEach(tr=>tr.onclick=()=>{F.fi=+tr.dataset.fi;A.tick();document.querySelectorAll('.mon tr[data-fi]').forEach(x=>{x.classList.toggle('sel',+x.dataset.fi===F.fi);x.querySelector('input').checked=+x.dataset.fi===F.fi});$('#selF').textContent=B.flights[F.fi].code;est();save()});
  $('#pkIn').onchange=e=>{F.pk=e.target.value===''?null:+e.target.value;A.tick();save()};
  document.querySelectorAll('.mon .tm').forEach(t=>t.onclick=ev=>{ev.stopPropagation();toast(t.dataset.es)});
- addSay(app.querySelector('.mail'),'.mh');$('#book').onclick=()=>confirmBooking();$('#guideBtn').onclick=openGuideDrawer;
+ addSay(app.querySelector('.mail'),'.mh');nextStep2();$('#book').onclick=()=>confirmBooking();$('#guideBtn').onclick=openGuideDrawer;
  const rb=$('#radioBtn');if(rb)rb.onclick=()=>{const o=['march','cumbia','lofi'];S.station2=o[(o.indexOf(S.station2)+1)%3];G.music=true;save();hud();syncAudio();toast('Radio: '+{march:'Border March',cumbia:'Cumbia FM',lofi:'Lo-fi Terminal'}[S.station2])};
  wireCalc($('.ofm'));
  startTimer();
@@ -1941,7 +1946,7 @@ function guideHTML2(){
 /* ================= modals & phone ================= */
 function modal(html,btn,cb,cancel){$('#layer').innerHTML=`<div class="modal"><div>${html}<div class="mrow">${cancel?`<button class="btn2" id="mNo">${cancel}</button>`:''}<button class="btn" id="mOk">${btn}</button></div></div></div>`;$('#mOk').onclick=()=>{$('#layer').innerHTML='';cb&&cb()};if(cancel)$('#mNo').onclick=()=>{$('#layer').innerHTML=''};$('#mOk').focus()}
 function showIntro(){const s=S.cur,E=EVENTS[s.ev];A.ping();
- modal(`<h2>${L('Day','Día')} ${S.day} &middot; ${esc(E.n[ix()])}</h2><div class="boss"><div class="face">${sp('boss',4)}</div><div><b>Juan</b><br>${esc(L(`Morning, ${S.name}. `,`Buenos días, ${S.name}. `)+(s.kind==='log'?EV2[s.ev][ix()]:E.msg[ix()])+(s.cases.length<E.cases?L(` Training plan: today you only have ${s.cases.length} package${s.cases.length>1?'s':''}, and each one pays more while you learn.`,` Plan de entrenamiento: hoy solo tienes ${s.cases.length} paquete${s.cases.length>1?'s':''}, y cada uno paga más mientras aprendes.`):''))}${s.carried?' '+L(`You also have ${s.carried} package(s) from yesterday.`,`También tienes ${s.carried} paquete(s) de ayer.`):''}${s.wasLate?' '+L('And you arrived an hour late. Don\'t make it a habit.','Y llegaste una hora tarde. Que no se vuelva costumbre.'):''}</div></div><p class="small muted" style="margin-top:12px">${L('The terminal closes at 18:00 (8 real minutes). The clock stops while you read feedback.','La terminal cierra a las 18:00 (8 minutos reales). El reloj se detiene mientras lees la corrección.')}</p>`,L('Open the first package','Abrir el primer paquete'),()=>{if(!S.coach)coach()})}
+ modal(`<h2>${L('Day','Día')} ${S.day} &middot; ${esc(E.n[ix()])}</h2><div class="boss"><div class="face">${sp('boss',4)}</div><div><b>Juan</b><br>${esc(L(`Morning, ${S.name}. `,`Buenos días, ${S.name}. `)+(s.kind==='log'?EV2[s.ev][ix()]:E.msg[ix()])+(s.kind!=='log'&&S.day===3?L(' From today, every kind of error can appear: Incoterms, HS codes, chargeable weight, FOB value on the DEX, CIP insurance. If in doubt, open the Guide (G).',' Desde hoy pueden aparecer todos los tipos de error: Incoterms, códigos HS, peso cobrable, valor FOB en la DEX y seguro CIP. Si dudas, abre la Guía (G).'):'')+(s.cases.length<E.cases?L(` Training plan: today you only have ${s.cases.length} package${s.cases.length>1?'s':''}, and each one pays more while you learn.`,` Plan de entrenamiento: hoy solo tienes ${s.cases.length} paquete${s.cases.length>1?'s':''}, y cada uno paga más mientras aprendes.`):''))}${s.carried?' '+L(`You also have ${s.carried} package(s) from yesterday.`,`También tienes ${s.carried} paquete(s) de ayer.`):''}${s.wasLate?' '+L('And you arrived an hour late. Don\'t make it a habit.','Y llegaste una hora tarde. Que no se vuelva costumbre.'):''}</div></div><p class="small muted" style="margin-top:12px">${L('The terminal closes at 18:00 (8 real minutes). The clock stops while you read feedback.','La terminal cierra a las 18:00 (8 minutos reales). El reloj se detiene mientras lees la corrección.')}</p>`,L('Open the first package','Abrir el primer paquete'),()=>{if(!S.coach)coach()})}
 function coach(){modal(`<h2>${L('How the booth works','Cómo funciona la caseta')}</h2><p>${L('Each package has its <b>order summary</b> (always right) and four documents: invoice, packing list, air waybill and DEX.','Cada paquete trae su <b>order summary</b> (siempre correcto) y cuatro documentos: factura, lista de empaque, guía aérea y DEX.')}</p><p>${L('1. Drag papers around the desk and zoom with + and −.<br>2. <b>Tap</b> every value that looks wrong. It turns red.<br>3. <b>Drag a rubber stamp</b> from the tray onto a document: REJECTED if you found problems, APPROVED if everything matches (or tap the stamp, then the paper; keys A and R also work).','1. Mueve los papeles por el escritorio y acerca o aleja con + y −.<br>2. <b>Toca</b> cada valor que se vea mal. Se pone rojo.<br>3. <b>Arrastra un sello</b> de la bandeja hasta un documento: REJECTED si encontraste problemas, APPROVED si todo coincide (o toca el sello y luego el papel; también sirven las teclas A y R).')}</p><p>${L('Not sure how something is calculated? Open the <b>Guide</b> (key G): formulas, Incoterms and codes, with calculators.','¿No sabes cómo se calcula algo? Abre la <b>Guía</b> (tecla G): fórmulas, Incoterms y códigos, con calculadoras.')}</p><p class="small muted">${L('Correct stamps pay $12. To reject you must flag the error: rejecting for the wrong reason is a $5 citation, and every correct value you flag costs $2. At night you pay your family\'s bills.','Cada sello correcto paga $12. Para rechazar debes marcar el error: rechazar por el motivo equivocado es una multa de $5, y cada valor correcto que marques te cuesta $2. En la noche pagas las cuentas de tu familia.')}</p>`,L('Got it','Entendido'),()=>{S.coach=true;save()})}
 function phone(text){closePhone();A.ping();const d=document.createElement('div');d.className='phone';d.id='phone';d.innerHTML=`<div class="boss"><div class="face">${sp('boss',3)}</div><div><b>Juan</b><br><span class="small">${esc(text)}</span><br><button class="btn2" id="phX">OK</button></div></div>`;document.body.appendChild(d);$('#phX').onclick=closePhone;phoneT=setTimeout(closePhone,9000)}
 function closePhone(){clearTimeout(phoneT);const p=$('#phone');if(p)p.remove()}
@@ -2149,6 +2154,70 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #tut{position:fixed;left:12px;bottom:96px;z-index:90;max-width:min(440px,calc(100vw - 24px));background:#26222f;color:#f3ead3;border:3px solid #f2b84b;border-radius:8px;padding:12px;box-shadow:0 8px 0 #0d0c11}
 #tut .face{flex:0 0 auto}#tut .boss{align-items:flex-start}
 @media(max-width:700px){#tut{bottom:auto;top:64px;left:8px;right:8px;max-width:none;font-size:14px;padding:10px}}
+</style>`);
+
+
+/* ================= HELP: NEXT STEP, HINTS, MEANINGS, HOW TO PLAY ================= */
+const EASY_ERR=['qty','gross','dest','pieces','consignee','math'];
+const DOCN={sum:['order summary','order summary'],inv:['commercial invoice','factura comercial (commercial invoice)'],pl:['packing list','lista de empaque (packing list)'],awb:['air waybill (AWB)','guía aérea (AWB)'],dex:['export declaration (DEX)','declaración de exportación (DEX)']};
+function l2Day(){return S.day-(S.l2Start??S.day)+1}
+function step2Text(s){const f=s.form||{};
+ if(!f.ch)return L('<b>1/4</b> Read the email and work out the <b>chargeable weight</b>: the higher of gross and volumetric (L×W×H ÷ 6000 per box). Type it in the form.','<b>1/4</b> Lee el correo y calcula el <b>peso cobrable</b>: el mayor entre el bruto y el volumétrico (L×A×H ÷ 6000 por caja). Escríbelo en el formulario.');
+ if(f.fi==null)return L('<b>2/4</b> Pick a <b>flight</b> in the table: enough space, cold room YES, arrives before the deadline, and a cut-off you can make.','<b>2/4</b> Elige un <b>vuelo</b> de la tabla: con espacio suficiente, cuarto frío SÍ, que llegue antes del límite y cuyo corte alcances.');
+ if(f.pk==null)return L('<b>3/4</b> Pick the truck <b>pickup time</b>: pickup + truck time must be at or before the cut-off.','<b>3/4</b> Elige la hora de <b>recogida</b> del camión: recogida + tiempo de camión debe ser antes o igual al corte.');
+ return L('<b>4/4</b> Check everything and tap <b>CONFIRM BOOKING</b>.','<b>4/4</b> Revisa todo y toca <b>CONFIRMAR RESERVA</b>.')}
+function nextStep2(){const s=S.cur;if(!s||s.kind!=='log'||view!=='shift'||s.phase!=='inspect')return;let b=$('#ns2');const obg=app.querySelector('.obg');if(!obg)return;
+ if(!b){obg.insertAdjacentHTML('beforebegin','<div id="ns2" class="nstep"></div>');b=$('#ns2')}const t='<span class="nsl">'+L('What now?','¿Qué hago ahora?')+'</span> '+step2Text(s);if(b.dataset.t!==t){b.dataset.t=t;b.innerHTML=t}}
+function hintTick(s){const c=s.cases[s.i];if(!c||c.tut||c.hinted)return;if(c.t0==null){c.t0=s.time;return}const el=s.time-c.t0;
+ if(s.kind==='log'){if(l2Day()>5||el<90)return;c.hinted=true;phone(L('Hint: ','Pista: ')+step2Text(s).replace(/<[^>]+>/g,''));return}
+ if(S.day>5||el<60||s.flags.length)return;c.hinted=true;
+ if(c.errors.length){const d=c.errors[0].f[0].split('.')[0];phone(L(`Hint: look closely at the ${DOCN[d][0]}. Compare it line by line with the order summary.`,`Pista: mira con cuidado la ${DOCN[d][1]}. Compárala línea por línea con el order summary.`))}
+ else phone(L('Hint: if you checked every document and nothing looks wrong, this package may be fine. Then use the green APPROVED stamp.','Pista: si ya revisaste todos los documentos y nada se ve raro, puede que este paquete esté bien. Entonces usa el sello verde APPROVED.'))}
+// Long-press meanings
+const MEAN={
+ 'inv.exporter':['The seller who ships the goods.','El vendedor que envía la mercancía.'],'inv.consignee':['The buyer who receives the goods. Must match on every document.','El comprador que recibe la mercancía. Debe coincidir en todos los documentos.'],
+ 'inv.incoterm':['Incoterm: who pays freight and insurance and where the risk passes. For air: FCA, CPT, CIP, DAP…','Incoterm: quién paga flete y seguro y dónde pasa el riesgo. Para aéreo: FCA, CPT, CIP, DAP…'],'inv.route':['How and where the goods travel (mode and airports).','Cómo y por dónde viaja la mercancía (modo y aeropuertos).'],
+ 'inv.goods':['Value of the flowers only, without freight or insurance.','Valor de las flores solamente, sin flete ni seguro.'],'inv.boxes':['Total boxes on the invoice. Must match the packing list.','Total de cajas en la factura. Debe coincidir con la lista de empaque.'],'inv.stems':['Total stems (flowers). Must match the summary.','Total de tallos (flores). Debe coincidir con el resumen.'],
+ 'inv.freight':['International freight charged to the buyer (in CPT/CIP).','Flete internacional cobrado al comprador (en CPT/CIP).'],'inv.ins':['Cargo insurance. Required in CIP: at least 110% of the value.','Seguro de la carga. Obligatorio en CIP: mínimo el 110 % del valor.'],'inv.total':['Invoice total = goods + freight + insurance.','Total de la factura = mercancía + flete + seguro.'],
+ 'inv.l.stems':['Stems of this variety. Compare with the summary.','Tallos de esta variedad. Compáralos con el resumen.'],'inv.l.boxes':['Boxes of this variety.','Cajas de esta variedad.'],'inv.l.price':['Price per stem in USD.','Precio por tallo en dólares.'],'inv.l.amt':['Line amount = stems × price. Recalculate it.','Valor de la línea = tallos × precio. Recalcúlalo.'],'inv.l.hs':['HS code: the customs classification of the product.','Código HS: la clasificación aduanera del producto.'],
+ 'pl.consignee':['The buyer who receives the goods.','El comprador que recibe la mercancía.'],'pl.boxes':['Total boxes packed. Each box is one piece.','Total de cajas empacadas. Cada caja es una pieza.'],'pl.stems':['Total stems packed. Must match the invoice.','Total de tallos empacados. Debe coincidir con la factura.'],
+ 'pl.dims':['Box size in cm (length × width × height).','Medidas de la caja en cm (largo × ancho × alto).'],'pl.vol':['Volumetric weight per box = L×W×H ÷ 6000.','Peso volumétrico por caja = L×A×H ÷ 6000.'],'pl.net':['Net weight: flowers only, without the box.','Peso neto: solo las flores, sin la caja.'],'pl.gross':['Gross weight: flowers + box. Must match the AWB.','Peso bruto: flores + caja. Debe coincidir con la guía aérea.'],
+ 'pl.l.stems':['Stems of this variety. Compare with the summary.','Tallos de esta variedad. Compáralos con el resumen.'],'pl.l.boxes':['Boxes of this variety.','Cajas de esta variedad.'],'pl.l.net':['Net weight of this variety.','Peso neto de esta variedad.'],'pl.l.gross':['Gross weight of this variety.','Peso bruto de esta variedad.'],
+ 'awb.shipper':['Shipper: the exporter.','Remitente: el exportador.'],'awb.consignee':['Consignee: the buyer who receives.','Consignatario: el comprador que recibe.'],'awb.from':['Departure airport code.','Código del aeropuerto de salida.'],'awb.to':['Destination airport code. Must be the buyer\'s airport.','Código del aeropuerto de destino. Debe ser el del comprador.'],
+ 'awb.pieces':['Number of pieces = number of boxes.','Número de piezas = número de cajas.'],'awb.gross':['Gross weight declared to the airline.','Peso bruto declarado a la aerolínea.'],'awb.charge':['Chargeable weight: the higher of gross and volumetric.','Peso cobrable: el mayor entre bruto y volumétrico.'],'awb.rate':['Freight rate in USD per kg.','Tarifa de flete en dólares por kilo.'],
+ 'awb.total':['Freight total = chargeable weight × rate.','Total del flete = peso cobrable × tarifa.'],'awb.hs':['HS code of the goods.','Código HS de la mercancía.'],'awb.pp':['PP = prepaid (seller pays) · CC = collect (buyer pays).','PP = prepagado (paga el vendedor) · CC = al cobro (paga el comprador).'],'awb.dvc':['Declared value for carriage (NVD = no value declared).','Valor declarado para el transporte (NVD = sin valor declarado).'],
+ 'dex.exporter':['Exporter registered with DIAN.','Exportador registrado ante la DIAN.'],'dex.inv':['Number of the commercial invoice.','Número de la factura comercial.'],'dex.awb':['Number of the transport document (AWB).','Número del documento de transporte (guía aérea).'],'dex.dest':['Destination country.','País de destino.'],
+ 'dex.mode':['Transport mode code. 4 = air.','Código del modo de transporte. 4 = aéreo.'],'dex.hs':['Colombian tariff code (10 digits).','Subpartida arancelaria colombiana (10 dígitos).'],'dex.boxes':['Number of packages.','Número de bultos.'],'dex.net':['Net weight in kg.','Peso neto en kg.'],'dex.gross':['Gross weight in kg.','Peso bruto en kg.'],
+ 'dex.fob':['FOB value: invoice total minus international freight and insurance.','Valor FOB: total de la factura menos flete internacional y seguro.']};
+function meanOf(id){const k=id.replace(/\.l\d+\./,'.l.');return MEAN[k]}
+function showMean(el){const m=meanOf(el.dataset.f);if(!m)return;A.tick();document.querySelectorAll('.mean').forEach(x=>x.remove());const r=el.getBoundingClientRect(),d=document.createElement('div');d.className='mean';d.innerHTML=esc(m[ix()]);document.body.appendChild(d);
+ const w=d.offsetWidth,x=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2)),y=r.top-d.offsetHeight-10;d.style.left=x+'px';d.style.top=(y<8?r.bottom+10:y)+'px';setTimeout(()=>d.remove(),4200)}
+// How to play
+function vHowto(){const back=S&&S.cur?'shift':S?'home':'title';
+ app.innerHTML=`<style>.hw{padding:26px 16px 60px;max-width:900px}.hw h1{font-size:clamp(30px,4.5vw,44px)}.hwg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+.hwc{background:var(--paper);color:#2a241c;padding:16px;box-shadow:0 6px 0 #0d0c11}.hwc h3{font-size:19px;margin:10px 0 6px}.hwc p{margin:0;font-size:15px;line-height:1.45}
+.mini{background:#fbf5e4;border:2px solid #2a241c;padding:8px 10px;font:500 13px 'IBM Plex Mono',monospace;height:96px;position:relative}.mini .r{display:flex;justify-content:space-between;border-bottom:1px dashed #c9bd9f;padding:3px 0}
+.mini .g{background:#cfe9d3}.mini .x{background:#d9483b;color:#fff;padding:0 4px}.mini .y{outline:3px solid #f2b84b;outline-offset:1px}
+.mini .stp{position:absolute;right:10px;top:22px;transform:rotate(-14deg);border:3px solid #c0392b;color:#c0392b;font:700 17px 'Pixelify Sans';padding:2px 8px;background:rgba(255,255,255,.4)}
+.mini .stp.ok{border-color:#2e8b57;color:#2e8b57}.hwn{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#e0577a;color:#fff;font:700 15px 'Pixelify Sans'}</style>
+<div class="wrap hw"><h1>${L('How to play','Cómo se juega')}</h1><p class="muted">${L('Your job: stop wrong export papers before the plane takes off.','Tu trabajo: detener los papeles de exportación con errores antes de que despegue el avión.')}</p>
+<div class="hwg">
+<div class="hwc"><div class="mini"><div class="r g"><span>Order summary</span><span>4,000</span></div><div class="r"><span>Invoice</span><span>4,000</span></div><div class="r"><span>Packing list</span><span class="y">3,875</span></div></div><h3><span class="hwn">1</span> ${L('Compare','Compara')}</h3><p>${L('The green <b>order summary</b> is always right. Compare every number in the other papers with it.','El <b>order summary</b> verde siempre está bien. Compara cada número de los otros papeles con él.')}</p></div>
+<div class="hwc"><div class="mini"><div class="r"><span>Stems</span><span class="x">3,875</span></div><div class="r"><span>Boxes</span><span>16</span></div><div class="r"><span>Gross kg</span><span>288.0</span></div></div><h3><span class="hwn">2</span> ${L('Flag','Marca')}</h3><p>${L('<b>Tap</b> the value that does not match. It turns red. Hold a value pressed to see what it means.','<b>Toca</b> el valor que no coincide y se pone rojo. Mantén presionado un valor para ver qué significa.')}</p></div>
+<div class="hwc"><div class="mini"><div class="r"><span>Packing list</span><span></span></div><div class="r"><span>Stems</span><span class="x">3,875</span></div><span class="stp">REJECTED</span></div><h3><span class="hwn">3</span> ${L('Stamp','Sella')}</h3><p>${L('Errors found → drag the red <b>REJECTED</b> stamp onto a paper. Everything matches → green <b>APPROVED</b>.','¿Encontraste errores? Arrastra el sello rojo <b>REJECTED</b> a un papel. ¿Todo coincide? Sello verde <b>APPROVED</b>.')}</p></div>
+</div>
+<div class="hwc" style="margin-top:14px"><h3 style="margin-top:0">${L('Good to know','Bueno saber')}</h3><p>
+• ${L('Each correct package pays money. Your family needs rent, food and medicine every night.','Cada paquete correcto paga dinero. Tu familia necesita arriendo, comida y medicinas cada noche.')}<br>
+• ${L('Rejecting without the right reason gives a fine. Juan wants the exact error flagged.','Rechazar sin el motivo correcto da multa. Juan quiere el error exacto marcado.')}<br>
+• ${L('Stuck? The <b>Guide</b> (key G) explains every document and calculation. Juan also sends hints the first days.','¿Atascado? La <b>Guía</b> (tecla G) explica cada documento y cálculo. Juan también manda pistas los primeros días.')}<br>
+• ${L('Level 2 (Logistics) unlocks after day 12: you book flights instead of checking papers.','El Nivel 2 (Logística) se desbloquea después del día 12: reservas vuelos en vez de revisar papeles.')}</p></div>
+<div style="display:flex;justify-content:flex-end;margin-top:16px"><button class="btn" id="hwBack">${back==='shift'?L('Back to the desk','Volver al escritorio'):L('Got it','Entendido')} &rarr;</button></div></div>`;
+ $('#hwBack').onclick=()=>{A.select();go(back)}}
+document.head.insertAdjacentHTML('beforeend',`<style>
+.nstep{background:#2b2633;border:2px solid #f2b84b;color:#f3ead3;border-radius:6px;padding:8px 12px;margin:8px 0;font-size:15px;line-height:1.4}
+.nsl{display:inline-block;background:#f2b84b;color:#15131b;font:700 13px 'Pixelify Sans';padding:2px 8px;border-radius:4px;margin-right:6px;vertical-align:1px}
+#flagInfo .nsl{font-size:12px}
+.mean{position:fixed;z-index:120;max-width:min(320px,calc(100vw - 16px));background:#15131b;color:#f3ead3;border:2px solid #f2b84b;border-radius:6px;padding:8px 10px;font:500 14px/1.4 Inter;box-shadow:0 6px 0 #0d0c11;pointer-events:none}
 </style>`);
 
 /* ================= boot ================= */
