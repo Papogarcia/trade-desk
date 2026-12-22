@@ -45,6 +45,7 @@ header .wrap{display:flex;align-items:center;gap:10px;min-height:56px;flex-wrap:
 nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
 nav button{background:transparent;color:var(--soft);padding:6px 9px;min-height:40px;font-family:'Pixelify Sans';font-weight:500;font-size:16px}
 nav button.on{background:var(--wall);color:var(--ink)}
+@media(min-width:761px) and (max-width:1500px){nav button{padding:6px 6px;font-size:15px}}
 .hb{background:var(--wall);color:var(--ink);min-height:40px;padding:6px 10px;font-family:'Pixelify Sans';font-weight:500}
 .hb.off{opacity:.5}
 @media(max-width:760px){nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;margin-left:0}nav button{flex:none}#mus{margin-left:auto}.hb{font-size:13px;padding:4px 7px;min-height:36px}.logo{font-size:17px}.hud .chip:last-child{display:none}#stage.shift{height:150px;min-height:150px}}
@@ -1033,6 +1034,7 @@ function newDay(){
  if(LOG&&S.l2Start==null)S.l2Start=S.day;
  const nDay=LOG?S.day-S.l2Start+1:S.day,n=Math.min(E.cases,quotaFor(nDay)),qm=Math.max(1,5/n);carry.splice(n);
  const cases=carry.concat(Array.from({length:Math.max(0,n-carry.length)},()=>LOG?genBooking():makeCase(lvl,E.audit)));
+ if(!LOG&&!S.tutDone&&(S.day<=3||S.tutForce)&&!carry.length){cases[0]=makeTutCase();S.tutForce=false}
  S.cur={ev,cases,qm,i:0,tab:'sum',flags:[],res:[],phase:'inspect',time:S.late?40:0,wasLate:S.late,urgentStart:null,carried:carry.length,ledger:{ok:0,perfect:0,cit:0,bonus:0,pay:0},arrive:true,intro:true,posn:null,zs:PAPERS.slice(),kind:LOG?'log':'docs',form:{ch:'',fi:null,pk:null}};
  S.late=false;save();
 }
@@ -1199,7 +1201,8 @@ ${calcCss}
  const rb=$('#radioBtn');if(rb)rb.onclick=()=>{const o=['march','cumbia','lofi'];S.station2=o[(o.indexOf(S.station2)+1)%3];G.music=true;save();hud();syncAudio();toast('Radio: '+{march:'Border March',cumbia:'Cumbia FM',lofi:'Lo-fi Terminal'}[S.station2])};
  const sb=$('#scanBtn');if(sb)sb.onclick=()=>{if(S.scanDay===S.day){toast(L('The scanner is recharging. Try tomorrow.','El escáner se está recargando. Prueba mañana.'));return}S.scanDay=S.day;save();A.ping();const n=c.errors.length;toast(n?L(`Scanner: ${n} problem(s) in this package.`,`Escáner: ${n} problema(s) en este paquete.`):L('Scanner: this package looks clean.','Escáner: este paquete parece limpio.'))};
  startTimer();
- if(s.intro){s.intro=false;save();showIntro()}else if(!S.coach)coach();
+ if(c.tut&&!S.tutDone&&s.phase==='inspect'){if(s.intro){s.intro=false;save();showIntro()}tutStart()}
+ else if(s.intro){s.intro=false;save();showIntro()}else if(!S.coach)coach();
  if(pendingMsg){const m=pendingMsg;pendingMsg=null;setTimeout(()=>phone(m),900)}
 }
 function setZoom(z){G.zoom=Math.round(Math.max(.6,Math.min(1.5,z))*10)/10;saveG();const sf=$('#surf')||$('.stackw');if(sf)sf.style.setProperty('--z',G.zoom);const zv=$('#zV');if(zv)zv.textContent=Math.round(G.zoom*100)+'%'}
@@ -1249,6 +1252,7 @@ function wireStamps(){
 addEventListener('click',e=>{if(!armed||view!=='shift'||!S||!S.cur||S.cur.phase!=='inspect')return;const paper=e.target.closest&&e.target.closest('.paper');if(!paper||e.target.closest('.f,.ph,.tm'))return;stampIt(armed,paper,e.clientX,e.clientY)},true);
 
 function stampIt(dec,paper,px,py){if(stamping||!S.cur||S.cur.phase!=='inspect')return;
+ if(dec==='approve'&&TUT&&S.cur.cases[S.cur.i].tut){armed=null;document.querySelectorAll('.rstamp').forEach(x=>x.classList.remove('armed'));A.bad();phone(L('Not this one: this package has errors. Find them first, then use the red REJECTED stamp.','Este no: este paquete tiene errores. Primero encuéntralos y luego usa el sello rojo REJECTED.'));return}
  if(dec==='reject'&&!S.cur.flags.length){armed=null;document.querySelectorAll('.rstamp').forEach(x=>x.classList.remove('armed'));A.bad();phone(L(`${S.name}, rejected why? Customs needs a reason. Tap the wrong value first, then stamp.`,`${S.name}, ¿rechazado por qué? La aduana necesita el motivo. Toca primero el valor equivocado y luego sella.`));return}stamping=true;armed=null;const s=S.cur;sceneEvent(dec==='approve'?'go':'held',s.cases[s.i]);
  const top=paper||($('#surf')?$('#surf').querySelector(`.paper[data-p="${s.zs[s.zs.length-1]}"]`):$('#docArea .paper'));
  if(top){const r=top.getBoundingClientRect(),z=top.classList.contains('flat')?1:G.zoom;const x=px!=null?(px-r.left)/z:top.offsetWidth/2,y=py!=null?(py-r.top)/z:top.offsetHeight*.45;
@@ -2007,7 +2011,7 @@ textarea{width:100%;min-height:110px;font:14px 'IBM Plex Mono',monospace;backgro
 
 /* ================= SECRET CODES ================= */
 function chash(s){s=String(s).toUpperCase().replace(/[^A-Z0-9]/g,'');let h=5381;for(let i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36)}
-const CODE_HASH={'o95pfz':'__RV__','113rzkv':'__L2__','bywrt0':'__IV__','hfpy3p':'__ALL__','78ik7x':'__CASH__','1sv5pwy':'__FAM__','7gyzq2':'__D12__'};
+const CODE_HASH={'hfzepb':'__TUT__','o95pfz':'__RV__','113rzkv':'__L2__','bywrt0':'__IV__','hfpy3p':'__ALL__','78ik7x':'__CASH__','1sv5pwy':'__FAM__','7gyzq2':'__D12__'};
 const CODES={
  '__L2__':()=>{const was=S.l2;S.l2=true;if(!S.cur)S.role='log';award('promoted');return was?L('Level 2 was already unlocked.','El Nivel 2 ya estaba desbloqueado.'):L('Level 2 unlocked: Logistics Coordinator.','Nivel 2 desbloqueado: Coordinador de logística.')},
  '__IV__':()=>{S.lessons=LESSONS.map((_,i)=>i);S.lessons2=LESSONS2.map((_,i)=>i);return L('All interviews marked as done.','Todas las entrevistas quedaron completas.')},
@@ -2015,6 +2019,7 @@ const CODES={
  '__CASH__':()=>{S.cash+=500;return L('+$500 added.','Se sumaron $500.')},
  '__FAM__':()=>{Object.values(S.family).forEach(f=>{if(!f.left){f.st='ok';f.sd=0}});S.mood=2;S.rentMiss=0;return L('Family healthy and rent up to date.','Familia sana y arriendo al día.')},
  '__RV__':()=>{if(S.cur)return L('Finish the current shift first. The review appears when you clock in.','Primero termina el turno actual. El repaso aparece al marcar entrada.');S.notebook=shuffle(Object.keys(REVIEW)).slice(0,3).map(id=>({id,n:1,day:S.day-1}));return L('3 topics added to your notebook. Clock in to see the review.','Se agregaron 3 temas a tu cuaderno. Marca entrada para ver el repaso.')},
+ '__TUT__':()=>{S.tutDone=false;S.tutForce=true;return S.cur?L('The guided package will appear on your next day.','El paquete guiado aparecerá en tu próximo día.'):L('Guided package ready. Clock in to start it.','Paquete guiado listo. Marca entrada para empezarlo.')},
  '__D12__':()=>{if(S.cur)return L('Finish the current shift first.','Primero termina el turno actual.');S.day=Math.max(S.day,12);return L('Jumped to day 12. Finish it to see the promotion.','Saltaste al día 12. Termínalo para ver el ascenso.')}
 };
 function runCode(raw){const h=chash(raw),k=CODE_HASH[h];if(!k)return null;const msg=CODES[k]();S.cheat=true;save();return msg}
@@ -2100,6 +2105,48 @@ const WRONGMEMO={qty:'The stem count on the packing list does not match the invo
 const RUDE=['You made a mistake AGAIN. Fix your documents now or we will cancel the order.','Your documents are wrong. This is not my problem, figure it out.','Documents bad. Send new ones fast.'];
 function replyOpts(e,seed){const others=Object.keys(WRONGMEMO).filter(k=>k!==e.id),w=others[seed%others.length];const a=[{t:e.memo,ok:1},{t:WRONGMEMO[w],ok:0,why:'other'},{t:RUDE[seed%RUDE.length],ok:0,why:'rude'}],r=seed%3;return a.slice(r).concat(a.slice(0,r))}
 function addSay(box,lab){if(!box)return;const s=lab?box.querySelector(lab):null,t=(box.innerText||box.textContent).replace(s?(s.innerText||s.textContent):'','').trim();(s||box).insertAdjacentHTML('beforeend',sayBtn(t))}
+
+
+/* ================= GUIDED FIRST PACKAGE ================= */
+function makeTutCase(){for(let k=0;k<20;k++){const c=genCase(),E0=ERR.find(e=>e.id==='qty');const r=E0.apply(c,c.d);c.errors=[Object.assign({id:'qty',name:E0.name,term:E0.term},r)];
+ const lf=r.f.find(f=>/^pl\.l\d+\.stems$/.test(f));if(lf){c.tut={line:+lf.split('.')[1].slice(1),lf,tf:r.f.find(f=>f==='pl.stems')};return c}}return makeCase(0)}
+let TUT=null;
+function tutStart(){if(TUT)return;TUT={st:0,iv:setInterval(tutTick,350)};tutTick()}
+function tutEnd(done){if(!TUT)return;clearInterval(TUT.iv);TUT=null;document.querySelectorAll('.tuthl').forEach(e=>e.classList.remove('tuthl'));const t=$('#tut');if(t)t.remove();if(done){S.tutDone=true;S.coach=true;save()}}
+function tutTarget(sel,pid){if(pid){if($('#surf')){const s=S.cur;if(s.zs[s.zs.length-1]!==pid)front(pid)}else if(S.cur.tab!==pid){return $(`#tabs [data-t="${pid}"]`)}}return typeof sel==='function'?sel():$(sel)}
+function tutTick(){const s=S.cur;if(!TUT)return;
+ if(view!=='shift'||!s||!s.cases[s.i]||!s.cases[s.i].tut){if(view==='shift'&&s&&s.phase!=='inspect')return;tutEnd(false);return}
+ const c=s.cases[s.i],T=c.tut,ln=c.lines[T.line];
+ if(s.phase!=='inspect'){tutEnd(true);setTimeout(()=>phone(L('That\'s how it\'s done! From tomorrow you check on your own. Golden rule: compare every document against the order summary.','¡Así se hace! Desde mañana revisas tú solo. Regla de oro: compara cada documento contra el order summary.')),700);return}
+ if($('#layer').children.length){const t=$('#tut');if(t)t.style.display='none';return}
+ // step logic
+ if(TUT.st===2&&s.flags.includes(T.lf))TUT.st=T.tf?3:4;
+ if(TUT.st===3&&s.flags.includes(T.tf))TUT.st=4;
+ const sumRow=()=>{const p=document.querySelector('.paper[data-p="sum"]');if(!p)return null;return [...p.querySelectorAll('tr')].find(r=>/Varieties/.test(r.textContent))||p};
+ const steps=[
+  {pid:'sum',sel:sumRow,t:L(`This is the ORDER SUMMARY. It is the truth: it is always right. Look at the ${ln.v} line: ${m0(ln.stems)} stems.`,`Este es el ORDER SUMMARY. Es la verdad: siempre está bien. Mira la línea de ${ln.v}: ${m0(ln.stems)} tallos (stems).`),next:1},
+  {pid:'pl',sel:'.paper[data-p="pl"]',t:L(`Now the PACKING LIST. Find the same variety, ${ln.v}, and look at its stems. Does it say ${m0(ln.stems)}?`,`Ahora la PACKING LIST (lista de empaque). Busca la misma variedad, ${ln.v}, y mira sus tallos. ¿Dice ${m0(ln.stems)}?`),next:1},
+  {pid:'pl',sel:`.f[data-f="${T.lf}"]`,t:L(`There's the error! It says ${c.d[T.lf]}, but the summary says ${m0(ln.stems)}. Tap that value to flag it in red.`,`¡Ahí está el error! Dice ${c.d[T.lf]}, pero el resumen dice ${m0(ln.stems)}. Toca ese valor para marcarlo en rojo.`)},
+  {pid:'pl',sel:`.f[data-f="${T.tf}"]`,t:L(`Good! Because of that, the total also changed: ${c.d[T.tf]} instead of ${m0(c.stems)}. Flag the total too.`,`¡Bien! Por eso el total también cambió: ${c.d[T.tf]} en vez de ${m0(c.stems)}. Marca el total también.`)},
+  {sel:'.rstamp.rj',t:L('You found the problems. Now drag the red REJECTED stamp onto any paper (or tap it, then tap a paper). With errors, never approve.','Encontraste los problemas. Ahora arrastra el sello rojo REJECTED hasta cualquier papel (o tócalo y luego toca un papel). Con errores, nunca se aprueba.')}
+ ];
+ const S0=steps[TUT.st],tg=tutTarget(S0.sel,S0.pid);
+ document.querySelectorAll('.tuthl').forEach(e=>{if(e!==tg)e.classList.remove('tuthl')});
+ if(tg){tg.classList.add('tuthl');if(!TUT.scr||TUT.scr!==TUT.st+':'+(tg.dataset.f||tg.dataset.p||tg.className)){TUT.scr=TUT.st+':'+(tg.dataset.f||tg.dataset.p||tg.className);try{tg.scrollIntoView({block:'center',inline:'nearest',behavior:'smooth'})}catch(_){}}}
+ let box=$('#tut');if(!box){box=document.createElement('div');box.id='tut';document.body.appendChild(box)}
+ box.style.display='';const key=TUT.st+'|'+ix();if(box.dataset.k!==key){box.dataset.k=key;
+  box.innerHTML=`<div class="boss"><div class="face">${sp('boss',3)}</div><div><b>Juan</b> <span class="small muted">${L('Guided package','Paquete guiado')} · ${Math.min(TUT.st+1,5)}/5</span><br>${esc(S0.t)} ${sayBtn(S0.t)}
+  <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">${S0.next?`<button class="btn" id="tutNx" style="min-height:42px">${L('Next','Siguiente')} &rarr;</button>`:''}<button class="btn2" id="tutSk" style="min-height:42px">${L('Skip guide','Saltar guía')}</button></div></div></div>`;
+  const nx=$('#tutNx');if(nx)nx.onclick=()=>{A.select();TUT.st++;tutTick()};$('#tutSk').onclick=()=>{tutEnd(true);if(!S.coach)coach()}}
+}
+document.head.insertAdjacentHTML('beforeend',`<style>
+.tuthl{outline:4px solid #f2b84b!important;outline-offset:3px;border-radius:4px;animation:tutp 1s ease-in-out infinite;position:relative;z-index:5}
+.paper.tuthl{z-index:60!important}.rstamp.tuthl{z-index:80}
+@keyframes tutp{0%,100%{outline-color:#f2b84b;box-shadow:0 0 0 0 rgba(242,184,75,.7)}50%{outline-color:#fff3c4;box-shadow:0 0 0 10px rgba(242,184,75,0)}}
+#tut{position:fixed;left:12px;bottom:96px;z-index:90;max-width:min(440px,calc(100vw - 24px));background:#26222f;color:#f3ead3;border:3px solid #f2b84b;border-radius:8px;padding:12px;box-shadow:0 8px 0 #0d0c11}
+#tut .face{flex:0 0 auto}#tut .boss{align-items:flex-start}
+@media(max-width:700px){#tut{bottom:auto;top:64px;left:8px;right:8px;max-width:none;font-size:14px;padding:10px}}
+</style>`);
 
 /* ================= boot ================= */
 document.documentElement.lang=G.lang;
