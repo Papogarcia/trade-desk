@@ -890,7 +890,7 @@ ${famCss}
  <div class="small muted">${esc(RANKS[r][1])} &middot; ${m0(S.xp)} XP ${next?'&middot; '+m0(next[0]-S.xp)+L(' XP to ',' XP para ')+esc(next[1]):''}</div>
  <div class="bar"><i style="width:${pct}%"></i></div>
  <div class="cta">
-  ${trained?`<button class="btn" id="startShift">${cur?L('Resume shift','Seguir el turno'):L('Clock in','Marcar entrada')}</button>`:`<button class="btn" id="toIv">${LOG?L('Logistics interview','Entrevista de logística'):L('Interview with Juan','Entrevista con Juan')} (${(LOG?S.lessons2:S.lessons).length}/${(LOG?LESSONS2:LESSONS).length})</button>`}
+  ${trained?`<button class="btn" id="startShift">${cur?L('Resume shift','Seguir el turno'):L('Clock in','Marcar entrada')}</button>`:`<button class="btn" id="toIv">${LOG?L('Logistics interview','Entrevista de logística'):L('Interview with Juan','Entrevista con Juan')} (${(LOG?S.lessons2:S.lessons).length}/${(LOG?LESSONS2:LESSONS).length})</button>${(LOG?S.lessons2:S.lessons).length<(LOG?LESSONS2:LESSONS).length?`<button class="btn2" id="toSkip">${L('Skip interview','Saltar entrevista')}</button>`:''}`}
   ${trained?`<button class="btn2" id="toTrain">${L('Review topics','Repasar temas')}</button>`:''}
   ${unclaimed?`<button class="btn2" id="toRew">${unclaimed} ${L('rewards to claim','premios por reclamar')}</button>`:''}
   ${S.cash>=GOAL&&!S.won?`<button class="btn" id="exam" style="background:var(--gold);color:#15131b;box-shadow:0 4px 0 #9b6f1c">${L('Take the English exam ($400)','Presentar el examen de inglés ($400)')}</button>`:''}
@@ -908,6 +908,7 @@ ${famCss}
  $('#famEd').onclick=editFamily;
  $('#toTrain')&&($('#toTrain').onclick=()=>go('train'));
  document.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{if(S.cur){toast(L('Finish today\'s shift first.','Termina primero el turno de hoy.'));return}S.role=b.dataset.role;A.select();save();render()});
+ $('#toSkip')&&($('#toSkip').onclick=()=>{ivLevel=LOG?2:1;skipIvModal()});
  $('#toIv')&&($('#toIv').onclick=()=>{ivLevel=LOG?2:1;const LS=LOG?LESSONS2:LESSONS,DN=LOG?S.lessons2:S.lessons;lessonIdx=LS.findIndex((x,i)=>!DN.includes(i));if(lessonIdx<0)lessonIdx=0;ivLine=0;ivPhase='talk';ivPick=null;A.select();go('lesson')});
  $('#toRew')&&($('#toRew').onclick=()=>go('rewards'));
  $('#exam')&&($('#exam').onclick=()=>modal(`<h2>${L('Take the exam?','¿Presentar el examen?')}</h2><p>${L('It costs $400 of your savings. Your family will still need food and rent tomorrow.','Cuesta $400 de tus ahorros. Mañana tu familia igual necesitará comida y arriendo.')}</p>`,L('Pay and take it','Pagar y presentarlo'),()=>{S.cash-=GOAL;S.won=true;save();A.good();go('ending')},L('Not yet','Todavía no')));
@@ -950,12 +951,14 @@ function lessonLines(li){const Lz=IVL()[li],k=ix(),name=S.name;const lines=[];
  lines.push(L(`Say it like a pro: "${Lz.phrase}"`,`Repite conmigo, en inglés: "${Lz.phrase}"`));
  return lines}
 const strip=h=>h.replace(/<[^>]+>/g,'');
+function skipIvModal(){A.select();modal(`<h2>${L('Skip the interview?','¿Saltar la entrevista?')}</h2><div class="boss"><div class="face">${sp('boss',4)}</div><div><b>Juan</b><br>${esc(L('If you already know how this job works, I won\'t keep you. All topics will be marked as done and you can start working. You can still open any topic later to review it.','Si ya sabes cómo funciona este cargo, no te detengo. Todos los temas quedarán como vistos y podrás empezar a trabajar. Igual puedes abrir cualquier tema después para repasarlo.'))}</div></div>`,L('Skip and start','Saltar y empezar'),()=>{const D=IVD();IVL().forEach((_,i)=>{if(!D.includes(i))D.push(i)});S.ivSkipped=true;save();toast(L('Interview skipped. Good luck at the desk!','Entrevista saltada. ¡Éxitos en el escritorio!'));go('home')},L('Cancel','Cancelar'))}
 function vTrain(){
  app.innerHTML=officeCss+`<div class="office"><div class="owall" style="${ivLevel===2?'background:linear-gradient(#2d3a44,#22303a)':''}">${officeDecor()}</div>
  <div class="ocard">${S.l2?`<div class="mrow" style="margin:0 0 10px">${[[1,L('Level 1 · Documents','Nivel 1 · Documentos')],[2,L('Level 2 · Logistics','Nivel 2 · Logística')]].map(([lv,n])=>`<button class="${ivLevel===lv?'btn':'btn2'}" data-lv="${lv}">${n}</button>`).join('')}</div>`:''}<h1>${ivLevel===2?L('Operations room','Sala de operaciones'):L('Juan\'s office','Despacho de Juan')}</h1><p class="muted">${L('Your job interview. Six topics: Juan explains, then asks you one question. Each new game, the questions change.','Tu entrevista de trabajo. Seis temas: Juan explica y luego te hace una pregunta. En cada partida nueva cambian las preguntas.')}</p>
- <div class="ls">${IVL().map((l,i)=>{const d=IVD().includes(i);return `<button class="l ${d?'done':''}" data-l="${i}"><span class="n">${d?'&#10003;':i+1}</span><span><h3>${esc(l.t[ix()])}</h3><span class="muted small">${esc(l.sub[ix()])}</span></span><span class="small muted">${d?L('Done','Hecho'):'25 XP'}</span></button>`}).join('')}</div></div></div>`;
+ <div class="ls">${IVL().map((l,i)=>{const d=IVD().includes(i);return `<button class="l ${d?'done':''}" data-l="${i}"><span class="n">${d?'&#10003;':i+1}</span><span><h3>${esc(l.t[ix()])}</h3><span class="muted small">${esc(l.sub[ix()])}</span></span><span class="small muted">${d?L('Done','Hecho'):'25 XP'}</span></button>`}).join('')}</div>${IVD().length<IVL().length?`<div style="margin-top:14px;display:flex;justify-content:flex-end"><button class="btn2" id="ivSkip">${L('Skip interview (I already know this)','Saltar entrevista (ya me la sé)')} &raquo;</button></div>`:''}</div></div>`;
  app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{A.paper();lessonIdx=+b.dataset.l;ivLine=0;ivPhase='talk';ivPick=null;go('lesson')});
  app.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{ivLevel=+b.dataset.lv;A.select();vTrain()});
+ $('#ivSkip')&&($('#ivSkip').onclick=skipIvModal);
 }
 const officeCss=`<style>
 .office{max-width:1000px;margin:0 auto;padding:20px 16px 60px}
