@@ -885,6 +885,7 @@ function vHome(){
  const gp=Math.min(100,Math.round(S.cash/GOAL*100));
  app.innerHTML=`
 <style>.hm{position:relative;margin-top:18px;padding-bottom:40px}
+.toprow{display:grid;grid-template-columns:minmax(0,680px) minmax(0,1fr);gap:20px;align-items:stretch}@media(max-width:980px){.toprow{grid-template-columns:minmax(0,1fr)}.cork{display:none!important}}
 .card1{background:#15131bee;border:3px solid #0d0c11;border-radius:8px;padding:22px;box-shadow:0 8px 0 #0d0c11;max-width:680px}
 .card1 h1{font-size:clamp(28px,5vw,44px);margin:12px 0 8px}
 .bar{height:12px;background:#0d0c11;border-radius:3px;overflow:hidden;margin:6px 0 2px}.bar i{display:block;height:100%;background:var(--pink)}.bar.g i{background:var(--gold)}
@@ -901,8 +902,8 @@ ${famCss}
 .board table{width:100%;border-collapse:collapse;font-family:'IBM Plex Mono',monospace;font-size:14px}.board td{padding:7px 4px;border-top:1px solid #23202b}
 .st{padding:2px 7px;border-radius:3px;font-size:12px}.st.scheduled{background:#23202b;color:#bbb}.st.boarding{background:var(--gold);color:#111}.st.cleared{background:var(--ok);color:#fff}.st.held{background:var(--no);color:#fff}
 @media(max-width:520px){.hs{display:none}}</style>
-<div class="wrap hm"><div class="card1">
- <div class="boss"><div class="face ${moodLv()>=2?'mad':''}">${sp(moodKey(),4)}</div><div><b>Juan, Export Manager</b><br>${esc((cur?'':moodGreet())+msg)}</div></div>
+<div class="wrap hm"><div class="toprow"><div class="card1">
+ <div class="boss"><div class="face ${moodLv()>=2?'mad':''}" id="hFace">${sp(moodKey(),4)}</div><div><b>Juan, Export Manager</b><br><span id="hMsg" data-full="${esc((cur?'':moodGreet())+msg)}">${esc((cur?'':moodGreet())+msg)}</span></div></div>
  <h1>${cur?L('Day '+S.day+' in progress','Día '+S.day+' en curso'):trained?(LOG?L('Day '+S.day+' at the logistics desk','Día '+S.day+' en la mesa de logística'):L('Day '+S.day+' at the booth','Día '+S.day+' en la caseta')):(LOG?L('Logistics interview first','Primero, la entrevista de logística'):L('Your first day starts with an interview','Tu primer día empieza con una entrevista'))}</h1>
  <div class="small muted">${esc(RANKS[r][1])} &middot; ${m0(S.xp)} XP ${next?'&middot; '+m0(next[0]-S.xp)+L(' XP to ',' XP para ')+esc(next[1]):''}</div>
  <div class="bar"><i style="width:${pct}%"></i></div>
@@ -915,17 +916,20 @@ ${famCss}
  <div class="roles"><span class="small muted">${L('Your job today','Tu cargo hoy')}:</span>
   ${[['docs',L('Lv 1 · Document analyst','Nv 1 · Analista documental'),true,''],['log',L('Lv 2 · Logistics coordinator','Nv 2 · Coordinador de logística'),S.l2,S.l2?'':L(`Day ${Math.min(10,S.day-1)}/10`,`Día ${Math.min(10,S.day-1)}/10`)],['sales',L('Lv 3 · Export sales','Nv 3 · Ventas de exportación'),false,L('Coming soon','Próximamente')],['cust',L('Lv 4 · Customs compliance','Nv 4 · Aduanas y cumplimiento'),false,L('Coming soon','Próximamente')]].map(([k,n,open,note])=>open?`<button class="rl ${S.role===k?'on':''}" data-role="${k}">${n}</button>`:`<span class="rl lock" title="${note}">${n}<br><small>${note}</small></span>`).join('')}</div>
  </div>
+${corkBoard()}</div>
+${radioTicker()}
  <div class="g2h">
   <div class="blk"><h3 style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><span>${L('Your family','Tu familia')} <span class="small muted">&middot; ${L('Mood','Ánimo')}: ${moodTxt()}</span></span><button class="btn2" id="famEd" style="min-height:36px;padding:4px 10px;font-size:14px">${L('Edit names','Editar nombres')}</button></h3>${familyRow()}
    <h3 style="margin-top:16px">${S.won?L('Certified! Keep saving for your family.','¡Certificado! Sigue ahorrando para tu familia.'):L('Goal: English certification exam','Meta: examen de certificación de inglés')}</h3>
    <div class="small muted">$${m0(S.cash)} / $${GOAL} &middot; ${L('Pass it and companies abroad can hire you.','Apruébalo y te pueden contratar empresas del exterior.')}</div><div class="bar g"><i style="width:${S.won?100:gp}%"></i></div></div>
-  <div class="board"><h3><span>${L('DEPARTURES','SALIDAS')}</span><span>${today()}</span></h3><table>${(cur?cur.cases:Array.from({length:Math.min(5,quotaFor(S.role==='log'&&S.l2?S.day-(S.l2Start??S.day)+1:S.day))},()=>null)).map((c,i)=>{const st=cur?(i<cur.i?(cur.res[i]&&cur.res[i].ok?'CLEARED':'HELD'):i===cur.i?'BOARDING':'SCHEDULED'):'SCHEDULED';
-   return `<tr><td>${c?esc(c.flight):'SA'+(812+i*7)}</td><td>${c?c.ex.apt+'&rsaquo;'+c.im.apt:'BOG&rsaquo;???'}</td><td class="hs">${c?esc(c.p.name.replace('Fresh cut ','')):'Flowers'}</td><td><span class="st ${st.toLowerCase()}">${st}</span></td></tr>`}).join('')}</table></div>
+  <div class="board"><h3><span>${L('DEPARTURES','SALIDAS')}</span><span><b id="bClock" class="bclk"></b> ${today()}</span></h3><table>${(cur?cur.cases:Array.from({length:Math.min(5,quotaFor(S.role==='log'&&S.l2?S.day-(S.l2Start??S.day)+1:S.day))},()=>null)).map((c,i)=>{const st=cur?(i<cur.i?(cur.res[i]&&cur.res[i].ok?'CLEARED':'HELD'):i===cur.i?'BOARDING':'SCHEDULED'):'SCHEDULED';
+   return `<tr><td>${c?esc(c.flight):'SA'+(812+i*7)}</td><td>${c?c.ex.apt+'&rsaquo;'+c.im.apt:'BOG&rsaquo;???'}</td><td class="hs">${c?esc(c.p.name.replace('Fresh cut ','')):'Flowers'}</td><td><span class="st ${st.toLowerCase()}">${st}</span></td></tr>`}).join('')}${boardFill(cur?cur.cases.length:Math.min(5,quotaFor(S.role==='log'&&S.l2?S.day-(S.l2Start??S.day)+1:S.day)))}</table></div>
  </div></div>`;
  $('#famEd').onclick=editFamily;
  $('#toTrain')&&($('#toTrain').onclick=()=>go('train'));
  document.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{if(S.cur){toast(L('Finish today\'s shift first.','Termina primero el turno de hoy.'));return}S.role=b.dataset.role;A.select();save();render()});
  $('#howH')&&($('#howH').onclick=()=>{A.select();go('howto')});
+ homeLife();
  $('#toSkip')&&($('#toSkip').onclick=()=>{ivLevel=LOG?2:1;skipIvModal()});
  $('#toIv')&&($('#toIv').onclick=()=>{ivLevel=LOG?2:1;const LS=LOG?LESSONS2:LESSONS,DN=LOG?S.lessons2:S.lessons;lessonIdx=LS.findIndex((x,i)=>!DN.includes(i));if(lessonIdx<0)lessonIdx=0;ivLine=0;ivPhase='talk';ivPick=null;A.select();go('lesson')});
  $('#toRew')&&($('#toRew').onclick=()=>go('rewards'));
@@ -2274,7 +2278,7 @@ SP.bossMad=["...hhhhhh...","..hhhhhhhh..","..hkssssskh.","..skkgsgkks.","..sglgs
 PAL.bossMad=Object.assign({},PAL.boss,{s:'#e27a62',k:'#2a1712',m:'#5e1414',w:'#ffffff'});
 const moodLv=()=>{const a=S.anger||0;return a>=75?3:a>=45?2:a>=20?1:0};
 const MOODFACE=['&#128522;','&#128528;','&#128544;','&#129324;'];
-function moodChip(){const lv=moodLv();return `<span class="chip mood m${lv}" title="Juan"><span class="mlab">Juan </span>${MOODFACE[lv]}</span>`}
+function moodChip(){const lv=moodLv();return `<span class="chip mood m${lv}" title="${L('Juan\'s mood','Humor de Juan')}">${MOODFACE[lv]}</span>`}
 const MADLINES={
  1:[['Are you asleep or what, {n}? It was RIGHT THERE.','¿Usted está dormido o qué, {n}? Estaba AHÍ MISMO.'],
     ['Did you check that with your eyes closed?','¿Eso lo revisó con los ojos cerrados?'],
@@ -2396,6 +2400,89 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .fkb.on{border-color:#f2b84b;color:#f3ead3;background:#2b2633}
 .fkf{background:#cfe3f0;border-radius:6px;line-height:0;padding:2px}
 .fpk input{font:600 16px Inter;padding:9px;border-radius:6px;border:3px solid #0d0c11;background:var(--paper);color:#2a241c;min-height:44px;width:100%}
+</style>`);
+
+
+function boardFill(n){const rows=[['AV 9420','BOG›MAD','Pasajeros','Passengers','BOARDING'],['LA 4031','BOG›LIM','Pasajeros','Passengers','ON TIME'],['CM 0211','BOG›PTY','Pasajeros','Passengers','ON TIME'],['AA 0920','BOG›MIA','Pasajeros','Passengers','DELAYED'],['DL 0478','BOG›ATL','Pasajeros','Passengers','ON TIME'],['IB 6584','BOG›MAD','Pasajeros','Passengers','GATE 14']];
+ return rows.slice(0,Math.max(0,7-n)).map(r=>`<tr class="other"><td>${r[0]}</td><td>${r[1]}</td><td class="hs">${es()?r[2]:r[3]}</td><td><span class="st ${r[4]==='DELAYED'?'held':r[4]==='BOARDING'?'boarding':'scheduled'}">${r[4]}</span></td></tr>`).join('')}
+document.head.insertAdjacentHTML('beforeend','<style>.board tr.other td{color:#6f6a7a}.board tr.other .st{opacity:.75}</style>');
+
+/* ================= LIVING DESK ================= */
+let lifeIv=null,typedKey='';
+function radioTicker(){const lv=moodLv(),f=k=>famN(k)||FAMK[k][fk(k)][ix()];
+ const sick=FAM.find(([k])=>!S.family[k].dead&&!S.family[k].left&&S.family[k].st==='sick'),hungry=FAM.find(([k])=>!S.family[k].dead&&!S.family[k].left&&S.family[k].st==='hungry');
+ const items=[L('Valentine\'s season: flower exports from Bogotá expected to jump','Temporada de San Valentín: se espera un salto en las exportaciones de flores desde Bogotá'),
+  L('Rain in Miami delays two cargo arrivals this afternoon','Lluvia en Miami retrasa dos llegadas de carga esta tarde'),
+  L('El Dorado Cargo breaks its own record: 50 freighters this week','El Dorado Cargo rompe su récord: 50 cargueros esta semana'),
+  L('Reminder from DIAN: the DEX declares the FOB value','Recordatorio de la DIAN: la DEX declara el valor FOB'),
+  L('Cold room 3 back in service after maintenance','El cuarto frío 3 vuelve a funcionar tras el mantenimiento'),
+  lv>=2?L('Witnesses report the Export Manager yelling at a printer','Testigos reportan al Export Manager gritándole a una impresora'):L('The Export Manager was seen smiling. Experts are confused','Vieron sonreír al Export Manager. Los expertos están confundidos'),
+  sick?L(`At home: ${f(sick[0])} needs medicine tonight`,`En casa: ${f(sick[0])} necesita medicina esta noche`):hungry?L(`At home: ${f(hungry[0])} is hungry`,`En casa: ${f(hungry[0])} tiene hambre`):L('At home: everyone is fine. Keep it that way','En casa: todos están bien. Que siga así'),
+  L(`Analyst ${S.name} starts day ${S.day} at booth 4`,`El analista ${S.name} empieza el día ${S.day} en la caseta 4`)];
+ const txt=items.map(t=>'<span>'+esc(t)+'</span>').join('<i>✦</i>');
+ return `<div class="radio" aria-label="Radio El Dorado"><b>📻 RADIO EL DORADO</b><div class="rtrack"><div class="rmove">${txt}<i>✦</i>${txt}<i>✦</i></div></div></div>`}
+function homeLife(){clearInterval(lifeIv);
+ // live clock on the board
+ const tick=()=>{const c=$('#bClock');if(!c||view!=='home'){clearInterval(lifeIv);return}const d=new Date();c.textContent=String(d.getHours()).padStart(2,'0')+(d.getSeconds()%2?':':' ')+String(d.getMinutes()).padStart(2,'0');};
+ const ST=['ON TIME','BOARDING','GATE 14','DEPARTED','DELAYED','ON TIME','FINAL CALL'];let n=0;
+ lifeIv=setInterval(()=>{tick();if(++n%5)return;const rows=[...document.querySelectorAll('.board tr.other')];if(!rows.length)return;const r=rows[Math.floor(Math.random()*rows.length)],s=r.querySelector('.st');if(!s)return;
+  const v=ST[Math.floor(Math.random()*ST.length)];s.classList.add('flip');setTimeout(()=>{s.textContent=v;s.className='st flip2 '+(v==='DELAYED'?'held':v==='BOARDING'||v==='FINAL CALL'?'boarding':v==='DEPARTED'?'cleared':'scheduled');setTimeout(()=>s.classList.remove('flip2'),300)},180)},1000);tick();
+ // Juan types his message (once per day and message)
+ const m=$('#hMsg');if(!m)return;const full=m.dataset.full,key=S.day+'|'+full;if(typedKey===key||G.motion===false)return;typedKey=key;
+ const face=$('#hFace'),k=moodKey(),talk=k==='boss'?'bossTalk':k;let i=0;m.textContent='';m.classList.add('typing');
+ const iv=setInterval(()=>{if(!document.body.contains(m)){clearInterval(iv);return}i+=2;m.textContent=full.slice(0,i);if(i%6===0)A.voice();
+  if(face&&talk!==k)face.innerHTML=sp((i/2)%2?talk:k,4);if(i>=full.length){clearInterval(iv);m.textContent=full;m.classList.remove('typing');if(face)face.innerHTML=sp(k,4)}},28);
+ m.parentElement.onclick=()=>{i=full.length}}
+document.head.insertAdjacentHTML('beforeend',`<style>
+.radio{display:flex;align-items:center;gap:10px;margin-top:18px;background:#0b0a0f;border:3px solid #0d0c11;border-radius:8px;overflow:hidden;box-shadow:0 6px 0 #0d0c11}
+.radio b{flex:none;background:#c0392b;color:#fff;font:700 13px Inter;padding:9px 12px;letter-spacing:1px;animation:onair 2s steps(2) infinite}
+@keyframes onair{50%{background:#8f2a20}}
+.rtrack{overflow:hidden;flex:1;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.rmove{display:inline-flex;gap:18px;white-space:nowrap;animation:ticker 70s linear infinite;color:#f2b84b;font:600 14px 'IBM Plex Mono',monospace;padding:8px 0}
+.rmove i{color:#e0577a;font-style:normal}
+@keyframes ticker{to{transform:translateX(-50%)}}
+.bclk{color:#f2b84b;font-family:'IBM Plex Mono',monospace;margin-right:8px}
+.st.flip{transform:scaleY(.1);transition:transform .18s}.st.flip2{animation:flipin .3s ease-out}@keyframes flipin{0%{transform:scaleY(.1)}100%{transform:scaleY(1)}}
+.st.boarding{animation:blinkb 1.2s steps(2) infinite}@keyframes blinkb{50%{opacity:.55}}
+.ck-frame>div:not(.ck-plate){animation:sway 6s ease-in-out infinite;transform-origin:50% 0}
+.ck-frame>div:nth-child(3n){animation-duration:7.5s;animation-delay:-2s}.ck-frame>div:nth-child(2n){animation-duration:5.2s;animation-delay:-1s}
+@keyframes sway{0%,100%{transform:rotate(var(--r,0deg))}50%{transform:rotate(calc(var(--r,0deg) + 1.4deg))}}
+.fm .fface{animation:bob 3.2s ease-in-out infinite}.fm:nth-child(2n) .fface{animation-delay:-1.4s}
+.fm.hungry .fface{animation:sadbob 2.4s ease-in-out infinite}.fm.sick .fface{animation:shiver .5s linear infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes sadbob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(2px) rotate(-3deg)}}
+@keyframes shiver{0%,100%{transform:translateX(0)}25%{transform:translateX(-1px)}75%{transform:translateX(1px)}}
+#hMsg.typing::after{content:'▌';color:#f2b84b;animation:blinkb .6s steps(2) infinite}
+</style>`);
+/* ================= OFFICE CORKBOARD + WALL ================= */
+function corkBoard(){if(!S)return '';const lv=moodLv(),tip=TIPS[(S.day*7)%TIPS.length][ix()];
+ const jn=lv>=3?L('NO. MORE. MISTAKES.','NO. MÁS. ERRORES.'):lv===2?L('Read the summary FIRST!','¡Lea el resumen PRIMERO!'):lv===1?L('Focus today, please.','Concentración hoy, por favor.'):(S.pstreak||0)>=3?L('Great work. Keep it up!','Gran trabajo. ¡Siga así!'):L('Check every page.','Revise cada página.');
+ const mon=new Date().toLocaleDateString(es()?'es-CO':'en-US',{month:'short'}).toUpperCase().replace('.','');
+ const fam=FAM.filter(([k])=>!S.family[k].dead&&!S.family[k].left).map(([k])=>sp(fk(k)+(S.family[k].st==='ok'?'':'_'+S.family[k].st),3)).join('');
+ const gp=Math.min(100,Math.round(S.cash/GOAL*100));
+ return `<div class="cork" aria-label="${L('Office board','Tablero de la oficina')}">
+ <div class="ck-frame">
+  <div class="ck-plate">${L('OFFICE BOARD','TABLERO')}</div>
+  <div class="ck-note y" style="--r:-3deg"><i class="pin r"></i><b>${L('Tip of the day','Consejo del día')}</b><span>${esc(tip)}</span></div>
+  <div class="ck-cal" style="--r:2deg"><i class="pin b"></i><div class="cm">${esc(mon)}</div><div class="cd">${S.day}</div><div class="cl">${L('DAY','DÍA')}</div></div>
+  <div class="ck-photo" style="--r:4deg"><i class="pin g"></i><div class="ph-in">${fam||'<span class="small">♡</span>'}</div><div class="ph-cap">${L('My family','Mi familia')} ♥</div></div>
+  <div class="ck-note p ${lv>=2?'mad':''}" style="--r:-2deg"><i class="pin y"></i><b>${L('From Juan','De Juan')}</b><span>${esc(jn)} <em>—J</em></span></div>
+  <div class="ck-ticket" style="--r:1deg"><i class="pin r"></i><b>${L('ENGLISH EXAM','EXAMEN DE INGLÉS')}</b><div class="tk-bar"><i style="width:${S.won?100:gp}%"></i></div><span>$${m0(S.cash)} / $${GOAL}</span></div>
+  <div class="ck-map" style="--r:-4deg"><i class="pin b"></i><svg viewBox="0 0 60 40" width="100%" height="60"><rect width="60" height="40" fill="#bfe3f5"/><path d="M8 6h14l4 8-6 6-8-2-4-6z" fill="#7aa35b"/><path d="M30 22l6-2 4 6-2 10-6-4z" fill="#7aa35b"/><path d="M33 24 Q28 14 20 12" stroke="#e0577a" stroke-width="1.4" fill="none" stroke-dasharray="2 2"/><circle cx="33" cy="24" r="1.8" fill="#e0577a"/><circle cx="20" cy="12" r="1.8" fill="#e0577a"/></svg><span>BOG ✈ MIA</span></div>
+ </div></div>`}
+document.head.insertAdjacentHTML('beforeend',`<style>
+body.ingame{background-color:#1d1a24;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(#1d1a24,#17141d);background-size:32px 32px,32px 32px,100% 100%;background-attachment:fixed}
+.cork{min-height:100%}
+.ck-frame{position:relative;height:100%;min-height:330px;background:#a6763f;background-image:radial-gradient(#8e6232 1px,transparent 1.5px),radial-gradient(#b98850 1px,transparent 1.5px);background-size:9px 9px,13px 13px;background-position:0 0,4px 6px;border:10px solid #5a3a22;border-radius:6px;box-shadow:inset 0 0 0 3px #3e2716,0 8px 0 #0d0c11;padding:40px 14px 14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-content:space-evenly}
+.ck-plate{position:absolute;top:-6px;left:50%;transform:translateX(-50%);background:#2b2735;color:#f2b84b;border:3px solid #c9a227;padding:2px 14px;font:700 13px Inter;letter-spacing:2px;white-space:nowrap}
+.ck-frame>div:not(.ck-plate){position:relative;transform:rotate(var(--r,0deg));box-shadow:3px 4px 0 #0005}
+.pin{position:absolute;top:-6px;left:50%;width:10px;height:10px;border-radius:50%;margin-left:-5px;box-shadow:1px 2px 0 #0006;z-index:2}.pin.r{background:#e0403a}.pin.b{background:#3e7fb8}.pin.g{background:#3e9b57}.pin.y{background:#f2b84b}
+.ck-note{padding:12px 10px 10px;color:#2a241c;font:500 13px/1.35 Inter;display:flex;flex-direction:column;gap:4px}.ck-note b{font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.ck-note.y{background:#f7e27a;grid-column:span 2}.ck-note.p{background:#f7b7c8;grid-column:span 2}.ck-note.p.mad{background:#ff8a7a}.ck-note em{font-style:normal;font-weight:700}
+.ck-cal{background:#fff;text-align:center;color:#2a241c;padding:0 0 6px;font-family:Inter}.ck-cal .cm{background:#c0392b;color:#fff;font:700 12px Inter;padding:3px 0}.ck-cal .cd{font:800 34px/1 Inter;margin-top:4px}.ck-cal .cl{font:700 10px Inter;color:#7a705f}
+.ck-photo{background:#fbf7ee;padding:8px 8px 4px}.ph-in{background:#cfe3f0;display:flex;flex-wrap:wrap;justify-content:center;gap:2px;padding:4px;line-height:0;min-height:44px}.ph-cap{font:600 12px Inter;color:#2a241c;text-align:center;margin-top:4px}
+.ck-ticket{background:#e9f0f7;color:#2a241c;padding:10px;font:600 12px Inter;display:flex;flex-direction:column;gap:5px;border-left:6px dashed #3e7fb8}.tk-bar{height:8px;background:#c9d6e3}.tk-bar i{display:block;height:100%;background:#f2b84b}
+.ck-map{background:#fff;padding:6px;font:700 11px Inter;color:#2a241c;text-align:center;grid-column:span 2}
 </style>`);
 /* ================= boot ================= */
 document.documentElement.lang=G.lang;
