@@ -51,11 +51,11 @@ nav button.on{background:var(--wall);color:var(--ink)}
 @media(min-width:761px) and (max-width:1500px){nav button{padding:6px 6px;font-size:15px}}
 .hb{background:var(--wall);color:var(--ink);min-height:40px;padding:6px 10px;font-family:'Pixelify Sans';font-weight:500}
 .hb.off{opacity:.5}
-@media(max-width:760px){nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;margin-left:0}nav button{flex:none}#mus{margin-left:auto}.hb{font-size:13px;padding:4px 7px;min-height:36px}.logo{font-size:17px}.hud .chip:last-child{display:none}#stage.shift{height:150px;min-height:150px}}
+@media(max-width:760px){nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;margin-left:0}nav button{flex:none}#mus{margin-left:auto}.hb{font-size:15px;padding:4px 9px;min-height:36px;min-width:38px}.hbl{display:none}.logo{font-size:17px}.logo .lt{display:none}.shw .hint{display:none}.hud .chip:last-child{display:none}#stage.shift{height:150px;min-height:150px}}
 </style>
 <header><div class="wrap">
  <button class="logo" id="goHome" aria-label="Desk">
-  <svg width="24" height="24" viewBox="0 0 13 13" shape-rendering="crispEdges"><rect x="1" y="1" width="11" height="11" fill="#e0577a"/><rect x="2" y="2" width="9" height="9" fill="#15131b"/><rect x="4" y="6" width="2" height="2" fill="#efe9dc"/><rect x="6" y="7" width="1" height="2" fill="#efe9dc"/><rect x="7" y="5" width="1" height="2" fill="#efe9dc"/><rect x="8" y="4" width="1" height="2" fill="#efe9dc"/></svg>Trade Desk</button>
+  <svg width="24" height="24" viewBox="0 0 13 13" shape-rendering="crispEdges"><rect x="1" y="1" width="11" height="11" fill="#e0577a"/><rect x="2" y="2" width="9" height="9" fill="#15131b"/><rect x="4" y="6" width="2" height="2" fill="#efe9dc"/><rect x="6" y="7" width="1" height="2" fill="#efe9dc"/><rect x="7" y="5" width="1" height="2" fill="#efe9dc"/><rect x="8" y="4" width="1" height="2" fill="#efe9dc"/></svg><span class="lt">Trade Desk</span></button>
  <div class="hud" id="hud"></div>
  <nav id="nav"></nav>
  <button class="hb" id="mus"></button><button class="hb" id="snd"></button><button class="hb" id="menuBtn"></button>
@@ -765,13 +765,13 @@ function stageMode(m){stage.className=m;if(m==='off')return;sizeStage();
  drawScene(RM?30:performance.now()/1000)}
 
 /* ================= header ================= */
-const NAV=[['home',['Desk','Escritorio']],['train',['Interview','Entrevista']],['guide',['Guide','Guía']],['shop',['Shop','Tienda']],['rewards',['Rewards','Premios']],['glossary',['Words','Palabras']],['save',['Save','Guardar']],['codes',['Codes','Códigos']]];
+const NAV=[['home',['Desk','Escritorio']],['guide',['Guide','Guía']],['shop',['Shop','Tienda']],['rewards',['Rewards','Premios']],['glossary',['Words','Palabras']],['save',['Save','Guardar']],['codes',['Codes','Códigos']]];
 const clockText=t=>{const mins=6*60+Math.floor(t/SHIFT_SECS*720);return String(Math.floor(mins/60)).padStart(2,'0')+':'+String(mins%60).padStart(2,'0')};
 function hud(){
  document.body.classList.toggle('ingame',!!S&&!['title','slots','newgame','credits','ending','story'].includes(view));
- $('#mus').innerHTML='&#9835; '+L('Music','Música');$('#mus').classList.toggle('off',!G.music||G.mute);
- $('#snd').innerHTML=(G.mute?'&#128263; ':'&#128266; ')+L('Volume','Volumen');$('#snd').classList.toggle('off',G.mute);
- $('#menuBtn').textContent=L('Menu','Menú');
+ $('#mus').innerHTML='&#9835;<span class="hbl"> '+L('Music','Música')+'</span>';$('#mus').classList.toggle('off',!G.music||G.mute);
+ $('#snd').innerHTML=(G.mute?'&#128263;':'&#128266;')+'<span class="hbl"> '+L('Volume','Volumen')+'</span>';$('#snd').classList.toggle('off',G.mute);
+ $('#menuBtn').innerHTML='&#9776;<span class="hbl"> '+L('Menu','Menú')+'</span>';
  if(!S)return;const r=rankOf(S.xp),cur=S.cur;
  $('#hud').innerHTML=`<span class="chip">${L('Day','Día')} <b>${S.day}</b></span>${cur&&view==='shift'?`<span class="chip" id="clockChip">&#9719; <b id="clock">${clockText(cur.time)}</b></span>`:''}<span class="chip">$ <b>${m0(S.cash)}</b></span><span class="chip">${esc(S.name)}</span>`;
  $('#nav').innerHTML=NAV.map(([k,n])=>`<button data-go="${k}" class="${view===k||(view==='lesson'&&k==='train')||((view==='shift'||view==='endday')&&k==='home')?'on':''}">${n[ix()]}</button>`).join('');
@@ -1171,6 +1171,11 @@ ${calcCss}
 .rstamp .base{width:96px;height:22px;border:3px solid #2a1a12;border-radius:4px;display:grid;place-items:center;font-family:'Pixelify Sans';font-size:15px;color:#fff;letter-spacing:.5px}
 .rstamp.ap .base{background:#2f7d47}.rstamp.rj .base{background:#b8362d}
 .rstamp:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.stamps .nsShort{display:none}
+@media(max-width:700px){#stage.shift{height:150px;min-height:150px;border-width:6px}
+.stamps{padding:6px 0 calc(6px + env(safe-area-inset-bottom))}.stamps .wrap{gap:8px;flex-wrap:nowrap;padding:0 10px}
+.stamps .grow{font-size:12.5px;line-height:1.35;min-width:0}.stamps .nsLong{display:none}.stamps .nsShort{display:inline}
+.tray{gap:10px;padding:4px 8px 3px;flex:none}.rstamp{width:70px;height:50px}.rstamp .base{width:70px;height:20px;font-size:11px;letter-spacing:0}.rstamp .knob{width:24px;height:20px}.rstamp .neck{height:6px}}
 .ghost{position:fixed;z-index:95;pointer-events:none;transform:translate(-50%,-85%) rotate(-8deg) scale(1.15);filter:drop-shadow(6px 10px 0 #0006)}
 .ghost.press{transition:transform .12s ease-in;transform:translate(-50%,-80%) rotate(-8deg) scale(.95)}
 .ghost.back{transition:all .25s ease-out;opacity:0}
@@ -1239,8 +1244,10 @@ function paintStack(){const s=S.cur,c=s.cases[s.i];
  document.querySelectorAll('#tabs [data-t]').forEach(b=>b.onclick=()=>{if(s.tab!==b.dataset.t){A.paper();s.tab=b.dataset.t;paintStack()}});
  wireFlags($('#docArea'));flagInfo()}
 function flagInfo(){const s=S.cur,n=s.flags.length,el=$('#flagInfo');if(!el)return;
- let miss='';if(!$('#surf')){s.seen=s.seen||[];const m=PAPERS.filter(p=>p!=='sum'&&!s.seen.includes(p));if(m.length)miss=' <span style="color:#f2b84b">'+L('Still to check: ','Te falta revisar: ')+m.map(p=>({inv:L('Invoice','Factura'),pl:L('Packing list','Empaque'),awb:'AWB',dex:'DEX'})[p]).join(', ')+'.</span>'}
- el.innerHTML='<span class="nsl">'+L('What now?','¿Qué hago ahora?')+'</span> '+(n?L(`${n} flagged. Finish checking the other papers, then stamp <b>REJECTED</b>.`,`Llevas ${n} marcado(s). Termina de revisar los demás papeles y luego sella <b>REJECTED</b>.`):L('Compare each paper with the green <b>order summary</b>. Tap any value that does not match. All good? Stamp <b>APPROVED</b>.','Compara cada papel con el <b>order summary</b> verde. Toca el valor que no coincida. ¿Todo bien? Sella <b>APPROVED</b>.'))+miss}
+ let miss='',ms='';if(!$('#surf')){s.seen=s.seen||[];const m=PAPERS.filter(p=>p!=='sum'&&!s.seen.includes(p)).map(p=>({inv:L('Invoice','Factura'),pl:L('Packing list','Empaque'),awb:'AWB',dex:'DEX'})[p]);if(m.length){miss=' <span style="color:#f2b84b">'+L('Still to check: ','Te falta revisar: ')+m.join(', ')+'.</span>';ms=' <span style="color:#f2b84b">'+L('To check: ','Falta: ')+m.join(', ')+'</span>'}}
+ const long=n?L(`${n} flagged. Finish checking the other papers, then stamp <b>REJECTED</b>.`,`Llevas ${n} marcado(s). Termina de revisar los demás papeles y luego sella <b>REJECTED</b>.`):L('Compare each paper with the green <b>order summary</b>. Tap any value that does not match. All good? Stamp <b>APPROVED</b>.','Compara cada papel con el <b>order summary</b> verde. Toca el valor que no coincida. ¿Todo bien? Sella <b>APPROVED</b>.');
+ const short=n?L(`${n} flagged → check the rest, then <b>REJECTED</b>.`,`${n} marcado(s) → revisa el resto y sella <b>REJECTED</b>.`):L('Compare with the <b>summary</b>. Tap what doesn\'t match.','Compara con el <b>resumen</b>. Toca lo que no coincida.');
+ el.innerHTML='<span class="nsl">'+L('What now?','¿Qué hago?')+'</span> <span class="nsLong">'+long+miss+'</span><span class="nsShort">'+short+ms+'</span>'}
 addEventListener('keydown',e=>{if(view!=='shift'||!S||!S.cur||S.cur.phase!=='inspect'||$('#layer').children.length||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
  if(e.key==='g'||e.key==='G'){$('#gdrawer')?closeGuideDrawer():openGuideDrawer();return}
  if(S.cur.kind==='log')return;
@@ -1613,7 +1620,7 @@ function wireGuide(root){
  root.querySelectorAll('[data-jump]').forEach(a=>a.onclick=e=>{e.preventDefault();const t=root.querySelector('#'+a.dataset.jump);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
 }
 let guideLv=1;
-function vGuide(){if(!S.l2)guideLv=1;app.innerHTML=guideCss+`<div class="wrap gwrap">${S.l2?`<div class="gnav">${[[1,L('Level 1 · Documents','Nivel 1 · Documentos')],[2,L('Level 2 · Logistics','Nivel 2 · Logística')]].map(([lv,n])=>`<button class="${guideLv===lv?'btn':'btn2'}" data-glv="${lv}">${n}</button>`).join('')}</div>`:''}<h1>${guideLv===2?L('Logistics guide','Guía de logística'):L('Analyst\'s guide','Guía del analista')}</h1><p class="muted">${L('Everything you need at the booth: documents, formulas, Incoterms and codes. You can also open it during a shift.','Todo lo que necesitas en la caseta: documentos, fórmulas, Incoterms y códigos. También la puedes abrir durante el turno.')}</p>${guideLv===2?guideHTML2():guideHTML()}</div>`;wireGuide(app);app.querySelectorAll('[data-glv]').forEach(b=>b.onclick=()=>{guideLv=+b.dataset.glv;vGuide()})}
+function vGuide(){if(!S.l2)guideLv=1;app.innerHTML=guideCss+`<div class="wrap gwrap">${S.l2?`<div class="gnav">${[[1,L('Level 1 · Documents','Nivel 1 · Documentos')],[2,L('Level 2 · Logistics','Nivel 2 · Logística')]].map(([lv,n])=>`<button class="${guideLv===lv?'btn':'btn2'}" data-glv="${lv}">${n}</button>`).join('')}</div>`:''}<h1>${guideLv===2?L('Logistics guide','Guía de logística'):L('Analyst\'s guide','Guía del analista')}</h1><p class="muted">${L('Everything you need at the booth: documents, formulas, Incoterms and codes. You can also open it during a shift.','Todo lo que necesitas en la caseta: documentos, fórmulas, Incoterms y códigos. También la puedes abrir durante el turno.')}</p><button class="btn2" id="gIv" style="margin:4px 0 14px">&#127891; ${guideLv===2?L('Review the logistics interview topics','Repasar los temas de la entrevista de logística'):L('Review the interview topics with Juan','Repasar los temas de la entrevista con Juan')}</button>${guideLv===2?guideHTML2():guideHTML()}</div>`;wireGuide(app);$('#gIv').onclick=()=>{A.select();ivLevel=guideLv;go('train')};app.querySelectorAll('[data-glv]').forEach(b=>b.onclick=()=>{guideLv=+b.dataset.glv;vGuide()})}
 function openGuideDrawer(){closeGuideDrawer();A.paper();const d=document.createElement('div');d.className='drawer';d.id='gdrawer';d.setAttribute('role','dialog');d.setAttribute('aria-label',L('Guide','Guía'));
  d.innerHTML=guideCss+`<div class="dhd"><h2 style="font-size:24px">${L('Guide','Guía')}</h2><button class="btn2" id="gClose">${L('Close','Cerrar')} &times;</button></div><div class="gwrap"><p class="small muted">${L('The clock keeps running while you read.','El reloj sigue corriendo mientras lees.')}</p>${S.cur&&S.cur.kind==='log'?guideHTML2():guideHTML()}</div>`;
  document.body.appendChild(d);wireGuide(d);$('#gClose').onclick=closeGuideDrawer;$('#gClose').focus()}
