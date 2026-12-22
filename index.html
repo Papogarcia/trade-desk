@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Trade Desk Simulator</title>
 <meta name="claude:search" content="A pixel-art inspection game for international trade students, in the spirit of Papers, Please. From a title screen with two save slots, the player names a trade operations analyst, inspects export documents on a desk with draggable, zoomable papers, stamps packages approved or rejected against a clock, and then decides at night whether to pay rent, food, medicine and leisure for the family. An animated cargo airport runs in the background. Spanish and English interface, lessons, shop, badges and a glossary.">
 <link rel="stylesheet" href="fonts.css">
@@ -17,6 +17,9 @@
 <style>
 :root{color-scheme:dark;--room:#1f1c27;--wall:#2b2735;--wall2:#36313f;--ink:#efe9dc;--soft:#b3abbd;--desk:#5a4331;--desk2:#4a3628;--paper:#f3ead3;--pink:#e0577a;--gold:#f2b84b;--ok:#3e9b57;--no:#d0453b;--line:#463f52}
 *{box-sizing:border-box;min-width:0}
+html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+input,select,textarea{font-size:max(16px,1em)}
+button,canvas,.stamp,.paper{-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--room);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.px{font-family:'Pixelify Sans',system-ui,sans-serif;line-height:1.08;margin:0;font-weight:700}
 button{font:inherit;cursor:pointer;border:0;border-radius:6px;min-height:44px;padding:10px 18px;font-weight:700}
@@ -799,12 +802,14 @@ function vTitle(){
    <button class="btn" id="play">${L('Play','Jugar')}</button>
    <div class="seg" role="group" aria-label="Language"><button class="btn2 ${es()?'on':''}" data-lang="es">Español</button><button class="btn2 ${!es()?'on':''}" data-lang="en">English</button></div>
    <div class="seg" role="group" aria-label="Motion"><button class="btn2 ${G.motion!==false?'on':''}" data-mot="1">${L('Animation on','Animación sí')}</button><button class="btn2 ${G.motion===false?'on':''}" data-mot="0">${L('Animation off','Animación no')}</button></div>
+   <button class="btn2" id="voiceBtn">&#128266; ${L('English voice','Voz en inglés')}</button>
    <div class="seg"><button class="btn2 ${G.music&&!G.mute?'on':''}" id="tMus">&#9835; ${L('Music','Música')}</button><button class="btn2 ${!G.mute?'on':''}" id="tSnd">${L('Sound','Sonido')}</button></div>
    <button class="btn2" id="story">${L('Story','Historia')}</button>
    <button class="btn2" id="cred">${L('Credits','Créditos')}</button></div>`}
  </div></div>`;
  const pr=$('#press');if(pr){pr.onclick=()=>{pressed=true;A.init();A.select();render()};return}
  $('#play').onclick=()=>{A.select();go('slots')};$('#cred').onclick=()=>go('credits');$('#story').onclick=()=>{A.select();playStory('title')};
+ $('#voiceBtn')&&($('#voiceBtn').onclick=()=>{A.select();voiceModal()});
  document.querySelectorAll('[data-mot]').forEach(b=>b.onclick=()=>{G.motion=b.dataset.mot==='1';RM=!G.motion;document.documentElement.classList.toggle('calm',RM);saveG();A.select();render()});
  document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{G.lang=b.dataset.lang;document.documentElement.lang=G.lang;saveG();A.select();render()});
  $('#tMus').onclick=()=>{G.music=!G.music;if(G.music)G.mute=false;saveG();render()};$('#tSnd').onclick=()=>{G.mute=!G.mute;saveG();render()};
@@ -896,7 +901,7 @@ ${famCss}
   <div class="blk"><h3 style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><span>${L('Your family','Tu familia')} <span class="small muted">&middot; ${L('Mood','Ánimo')}: ${moodTxt()}</span></span><button class="btn2" id="famEd" style="min-height:36px;padding:4px 10px;font-size:14px">${L('Edit names','Editar nombres')}</button></h3>${familyRow()}
    <h3 style="margin-top:16px">${S.won?L('Certified! Keep saving for your family.','¡Certificado! Sigue ahorrando para tu familia.'):L('Goal: English certification exam','Meta: examen de certificación de inglés')}</h3>
    <div class="small muted">$${m0(S.cash)} / $${GOAL} &middot; ${L('Pass it and companies abroad can hire you.','Apruébalo y te pueden contratar empresas del exterior.')}</div><div class="bar g"><i style="width:${S.won?100:gp}%"></i></div></div>
-  <div class="board"><h3><span>${L('DEPARTURES','SALIDAS')}</span><span>${today()}</span></h3><table>${(cur?cur.cases:[0,1,2,3,4].map(()=>null)).map((c,i)=>{const st=cur?(i<cur.i?(cur.res[i]&&cur.res[i].ok?'CLEARED':'HELD'):i===cur.i?'BOARDING':'SCHEDULED'):'SCHEDULED';
+  <div class="board"><h3><span>${L('DEPARTURES','SALIDAS')}</span><span>${today()}</span></h3><table>${(cur?cur.cases:Array.from({length:Math.min(5,quotaFor(S.role==='log'&&S.l2?S.day-(S.l2Start??S.day)+1:S.day))},()=>null)).map((c,i)=>{const st=cur?(i<cur.i?(cur.res[i]&&cur.res[i].ok?'CLEARED':'HELD'):i===cur.i?'BOARDING':'SCHEDULED'):'SCHEDULED';
    return `<tr><td>${c?esc(c.flight):'SA'+(812+i*7)}</td><td>${c?c.ex.apt+'&rsaquo;'+c.im.apt:'BOG&rsaquo;???'}</td><td class="hs">${c?esc(c.p.name.replace('Fresh cut ','')):'Flowers'}</td><td><span class="st ${st.toLowerCase()}">${st}</span></td></tr>`}).join('')}</table></div>
  </div></div>`;
  $('#famEd').onclick=editFamily;
@@ -1020,11 +1025,15 @@ function vLesson(){clearInterval(ivTimer);
 
 /* ================= DAY LOOP ================= */
 const PAPERS=['sum','inv','pl','awb','dex'];
+// Packages per day grow with experience: days 1-2 → 1, 3-4 → 2, 5-7 → 3, 8-10 → 4, 11-12 → 5, then the full day.
+function quotaFor(d){return d<=2?1:d<=4?2:d<=7?3:d<=10?4:d<=12?5:99}
 function newDay(){
  const ev=nextEvent(),E=EVENTS[ev],lvl=rankOf(S.xp);
  const LOG=S.role==='log'&&S.l2,ck=LOG?'carry2':'carry';const carry=(S[ck]||[]).slice(0,E.cases);carry.forEach(c=>{delete c.urgent});S[ck]=[];
- const cases=carry.concat(Array.from({length:Math.max(0,E.cases-carry.length)},()=>LOG?genBooking():makeCase(lvl,E.audit)));
- S.cur={ev,cases,i:0,tab:'sum',flags:[],res:[],phase:'inspect',time:S.late?40:0,wasLate:S.late,urgentStart:null,carried:carry.length,ledger:{ok:0,perfect:0,cit:0,bonus:0,pay:0},arrive:true,intro:true,posn:null,zs:PAPERS.slice(),kind:LOG?'log':'docs',form:{ch:'',fi:null,pk:null}};
+ if(LOG&&S.l2Start==null)S.l2Start=S.day;
+ const nDay=LOG?S.day-S.l2Start+1:S.day,n=Math.min(E.cases,quotaFor(nDay)),qm=Math.max(1,5/n);carry.splice(n);
+ const cases=carry.concat(Array.from({length:Math.max(0,n-carry.length)},()=>LOG?genBooking():makeCase(lvl,E.audit)));
+ S.cur={ev,cases,qm,i:0,tab:'sum',flags:[],res:[],phase:'inspect',time:S.late?40:0,wasLate:S.late,urgentStart:null,carried:carry.length,ledger:{ok:0,perfect:0,cit:0,bonus:0,pay:0},arrive:true,intro:true,posn:null,zs:PAPERS.slice(),kind:LOG?'log':'docs',form:{ch:'',fi:null,pk:null}};
  S.late=false;save();
 }
 const wide=()=>matchMedia('(min-width:900px)').matches;
@@ -1263,10 +1272,10 @@ function decide(dec){
  const perfect=ok&&found.length===c.errors.length&&!falseF.length;
  if(perfect&&hasErr)pts+=10;pts=Math.max(0,pts);if(S.mood>=2)pts=Math.round(pts*1.1);
  let pay=0;const parts=[];
- if(ok){const share=hasErr?found.length/c.errors.length:1,v=Math.round(12*E.pay*share);pay+=v;s.ledger.ok+=v;parts.push('+$'+v+(share<1?' ('+found.length+'/'+c.errors.length+')':''))}
+ if(ok){const share=hasErr?found.length/c.errors.length:1,v=Math.round(12*E.pay*(s.qm||1)*share);pay+=v;s.ledger.ok+=v;parts.push('+$'+v+(share<1?' ('+found.length+'/'+c.errors.length+')':''))}
  else{pay-=5;s.ledger.cit+=5;parts.push(wrongReason?L('-$5 citation: wrong reason','-$5 multa: motivo equivocado'):L('-$5 citation','-$5 multa'))}
  if(falseF.length){const v=2*falseF.length;pay-=v;s.ledger.cit+=v;parts.push(L(`-$${v} false flags`,`-$${v} marcas falsas`))}
- if(perfect){const v=Math.round(5*E.pay);pay+=v;s.ledger.perfect+=v;parts.push('+$'+v+' '+L('perfect','perfecto'))}
+ if(perfect){const v=Math.round(5*E.pay*(s.qm||1));pay+=v;s.ledger.perfect+=v;parts.push('+$'+v+' '+L('perfect','perfecto'))}
  if(c.urgent&&ok&&s.time-s.urgentStart<=90){pay+=10;s.ledger.bonus+=10;parts.push('+$10 '+L('urgent','urgente'))}
  s.ledger.pay+=pay;S.cash=Math.max(0,S.cash+pay);
  c.errors.filter(e=>!found.includes(e)).forEach(e=>noteMiss(e.id));
@@ -1844,7 +1853,7 @@ function confirmBooking(){const s=S.cur;if(!s||s.phase!=='inspect')return;const 
  const pickOK=F.pk>=B.ready&&F.pk+B.drive<=f.cut,chOK=Math.abs(ch-B.ch)<=1,cheapest=F.fi===B.best,success=!iss.length&&pickOK;
  let pts=(success?25:0)+(success&&cheapest?15:0)+(chOK?10:0);if(S.mood>=2)pts=Math.round(pts*1.1);
  const perfect=success&&cheapest&&chOK;let pay=0;const parts=[];
- if(success){const v=Math.round(16*E.pay);pay+=v;s.ledger.ok+=v;parts.push('+$'+v);if(cheapest){const b=Math.round(6*E.pay);pay+=b;s.ledger.perfect+=b;parts.push('+$'+b+' '+L('best price','mejor precio'))}}
+ if(success){const v=Math.round(16*E.pay*(s.qm||1));pay+=v;s.ledger.ok+=v;parts.push('+$'+v);if(cheapest){const b=Math.round(6*E.pay*(s.qm||1));pay+=b;s.ledger.perfect+=b;parts.push('+$'+b+' '+L('best price','mejor precio'))}}
  else{pay-=5;s.ledger.cit+=5;parts.push(L('-$5 failed booking','-$5 reserva fallida'))}
  if(!chOK){pay-=3;s.ledger.cit+=3;parts.push(L('-$3 wrong weight','-$3 peso equivocado'))}
  if(B.urgent&&success&&s.time-s.urgentStart<=90){pay+=10;s.ledger.bonus+=10;parts.push('+$10 '+L('urgent','urgente'))}
@@ -1925,7 +1934,7 @@ function guideHTML2(){
 /* ================= modals & phone ================= */
 function modal(html,btn,cb,cancel){$('#layer').innerHTML=`<div class="modal"><div>${html}<div class="mrow">${cancel?`<button class="btn2" id="mNo">${cancel}</button>`:''}<button class="btn" id="mOk">${btn}</button></div></div></div>`;$('#mOk').onclick=()=>{$('#layer').innerHTML='';cb&&cb()};if(cancel)$('#mNo').onclick=()=>{$('#layer').innerHTML=''};$('#mOk').focus()}
 function showIntro(){const s=S.cur,E=EVENTS[s.ev];A.ping();
- modal(`<h2>${L('Day','Día')} ${S.day} &middot; ${esc(E.n[ix()])}</h2><div class="boss"><div class="face">${sp('boss',4)}</div><div><b>Juan</b><br>${esc(L(`Morning, ${S.name}. `,`Buenos días, ${S.name}. `)+(s.kind==='log'?EV2[s.ev][ix()]:E.msg[ix()]))}${s.carried?' '+L(`You also have ${s.carried} package(s) from yesterday.`,`También tienes ${s.carried} paquete(s) de ayer.`):''}${s.wasLate?' '+L('And you arrived an hour late. Don\'t make it a habit.','Y llegaste una hora tarde. Que no se vuelva costumbre.'):''}</div></div><p class="small muted" style="margin-top:12px">${L('The terminal closes at 18:00 (8 real minutes). The clock stops while you read feedback.','La terminal cierra a las 18:00 (8 minutos reales). El reloj se detiene mientras lees la corrección.')}</p>`,L('Open the first package','Abrir el primer paquete'),()=>{if(!S.coach)coach()})}
+ modal(`<h2>${L('Day','Día')} ${S.day} &middot; ${esc(E.n[ix()])}</h2><div class="boss"><div class="face">${sp('boss',4)}</div><div><b>Juan</b><br>${esc(L(`Morning, ${S.name}. `,`Buenos días, ${S.name}. `)+(s.kind==='log'?EV2[s.ev][ix()]:E.msg[ix()])+(s.cases.length<E.cases?L(` Training plan: today you only have ${s.cases.length} package${s.cases.length>1?'s':''}, and each one pays more while you learn.`,` Plan de entrenamiento: hoy solo tienes ${s.cases.length} paquete${s.cases.length>1?'s':''}, y cada uno paga más mientras aprendes.`):''))}${s.carried?' '+L(`You also have ${s.carried} package(s) from yesterday.`,`También tienes ${s.carried} paquete(s) de ayer.`):''}${s.wasLate?' '+L('And you arrived an hour late. Don\'t make it a habit.','Y llegaste una hora tarde. Que no se vuelva costumbre.'):''}</div></div><p class="small muted" style="margin-top:12px">${L('The terminal closes at 18:00 (8 real minutes). The clock stops while you read feedback.','La terminal cierra a las 18:00 (8 minutos reales). El reloj se detiene mientras lees la corrección.')}</p>`,L('Open the first package','Abrir el primer paquete'),()=>{if(!S.coach)coach()})}
 function coach(){modal(`<h2>${L('How the booth works','Cómo funciona la caseta')}</h2><p>${L('Each package has its <b>order summary</b> (always right) and four documents: invoice, packing list, air waybill and DEX.','Cada paquete trae su <b>order summary</b> (siempre correcto) y cuatro documentos: factura, lista de empaque, guía aérea y DEX.')}</p><p>${L('1. Drag papers around the desk and zoom with + and −.<br>2. <b>Tap</b> every value that looks wrong. It turns red.<br>3. <b>Drag a rubber stamp</b> from the tray onto a document: REJECTED if you found problems, APPROVED if everything matches (or tap the stamp, then the paper; keys A and R also work).','1. Mueve los papeles por el escritorio y acerca o aleja con + y −.<br>2. <b>Toca</b> cada valor que se vea mal. Se pone rojo.<br>3. <b>Arrastra un sello</b> de la bandeja hasta un documento: REJECTED si encontraste problemas, APPROVED si todo coincide (o toca el sello y luego el papel; también sirven las teclas A y R).')}</p><p>${L('Not sure how something is calculated? Open the <b>Guide</b> (key G): formulas, Incoterms and codes, with calculators.','¿No sabes cómo se calcula algo? Abre la <b>Guía</b> (tecla G): fórmulas, Incoterms y códigos, con calculadoras.')}</p><p class="small muted">${L('Correct stamps pay $12. To reject you must flag the error: rejecting for the wrong reason is a $5 citation, and every correct value you flag costs $2. At night you pay your family\'s bills.','Cada sello correcto paga $12. Para rechazar debes marcar el error: rechazar por el motivo equivocado es una multa de $5, y cada valor correcto que marques te cuesta $2. En la noche pagas las cuentas de tu familia.')}</p>`,L('Got it','Entendido'),()=>{S.coach=true;save()})}
 function phone(text){closePhone();A.ping();const d=document.createElement('div');d.className='phone';d.id='phone';d.innerHTML=`<div class="boss"><div class="face">${sp('boss',3)}</div><div><b>Juan</b><br><span class="small">${esc(text)}</span><br><button class="btn2" id="phX">OK</button></div></div>`;document.body.appendChild(d);$('#phX').onclick=closePhone;phoneT=setTimeout(closePhone,9000)}
 function closePhone(){clearTimeout(phoneT);const p=$('#phone');if(p)p.remove()}
@@ -2060,7 +2069,31 @@ ${done?`<div class="ex"><b>${it.o[rv.pick].ok?L('Correct. Removed from your note
 }
 // Listen: reads English text aloud with the device voice (works offline on most phones)
 function sayBtn(t){return 'speechSynthesis' in window?`<button class="say" data-say="${esc(t)}" title="Listen" aria-label="Listen">&#128266;</button>`:''}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-say]');if(!b)return;e.stopPropagation();try{const sy=speechSynthesis;sy.cancel();const u=new SpeechSynthesisUtterance(b.dataset.say);u.lang='en-US';u.rate=.95;const v=sy.getVoices().find(v=>/^en(-|_)US/i.test(v.lang))||sy.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;sy.speak(u)}catch(_){}},true);
+// ---- English voice: picks the most natural voice on the device and reads sentence by sentence ----
+let VOICES=[];function loadVoices(){try{VOICES=speechSynthesis.getVoices().filter(v=>/^en([-_]|$)/i.test(v.lang))}catch(_){}}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.addEventListener?.('voiceschanged',loadVoices)}
+function vScore(v){let s=0;const n=v.name;
+ if(/natural|neural|premium|enhanced|online/i.test(n))s+=100;
+ if(/google us english|google uk english female|samantha|\bava\b|aria|jenny|\bguy\b|\bzoe\b|allison|evan|nathan|serena|michelle|ana\b|emma|brian|andrew|christopher|eric/i.test(n))s+=60;
+ if(/en[-_]US/i.test(v.lang))s+=20;else if(/en[-_](GB|AU|CA|IE)/i.test(v.lang))s+=10;
+ if(/compact|espeak|novelty|albert|bad news|bells|boing|bubbles|cellos|jester|organ|trinoids|whisper|zarvox|fred|junior|ralph|kathy|superstar|wobble|grandma|grandpa|rocko|shelley|reed|sandy|eddy|flo/i.test(n))s-=80;
+ return s}
+function bestVoice(){if(!VOICES.length)loadVoices();const off=navigator.onLine===false,ok=v=>!(off&&v.localService===false),pick=G.voice&&VOICES.find(v=>v.name===G.voice&&ok(v));return pick||VOICES.filter(ok).sort((a,b)=>vScore(b)-vScore(a))[0]||null}
+function speakText(t){if(!('speechSynthesis' in window))return;const sy=speechSynthesis;sy.cancel();
+ t=String(t).replace(/USD\s?([\d,]+(?:\.\d+)?)/g,'$1 dollars').replace(/(\d)\s?x\s?(\d)/g,'$1 by $2').replace(/\bAWB\b/g,'A W B').replace(/\bDEX\b/g,'D E X').replace(/\bHS\b/g,'H S').replace(/°C/g,' degrees').replace(/\s*–\s*/g,', ').replace(/\s+/g,' ');
+ const parts=t.match(/[^.!?]+[.!?]*/g)||[t],v=bestVoice();
+ parts.map(s=>s.trim()).filter(Boolean).forEach(s=>{const u=new SpeechSynthesisUtterance(s);u.lang=v?v.lang:'en-US';if(v)u.voice=v;u.rate=G.vrate||1;u.pitch=1;sy.speak(u)})}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-say]');if(!b)return;e.stopPropagation();try{speakText(b.dataset.say)}catch(_){}},true);
+function voiceModal(){loadVoices();const list=VOICES.slice().sort((a,b)=>vScore(b)-vScore(a)).slice(0,14),cur=bestVoice();
+ const html=`<h2>${L('English voice','Voz en inglés')}</h2><p class="small muted">${L('These are the voices installed on this device. The top ones usually sound the most natural.','Estas son las voces instaladas en este dispositivo. Las de arriba suelen sonar más naturales.')}</p>
+ ${list.length?`<div style="display:grid;gap:6px;max-height:46vh;overflow:auto;text-align:left;margin:10px 0">${list.map(v=>`<label style="display:flex;gap:10px;align-items:center;background:var(--wall);padding:8px 10px;border-radius:6px;cursor:pointer"><input type="radio" name="vv" value="${esc(v.name)}" ${cur&&cur.name===v.name?'checked':''}><span><b>${esc(v.name)}</b><br><span class="small muted">${esc(v.lang)}${v.localService===false?' · '+L('needs internet','necesita internet'):''}</span></span></label>`).join('')}</div>`:`<p>${L('No English voice was found on this device.','No se encontró ninguna voz en inglés en este dispositivo.')}</p>`}
+ <div style="display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:6px 0"><span class="small">${L('Speed','Velocidad')}</span>${[[.9,L('Slow','Lenta')],[1,L('Normal','Normal')],[1.1,L('Fast','Rápida')]].map(([r,n])=>`<button class="btn2 vr ${ (G.vrate||1)===r?'on':''}" data-vr="${r}" style="min-height:40px;${(G.vrate||1)===r?"background:var(--gold);color:#15131b":""}">${n}</button>`).join('')}</div>
+ <button class="btn2" id="vTest" style="width:100%;margin-top:6px">&#128266; ${L('Test voice','Probar voz')}</button>
+ <p class="small muted" style="margin-top:10px">${L('Tip: on iPhone go to Settings › Accessibility › Spoken Content › Voices › English and download "Ava (Premium)" or "Zoe (Premium)". On Android, Settings › Text-to-speech › Google › install the English (US) voice data.','Consejo: en iPhone ve a Ajustes › Accesibilidad › Contenido leído › Voces › Inglés y descarga «Ava (Premium)» o «Zoe (Premium)». En Android, Ajustes › Texto a voz › Google › instala los datos de voz en inglés (EE. UU.).')}</p>`;
+ modal(html,L('Save','Guardar'),()=>{saveG()});
+ const L2=$('#layer');L2.querySelectorAll('[name=vv]').forEach(r=>r.onchange=()=>{G.voice=r.value;speakText('Hello! I will read your emails like this.')});
+ L2.querySelectorAll('[data-vr]').forEach(b=>b.onclick=()=>{G.vrate=+b.dataset.vr;L2.querySelectorAll('[data-vr]').forEach(x=>{x.style.background=x===b?'var(--gold)':'';x.style.color=x===b?'#15131b':''});speakText('This is the reading speed.')});
+ $('#vTest').onclick=()=>speakText('Dear team, we have booked your 32 boxes of fresh cut roses on flight CC671, departing Bogota tonight. Please keep the boxes at 2 to 4 °C until pickup.')}
 document.head.insertAdjacentHTML('beforeend',`<style>.say{display:inline-grid;place-items:center;width:34px;height:34px;min-height:34px;padding:0;margin-left:6px;border-radius:50%;border:2px solid #2a241c;background:#f2b84b;color:#2a241c;font-size:16px;cursor:pointer;vertical-align:middle;box-shadow:none}</style>`);
 // Email replies: pick the professional, correct email to the exporter
 const WRONGMEMO={qty:'The stem count on the packing list does not match the invoice. Could you please correct it?',gross:'The gross weight on the AWB does not match the packing list. Kindly ask the agent to fix it.',charge:'The AWB uses the gross weight instead of the volumetric weight. Please confirm the freight with the airline.',incoterm:'The invoice shows a sea-only Incoterm. Please update it to the agreed term.',dexfob:'The DEX declares the invoice total instead of the FOB value. Please correct the declared value.',hs:'The HS code on the invoice is not the code for this product. Please correct it.',math:'One invoice line does not add up. Please check quantity x unit price.',consignee:'The consignee name differs between documents. Please use the exact name from the order.',pieces:'The number of pieces on the AWB does not match the boxes. Please correct it.',cipins:'This is a CIP sale but no insurance is shown. Please add the insurance cover.',dest:'The AWB destination airport is not the buyer\'s airport. Please correct it before check-in.'};
@@ -2077,5 +2110,9 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 }
 </script>
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!location.hostname.endsWith('claude.ai')){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+<script>/* no accidental zoom on phones: double tap and pinch */
+document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+let __lt=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-__lt<350&&!e.target.closest('button,a,input,textarea,select,label,[data-k],[data-rp],[data-fi],[data-say],.stamp,.op,.rop,tr'))e.preventDefault();__lt=n},{passive:false});</script>
 </body>
 </html>
