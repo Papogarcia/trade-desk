@@ -35,7 +35,10 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 <body>
 
 <style>
-header{background:#15131b;border-bottom:3px solid #0d0c11;position:sticky;top:0;z-index:30;display:none}
+header{background:#15131b;border-bottom:3px solid #0d0c11;position:sticky;top:0;z-index:30;display:none;padding-top:env(safe-area-inset-top);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+body{padding-bottom:env(safe-area-inset-bottom)}
+.skip{top:calc(14px + env(safe-area-inset-top))!important}
+.drawer .dhd{padding-top:calc(10px + env(safe-area-inset-top))!important}
 body.ingame header{display:block}
 header .wrap{display:flex;align-items:center;gap:10px;min-height:56px;flex-wrap:wrap;padding-block:6px}
 .logo{font-family:'Pixelify Sans';font-size:20px;color:var(--ink);background:none;padding:0;display:flex;align-items:center;gap:8px;box-shadow:none}
@@ -107,7 +110,7 @@ nav button.on{background:var(--wall);color:var(--ink)}
 .boss{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
 .boss .face{background:#7fc6e8;border-radius:4px;padding:4px;line-height:0}
 .boss b{font-family:'Pixelify Sans';color:var(--gold);font-size:17px}
-.phone{position:fixed;right:16px;top:76px;z-index:65;width:min(360px,calc(100vw - 32px));background:#15131b;border:3px solid #0d0c11;border-radius:10px;padding:12px;box-shadow:0 8px 0 #0d0c11;animation:pop .35s ease-out}
+.phone{position:fixed;right:16px;top:calc(76px + env(safe-area-inset-top));z-index:65;width:min(360px,calc(100vw - 32px));background:#15131b;border:3px solid #0d0c11;border-radius:10px;padding:12px;box-shadow:0 8px 0 #0d0c11;animation:pop .35s ease-out}
 @keyframes pop{from{transform:translateY(-20px);opacity:0}to{transform:none;opacity:1}}
 .phone button{min-height:34px;padding:4px 10px;margin-top:8px;font-size:14px}
 </style>
@@ -190,10 +193,11 @@ const sp=(k,s)=>spr(SP[k],PAL[k],s);
 
 /* ================= audio ================= */
 const A={ctx:null,noise:null,amb:null,
- init(){if(this.ctx)return;try{this.ctx=new(window.AudioContext||window.webkitAudioContext)();const b=this.ctx.createBuffer(1,this.ctx.sampleRate*2,this.ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;this.noise=b}catch(e){this.ctx=null}},
+ init(){if(this.ctx)return;try{this.ctx=new(window.AudioContext||window.webkitAudioContext)();const b=this.ctx.createBuffer(1,this.ctx.sampleRate*2,this.ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;this.noise=b;this.sfxBus=this.ctx.createGain();this.musBus=this.ctx.createGain();this.sfxBus.connect(this.ctx.destination);this.musBus.connect(this.ctx.destination);this.setVol()}catch(e){this.ctx=null}},
+ setVol(){if(!this.ctx)return;const q=v=>Math.max(0,Math.min(1,v))**2*1.6;this.sfxBus.gain.value=q(G.volS??.8);this.musBus.gain.value=q(G.volM??.7)},
  ok(){return this.ctx&&!G.mute},
- tone(f,t0,dur,type,g,f2){const c=this.ctx,o=c.createOscillator(),v=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,c.currentTime+t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,c.currentTime+t0+dur);v.gain.setValueAtTime(0.0001,c.currentTime+t0);v.gain.exponentialRampToValueAtTime(g,c.currentTime+t0+.01);v.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+t0+dur);o.connect(v).connect(c.destination);o.start(c.currentTime+t0);o.stop(c.currentTime+t0+dur+.05)},
- nz(dur,ft,f,g,q,f2){const c=this.ctx,s=c.createBufferSource(),fl=c.createBiquadFilter(),v=c.createGain();s.buffer=this.noise;fl.type=ft;fl.frequency.setValueAtTime(f,c.currentTime);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,c.currentTime+dur);fl.Q.value=q||1;v.gain.setValueAtTime(g,c.currentTime);v.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+dur);s.connect(fl).connect(v).connect(c.destination);s.start();s.stop(c.currentTime+dur)},
+ tone(f,t0,dur,type,g,f2){const c=this.ctx,o=c.createOscillator(),v=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,c.currentTime+t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,c.currentTime+t0+dur);v.gain.setValueAtTime(0.0001,c.currentTime+t0);v.gain.exponentialRampToValueAtTime(g,c.currentTime+t0+.01);v.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+t0+dur);o.connect(v).connect(this.sfxBus);o.start(c.currentTime+t0);o.stop(c.currentTime+t0+dur+.05)},
+ nz(dur,ft,f,g,q,f2){const c=this.ctx,s=c.createBufferSource(),fl=c.createBiquadFilter(),v=c.createGain();s.buffer=this.noise;fl.type=ft;fl.frequency.setValueAtTime(f,c.currentTime);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,c.currentTime+dur);fl.Q.value=q||1;v.gain.setValueAtTime(g,c.currentTime);v.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+dur);s.connect(fl).connect(v).connect(this.sfxBus);s.start();s.stop(c.currentTime+dur)},
  stamp(){if(!this.ok())return;this.nz(.18,'lowpass',500,.9);this.tone(90,0,.28,'sine',.7,40)},
  paper(){if(!this.ok())return;this.nz(.2,'bandpass',2400,.25,.7,3600)},
  bell(){if(!this.ok())return;this.tone(1046,0,1.1,'sine',.15);this.tone(1568,.02,.9,'sine',.08)},
@@ -205,7 +209,7 @@ const A={ctx:null,noise:null,amb:null,
  voice(){if(!this.ok())return;const f=95+Math.random()*85;this.tone(f,0,.07,'square',.04);this.tone(f*2,0,.04,'triangle',.015)},
  select(){if(!this.ok())return;this.tone(660,0,.06,'square',.04);this.tone(990,.06,.08,'square',.04)},
  whoosh(){if(!this.ok())return;this.nz(2.6,'bandpass',300,.09,1.2,1400)},
- ambient(on){if(!this.ctx)return;if(on&&!G.mute&&!this.amb){const c=this.ctx,s=c.createBufferSource(),f=c.createBiquadFilter(),v=c.createGain();s.buffer=this.noise;s.loop=true;f.type='lowpass';f.frequency.value=260;v.gain.value=.04;s.connect(f).connect(v).connect(c.destination);s.start();this.amb={s,v}}
+ ambient(on){if(!this.ctx)return;if(on&&!G.mute&&!this.amb){const c=this.ctx,s=c.createBufferSource(),f=c.createBiquadFilter(),v=c.createGain();s.buffer=this.noise;s.loop=true;f.type='lowpass';f.frequency.value=260;v.gain.value=.04;s.connect(f).connect(v).connect(this.sfxBus);s.start();this.amb={s,v}}
   else if((!on||G.mute)&&this.amb){try{this.amb.s.stop()}catch(e){}this.amb=null}},
  music:{on:false,style:null,timer:null,next:0,step:0,out:null,delay:null,mel:0},
  note(dest,f,t,dur,type,g,cut){const c=this.ctx,o=c.createOscillator(),v=c.createGain(),fl=c.createBiquadFilter();o.type=type;o.frequency.setValueAtTime(f,t);fl.type='lowpass';fl.frequency.value=cut||2000;
@@ -215,7 +219,7 @@ const A={ctx:null,noise:null,amb:null,
   if(!on){if(M.on){M.on=false;clearInterval(M.timer);const o=M.out;if(o){o.gain.setTargetAtTime(0.0001,this.ctx.currentTime,.4);setTimeout(()=>o.disconnect(),2000)}M.out=null}return}
   if(M.on&&M.style===style)return;
   if(M.on)this.play(false);
-  const c=this.ctx,out=c.createGain(),dl=c.createDelay(),fb=c.createGain();out.gain.setValueAtTime(0.0001,c.currentTime);out.gain.linearRampToValueAtTime(.55,c.currentTime+2.5);out.connect(c.destination);
+  const c=this.ctx,out=c.createGain(),dl=c.createDelay(),fb=c.createGain();out.gain.setValueAtTime(0.0001,c.currentTime);out.gain.linearRampToValueAtTime(.55,c.currentTime+2.5);out.connect(this.musBus);
   dl.delayTime.value=style==='cumbia'?.3:style==='march'?.25:.42;fb.gain.value=.28;dl.connect(fb).connect(dl);dl.connect(out);
   Object.assign(M,{on:true,style,out,delay:dl,step:0,next:c.currentTime+.15,mel:0});
   const LOFI={bpm:78,ch:[[57,60,64,67],[53,57,60,64],[48,52,55,59],[55,59,62,64]],scale:[57,60,62,64,67,69,72,74,76]};
@@ -766,14 +770,14 @@ const clockText=t=>{const mins=6*60+Math.floor(t/SHIFT_SECS*720);return String(M
 function hud(){
  document.body.classList.toggle('ingame',!!S&&!['title','slots','newgame','credits','ending','story'].includes(view));
  $('#mus').innerHTML='&#9835; '+L('Music','Música');$('#mus').classList.toggle('off',!G.music||G.mute);
- $('#snd').textContent=G.mute?L('Sound off','Sin sonido'):L('Sound on','Sonido');$('#snd').classList.toggle('off',G.mute);
+ $('#snd').innerHTML=(G.mute?'&#128263; ':'&#128266; ')+L('Volume','Volumen');$('#snd').classList.toggle('off',G.mute);
  $('#menuBtn').textContent=L('Menu','Menú');
  if(!S)return;const r=rankOf(S.xp),cur=S.cur;
  $('#hud').innerHTML=`<span class="chip">${L('Day','Día')} <b>${S.day}</b></span>${cur&&view==='shift'?`<span class="chip" id="clockChip">&#9719; <b id="clock">${clockText(cur.time)}</b></span>`:''}<span class="chip">$ <b>${m0(S.cash)}</b></span><span class="chip">${esc(S.name)}</span>`;
  $('#nav').innerHTML=NAV.map(([k,n])=>`<button data-go="${k}" class="${view===k||(view==='lesson'&&k==='train')||((view==='shift'||view==='endday')&&k==='home')?'on':''}">${n[ix()]}</button>`).join('');
  document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{A.select();go(b.dataset.go)})}
 function syncAudio(){A.ambient(view==='shift'&&!!S&&!!S.cur);A.play(G.music&&!G.mute,S&&S.owned.includes('radio')?S.station2:(S&&S.role==='log'&&['shift','home'].includes(view)?'lofi':'march'))}
-$('#snd').onclick=()=>{G.mute=!G.mute;saveG();hud();syncAudio()};
+$('#snd').onclick=()=>{A.select();volModal()};
 $('#mus').onclick=()=>{G.music=!G.music;if(G.music&&G.mute)G.mute=false;saveG();hud();syncAudio()};
 $('#menuBtn').onclick=()=>{save();go('title')};
 $('#goHome').onclick=()=>go('home');
@@ -784,7 +788,7 @@ function render(){
  hud();({guide:vGuide,story:vStory,title:vTitle,slots:vSlots,newgame:vNew,credits:vCredits,ending:vEnding,home:vHome,train:vTrain,lesson:vLesson,shift:vShift,endday:vEndDay,shop:vShop,rewards:vRewards,glossary:vGloss,save:vSave,codes:vCodes,review:vReview,howto:vHowto})[view]();syncAudio();snap()}
 
 /* ================= TITLE / SLOTS ================= */
-const menuCss=`<style>.tt{min-height:100vh;display:grid;place-items:center;padding:24px 16px}
+const menuCss=`<style>.tt{min-height:100vh;display:grid;place-items:center;padding:calc(24px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
 .panel{background:#15131bee;border:4px solid #0d0c11;border-radius:10px;box-shadow:0 10px 0 #0d0c11;padding:26px;width:min(520px,100%);text-align:center}
 .logoT{font-family:'Pixelify Sans';font-size:clamp(44px,10vw,78px);line-height:.95;color:var(--gold);text-shadow:4px 4px 0 #8f2c45,8px 8px 0 #0d0c11}
 .sub{font-family:'Pixelify Sans';color:var(--ink);font-size:18px;margin:12px 0 22px}
@@ -806,11 +810,12 @@ function vTitle(){
    <div class="seg" role="group" aria-label="Motion"><button class="btn2 ${G.motion!==false?'on':''}" data-mot="1">${L('Animation on','Animación sí')}</button><button class="btn2 ${G.motion===false?'on':''}" data-mot="0">${L('Animation off','Animación no')}</button></div>
    <button class="btn2" id="voiceBtn">&#128266; ${L('English voice','Voz en inglés')}</button>
    <div class="seg"><button class="btn2 ${G.music&&!G.mute?'on':''}" id="tMus">&#9835; ${L('Music','Música')}</button><button class="btn2 ${!G.mute?'on':''}" id="tSnd">${L('Sound','Sonido')}</button></div>
+   <button class="btn2" id="tVol">&#127898; ${L('Volume','Volumen')}</button>
    <button class="btn2" id="story">${L('Story','Historia')}</button>
    <button class="btn2" id="cred">${L('Credits','Créditos')}</button></div>`}
  </div></div>`;
  const pr=$('#press');if(pr){pr.onclick=()=>{pressed=true;A.init();A.select();render()};return}
- $('#play').onclick=()=>{A.select();go('slots')};$('#howBtn').onclick=()=>{A.select();go('howto')};$('#cred').onclick=()=>go('credits');$('#story').onclick=()=>{A.select();playStory('title')};
+ $('#play').onclick=()=>{A.select();go('slots')};$('#howBtn').onclick=()=>{A.select();go('howto')};$('#tVol').onclick=()=>{A.select();volModal()};$('#cred').onclick=()=>go('credits');$('#story').onclick=()=>{A.select();playStory('title')};
  $('#voiceBtn')&&($('#voiceBtn').onclick=()=>{A.select();voiceModal()});
  document.querySelectorAll('[data-mot]').forEach(b=>b.onclick=()=>{G.motion=b.dataset.mot==='1';RM=!G.motion;document.documentElement.classList.toggle('calm',RM);saveG();A.select();render()});
  document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{G.lang=b.dataset.lang;document.documentElement.lang=G.lang;saveG();A.select();render()});
@@ -2095,7 +2100,7 @@ function bestVoice(){if(!VOICES.length)loadVoices();const off=navigator.onLine==
 function speakText(t){if(!('speechSynthesis' in window))return;const sy=speechSynthesis;sy.cancel();
  t=String(t).replace(/USD\s?([\d,]+(?:\.\d+)?)/g,'$1 dollars').replace(/(\d)\s?x\s?(\d)/g,'$1 by $2').replace(/\bAWB\b/g,'A W B').replace(/\bDEX\b/g,'D E X').replace(/\bHS\b/g,'H S').replace(/°C/g,' degrees').replace(/\s*–\s*/g,', ').replace(/\s+/g,' ');
  const parts=t.match(/[^.!?]+[.!?]*/g)||[t],v=bestVoice();
- parts.map(s=>s.trim()).filter(Boolean).forEach(s=>{const u=new SpeechSynthesisUtterance(s);u.lang=v?v.lang:'en-US';if(v)u.voice=v;u.rate=G.vrate||1;u.pitch=1;sy.speak(u)})}
+ parts.map(s=>s.trim()).filter(Boolean).forEach(s=>{const u=new SpeechSynthesisUtterance(s);u.lang=v?v.lang:'en-US';if(v)u.voice=v;u.rate=G.vrate||1;u.pitch=1;u.volume=G.mute?0:(G.volV??1);sy.speak(u)})}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-say]');if(!b)return;e.stopPropagation();try{speakText(b.dataset.say)}catch(_){}},true);
 function voiceModal(){loadVoices();const list=VOICES.slice().sort((a,b)=>vScore(b)-vScore(a)).slice(0,14),cur=bestVoice();
  const html=`<h2>${L('English voice','Voz en inglés')}</h2><p class="small muted">${L('These are the voices installed on this device. The top ones usually sound the most natural.','Estas son las voces instaladas en este dispositivo. Las de arriba suelen sonar más naturales.')}</p>
@@ -2153,7 +2158,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 @keyframes tutp{0%,100%{outline-color:#f2b84b;box-shadow:0 0 0 0 rgba(242,184,75,.7)}50%{outline-color:#fff3c4;box-shadow:0 0 0 10px rgba(242,184,75,0)}}
 #tut{position:fixed;left:12px;bottom:96px;z-index:90;max-width:min(440px,calc(100vw - 24px));background:#26222f;color:#f3ead3;border:3px solid #f2b84b;border-radius:8px;padding:12px;box-shadow:0 8px 0 #0d0c11}
 #tut .face{flex:0 0 auto}#tut .boss{align-items:flex-start}
-@media(max-width:700px){#tut{bottom:auto;top:64px;left:8px;right:8px;max-width:none;font-size:14px;padding:10px}}
+@media(max-width:700px){#tut{bottom:auto;top:calc(64px + env(safe-area-inset-top));left:8px;right:8px;max-width:none;font-size:14px;padding:10px}}
 </style>`);
 
 
@@ -2220,6 +2225,17 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .mean{position:fixed;z-index:120;max-width:min(320px,calc(100vw - 16px));background:#15131b;color:#f3ead3;border:2px solid #f2b84b;border-radius:6px;padding:8px 10px;font:500 14px/1.4 Inter;box-shadow:0 6px 0 #0d0c11;pointer-events:none}
 </style>`);
 
+
+/* ================= VOLUME ================= */
+function volModal(){A.init();const row=(id,lab,val)=>`<div class="vrow"><label for="${id}"><b>${lab}</b><span id="${id}V">${Math.round(val*100)}%</span></label><input type="range" id="${id}" min="0" max="100" step="5" value="${Math.round(val*100)}"></div>`;
+ modal(`<h2>${L('Volume','Volumen')}</h2><style>.vrow{text-align:left;margin:14px 0}.vrow label{display:flex;justify-content:space-between;margin-bottom:6px}.vrow input{width:100%;height:34px;accent-color:#f2b84b}</style>
+ ${row('vM','&#9835; '+L('Music','Música'),G.volM??.7)}${row('vS','&#128276; '+L('Game sounds','Sonidos del juego'),G.volS??.8)}${row('vV','&#128483; '+L('English voice','Voz en inglés'),G.volV??1)}
+ <div class="seg" style="justify-content:center;margin-top:8px"><button class="btn2 ${G.music&&!G.mute?'on':''}" id="vMus">${G.music?L('Music on','Música sí'):L('Music off','Música no')}</button><button class="btn2 ${G.mute?'on':''}" id="vMute">${G.mute?L('Muted','Silenciado'):L('Mute all','Silenciar todo')}</button></div>
+ <p class="small muted" style="margin-top:10px">${L('Tip: on iPhone, the side silent switch also mutes the game.','Consejo: en iPhone, el interruptor lateral de silencio también silencia el juego.')}</p>`,L('Done','Listo'),()=>{saveG();hud()});
+ const lay=$('#layer'),upd=(id,key)=>{const r=lay.querySelector('#'+id);r.oninput=()=>{G[key]=+r.value/100;lay.querySelector('#'+id+'V').textContent=r.value+'%';A.setVol();if(key==='volS')A.tick()};r.onchange=()=>{saveG();if(key==='volV')speakText('This is the voice volume.')}};
+ upd('vM','volM');upd('vS','volS');upd('vV','volV');
+ lay.querySelector('#vMus').onclick=e=>{G.music=!G.music;if(G.music&&G.mute)G.mute=false;saveG();syncAudio();hud();e.target.textContent=G.music?L('Music on','Música sí'):L('Music off','Música no');e.target.classList.toggle('on',G.music&&!G.mute)};
+ lay.querySelector('#vMute').onclick=e=>{G.mute=!G.mute;saveG();syncAudio();hud();e.target.textContent=G.mute?L('Muted','Silenciado'):L('Mute all','Silenciar todo');e.target.classList.toggle('on',G.mute)}}
 /* ================= boot ================= */
 document.documentElement.lang=G.lang;
 function snap(){window.claude?.hot?.snapshot?.(()=>({view:['shift','endday','lesson','ending','story','review'].includes(view)?'home':view,active:G.active,pressed}))}
