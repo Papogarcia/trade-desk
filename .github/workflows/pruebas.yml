@@ -1,0 +1,44 @@
+# Pruebas automáticas de Trade Desk en Chrome (computador y Android), Safari (iPhone, motor WebKit) y Firefox.
+# Corren en los servidores de GitHub cada vez que se sube algo a main o se abre un pull request.
+# El resultado queda en la pestaña Actions del repositorio, con un resumen por navegador.
+name: Pruebas en navegadores
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pruebas-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: codigo-fuente
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: codigo-fuente/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium webkit firefox
+      - name: Pruebas (Chrome, Android, Safari y Firefox)
+        run: npx playwright test
+        env:
+          PW_ALL: '1'
+      - name: Resumen por navegador
+        if: always()
+        run: node tests/tools/ci-summary.mjs
+      - name: Guardar capturas y detalles de las fallas
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultados-pruebas
+          path: codigo-fuente/test-results/
+          retention-days: 14
