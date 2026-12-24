@@ -22,7 +22,7 @@ test('Esc salta la cinemática y vuelve al juego',async({page})=>{const e=await 
 });
 test('el botón Saltar y el toque también funcionan',async({page},ti)=>{const e=await openGame(page,{storage:gameWith(baseSlot())});await enterSlot(page,0);
  await page.evaluate(()=>window.__td.playCinematic('promotion',{onEnd:()=>{window.__done=1;window.__td.go('home')}}));await page.waitForTimeout(400);
- const box=page.locator('#cinBox');if(ti.project.name==='celular')await box.tap();else await box.click();await page.waitForTimeout(200);
+ const box=page.locator('#cinBox');if(!!ti.project.use.hasTouch)await box.tap();else await box.click();await page.waitForTimeout(200);
  await page.locator('#cinSkip').click();await page.waitForTimeout(300);expect(await page.evaluate(()=>window.__done)).toBe(1);expect(e).toEqual([]);
 });
 test('las frases de Juan en inglés llevan subtítulo en español',async({page})=>{const e=await openGame(page,{storage:gameWith(baseSlot())});await enterSlot(page,0);
@@ -46,8 +46,9 @@ test('las cinemáticas se dibujan a la resolución real de la pantalla (nítidas
 });
 test('la presentación de Juan muestra su ficha',async({page})=>{const e=await openGame(page,{storage:gameWith(baseSlot(),{motion:false})});await enterSlot(page,0);
  await page.evaluate(()=>window.__td.playCinematic('intro',{}));
- for(let k=0;k<20&&!(await page.locator('.cin .card').count());k++){await page.keyboard.press('Enter');await page.waitForTimeout(500)}
- await expect(page.locator('.cin .card')).toContainText('Exigente, pero justo');await page.keyboard.press('Escape');expect(e).toEqual([]);
+ const sel=page.viewportSize().width<700?'#cinMini:not([hidden])':'.cin .card';/* phones: the card, in short, inside the text box */
+ for(let k=0;k<20&&!(await page.locator(sel).count());k++){await page.keyboard.press('Enter');await page.waitForTimeout(500)}
+ await expect(page.locator(sel)).toContainText(/Exigente, pero justo|Exigente pero justo/);await page.keyboard.press('Escape');expect(e).toEqual([]);
 });
 test('la historia desde la pantalla de título usa la cinemática nueva',async({page})=>{const e=await openGame(page,{storage:gameWith(baseSlot())});
  await page.locator('#press').click();await page.locator('[data-tab="learn"]').click();await page.locator('#story').click();await page.waitForTimeout(500);
@@ -56,6 +57,9 @@ test('la historia desde la pantalla de título usa la cinemática nueva',async({
 
 test('el menú está separado por categorías y Esc vuelve al inicio',async({page})=>{const e=await openGame(page,{storage:gameWith(baseSlot())});
  await page.locator('#press').click();
+ /* the teacher's panel sits right under Tutorial in the main menu */
+ expect(await page.evaluate(()=>{const t=document.querySelector('[data-tab="learn"]');return t&&t.nextElementSibling&&t.nextElementSibling.id})).toBe('teach');
+ await expect(page.locator('#teach')).toHaveAttribute('href','./profesor.html');
  for(const [tab,id] of [['learn','#howBtn'],['settings','[data-tab="set:lang"]'],['more','#cred']]){
   await page.locator(`[data-tab="${tab}"]`).click();await expect(page.locator(id)).toBeVisible();await expect(page.locator('#play')).toHaveCount(0);
   await page.keyboard.press('Escape');await expect(page.locator('#play')).toBeVisible()}
@@ -95,4 +99,15 @@ test('recorrido de los menús: después del primer día se explica cada pestaña
  await page.keyboard.press('ArrowRight');await expect(page.locator('#tourCard')).toContainText(/Guía|Guide/);
  await page.keyboard.press('Escape');await expect(page.locator('#tourLayer')).toHaveCount(0);expect(await page.evaluate(()=>window.__td.S.toured)).toBe(true);
  await page.locator('#helpBtn').click();await expect(page.locator('#layer .modal')).toContainText(/Escritorio|Desk/);expect(e).toEqual([]);
+});
+
+/* On a tall phone screen the character card does not cover the picture: its short form goes inside the text
+   box, and the live airport is lifted above the box so the city and the apron are seen. */
+test('en el celular la ficha de Juan va dentro del cuadro y el aeropuerto queda a la vista',async({page},ti)=>{test.skip(ti.project.name!=='celular','solo en pantallas de celular');
+ const e=await openGame(page,{storage:gameWith(baseSlot())});await enterSlot(page,0);
+ await page.evaluate(()=>window.__td.playCinematic('intro',{}));await page.waitForTimeout(600);
+ expect(await page.evaluate(()=>document.getElementById('stage').style.translate)).toMatch(/-\d+px/);
+ for(let k=0;k<12&&!(await page.locator('#cinMini:not([hidden])').count());k++){await page.keyboard.press('Enter');await page.waitForTimeout(120);await page.keyboard.press('Enter');await page.waitForTimeout(200)}
+ await expect(page.locator('#cinMini')).toContainText('JUAN');await expect(page.locator('.cin .card')).toHaveCount(0);
+ expect(await page.evaluate(()=>document.getElementById('stage').style.translate)).toBe('');expect(e).toEqual([]);
 });

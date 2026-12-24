@@ -55,12 +55,24 @@ test('el botón Escuchar siempre suena: con la grabación, aunque el juego esté
  await page.evaluate(()=>{const b=document.createElement('button');b.className='say';b.dataset.say='All documents use the same figures.';b.id='tsay';document.body.appendChild(b)});
  await page.locator('#tsay').click();await page.waitForFunction(()=>window.__played.length>=1);
  const r=await page.evaluate(()=>window.__played[0]);expect(r.src).toContain('voice/');expect(r.vol).toBeGreaterThan(0);
- /* a sentence with this case's figures: the Listen button uses an English voice of the device */
- await page.evaluate(()=>{document.getElementById('tsay').dataset.say='The pallet weighs 4,321 kilos.'});await page.locator('#tsay').click();await page.waitForFunction(()=>window.__said.length>=1);
- expect(await page.evaluate(()=>window.__said[0].v)).toContain('Andrew');expect(e).toEqual([]);
+expect(e).toEqual([]);
+});
+/* A sentence with this case's own figures has no recording: it is made on the device with the same Kokoro
+   voice (voice/neural.js), never with the device's voice. */
+test('el botón Escuchar lee las cifras de cada caso con la voz Kokoro, generada en el navegador',async({page})=>{test.setTimeout(240_000);await page.addInitScript(fakeVoices);
+ await page.addInitScript(()=>{window.__played=[];const P=HTMLMediaElement.prototype;P.play=function(){if(this.src.startsWith('data:'))return Promise.resolve();window.__played.push({src:this.src,vol:this.volume});setTimeout(()=>this.onended&&this.onended(),20);return Promise.resolve()}});
+ const e=await openGame(page,{storage:gameWith(baseSlot())});await enterSlot(page,0);await page.waitForTimeout(400);
+ await page.evaluate(()=>{const b=document.createElement('button');b.className='say';b.id='tsay';b.dataset.say='Our truck will pick up the cargo at your farm Today 10:00. Kind regards,';document.body.appendChild(b)});
+ await page.locator('#tsay').click();
+ await expect(page.locator('#vpLoad')).toHaveClass(/on/,{timeout:10000});/* first time: the panel says the voice is being prepared */
+ await page.waitForFunction(()=>window.__played.length>=2,null,{timeout:220000});
+ const r=await page.evaluate(()=>({p:window.__played.map(x=>x.src),said:window.__said.length}));
+ expect(r.p[0]).toMatch(/^blob:/);expect(r.p[1]).toContain('voice/');expect(r.said).toBe(0);
+ /* the model stays in the browser's storage for next time */
+ expect(await page.evaluate(()=>window.__td.voices.neuralStored())).toBe(true);expect(e).toEqual([]);
 });
 test('las cinemáticas tienen grabada cada frase en inglés, también «Welcome, analyst.» sin partida',async({page})=>{const e=await openGame(page);
- const miss=await page.evaluate(async()=>{const T=window.__td;await T.voices.loadManifest();const out=[];const sent=t=>(String(t).match(/[^.!?]+[.!?]*["”]?/g)||[t]).map(s=>s.trim()).filter(Boolean);
+ const miss=await page.evaluate(async()=>{const T=window.__td;await T.voices.loadManifest();const out=[];const sent=T.sentences;
   for(const [id,v] of Object.entries(T.CINE)){if(typeof v==='function')continue;for(const sh of v.shots)for(const l of (sh.lines||[]))if(l.en){const t=l.t[0].replace(/\{name\}/g,'analyst');for(const s of sent(t))if(!T.voices.hasAudio(l.who,s))out.push(s)}}return out});
  expect(miss).toEqual([]);expect(e).toEqual([]);
 });

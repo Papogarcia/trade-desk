@@ -111,6 +111,7 @@ html .tt .panel{background:var(--panel);border:1px solid var(--line);border-radi
 html .tt .panelCover{background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0;left:-1px;right:-1px;top:-1px}
 html .ttT .menu{gap:8px}
 html .mBig,html .mItem{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:12px;text-align:left;padding:10px 14px!important;min-height:56px!important;border-radius:12px}
+html a.mBig,html a.mItem,html a.mBig:hover,html a.mItem:hover{text-decoration:none;color:inherit}html a.mBig *,html a.mItem *{text-decoration:none}
 html .mBig .ic,html .mItem .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--wall);border:1px solid var(--line)}
 html .mBig.btn .ic{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.3)}
 html .mBig .ic svg,html .mItem .ic svg{width:20px;height:20px}
@@ -201,7 +202,7 @@ html[data-theme=light] #tourRing{box-shadow:0 0 0 3px #c48616,0 0 0 9999px rgba(
 #stage.off{display:none}
 #stage>*{position:absolute}
 #stage canvas{inset:0;width:100%;height:100%;image-rendering:pixelated;display:block}
-#stage:has(#phv) #scv{visibility:hidden}
+#stage:has(#phv) #scv,#stage.phaser-on #scv{visibility:hidden}
 .sun{width:44px;height:44px;background:#ffe9a8;box-shadow:0 0 0 6px #ffe9a844;border-radius:2px;transform:translate(-50%,50%)}
 .cloud{top:12%;left:0;animation:drift linear infinite;opacity:.95}
 @keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}

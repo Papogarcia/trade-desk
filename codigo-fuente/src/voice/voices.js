@@ -1,9 +1,10 @@
 /* Fase 5: voces de los personajes.
    - Cada personaje tiene una voz propia y constante: se elige una vez entre las voces en inglés del
      dispositivo y se guarda (G.voiceFor), así suena igual en cada sesión. Juan: voz masculina, cálida y clara.
-   - Si existe un audio neuronal pregenerado para esa frase (public/voice/manifest.json), se usa ese audio.
-     Si no, se usa la voz del dispositivo (speechSynthesis) como respaldo, por ejemplo en frases con nombres
-     o cifras que cambian. El navegador nunca llama a un servicio de voz ni guarda claves.
+   - Si existe un audio grabado con Kokoro para esa frase (public/voice/manifest.json), se usa ese audio.
+     Si no (frases con las cifras de cada caso), se genera en el propio navegador con el mismo modelo y la
+     misma voz (voice/neural.js). La voz del dispositivo queda solo como último respaldo. El navegador nunca
+     llama a un servicio de voz ni guarda claves.
    - Se lee frase por frase: así el panel puede resaltar la frase actual, repetirla y bajar la velocidad. */
 import {store} from '../core/store.js';
 import {emit} from '../core/events.js';
@@ -80,12 +81,25 @@ function playPart(){if(!Q)return;if(Q.i>=Q.parts.length||(Q.only!=null&&Q.i>Q.on
  emit('voice:sentence',{who,i:Q.i,text:s});
  const tok=Q,next=()=>{if(Q!==tok)return;Q.i++;playPart()};
  const device=()=>{if(Q!==tok)return;if(explicit||store.G.deviceVoice){voicesReady().then(()=>{if(Q===tok)tts(s,who,slow,vol,next)});return}Q.silentT=setTimeout(next,Math.min(5000,900+s.length*55))};
+ const play=(src,onFail)=>{const el=PLAYER;try{el.pause()}catch(_){}el.muted=false;el.src=src;el.volume=vol;el.playbackRate=(slow?.8:1)*(store.G.vrate||1);el.preservesPitch=true;Q.audio=el;
+  el.onended=()=>{el.onended=null;el.onerror=null;next()};el.onerror=()=>{el.onended=null;el.onerror=null;onFail()};
+  const pr=el.play();if(pr&&pr.catch)pr.catch(()=>{el.onended=null;el.onerror=null;onFail()})};
  const a=audioFor(who,s);
- if(a&&PLAYER){const el=PLAYER;try{el.pause()}catch(_){}el.muted=false;el.src=a.file;el.volume=vol;el.playbackRate=(slow?.8:1)*(store.G.vrate||1);el.preservesPitch=true;Q.audio=el;
-  el.onended=()=>{el.onended=null;el.onerror=null;next()};el.onerror=()=>{el.onended=null;el.onerror=null;device()};
-  const pr=el.play();if(pr&&pr.catch)pr.catch(()=>{el.onended=null;el.onerror=null;device()});return}
- /* no recording (a sentence with this case's own figures) */
+ if(a&&PLAYER){play(a.file,device);return}
+ /* no recording (a sentence with this case's own figures): the same Kokoro voice, made on this device.
+    While it plays, the next sentence without a recording is already being made. */
+ if(explicit&&PLAYER&&!store.G.deviceVoice&&neuralOK){const nx=Q.parts.slice(Q.i+1).find(x=>!audioFor(who,x));
+  made(who,s).then(url=>{if(Q!==tok)return;if(nx)made(who,nx).catch(()=>{});play(url,device)}).catch(()=>{neuralOK=false;device()});return}
  device()}
+/* ---- Kokoro in the browser (voice/neural.js, loaded only when it is needed) ---- */
+let neuralOK=typeof WebAssembly!=='undefined',NEU=null;const MADE=new Map();
+const neural=()=>NEU||(NEU=import('./neural.js').then(async m=>{if(!(await m.isStored()))emit('voice:loading',{p:0,mb:m.MODEL_MB});
+ await m.loadModel(p=>emit('voice:loading',{p,mb:m.MODEL_MB}));emit('voice:loaded',{});return m}).catch(e=>{NEU=null;emit('voice:loaded',{failed:true});throw e}));
+function made(who,s){const k=who+'|'+s;if(!MADE.has(k)){if(MADE.size>60)MADE.clear();
+  MADE.set(k,neural().then(async m=>URL.createObjectURL(m.wav(await m.synth(who,s)))).catch(e=>{MADE.delete(k);throw e}))}return MADE.get(k)}
+/* downloads the voice model ahead of time (Settings › Audio): {ok} */
+export async function prepareNeural(){try{await neural();return {ok:true}}catch(_){return {ok:false}}}
+export async function neuralStored(){try{const m=await import('./neural.js');return await m.isStored()}catch(_){return false}}
 function tts(s,who,slow,vol,next){if(typeof speechSynthesis==='undefined'){setTimeout(next,Math.min(4000,s.length*60));return}
  const p=PROFILES[who]||PROFILES.juan,v=voiceFor(who),u=new SpeechSynthesisUtterance(pronounce(s));
  u.lang=bcp(v&&v.lang);if(v)try{u.voice=v}catch(_){}

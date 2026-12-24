@@ -91,7 +91,7 @@ ${calcCss}
    &bull; Ready at our farm in ${esc(B.ex.city.split(',')[0])}: <b>${hhEn(B.ready)}</b><br>
    &bull; Truck time from the farm to ${B.org}: <b>${B.drive} h</b><br>
    &bull; Consignee: ${esc(B.im.n)}, must arrive <b>${APT[B.im.apt]}</b> before <b>${hhEn(B.deadline)}</b><br><br>
-   Thank you,<br>${esc(B.ex.n)}<br><span style="font-size:12px;color:#7a705f">${L('All times are Bogotá time.','Todas las horas son de Bogotá.')}</span></div></div>
+   Thank you,<br>${esc(B.ex.n)}<br><span class="noSay" style="font-size:12px;color:#7a705f">${L('All times are Bogotá time.','Todas las horas son de Bogotá.')}</span></div></div>
   <div class="mon"><h3>${L('Flight offers','Ofertas de vuelo')} &middot; ${B.org} &rarr; ${B.im.apt}</h3>
    <div class="mycargo"><b>${L('Your cargo','Tu carga')}</b>
     <span>${L('Chargeable','Cobrable')}: <i id="mcCh">${F.ch?esc(F.ch)+' kg':L('write it in the form','escríbelo en el formulario')}</i></span>

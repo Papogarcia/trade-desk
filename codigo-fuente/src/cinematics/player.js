@@ -53,6 +53,7 @@ html.calm .cin .cdoc b{animation:none}
 .cin .prop{position:absolute;transform:translate(-50%,-50%);animation:cinPop .45s ease-out both}
 @keyframes cinPop{from{opacity:0}to{opacity:1}}
 html.calm .cin .prop,html.calm .cin .card{animation:none}
+.cin .mini{font-size:14px;color:var(--soft);margin:0 0 8px;padding:0 0 8px;border-bottom:1px solid var(--line);line-height:1.35}.cin .mini b{color:var(--gold);font-family:'Pixelify Sans';font-size:17px}.cin .mini span{display:block;font-size:13px;margin-top:2px}.cin .mini[hidden]{display:none}
 .cin .veil{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .45s}.cin .veil.on{opacity:1}
 .cin .card{position:absolute;right:max(16px,4vw);top:14%;width:min(340px,80vw);background:var(--panelA);border:4px solid #0d0c11;border-left:8px solid var(--gold);border-radius:8px;box-shadow:0 8px 0 #0d0c11;padding:14px 16px;animation:cinCard .6s ease-out both}
 @keyframes cinCard{from{transform:translateX(120%)}to{transform:none}}
@@ -72,7 +73,7 @@ html.calm .cin .prop,html.calm .cin .card{animation:none}
 <div class="cin" id="cin" role="dialog" aria-label="${esc(T(C.scene.title||['Story','Historia']))}">
  <canvas id="cinCv" aria-hidden="true"></canvas><div class="props" id="cinProps"></div><div class="veil ${store.RM?'':'on'}" id="cinV"></div>
  <div class="top"><button class="btn2" id="cinAuto" aria-pressed="${C.auto}">${C.auto?L('Auto: on','Auto: sí'):L('Auto: off','Auto: no')}</button><button class="btn2" id="cinSkip">${L('Skip','Saltar')} &rsaquo;&rsaquo;</button></div>
- <div class="box" id="cinBox" aria-live="polite"><div class="who" id="cinWho"></div><div class="txt" id="cinTxt"></div><div class="sub" id="cinSub"></div>
+ <div class="box" id="cinBox" aria-live="polite"><div class="mini" id="cinMini" hidden></div><div class="who" id="cinWho"></div><div class="txt" id="cinTxt"></div><div class="sub" id="cinSub"></div>
   <div class="bar"><div class="dots" id="cinDots"></div><span class="hint">${L('Tap, Enter or → to continue · Esc to skip','Toca, Enter o → para seguir · Esc para saltar')}</span><button class="btn" id="cinNext">${L('Next','Siguiente')} &rsaquo;</button></div></div>
 </div>`;
  const $=id=>document.getElementById(id);
@@ -159,11 +160,20 @@ function showShot(i,first){const shot=C.scene.shots[i],rm=store.RM,prev=C.scene.
  const toAir=shot.bg==='airport';stage.style.transition=rm||first?'none':'opacity .7s ease';
  if(toAir){stage.style.visibility='visible';stage.style.opacity=first||rm?'1':'0';requestAnimationFrame(()=>{stage.style.opacity='1'})}
  else{stage.style.opacity='0';const tok=C;clearTimeout(C.stageT);C.stageT=setTimeout(()=>{if(C===tok&&C.scene.shots[C.shot].bg!=='airport')stage.style.visibility='hidden'},rm||first?0:720)}
- const pr=document.getElementById('cinProps');if(pr)pr.innerHTML=(shot.props||[]).map(p=>`<div class="prop" style="left:${p.x}%;top:${p.y}%;animation-delay:${rm?0:(p.delay||0)}s">${typeof p.html==='function'?p.html():p.html}</div>`).join('')+(shot.card?cardHTML(shot.card):'');
+ /* phones: the character card goes, in short, inside the text box, so it does not cover the picture */
+ const small=innerWidth<700,mini=document.getElementById('cinMini');
+ if(mini){mini.innerHTML=shot.card&&small?`<b>${esc(T(shot.card.name))}</b> · ${esc(T(shot.card.role))}${shot.card.short?`<span>${esc(T(shot.card.short))}</span>`:''}`:'';mini.hidden=!(shot.card&&small)}
+ const pr=document.getElementById('cinProps');if(pr)pr.innerHTML=(shot.props||[]).map(p=>`<div class="prop" style="left:${p.x}%;top:${p.y}%;animation-delay:${rm?0:(p.delay||0)}s">${typeof p.html==='function'?p.html():p.html}</div>`).join('')+(shot.card&&!small?cardHTML(shot.card):'');
+ liftStage(toAir);
  if(shot.music!==undefined)audioCue(shot.music);
  if(shot.sfx&&A[shot.sfx])try{A.init();A[shot.sfx]()}catch(_){}
  const d=document.getElementById('cinDots');if(d)d.innerHTML=C.scene.shots.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('');
  showLine(0)}
+/* On a tall phone screen the live airport is drawn to the bottom of the screen, behind the text box: lift it
+   by the height of the box, so Bogotá, El Dorado and the apron are seen and only sky goes under the box. */
+function liftStage(on){const box=document.getElementById('cinBox'),tall=innerHeight>innerWidth*1.15;
+ const px=on&&tall&&box?Math.round(innerHeight-box.getBoundingClientRect().top+8):0;stage.style.translate=px?`0 -${px}px`:''}
+addEventListener('resize',()=>{if(C)liftStage(C.scene.shots[C.shot].bg==='airport')});
 function cardHTML(c){return `<div class="card" role="note" style="animation-delay:${store.RM?0:(c.delay??2.4)}s"><div class="nm">${esc(T(c.name))}</div><div class="rl">${esc(T(c.role))}</div><ul>${c.traits.map(([ic,tx])=>`<li><b>${ic}</b><span>${esc(T(tx))}</span></li>`).join('')}</ul></div>`}
 
 function showLine(k){if(!C)return;const shot=C.scene.shots[C.shot],lines=shot.lines||[],ln=lines[k];C.line=k;clearTimeout(C.timer);clearInterval(C.timer);stopVoice();
@@ -190,6 +200,6 @@ function next(){if(!C)return;clearTimeout(C.autoT);
  if(C.line<(shot.lines||[]).length-1){showLine(C.line+1);return}
  if(C.shot<C.scene.shots.length-1){showShot(C.shot+1);return}
  finish(false)}
-function finish(skipped){if(!C)return;const c=C;C=null;cancelAnimationFrame(c.raf);clearInterval(c.timer);clearTimeout(c.autoT);keyOff();stopVoice();
+function finish(skipped){if(!C)return;const c=C;C=null;stage.style.translate='';cancelAnimationFrame(c.raf);clearInterval(c.timer);clearTimeout(c.autoT);keyOff();stopVoice();
  clearTimeout(c.stageT);store.CINE_SKY=null;store.CINE_ACTIVE=null;store.CINE_RAIN=0;try{A.setVol()}catch(_){}stage.style.transform='';stage.style.transition='';stage.style.visibility='';stage.style.opacity='';
  emit('cinematic:end',{id:c.id,skipped});if(c.onEnd)c.onEnd(skipped);else go(c.back||'home')}

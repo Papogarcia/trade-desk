@@ -1,7 +1,7 @@
 {
  "version": 1,
- "updated": "2026-12-24",
- "note": "file y dur se llenan con tools/voice/generate.mjs",
+ "updated": "2026-12-23",
+ "note": "Audios generados con Kokoro-82M (Apache 2.0) por tools/voice/kokoro_generate.py",
  "entries": [
   {
    "id": "2d23b755",
@@ -64,24 +64,15 @@
    "provider": "kokoro"
   },
   {
-   "id": "522a11f9",
+   "id": "c407316f",
    "who": "juan",
-   "text": "2,500 stems at USD 0.",
+   "text": "2,500 stems at USD 0.44 per stem.",
    "pack": "lesson1-1",
    "packTitle": "Level 1 · The commercial invoice",
-   "file": "voice/lesson1-1/522a11f9.mp3",
-   "dur": 3.33,
-   "provider": "kokoro"
-  },
-  {
-   "id": "aadb647f",
-   "who": "juan",
-   "text": "44 per stem.",
-   "pack": "lesson1-1",
-   "packTitle": "Level 1 · The commercial invoice",
-   "file": "voice/lesson1-1/aadb647f.mp3",
-   "dur": 1.64,
-   "provider": "kokoro"
+   "file": "voice/lesson1-1/c407316f.mp3",
+   "dur": 5.38,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "cf91eb9b",
@@ -94,54 +85,26 @@
    "provider": "kokoro"
   },
   {
-   "id": "1df162b0",
+   "id": "963576c5",
    "who": "juan",
-   "text": "4,000 stems at USD 0.",
+   "text": "4,000 stems at USD 0.25.",
    "pack": "lesson1-1",
    "packTitle": "Level 1 · The commercial invoice",
-   "file": "voice/lesson1-1/1df162b0.mp3",
-   "dur": 2.45,
-   "provider": "kokoro"
+   "file": "voice/lesson1-1/963576c5.mp3",
+   "dur": 3.99,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
-   "id": "a2a35156",
+   "id": "1eff5597",
    "who": "juan",
-   "text": "25.",
+   "text": "A line says 1,000 stems x USD 0.50 = USD 600.00.",
    "pack": "lesson1-1",
    "packTitle": "Level 1 · The commercial invoice",
-   "file": "voice/lesson1-1/a2a35156.mp3",
-   "dur": 1.17,
-   "provider": "kokoro"
-  },
-  {
-   "id": "4ee45c83",
-   "who": "juan",
-   "text": "A line says 1,000 stems x USD 0.",
-   "pack": "lesson1-1",
-   "packTitle": "Level 1 · The commercial invoice",
-   "file": "voice/lesson1-1/4ee45c83.mp3",
-   "dur": 3.48,
-   "provider": "kokoro"
-  },
-  {
-   "id": "a2e7fb49",
-   "who": "juan",
-   "text": "50 = USD 600.",
-   "pack": "lesson1-1",
-   "packTitle": "Level 1 · The commercial invoice",
-   "file": "voice/lesson1-1/a2e7fb49.mp3",
-   "dur": 2.3,
-   "provider": "kokoro"
-  },
-  {
-   "id": "4a7fb8ed",
-   "who": "juan",
-   "text": "00.",
-   "pack": "lesson1-1",
-   "packTitle": "Level 1 · The commercial invoice",
-   "file": "voice/lesson1-1/4a7fb8ed.mp3",
-   "dur": 1.34,
-   "provider": "kokoro"
+   "file": "voice/lesson1-1/1eff5597.mp3",
+   "dur": 6.59,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "165411b5",
@@ -254,24 +217,15 @@
    "provider": "kokoro"
   },
   {
-   "id": "cc9dca81",
+   "id": "c98b889b",
    "who": "juan",
-   "text": "Chargeable weight 2,000 kg, rate USD 2.",
+   "text": "Chargeable weight 2,000 kg, rate USD 2.10 per kg.",
    "pack": "lesson1-3",
    "packTitle": "Level 1 · The air waybill",
-   "file": "voice/lesson1-3/cc9dca81.mp3",
-   "dur": 3.8,
-   "provider": "kokoro"
-  },
-  {
-   "id": "92277343",
-   "who": "juan",
-   "text": "10 per kg.",
-   "pack": "lesson1-3",
-   "packTitle": "Level 1 · The air waybill",
-   "file": "voice/lesson1-3/92277343.mp3",
-   "dur": 1.39,
-   "provider": "kokoro"
+   "file": "voice/lesson1-3/c98b889b.mp3",
+   "dur": 5.53,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "90ac4dfe",
@@ -334,64 +288,26 @@
    "provider": "kokoro"
   },
   {
-   "id": "0c7270f5",
+   "id": "d1e21330",
    "who": "juan",
-   "text": "The declared FOB value is USD 7,523.",
+   "text": "The declared FOB value is USD 7,523.38.",
    "pack": "lesson1-5",
    "packTitle": "Level 1 · The export declaration (DEX)",
-   "file": "voice/lesson1-5/0c7270f5.mp3",
-   "dur": 5.23,
-   "provider": "kokoro"
+   "file": "voice/lesson1-5/d1e21330.mp3",
+   "dur": 6.72,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
-   "id": "96407a04",
+   "id": "d171ea25",
    "who": "juan",
-   "text": "38.",
+   "text": "CIP total USD 11,775.00, freight USD 4,200.00, insurance USD 51.62.",
    "pack": "lesson1-5",
    "packTitle": "Level 1 · The export declaration (DEX)",
-   "file": "voice/lesson1-5/96407a04.mp3",
-   "dur": 1.11,
-   "provider": "kokoro"
-  },
-  {
-   "id": "a8b61fa6",
-   "who": "juan",
-   "text": "CIP total USD 11,775.",
-   "pack": "lesson1-5",
-   "packTitle": "Level 1 · The export declaration (DEX)",
-   "file": "voice/lesson1-5/a8b61fa6.mp3",
-   "dur": 4.86,
-   "provider": "kokoro"
-  },
-  {
-   "id": "82729334",
-   "who": "juan",
-   "text": "00, freight USD 4,200.",
-   "pack": "lesson1-5",
-   "packTitle": "Level 1 · The export declaration (DEX)",
-   "file": "voice/lesson1-5/82729334.mp3",
-   "dur": 3.69,
-   "provider": "kokoro"
-  },
-  {
-   "id": "a7b3fbc7",
-   "who": "juan",
-   "text": "00, insurance USD 51.",
-   "pack": "lesson1-5",
-   "packTitle": "Level 1 · The export declaration (DEX)",
-   "file": "voice/lesson1-5/a7b3fbc7.mp3",
-   "dur": 3.16,
-   "provider": "kokoro"
-  },
-  {
-   "id": "b83c08d9",
-   "who": "juan",
-   "text": "62.",
-   "pack": "lesson1-5",
-   "packTitle": "Level 1 · The export declaration (DEX)",
-   "file": "voice/lesson1-5/b83c08d9.mp3",
-   "dur": 1.17,
-   "provider": "kokoro"
+   "file": "voice/lesson1-5/d171ea25.mp3",
+   "dur": 11.07,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "aae1e336",
@@ -404,24 +320,15 @@
    "provider": "kokoro"
   },
   {
-   "id": "96ea78b1",
+   "id": "10d31fc8",
    "who": "juan",
-   "text": "CPT invoice total USD 6,000.",
+   "text": "CPT invoice total USD 6,000.00, freight USD 1,500.00.",
    "pack": "lesson1-5",
    "packTitle": "Level 1 · The export declaration (DEX)",
-   "file": "voice/lesson1-5/96ea78b1.mp3",
-   "dur": 3.2,
-   "provider": "kokoro"
-  },
-  {
-   "id": "392505ce",
-   "who": "juan",
-   "text": "00, freight USD 1,500.",
-   "pack": "lesson1-5",
-   "packTitle": "Level 1 · The export declaration (DEX)",
-   "file": "voice/lesson1-5/392505ce.mp3",
-   "dur": 3.84,
-   "provider": "kokoro"
+   "file": "voice/lesson1-5/10d31fc8.mp3",
+   "dur": 6.1,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "3b55a7d1",
@@ -434,34 +341,15 @@
    "provider": "kokoro"
   },
   {
-   "id": "b619dade",
+   "id": "1d31ff46",
    "who": "juan",
-   "text": "The AWB shows HS 0603.",
+   "text": "The AWB shows HS 0603.11 and the DEX shows 0306.11.",
    "pack": "lesson1-5",
    "packTitle": "Level 1 · The export declaration (DEX)",
-   "file": "voice/lesson1-5/b619dade.mp3",
-   "dur": 3.48,
-   "provider": "kokoro"
-  },
-  {
-   "id": "fe9f9a21",
-   "who": "juan",
-   "text": "11 and the DEX shows 0306.",
-   "pack": "lesson1-5",
-   "packTitle": "Level 1 · The export declaration (DEX)",
-   "file": "voice/lesson1-5/fe9f9a21.mp3",
-   "dur": 3.48,
-   "provider": "kokoro"
-  },
-  {
-   "id": "ddeaadaf",
-   "who": "juan",
-   "text": "11.",
-   "pack": "lesson1-5",
-   "packTitle": "Level 1 · The export declaration (DEX)",
-   "file": "voice/lesson1-5/ddeaadaf.mp3",
-   "dur": 0.92,
-   "provider": "kokoro"
+   "file": "voice/lesson1-5/1d31ff46.mp3",
+   "dur": 8.26,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "84264001",
@@ -534,24 +422,15 @@
    "provider": "kokoro"
   },
   {
-   "id": "972f767a",
+   "id": "246aa6eb",
    "who": "juan",
-   "text": "Chargeable 1,000 kg, rate USD 2.",
+   "text": "Chargeable 1,000 kg, rate USD 2.00/kg, minimum charge USD 150.",
    "pack": "lesson2-1",
    "packTitle": "Level 2 · Chargeable weight and cost",
-   "file": "voice/lesson2-1/972f767a.mp3",
-   "dur": 3.56,
-   "provider": "kokoro"
-  },
-  {
-   "id": "77f662c8",
-   "who": "juan",
-   "text": "00/kg, minimum charge USD 150.",
-   "pack": "lesson2-1",
-   "packTitle": "Level 2 · Chargeable weight and cost",
-   "file": "voice/lesson2-1/77f662c8.mp3",
-   "dur": 4.95,
-   "provider": "kokoro"
+   "file": "voice/lesson2-1/246aa6eb.mp3",
+   "dur": 7.32,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "0a2b0529",
@@ -564,14 +443,15 @@
    "provider": "kokoro"
   },
   {
-   "id": "6e621c25",
+   "id": "013f9b34",
    "who": "juan",
-   "text": "Chargeable 60 kg, rate USD 2.",
+   "text": "Chargeable 60 kg, rate USD 2.00/kg, minimum charge USD 150.",
    "pack": "lesson2-1",
    "packTitle": "Level 2 · Chargeable weight and cost",
-   "file": "voice/lesson2-1/6e621c25.mp3",
-   "dur": 3.18,
-   "provider": "kokoro"
+   "file": "voice/lesson2-1/013f9b34.mp3",
+   "dur": 6.85,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "aa20a83f",
@@ -584,34 +464,15 @@
    "provider": "kokoro"
   },
   {
-   "id": "2f91d52e",
+   "id": "83377f8e",
    "who": "juan",
-   "text": "Departure 22:00, cut-off 3 h before, drive 1.",
+   "text": "Departure 22:00, cut-off 3 h before, drive 1.5 h. Latest truck pickup?",
    "pack": "lesson2-2",
    "packTitle": "Level 2 · Cut-off and truck timing",
-   "file": "voice/lesson2-2/2f91d52e.mp3",
-   "dur": 4.99,
-   "provider": "kokoro"
-  },
-  {
-   "id": "a4c947d6",
-   "who": "juan",
-   "text": "5 h.",
-   "pack": "lesson2-2",
-   "packTitle": "Level 2 · Cut-off and truck timing",
-   "file": "voice/lesson2-2/a4c947d6.mp3",
-   "dur": 1.05,
-   "provider": "kokoro"
-  },
-  {
-   "id": "667a1e6c",
-   "who": "juan",
-   "text": "Latest truck pickup?",
-   "pack": "lesson2-2",
-   "packTitle": "Level 2 · Cut-off and truck timing",
-   "file": "voice/lesson2-2/667a1e6c.mp3",
-   "dur": 1.62,
-   "provider": "kokoro"
+   "file": "voice/lesson2-2/83377f8e.mp3",
+   "dur": 7.81,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "6cc2364f",
@@ -1114,24 +975,15 @@
    "provider": "kokoro"
   },
   {
-   "id": "b6408e7e",
+   "id": "4138a3e5",
    "who": "juan",
-   "text": "An invoice line says 2,500 stems x USD 0.",
+   "text": "An invoice line says 2,500 stems x USD 0.32 = USD 850.00.",
    "pack": "review",
    "packTitle": "Notebook review",
-   "file": "voice/review/b6408e7e.mp3",
-   "dur": 4.99,
-   "provider": "kokoro"
-  },
-  {
-   "id": "9c1f8468",
-   "who": "juan",
-   "text": "32 = USD 850.",
-   "pack": "review",
-   "packTitle": "Notebook review",
-   "file": "voice/review/9c1f8468.mp3",
-   "dur": 3.01,
-   "provider": "kokoro"
+   "file": "voice/review/4138a3e5.mp3",
+   "dur": 9.15,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "d2be5b8d",
@@ -1214,24 +1066,15 @@
    "provider": "kokoro"
   },
   {
-   "id": "97c83844",
+   "id": "b679e1bf",
    "who": "juan",
-   "text": "Fresh roses must stay at 2-4 °C.",
+   "text": "Fresh roses must stay at 2-4 °C. Which flight option is acceptable?",
    "pack": "review",
    "packTitle": "Notebook review",
-   "file": "voice/review/97c83844.mp3",
-   "dur": 3.5,
-   "provider": "kokoro"
-  },
-  {
-   "id": "f00f53ea",
-   "who": "juan",
-   "text": "Which flight option is acceptable?",
-   "pack": "review",
-   "packTitle": "Notebook review",
-   "file": "voice/review/f00f53ea.mp3",
-   "dur": 2.33,
-   "provider": "kokoro"
+   "file": "voice/review/b679e1bf.mp3",
+   "dur": 5.89,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "d4cb8b41",
@@ -1324,24 +1167,15 @@
    "provider": "kokoro"
   },
   {
-   "id": "a37bfac1",
+   "id": "a85db413",
    "who": "juan",
-   "text": "The unit price is USD 0.",
+   "text": "The unit price is USD 0.48 per stem.",
    "pack": "glossary",
    "packTitle": "Glossary examples",
-   "file": "voice/glossary/a37bfac1.mp3",
-   "dur": 2.26,
-   "provider": "kokoro"
-  },
-  {
-   "id": "8a6e262b",
-   "who": "juan",
-   "text": "48 per stem.",
-   "pack": "glossary",
-   "packTitle": "Glossary examples",
-   "file": "voice/glossary/8a6e262b.mp3",
-   "dur": 1.56,
-   "provider": "kokoro"
+   "file": "voice/glossary/a85db413.mp3",
+   "dur": 4.16,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "af2d8363",
@@ -1474,14 +1308,15 @@
    "provider": "kokoro"
   },
   {
-   "id": "4c932520",
+   "id": "99c10908",
    "who": "juan",
-   "text": "The HS code for fresh roses is 0603.",
+   "text": "The HS code for fresh roses is 0603.11.",
    "pack": "glossary",
    "packTitle": "Glossary examples",
-   "file": "voice/glossary/4c932520.mp3",
-   "dur": 4.16,
-   "provider": "kokoro"
+   "file": "voice/glossary/99c10908.mp3",
+   "dur": 4.82,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "12a448a2",
@@ -1792,6 +1627,523 @@
    "file": "voice/cine-end_good/800ed1a2.mp3",
    "dur": 1.43,
    "provider": "kokoro"
+  },
+  {
+   "id": "34dabdea",
+   "who": "juan",
+   "text": "This is the ORDER SUMMARY.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/34dabdea.mp3",
+   "dur": 1.79,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "a5944db0",
+   "who": "juan",
+   "text": "It is the truth: it is always right.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/a5944db0.mp3",
+   "dur": 2.62,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "c95045e5",
+   "who": "juan",
+   "text": "Now the PACKING LIST.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/c95045e5.mp3",
+   "dur": 1.47,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "8a18867d",
+   "who": "juan",
+   "text": "There's the error!",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/8a18867d.mp3",
+   "dur": 1.3,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "cfd0ded6",
+   "who": "juan",
+   "text": "Tap that value to flag it in red.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/cfd0ded6.mp3",
+   "dur": 2.28,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "61f6e5e7",
+   "who": "juan",
+   "text": "Good!",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/61f6e5e7.mp3",
+   "dur": 0.73,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "ad441f96",
+   "who": "juan",
+   "text": "Flag the total too.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/ad441f96.mp3",
+   "dur": 1.58,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "ce211979",
+   "who": "juan",
+   "text": "You found the problems.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/ce211979.mp3",
+   "dur": 1.62,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "3d18c461",
+   "who": "juan",
+   "text": "Now drag the red REJECTED stamp onto any paper (or tap it, then tap a paper).",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/3d18c461.mp3",
+   "dur": 5.57,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "25040e0b",
+   "who": "juan",
+   "text": "With errors, never approve.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/25040e0b.mp3",
+   "dur": 1.79,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "bfc1775b",
+   "who": "juan",
+   "text": "Could you please confirm with the airline?",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/bfc1775b.mp3",
+   "dur": 2.39,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "31d1b8d9",
+   "who": "juan",
+   "text": "Could you please correct the packing list before the truck leaves?",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/31d1b8d9.mp3",
+   "dur": 3.5,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "36d572c6",
+   "who": "juan",
+   "text": "Kindly ask the agent to amend it.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/36d572c6.mp3",
+   "dur": 2.37,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "21f68528",
+   "who": "juan",
+   "text": "Kindly ask the cargo agent to correct it before check-in.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/21f68528.mp3",
+   "dur": 3.95,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "f09bcd99",
+   "who": "juan",
+   "text": "Kindly ask the customs agency to correct it before filing.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/f09bcd99.mp3",
+   "dur": 4.25,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "93bb5ca2",
+   "who": "juan",
+   "text": "Please correct it so all documents match.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/93bb5ca2.mp3",
+   "dur": 2.82,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "191d4938",
+   "who": "juan",
+   "text": "Please correct the amount.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/191d4938.mp3",
+   "dur": 1.69,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "987f0517",
+   "who": "juan",
+   "text": "Please correct the number of pieces.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/987f0517.mp3",
+   "dur": 2.18,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "709c694a",
+   "who": "juan",
+   "text": "Please update the invoice.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/709c694a.mp3",
+   "dur": 1.73,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "3a3976cb",
+   "who": "juan",
+   "text": "The invoice is CIP but shows no insurance.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/3a3976cb.mp3",
+   "dur": 3.37,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "0a85fa20",
+   "who": "juan",
+   "text": "This is urgent: please correct it before booking is confirmed.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/0a85fa20.mp3",
+   "dur": 3.97,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "4f24a505",
+   "who": "juan",
+   "text": "Under CIP we must cover at least 110% of the value.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/4f24a505.mp3",
+   "dur": 5.08,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "5d4d69d7",
+   "who": "juan",
+   "text": "Please keep the boxes at 2-4 °C until pickup.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/5d4d69d7.mp3",
+   "dur": 4.37,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "2f50cd65",
+   "who": "juan",
+   "text": "Kind regards,",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/2f50cd65.mp3",
+   "dur": 1.34,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "094b7584",
+   "who": "juan",
+   "text": "Please book air freight for this shipment:",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/094b7584.mp3",
+   "dur": 2.18,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "7500b6e8",
+   "who": "juan",
+   "text": "Thank you,",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/7500b6e8.mp3",
+   "dur": 0.94,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "fd093fba",
+   "who": "juan",
+   "text": "This is the voice volume.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/fd093fba.mp3",
+   "dur": 1.83,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "e17bc178",
+   "who": "juan",
+   "text": "The stem count on the packing list does not match the invoice.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/e17bc178.mp3",
+   "dur": 3.71,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "0668cd19",
+   "who": "juan",
+   "text": "Could you please correct it?",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/0668cd19.mp3",
+   "dur": 1.73,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "6b78d1ff",
+   "who": "juan",
+   "text": "The gross weight on the AWB does not match the packing list.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/6b78d1ff.mp3",
+   "dur": 4.16,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "232cc642",
+   "who": "juan",
+   "text": "Kindly ask the agent to fix it.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/232cc642.mp3",
+   "dur": 2.43,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "46574901",
+   "who": "juan",
+   "text": "The AWB uses the gross weight instead of the volumetric weight.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/46574901.mp3",
+   "dur": 5.12,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "ebaee3b6",
+   "who": "juan",
+   "text": "Please confirm the freight with the airline.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/ebaee3b6.mp3",
+   "dur": 2.58,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "a42bf0d1",
+   "who": "juan",
+   "text": "The invoice shows a sea-only Incoterm.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/a42bf0d1.mp3",
+   "dur": 2.47,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "9c3f65e7",
+   "who": "juan",
+   "text": "Please update it to the agreed term.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/9c3f65e7.mp3",
+   "dur": 2.24,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "d5401416",
+   "who": "juan",
+   "text": "The DEX declares the invoice total instead of the FOB value.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/d5401416.mp3",
+   "dur": 4.99,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "b893b925",
+   "who": "juan",
+   "text": "Please correct the declared value.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/b893b925.mp3",
+   "dur": 2.09,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "9aeb14ec",
+   "who": "juan",
+   "text": "The HS code on the invoice is not the code for this product.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/9aeb14ec.mp3",
+   "dur": 4.31,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "d0ba5128",
+   "who": "juan",
+   "text": "Please correct it.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/d0ba5128.mp3",
+   "dur": 1.32,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "513041bc",
+   "who": "juan",
+   "text": "One invoice line does not add up.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/513041bc.mp3",
+   "dur": 2.26,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "19dfe207",
+   "who": "juan",
+   "text": "Please check quantity x unit price.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/19dfe207.mp3",
+   "dur": 2.37,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "61f6f2bd",
+   "who": "juan",
+   "text": "The consignee name differs between documents.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/61f6f2bd.mp3",
+   "dur": 3.05,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "60133808",
+   "who": "juan",
+   "text": "Please use the exact name from the order.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/60133808.mp3",
+   "dur": 2.52,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "8c9c3124",
+   "who": "juan",
+   "text": "The number of pieces on the AWB does not match the boxes.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/8c9c3124.mp3",
+   "dur": 4.37,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "3069a8a6",
+   "who": "juan",
+   "text": "This is a CIP sale but no insurance is shown.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/3069a8a6.mp3",
+   "dur": 3.46,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "96f7edaa",
+   "who": "juan",
+   "text": "Please add the insurance cover.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/96f7edaa.mp3",
+   "dur": 2.15,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "bdcdee67",
+   "who": "juan",
+   "text": "The AWB destination airport is not the buyer's airport.",
+   "pack": "fixed",
+   "packTitle": "Fixed sentences in emails and memos",
+   "file": "voice/fixed/bdcdee67.mp3",
+   "dur": 4.35,
+   "provider": "kokoro",
+   "voice": "am_michael"
   }
  ]
 }

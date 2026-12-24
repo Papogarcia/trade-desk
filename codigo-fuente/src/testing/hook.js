@@ -19,7 +19,7 @@ import {playCinematic,cinematicIds,cinematicPlaying} from '../cinematics/player.
 import {CINE} from '../cinematics/scenes.js';
 import {collectVoiceTexts} from '../voice/catalog.js';
 import * as voices from '../voice/voices.js';
-import {pronounce} from '../voice/pronounce.js';
+import {pronounce,sentences} from '../voice/pronounce.js';
 import {pickCue,styleFor,currentCue} from '../audio/cues.js';
 import {lastVary,isDucked,ambientOn,SFX} from '../audio/sfx.js';
 import {A} from '../audio/audio.js';
@@ -31,5 +31,5 @@ import {LESSONS2} from '../data/lessons2.js';
 window.__td={
  get S(){return store.S},set S(v){store.S=v},get G(){return store.G},set G(v){store.G=v},get view(){return store.view},setView(v){store.view=v},
  blank,fixSlot,newDay,makeCase,genCase,genBooking,flightIssues,decide,confirmBooking,endDay,applyBills,encodeSave,decodeSave,
- CINE,gradeCase,gradeBooking,settleNight,SCHEMA_VERSION,migrateSlot,quotaFor,rankOf,pNum,EVENTS,BILL,go,render,save,saveG,drawAt:t=>{store.RM=true;drawScene(t)},get renderer(){return store.RENDERER},setClock(t){store.FIXED_TT=t},phaserState,playCinematic,cinematicIds,cinematicPlaying,voiceTexts:collectVoiceTexts,voices,pronounce,pickCue,styleFor,get cue(){return currentCue},lastVary,isDucked,ambientOn,SFX,A,startDemo,exitDemo,demoOn,summarize,REVIEW,lessonCounts:()=>[LESSONS.length,LESSONS2.length]
+ CINE,gradeCase,gradeBooking,settleNight,SCHEMA_VERSION,migrateSlot,quotaFor,rankOf,pNum,EVENTS,BILL,go,render,save,saveG,drawAt:t=>{store.RM=true;drawScene(t)},get renderer(){return store.RENDERER},setClock(t){store.FIXED_TT=t},phaserState,playCinematic,cinematicIds,cinematicPlaying,voiceTexts:collectVoiceTexts,voices,pronounce,sentences,pickCue,styleFor,get cue(){return currentCue},lastVary,isDucked,ambientOn,SFX,A,startDemo,exitDemo,demoOn,summarize,REVIEW,lessonCounts:()=>[LESSONS.length,LESSONS2.length]
 };

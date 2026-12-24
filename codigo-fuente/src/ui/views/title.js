@@ -117,11 +117,11 @@ function menuBody(){const tab=store.menuTab||'';
    <button class="btn2 mItem" id="voiceBtn">${item('guide',L('More voice options','Más opciones de voz'),L('Device voice for case figures','Voz del dispositivo para cifras de cada caso'))}</button>${hint()}</div>`}
  if(tab==='more')return `<div class="menu mSub">${head(L('More','Más'))}
    <button class="btn2 mItem" id="cred">${item('team',L('Credits','Créditos'),L('Who made the game, and evaluator access','Quién hizo el juego y acceso para evaluadores'))}</button>
-   <a class="btn2 mItem" id="teach" href="./profesor.html">${item('chart',L("Teacher's panel",'Panel del profesor'),L('Results of a group, for teachers','Resultados de un grupo, para docentes'))}</a>
    <button class="btn2 mItem" id="keysBtn">${item('keys',L('Keyboard shortcuts','Atajos de teclado'),L('Play faster without the mouse (press ? anytime)','Juega más rápido sin el mouse (oprime ? cuando quieras)'))}</button></div>`;
  return `<div class="menu mMain">
    <button class="btn mBig" id="play">${item('play',L('Play','Jugar'),L('Continue or start a game','Continúa o empieza una partida'))}</button>
    <button class="btn2 mBig" data-tab="learn">${item('book',L('Tutorial','Tutorial'),L('How to play, the story and a demo','Cómo se juega, la historia y una demo'))}</button>
+   <a class="btn2 mBig" id="teach" href="./profesor.html">${item('chart',L("Teacher's panel",'Panel del profesor'),L('Class results, for teachers','Resultados del curso, para docentes'))}</a>
    <div class="mPair"><button class="btn2 mBig" data-tab="settings">${item('gear',L('Settings','Configuración'),'',false)}</button><button class="btn2 mBig" data-tab="more">${item('more',L('More','Más'),'',false)}</button></div>${hint()}</div>`}
 const hint=()=>`<div class="mHint" aria-hidden="true"><span><kbd>↑</kbd> <kbd>↓</kbd> ${L('move','moverse')}</span><span><kbd>Enter</kbd> ${L('open','abrir')}</span><span><kbd>Esc</kbd> ${L('back','volver')}</span><span><kbd>?</kbd> ${L('shortcuts','atajos')}</span></div>`;
 function wireMenu(){const on=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};

@@ -20,6 +20,6 @@ export async function startRenderer(){
   document.addEventListener('visibilitychange',awake);on('stage:mode',()=>setTimeout(awake,0));awake();
   return 'phaser'}
  catch(e){console.warn('Phaser no disponible, sigue el renderizador original:',e);store.RENDERER='classic';store.NATIVE_FX=false;
-  try{mod&&mod.phaserGame()&&mod.phaserGame().destroy(true)}catch(_){}return 'classic'}}
+  try{mod&&mod.phaserGame()&&mod.phaserGame().destroy(true)}catch(_){}stage.classList.remove('phaser-on');return 'classic'}}
 /* State of the Phaser loop, for the tests and the debug panel. */
 export function phaserState(){const g=mod&&mod.phaserGame();return g&&g.loop?{sleeping:!g.loop.running,w:g.scale.width,h:g.scale.height}:null}

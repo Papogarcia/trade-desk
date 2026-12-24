@@ -5,8 +5,8 @@ import {$,esc} from '../core/util.js';
 import {L} from '../i18n/i18n.js';
 import {saveG} from '../core/state.js';
 import {modal} from '../ui/modals.js';
-// Listen: reads English text aloud with the device voice (works offline on most phones)
-export function sayBtn(t){return 'speechSynthesis' in window?`<button class="say" data-say="${esc(t)}" title="Listen" aria-label="Listen">&#128266;</button>`:''}
+// Listen: reads English text aloud with the characters' Kokoro voices (recorded, or made on this device)
+export function sayBtn(t){return `<button class="say" data-say="${esc(t)}" title="Listen" aria-label="Listen">&#128266;</button>`}
 // ---- English voice: picks the most natural voice on the device and reads sentence by sentence ----
 store.VOICES=[];export function loadVoices(){try{store.VOICES=englishVoices()}catch(_){}}
 if('speechSynthesis' in window){loadVoices();speechSynthesis.addEventListener?.('voiceschanged',loadVoices)}

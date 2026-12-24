@@ -38,7 +38,7 @@ def pronounce(t):
     t = re.sub(r'\$\s?([\d,]+(?:\.\d+)?)', lambda m: money(m.group(1), 'dollars'), t)
     t = re.sub(r'(-?\d+(?:\.\d+)?)\s?(?:–|-|to)\s?(-?\d+(?:\.\d+)?)\s?°\s?C\b', r'\1 to \2 degrees Celsius', t)
     t = re.sub(r'(-?\d+(?:\.\d+)?)\s?°\s?C\b', r'\1 degrees Celsius', t)
-    t = re.sub(r'(\d)\s?x\s?(\d)', r'\1 by \2', t); t = re.sub(r'(\d)\s?cm\b', r'\1 centimeters', t); t = re.sub(r'(\d)\s?kg\b', r'\1 kilos', t)
+    t = re.sub(r'(\d)\s?x\s?(\d)', r'\1 by \2', t); t = re.sub(r'(\d)\s?cm\b', r'\1 centimeters', t); t = re.sub(r'/\s?kg\b', ' per kilo', t); t = re.sub(r'(\d)\s?kg\b', r'\1 kilos', t)
     for k, v in LETTERS.items(): t = re.sub(rf'\b{k}\b', v, t)
     for k in INCOTERMS: t = re.sub(rf'\b{k}\b', ' '.join(k), t)
     return re.sub(r'\s+', ' ', t.replace('–', ', ')).strip()

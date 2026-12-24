@@ -2,7 +2,7 @@
    el paquete guiado del día 1 (marcar errores y sellar) y una reserva del nivel 2. */
 import {test,expect} from '@playwright/test';import {openGame,gameWith,baseSlot,enterSlot} from '../helpers/game.mjs';
 const tapOrClick=(page,mob)=>async sel=>{const el=page.locator(sel).first();if(mob)await el.tap();else await el.click()};
-test('día 1: paquete guiado, marcar los errores y rechazar',async({page},ti)=>{const mob=ti.project.name==='celular';const go=tapOrClick(page,mob);
+test('día 1: paquete guiado, marcar los errores y rechazar',async({page},ti)=>{const mob=!!ti.project.use.hasTouch;const go=tapOrClick(page,mob);
  const e=await openGame(page,{storage:gameWith({name:'Juan',day:1,cash:40,lessons:[0,1,2,3,4,5],introSeen:true})});
  await enterSlot(page,0);await go('#startShift');await page.waitForTimeout(700);
  /* close the day's notices until the guide appears (slower under parallel load) */
@@ -17,7 +17,7 @@ test('día 1: paquete guiado, marcar los errores y rechazar',async({page},ti)=>{
  await expect(page.locator('.vh')).toContainText(/atrapada|Buena/i);await expect(page.locator('#tut')).toHaveCount(0);
  const r=await page.evaluate(()=>window.__td.S.cur.res[0]);expect(r.ok).toBe(true);expect(e).toEqual([]);
 });
-test('nivel 2: llenar el formulario de reserva y confirmar',async({page},ti)=>{const mob=ti.project.name==='celular';const go=tapOrClick(page,mob);
+test('nivel 2: llenar el formulario de reserva y confirmar',async({page},ti)=>{const mob=!!ti.project.use.hasTouch;const go=tapOrClick(page,mob);
  const e=await openGame(page,{storage:gameWith(baseSlot({day:12,l2Start:11,l2:true,role:'log',lessons2:[0,1,2,3,4],coach2:true,g2done:true}))});
  await enterSlot(page,0);await go('#startShift');await page.waitForTimeout(700);
  for(let k=0;k<6&&await page.locator('#mOk').count();k++){await go('#mOk');await page.waitForTimeout(250)}

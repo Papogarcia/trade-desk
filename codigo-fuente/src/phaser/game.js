@@ -69,7 +69,7 @@ export function startPhaser(){
   pixelArt:true,roundPixels:true,antialias:false,transparent:false,banner:false,
   audio:{noAudio:true},input:{keyboard:false,mouse:false,touch:false,gamepad:false},
   scale:{mode:Phaser.Scale.NONE},fps:{target:60,smoothStep:false},scene:[StageScene]});
- const canvas=game.canvas;canvas.id='phv';canvas.setAttribute('aria-hidden','true');
+ const canvas=game.canvas;canvas.id='phv';canvas.setAttribute('aria-hidden','true');stage.classList.add('phaser-on'); /* hides the classic canvas, also where :has() is not supported (Safari before iOS 15.4) */
  return game}
 
 /* Pause the whole Phaser loop when nobody can see the scene. */

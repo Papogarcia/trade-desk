@@ -16,11 +16,13 @@ const caption=t=>`<div style="font-family:'Jersey 20','Pixelify Sans',sans-serif
 const stamp=(t,c,rot)=>`<div class="cdoc" style="--c:${c};--r:${rot}deg"><i></i><i></i><i></i><i class="s"></i><b>${t}</b></div>`;
 const FAM=['mom','sis','gma','dog'];
 
+/* On phones the card would cover the picture, so its short form goes inside the text box instead (short). */
 export const JUAN_CARD={name:['JUAN','JUAN'],role:['Export Manager · El Dorado Cargo','Gerente de exportaciones · El Dorado Cargo'],traits:[
  ['📦',['Years of cargo out of El Dorado: if it flies, he ships it','Años despachando carga desde El Dorado: si vuela, él lo exporta']],
  ['⚖️',['Demanding, but fair','Exigente, pero justo']],
  ['☕',['Likes: strong black coffee and tidy paperwork','Le gusta: el tinto bien cargado y los papeles en orden']],
- ['🚫',["Can't stand: a wrong chargeable weight",'No soporta: un peso cobrable mal calculado']]]};
+ ['🚫',["Can't stand: a wrong chargeable weight",'No soporta: un peso cobrable mal calculado']]],
+ short:['Demanding but fair · loves strong coffee and tidy papers · can\'t stand a wrong chargeable weight','Exigente pero justo · ama el tinto cargado y los papeles en orden · no soporta un peso cobrable mal calculado']};
 
 export const CINE={
  /* ---------- introduction ---------- */

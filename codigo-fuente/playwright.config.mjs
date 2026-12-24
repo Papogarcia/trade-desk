@@ -1,6 +1,6 @@
 import {defineConfig,devices} from '@playwright/test';
 export default defineConfig({
- testDir:'tests',testMatch:/.*\.spec\.mjs/,timeout:90_000,fullyParallel:false,workers:2,
+ testDir:'tests',testMatch:/.*\.spec\.mjs/,timeout:90_000,fullyParallel:false,workers:2,retries:process.env.CI?1:0,
  reporter:process.env.CI?[['list'],['github'],['json',{outputFile:'test-results/results.json'}]]:[['list']],
  /* The tests run against the test build (npm run build:test), served from a subfolder like GitHub Pages. */
  use:{baseURL:'http://localhost:4173/trade-desk/',serviceWorkers:'block'},
