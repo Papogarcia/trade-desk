@@ -1,0 +1,35 @@
+/* Gancho para las pruebas automáticas. Solo entra en el build de pruebas
+   (npm run build:test, con VITE_TEST_HOOK=1); el build normal no lo incluye. */
+import {store} from '../core/store.js';
+import {blank,fixSlot,save,saveG} from '../core/state.js';
+import {newDay,quotaFor} from '../core/day.js';
+import {makeCase,genCase} from '../core/cases.js';
+import {genBooking,flightIssues,confirmBooking,gradeBooking} from '../core/bookings.js';
+import {decide,gradeCase} from '../core/rules.js';
+import {endDay,applyBills,settleNight} from '../core/economy.js';
+import {SCHEMA_VERSION,migrateSlot} from '../core/save/schema.js';
+import {encodeSave,decodeSave} from '../core/savecodes.js';
+import {rankOf} from '../core/progress.js';
+import {pNum} from '../core/util.js';
+import {EVENTS,BILL} from '../data/trade.js';
+import {go,render} from '../ui/router.js';
+import {drawScene} from '../scene/scene.js';
+import {phaserState} from '../scene/renderer.js';
+import {playCinematic,cinematicIds,cinematicPlaying} from '../cinematics/player.js';
+import {CINE} from '../cinematics/scenes.js';
+import {collectVoiceTexts} from '../voice/catalog.js';
+import * as voices from '../voice/voices.js';
+import {pronounce} from '../voice/pronounce.js';
+import {pickCue,styleFor,currentCue} from '../audio/cues.js';
+import {lastVary,isDucked,ambientOn,SFX} from '../audio/sfx.js';
+import {A} from '../audio/audio.js';
+import {startDemo,exitDemo,demoOn} from '../ui/demo.js';
+import {summarize} from '../platform/summary.js';
+import {REVIEW} from '../ui/views/review.js';
+import {LESSONS} from '../data/trade.js';
+import {LESSONS2} from '../data/lessons2.js';
+window.__td={
+ get S(){return store.S},set S(v){store.S=v},get G(){return store.G},set G(v){store.G=v},get view(){return store.view},setView(v){store.view=v},
+ blank,fixSlot,newDay,makeCase,genCase,genBooking,flightIssues,decide,confirmBooking,endDay,applyBills,encodeSave,decodeSave,
+ CINE,gradeCase,gradeBooking,settleNight,SCHEMA_VERSION,migrateSlot,quotaFor,rankOf,pNum,EVENTS,BILL,go,render,save,saveG,drawAt:t=>{store.RM=true;drawScene(t)},get renderer(){return store.RENDERER},setClock(t){store.FIXED_TT=t},phaserState,playCinematic,cinematicIds,cinematicPlaying,voiceTexts:collectVoiceTexts,voices,pronounce,pickCue,styleFor,get cue(){return currentCue},lastVary,isDucked,ambientOn,SFX,A,startDemo,exitDemo,demoOn,summarize,REVIEW,lessonCounts:()=>[LESSONS.length,LESSONS2.length]
+};

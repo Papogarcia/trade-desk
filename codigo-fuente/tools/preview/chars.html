@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><body style="margin:0;background:#222">
+<canvas id="c" style="width:1440px;height:520px"></canvas>
+<script type="module">
+import {Pen} from '../../src/cinematics/art/pen.js';import {drawCharacter} from '../../src/cinematics/art/characters.js';
+const c=document.getElementById('c');c.width=1440;c.height=520;const g=c.getContext('2d'),p=new Pen(g);
+const Z=4;
+const draw=t=>{g.setTransform(1,0,0,1,0,0);g.fillStyle='#e9dcc4';g.fillRect(0,0,1440,520);g.fillStyle='#8a5a3a';g.fillRect(0,440,1440,80);
+ g.setTransform(Z,0,0,Z,0,0);
+ const L=[['juan',22,{pose:'hip',expr:'smile'}],['juan',56,{pose:'point',expr:'talk',talk:true}],['mom',92,{pose:'stir'}],['dad',124,{pose:'cross'}],['sis',152,{pose:'wave',expr:'smile'}],['bro',176,{pose:'thumb'}],['gma',204,{pose:'cane'}],['gpa',236,{pose:'cane'}],['dog',300,{}],['cat',330,{}]];
+ L.forEach(([k,x,o])=>drawCharacter(p,k,x,110,{t,...o}));
+ drawCharacter(p,'gma',350,110,{t,state:'sick'})};
+window.__draw=draw;draw(1.0);
+</script></body></html>

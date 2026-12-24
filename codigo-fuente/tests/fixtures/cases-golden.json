@@ -1,0 +1,6205 @@
+{
+ "level1": [
+  {
+   "p": {
+    "key": "carnations",
+    "name": "Fresh cut carnations",
+    "bot": "Dianthus caryophyllus",
+    "hs": "0603.12",
+    "hs10": "0603.12.00.00",
+    "len": "standard grade",
+    "vars": [
+     [
+      "Moonlight",
+      "white"
+     ],
+     [
+      "Don Pedro",
+      "red"
+     ],
+     [
+      "Zeus",
+      "pink"
+     ],
+     [
+      "Hypnosis",
+      "purple"
+     ]
+    ],
+    "per": 500,
+    "price": 0.19,
+    "spread": 0.03,
+    "bmin": 10,
+    "bmax": 35,
+    "box": {
+     "L": 105,
+     "W": 50,
+     "H": 22,
+     "net": 17,
+     "gross": 21
+    }
+   },
+   "ex": {
+    "n": "Sabana Petals S.A.S.",
+    "city": "Madrid, Cundinamarca",
+    "nit": "901.234.567-1",
+    "apt": "BOG"
+   },
+   "im": {
+    "n": "Lone Star Petals LLC",
+    "alt": "Lone Star Petal Inc.",
+    "city": "Houston, Texas",
+    "apt": "IAH"
+   },
+   "lines": [
+    {
+     "v": "Moonlight",
+     "col": "white",
+     "boxes": 14,
+     "stems": 7000,
+     "price": 0.2,
+     "amt": 1400,
+     "net": 238,
+     "gross": 294
+    },
+    {
+     "v": "Zeus",
+     "col": "pink",
+     "boxes": 32,
+     "stems": 16000,
+     "price": 0.2,
+     "amt": 3200,
+     "net": 544,
+     "gross": 672
+    },
+    {
+     "v": "Don Pedro",
+     "col": "red",
+     "boxes": 34,
+     "stems": 17000,
+     "price": 0.19,
+     "amt": 3230,
+     "net": 578,
+     "gross": 714
+    }
+   ],
+   "boxes": 80,
+   "stems": 40000,
+   "net": 1360,
+   "gross": 1680,
+   "volBox": 19.25,
+   "vol": 1540,
+   "charge": 1680,
+   "rate": 2.1,
+   "freight": 3528,
+   "inc": "CPT",
+   "incText": "CPT Houston (IAH) airport",
+   "goods": 7830,
+   "ins": 0,
+   "total": 11358,
+   "order": "ORD-2027-019",
+   "po": "PO-6490",
+   "inv": "INV-2027-019",
+   "awb": "999-5727 6836",
+   "flight": "SA219",
+   "d": {
+    "inv.exporter": "Sabana Petals S.A.S.",
+    "inv.consignee": "Lone Star Petals LLC",
+    "inv.incoterm": "CPT Houston (IAH) airport (Incoterms 2020)",
+    "inv.route": "Air - BOG to IAH",
+    "inv.l0.hs": "0603.12",
+    "inv.l0.boxes": "14",
+    "inv.l0.stems": "7,000",
+    "inv.l0.price": "0.20",
+    "inv.l0.amt": "1,400.00",
+    "pl.l0.boxes": "14",
+    "pl.l0.stems": "7,000",
+    "pl.l0.net": "238.0",
+    "pl.l0.gross": "294.0",
+    "inv.l1.hs": "0603.12",
+    "inv.l1.boxes": "32",
+    "inv.l1.stems": "16,000",
+    "inv.l1.price": "0.20",
+    "inv.l1.amt": "3,200.00",
+    "pl.l1.boxes": "32",
+    "pl.l1.stems": "16,000",
+    "pl.l1.net": "544.0",
+    "pl.l1.gross": "672.0",
+    "inv.l2.hs": "0603.12",
+    "inv.l2.boxes": "34",
+    "inv.l2.stems": "17,000",
+    "inv.l2.price": "0.19",
+    "inv.l2.amt": "3,230.00",
+    "pl.l2.boxes": "34",
+    "pl.l2.stems": "17,000",
+    "pl.l2.net": "578.0",
+    "pl.l2.gross": "714.0",
+    "inv.boxes": "80",
+    "inv.stems": "40,000",
+    "inv.goods": "7,830.00",
+    "inv.freight": "3,528.00",
+    "inv.ins": "Not included",
+    "inv.total": "11,358.00",
+    "pl.consignee": "Lone Star Petals LLC",
+    "pl.boxes": "80",
+    "pl.stems": "40,000",
+    "pl.net": "1,360.0",
+    "pl.gross": "1,680.0",
+    "pl.dims": "105 x 50 x 22 cm",
+    "pl.vol": "19.25 kg/box",
+    "awb.shipper": "Sabana Petals S.A.S.",
+    "awb.consignee": "Lone Star Petals LLC",
+    "awb.from": "Bogota (BOG)",
+    "awb.to": "Houston (IAH)",
+    "awb.pp": "PP (prepaid)",
+    "awb.pieces": "80",
+    "awb.gross": "1,680.0 K",
+    "awb.charge": "1,680.0",
+    "awb.rate": "2.10",
+    "awb.total": "3,528.00",
+    "awb.hs": "HS 0603.12",
+    "awb.dvc": "11,358.00",
+    "dex.exporter": "Sabana Petals S.A.S., NIT 901.234.567-1",
+    "dex.hs": "0603.12.00.00",
+    "dex.dest": "United States of America",
+    "dex.mode": "Air (4)",
+    "dex.boxes": "80 boxes",
+    "dex.net": "1,360.0 kg",
+    "dex.gross": "1,680.0 kg",
+    "dex.fob": "7,830.00",
+    "dex.awb": "999-5727 6836",
+    "dex.inv": "INV-2027-019"
+   },
+   "errors": []
+  },
+  {
+   "p": {
+    "key": "carnations",
+    "name": "Fresh cut carnations",
+    "bot": "Dianthus caryophyllus",
+    "hs": "0603.12",
+    "hs10": "0603.12.00.00",
+    "len": "standard grade",
+    "vars": [
+     [
+      "Moonlight",
+      "white"
+     ],
+     [
+      "Don Pedro",
+      "red"
+     ],
+     [
+      "Zeus",
+      "pink"
+     ],
+     [
+      "Hypnosis",
+      "purple"
+     ]
+    ],
+    "per": 500,
+    "price": 0.19,
+    "spread": 0.03,
+    "bmin": 10,
+    "bmax": 35,
+    "box": {
+     "L": 105,
+     "W": 50,
+     "H": 22,
+     "net": 17,
+     "gross": 21
+    }
+   },
+   "ex": {
+    "n": "Sabana Petals S.A.S.",
+    "city": "Madrid, Cundinamarca",
+    "nit": "901.234.567-1",
+    "apt": "BOG"
+   },
+   "im": {
+    "n": "Pacific Stems LLC",
+    "alt": "Pacific Stem Co.",
+    "city": "Los Angeles, California",
+    "apt": "LAX"
+   },
+   "lines": [
+    {
+     "v": "Moonlight",
+     "col": "white",
+     "boxes": 15,
+     "stems": 7500,
+     "price": 0.2,
+     "amt": 1500,
+     "net": 255,
+     "gross": 315
+    },
+    {
+     "v": "Don Pedro",
+     "col": "red",
+     "boxes": 13,
+     "stems": 6500,
+     "price": 0.2,
+     "amt": 1300,
+     "net": 221,
+     "gross": 273
+    },
+    {
+     "v": "Zeus",
+     "col": "pink",
+     "boxes": 33,
+     "stems": 16500,
+     "price": 0.2,
+     "amt": 3300,
+     "net": 561,
+     "gross": 693
+    },
+    {
+     "v": "Hypnosis",
+     "col": "purple",
+     "boxes": 16,
+     "stems": 8000,
+     "price": 0.17,
+     "amt": 1360,
+     "net": 272,
+     "gross": 336
+    }
+   ],
+   "boxes": 77,
+   "stems": 38500,
+   "net": 1309,
+   "gross": 1617,
+   "volBox": 19.25,
+   "vol": 1482.3,
+   "charge": 1617,
+   "rate": 2.35,
+   "freight": 3799.95,
+   "inc": "CIP",
+   "incText": "CIP Los Angeles (LAX) airport",
+   "goods": 7460,
+   "ins": 49.54,
+   "total": 11309.49,
+   "order": "ORD-2027-019",
+   "po": "PO-3966",
+   "inv": "INV-2027-019",
+   "awb": "999-2408 4128",
+   "flight": "SA635",
+   "d": {
+    "inv.exporter": "Sabana Petals S.A.S.",
+    "inv.consignee": "Pacific Stems LLC",
+    "inv.incoterm": "CIP Los Angeles (LAX) airport (Incoterms 2020)",
+    "inv.route": "Air - BOG to LAX",
+    "inv.l0.hs": "0603.12",
+    "inv.l0.boxes": "15",
+    "inv.l0.stems": "7,500",
+    "inv.l0.price": "0.20",
+    "inv.l0.amt": "1,500.00",
+    "pl.l0.boxes": "15",
+    "pl.l0.stems": "7,500",
+    "pl.l0.net": "255.0",
+    "pl.l0.gross": "315.0",
+    "inv.l1.hs": "0603.12",
+    "inv.l1.boxes": "13",
+    "inv.l1.stems": "6,500",
+    "inv.l1.price": "0.20",
+    "inv.l1.amt": "1,300.00",
+    "pl.l1.boxes": "13",
+    "pl.l1.stems": "6,500",
+    "pl.l1.net": "221.0",
+    "pl.l1.gross": "273.0",
+    "inv.l2.hs": "0603.12",
+    "inv.l2.boxes": "33",
+    "inv.l2.stems": "16,500",
+    "inv.l2.price": "0.20",
+    "inv.l2.amt": "3,300.00",
+    "pl.l2.boxes": "33",
+    "pl.l2.stems": "16,500",
+    "pl.l2.net": "561.0",
+    "pl.l2.gross": "693.0",
+    "inv.l3.hs": "0603.12",
+    "inv.l3.boxes": "16",
+    "inv.l3.stems": "8,000",
+    "inv.l3.price": "0.17",
+    "inv.l3.amt": "1,360.00",
+    "pl.l3.boxes": "16",
+    "pl.l3.stems": "8,000",
+    "pl.l3.net": "272.0",
+    "pl.l3.gross": "336.0",
+    "inv.boxes": "77",
+    "inv.stems": "38,500",
+    "inv.goods": "7,460.00",
+    "inv.freight": "3,799.95",
+    "inv.ins": "49.54",
+    "inv.total": "11,309.49",
+    "pl.consignee": "Pacific Stems LLC",
+    "pl.boxes": "77",
+    "pl.stems": "38,500",
+    "pl.net": "1,309.0",
+    "pl.gross": "1,617.0",
+    "pl.dims": "105 x 50 x 22 cm",
+    "pl.vol": "19.25 kg/box",
+    "awb.shipper": "Sabana Petals S.A.S.",
+    "awb.consignee": "Pacific Stems LLC",
+    "awb.from": "Bogota (BOG)",
+    "awb.to": "Atlanta (ATL)",
+    "awb.pp": "PP (prepaid)",
+    "awb.pieces": "77",
+    "awb.gross": "1,617.0 K",
+    "awb.charge": "1,617.0",
+    "awb.rate": "2.35",
+    "awb.total": "3,799.95",
+    "awb.hs": "HS 0603.12",
+    "awb.dvc": "11,309.49",
+    "dex.exporter": "Sabana Petals S.A.S., NIT 901.234.567-1",
+    "dex.hs": "0603.12.00.00",
+    "dex.dest": "United States of America",
+    "dex.mode": "Air (4)",
+    "dex.boxes": "77 boxes",
+    "dex.net": "1,309.0 kg",
+    "dex.gross": "1,617.0 kg",
+    "dex.fob": "7,460.00",
+    "dex.awb": "999-2408 4128",
+    "dex.inv": "INV-2027-019"
+   },
+   "errors": [
+    {
+     "id": "dest",
+     "name": [
+      "Wrong destination airport",
+      "Aeropuerto de destino equivocado"
+     ],
+     "term": "air waybill (AWB)",
+     "f": [
+      "awb.to"
+     ],
+     "x": [
+      "The AWB sends the cargo to Atlanta (ATL), but the buyer receives it in Los Angeles (LAX).",
+      "La guía manda la carga a Atlanta (ATL), pero el comprador la recibe en Los Angeles (LAX)."
+     ],
+     "memo": "The destination on the AWB is Atlanta (ATL). It should be Los Angeles (LAX). This is urgent: please correct it before booking is confirmed.",
+     "fx": {
+      "f": "awb.to",
+      "good": "Los Angeles (LAX)",
+      "o": [
+       "Atlanta (ATL)",
+       "Los Angeles (LAX)",
+       "Miami (MIA)"
+      ],
+      "k": 1
+     }
+    }
+   ]
+  },
+  {
+   "p": {
+    "key": "hydrangeas",
+    "name": "Fresh cut hydrangeas",
+    "bot": "Hydrangea macrophylla",
+    "hs": "0603.19",
+    "hs10": "0603.19.90.00",
+    "len": "select grade",
+    "vars": [
+     [
+      "Select White",
+      "white"
+     ],
+     [
+      "Premium Blue",
+      "blue"
+     ],
+     [
+      "Classic Green",
+      "green"
+     ]
+    ],
+    "per": 40,
+    "price": 1.05,
+    "spread": 0.15,
+    "bmin": 10,
+    "bmax": 40,
+    "box": {
+     "L": 100,
+     "W": 50,
+     "H": 30,
+     "net": 14,
+     "gross": 17
+    }
+   },
+   "ex": {
+    "n": "Andes Bloom Export S.A.S.",
+    "city": "Funza, Cundinamarca",
+    "nit": "900.123.456-7",
+    "apt": "BOG"
+   },
+   "im": {
+    "n": "Big Apple Blooms Inc.",
+    "alt": "Big Apple Bloom LLC",
+    "city": "Queens, New York",
+    "apt": "JFK"
+   },
+   "lines": [
+    {
+     "v": "Premium Blue",
+     "col": "blue",
+     "boxes": 23,
+     "stems": 920,
+     "price": 1.12,
+     "amt": 1030.4,
+     "net": 322,
+     "gross": 391
+    },
+    {
+     "v": "Classic Green",
+     "col": "green",
+     "boxes": 27,
+     "stems": 1080,
+     "price": 0.94,
+     "amt": 1015.2,
+     "net": 378,
+     "gross": 459
+    }
+   ],
+   "boxes": 50,
+   "stems": 2000,
+   "net": 700,
+   "gross": 850,
+   "volBox": 25,
+   "vol": 1250,
+   "charge": 1250,
+   "rate": 2.05,
+   "freight": 2562.5,
+   "inc": "CIP",
+   "incText": "CIP New York (JFK) airport",
+   "goods": 2045.6,
+   "ins": 20.28,
+   "total": 4628.38,
+   "order": "ORD-2027-038",
+   "po": "PO-5557",
+   "inv": "INV-2027-038",
+   "awb": "999-4372 3184",
+   "flight": "SA737",
+   "d": {
+    "inv.exporter": "Andes Bloom Export S.A.S.",
+    "inv.consignee": "Big Apple Blooms Inc.",
+    "inv.incoterm": "CIP New York (JFK) airport (Incoterms 2020)",
+    "inv.route": "Air - BOG to JFK",
+    "inv.l0.hs": "0603.19",
+    "inv.l0.boxes": "23",
+    "inv.l0.stems": "920",
+    "inv.l0.price": "1.12",
+    "inv.l0.amt": "1,030.40",
+    "pl.l0.boxes": "23",
+    "pl.l0.stems": "920",
+    "pl.l0.net": "322.0",
+    "pl.l0.gross": "391.0",
+    "inv.l1.hs": "0603.19",
+    "inv.l1.boxes": "27",
+    "inv.l1.stems": "1,080",
+    "inv.l1.price": "0.94",
+    "inv.l1.amt": "1,015.20",
+    "pl.l1.boxes": "27",
+    "pl.l1.stems": "1,080",
+    "pl.l1.net": "378.0",
+    "pl.l1.gross": "459.0",
+    "inv.boxes": "50",
+    "inv.stems": "2,000",
+    "inv.goods": "2,045.60",
+    "inv.freight": "2,562.50",
+    "inv.ins": "20.28",
+    "inv.total": "4,628.38",
+    "pl.consignee": "Big Apple Blooms Inc.",
+    "pl.boxes": "50",
+    "pl.stems": "2,000",
+    "pl.net": "700.0",
+    "pl.gross": "850.0",
+    "pl.dims": "100 x 50 x 30 cm",
+    "pl.vol": "25.00 kg/box",
+    "awb.shipper": "Andes Bloom Export S.A.S.",
+    "awb.consignee": "Big Apple Blooms Inc.",
+    "awb.from": "Bogota (BOG)",
+    "awb.to": "New York (JFK)",
+    "awb.pp": "PP (prepaid)",
+    "awb.pieces": "50",
+    "awb.gross": "850.0 K",
+    "awb.charge": "1,250.0",
+    "awb.rate": "2.05",
+    "awb.total": "2,562.50",
+    "awb.hs": "HS 0603.19",
+    "awb.dvc": "4,628.38",
+    "dex.exporter": "Andes Bloom Export S.A.S., NIT 900.123.456-7",
+    "dex.hs": "0603.19.90.00",
+    "dex.dest": "United States of America",
+    "dex.mode": "Air (4)",
+    "dex.boxes": "50 boxes",
+    "dex.net": "700.0 kg",
+    "dex.gross": "850.0 kg",
+    "dex.fob": "2,045.60",
+    "dex.awb": "999-4372 3184",
+    "dex.inv": "INV-2027-038"
+   },
+   "errors": []
+  },
+  {
+   "p": {
+    "key": "carnations",
+    "name": "Fresh cut carnations",
+    "bot": "Dianthus caryophyllus",
+    "hs": "0603.12",
+    "hs10": "0603.12.00.00",
+    "len": "standard grade",
+    "vars": [
+     [
+      "Moonlight",
+      "white"
+     ],
+     [
+      "Don Pedro",
+      "red"
+     ],
+     [
+      "Zeus",
+      "pink"
+     ],
+     [
+      "Hypnosis",
+      "purple"
+     ]
+    ],
+    "per": 500,
+    "price": 0.19,
+    "spread": 0.03,
+    "bmin": 10,
+    "bmax": 35,
+    "box": {
+     "L": 105,
+     "W": 50,
+     "H": 22,
+     "net": 17,
+     "gross": 21
+    }
+   },
+   "ex": {
+    "n": "Andes Bloom Export S.A.S.",
+    "city": "Funza, Cundinamarca",
+    "nit": "900.123.456-7",
+    "apt": "BOG"
+   },
+   "im": {
+    "n": "Peach State Florals Inc.",
+    "alt": "Peach State Floral LLC",
+    "city": "Atlanta, Georgia",
+    "apt": "ATL"
+   },
+   "lines": [
+    {
+     "v": "Hypnosis",
+     "col": "purple",
+     "boxes": 32,
+     "stems": 16000,
+     "price": 0.21,
+     "amt": 3360,
+     "net": 544,
+     "gross": 672
+    },
+    {
+     "v": "Zeus",
+     "col": "pink",
+     "boxes": 11,
+     "stems": 5500,
+     "price": 0.19,
+     "amt": 1045,
+     "net": 187,
+     "gross": 231
+    },
+    {
+     "v": "Don Pedro",
+     "col": "red",
+     "boxes": 25,
+     "stems": 12500,
+     "price": 0.16,
+     "amt": 2000,
+     "net": 425,
+     "gross": 525
+    },
+    {
+     "v": "Moonlight",
+     "col": "white",
+     "boxes": 24,
+     "stems": 12000,
+     "price": 0.19,
+     "amt": 2280,
+     "net": 408,
+     "gross": 504
+    }
+   ],
+   "boxes": 92,
+   "stems": 46000,
+   "net": 1564,
+   "gross": 1932,
+   "volBox": 19.25,
+   "vol": 1771,
+   "charge": 1932,
+   "rate": 2.2,
+   "freight": 4250.4,
+   "inc": "CPT",
+   "incText": "CPT Atlanta (ATL) airport",
+   "goods": 8685,
+   "ins": 0,
+   "total": 12935.4,
+   "order": "ORD-2027-013",
+   "po": "PO-8754",
+   "inv": "INV-2027-013",
+   "awb": "999-6922 9199",
+   "flight": "SA351",
+   "d": {
+    "inv.exporter": "Andes Bloom Export S.A.S.",
+    "inv.consignee": "Peach State Florals Inc.",
+    "inv.incoterm": "CPT Atlanta (ATL) airport (Incoterms 2020)",
+    "inv.route": "Air - BOG to ATL",
+    "inv.l0.hs": "0603.12",
+    "inv.l0.boxes": "32",
+    "inv.l0.stems": "16,000",
+    "inv.l0.price": "0.21",
+    "inv.l0.amt": "3,360.00",
+    "pl.l0.boxes": "32",
+    "pl.l0.stems": "16,000",
+    "pl.l0.net": "544.0",
+    "pl.l0.gross": "672.0",
+    "inv.l1.hs": "0603.12",
+    "inv.l1.boxes": "11",
+    "inv.l1.stems": "5,500",
+    "inv.l1.price": "0.19",
+    "inv.l1.amt": "1,045.00",
+    "pl.l1.boxes": "11",
+    "pl.l1.stems": "5,500",
+    "pl.l1.net": "187.0",
+    "pl.l1.gross": "231.0",
+    "inv.l2.hs": "0603.12",
+    "inv.l2.boxes": "25",
+    "inv.l2.stems": "12,500",
+    "inv.l2.price": "0.16",
+    "inv.l2.amt": "2,000.00",
+    "pl.l2.boxes": "25",
+    "pl.l2.stems": "12,500",
+    "pl.l2.net": "425.0",
+    "pl.l2.gross": "525.0",
+    "inv.l3.hs": "0603.12",
+    "inv.l3.boxes": "24",
+    "inv.l3.stems": "12,000",
+    "inv.l3.price": "0.19",
+    "inv.l3.amt": "2,280.00",
+    "pl.l3.boxes": "24",
+    "pl.l3.stems": "12,000",
+    "pl.l3.net": "408.0",
+    "pl.l3.gross": "504.0",
+    "inv.boxes": "92",
+    "inv.stems": "46,000",
+    "inv.goods": "8,685.00",
+    "inv.freight": "4,250.40",
+    "inv.ins": "Not included",
+    "inv.total": "12,935.40",
+    "pl.consignee": "Peach State Florals Inc.",
+    "pl.boxes": "92",
+    "pl.stems": "46,000",
+    "pl.net": "1,564.0",
+    "pl.gross": "1,932.0",
+    "pl.dims": "105 x 50 x 22 cm",
+    "pl.vol": "19.25 kg/box",
+    "awb.shipper": "Andes Bloom Export S.A.S.",
+    "awb.consignee": "Peach State Florals Inc.",
+    "awb.from": "Bogota (BOG)",
+    "awb.to": "New York (JFK)",
+    "awb.pp": "PP (prepaid)",
+    "awb.pieces": "92",
+    "awb.gross": "1,992.0 K",
+    "awb.charge": "1,932.0",
+    "awb.rate": "2.20",
+    "awb.total": "4,250.40",
+    "awb.hs": "HS 0603.12",
+    "awb.dvc": "12,935.40",
+    "dex.exporter": "Andes Bloom Export S.A.S., NIT 900.123.456-7",
+    "dex.hs": "0603.12.00.00",
+    "dex.dest": "United States of America",
+    "dex.mode": "Air (4)",
+    "dex.boxes": "92 boxes",
+    "dex.net": "1,564.0 kg",
+    "dex.gross": "1,932.0 kg",
+    "dex.fob": "8,685.00",
+    "dex.awb": "999-6922 9199",
+    "dex.inv": "INV-2027-013"
+   },
+   "errors": [
+    {
+     "id": "gross",
+     "name": [
+      "Gross weight mismatch",
+      "Diferencia en peso bruto"
+     ],
+     "term": "gross weight",
+     "f": [
+      "awb.gross",
+      "pl.gross"
+     ],
+     "x": [
+      "The air waybill shows 1,992.0 kg gross, but the packing list and the order show 1,932.0 kg. The airline and customs compare these weights first.",
+      "La guía aérea dice 1,992.0 kg brutos, pero la lista de empaque y el pedido dicen 1,932.0 kg. La aerolínea y la aduana comparan estos pesos primero."
+     ],
+     "memo": "The gross weight on the AWB (1,992.0 kg) does not match the packing list (1,932.0 kg). Kindly ask the cargo agent to correct it before check-in.",
+     "fx": {
+      "f": "awb.gross",
+      "good": "1,932.0 K",
+      "o": [
+       "1,932.0 K",
+       "2,221.8 K",
+       "1,992.0 K"
+      ],
+      "k": 0
+     }
+    },
+    {
+     "id": "dest",
+     "name": [
+      "Wrong destination airport",
+      "Aeropuerto de destino equivocado"
+     ],
+     "term": "air waybill (AWB)",
+     "f": [
+      "awb.to"
+     ],
+     "x": [
+      "The AWB sends the cargo to New York (JFK), but the buyer receives it in Atlanta (ATL).",
+      "La guía manda la carga a New York (JFK), pero el comprador la recibe en Atlanta (ATL)."
+     ],
+     "memo": "The destination on the AWB is New York (JFK). It should be Atlanta (ATL). This is urgent: please correct it before booking is confirmed.",
+     "fx": {
+      "f": "awb.to",
+      "good": "Atlanta (ATL)",
+      "o": [
+       "Atlanta (ATL)",
+       "Los Angeles (LAX)",
+       "New York (JFK)"
+      ],
+      "k": 0
+     }
+    }
+   ]
+  },
+  {
+   "p": {
+    "key": "carnations",
+    "name": "Fresh cut carnations",
+    "bot": "Dianthus caryophyllus",
+    "hs": "0603.12",
+    "hs10": "0603.12.00.00",
+    "len": "standard grade",
+    "vars": [
+     [
+      "Moonlight",
+      "white"
+     ],
+     [
+      "Don Pedro",
+      "red"
+     ],
+     [
+      "Zeus",
+      "pink"
+     ],
+     [
+      "Hypnosis",
+      "purple"
+     ]
+    ],
+    "per": 500,
+    "price": 0.19,
+    "spread": 0.03,
+    "bmin": 10,
+    "bmax": 35,
+    "box": {
+     "L": 105,
+     "W": 50,
+     "H": 22,
+     "net": 17,
+     "gross": 21
+    }
+   },
+   "ex": {
+    "n": "Oriente Flowers S.A.S.",
+    "city": "Rionegro, Antioquia",
+    "nit": "900.765.432-5",
+    "apt": "MDE"
+   },
+   "im": {
+    "n": "Lone Star Petals LLC",
+    "alt": "Lone Star Petal Inc.",
+    "city": "Houston, Texas",
+    "apt": "IAH"
+   },
+   "lines": [
+    {
+     "v": "Hypnosis",
+     "col": "purple",
+     "boxes": 24,
+     "stems": 12000,
+     "price": 0.17,
+     "amt": 2040,
+     "net": 408,
+     "gross": 504
+    },
+    {
+     "v": "Don Pedro",
+     "col": "red",
+     "boxes": 14,
+     "stems": 7000,
+     "price": 0.18,
+     "amt": 1260,
+     "net": 238,
+     "gross": 294
+    }
+   ],
+   "boxes": 38,
+   "stems": 19000,
+   "net": 646,
+   "gross": 798,
+   "volBox": 19.25,
+   "vol": 731.5,
+   "charge": 798,
+   "rate": 2.1,
+   "freight": 1675.8,
+   "inc": "CIP",
+   "incText": "CIP Houston (IAH) airport",
+   "goods": 3300,
+   "ins": 21.89,
+   "total": 4997.69,
+   "order": "ORD-2027-047",
+   "po": "PO-9389",
+   "inv": "INV-2027-047",
+   "awb": "999-4110 7276",
+   "flight": "SA435",
+   "d": {
+    "inv.exporter": "Oriente Flowers S.A.S.",
+    "inv.consignee": "Lone Star Petals LLC",
+    "inv.incoterm": "CIP Houston (IAH) airport (Incoterms 2020)",
+    "inv.route": "Air - MDE to IAH",
+    "inv.l0.hs": "0603.12",
+    "inv.l0.boxes": "24",
+    "inv.l0.stems": "12,000",
+    "inv.l0.price": "0.17",
+    "inv.l0.amt": "2,140.00",
+    "pl.l0.boxes": "24",
+    "pl.l0.stems": "12,000",
+    "pl.l0.net": "408.0",
+    "pl.l0.gross": "504.0",
+    "inv.l1.hs": "0603.12",
+    "inv.l1.boxes": "14",
+    "inv.l1.stems": "7,000",
+    "inv.l1.price": "0.18",
+    "inv.l1.amt": "1,260.00",
+    "pl.l1.boxes": "14",
+    "pl.l1.stems": "7,000",
+    "pl.l1.net": "238.0",
+    "pl.l1.gross": "294.0",
+    "inv.boxes": "38",
+    "inv.stems": "19,000",
+    "inv.goods": "3,300.00",
+    "inv.freight": "1,675.80",
+    "inv.ins": "21.89",
+    "inv.total": "4,997.69",
+    "pl.consignee": "Lone Star Petals LLC",
+    "pl.boxes": "38",
+    "pl.stems": "19,000",
+    "pl.net": "646.0",
+    "pl.gross": "798.0",
+    "pl.dims": "105 x 50 x 22 cm",
+    "pl.vol": "19.25 kg/box",
+    "awb.shipper": "Oriente Flowers S.A.S.",
+    "awb.consignee": "Lone Star Petals LLC",
+    "awb.from": "Rionegro / Medellin (MDE)",
+    "awb.to": "Houston (IAH)",
+    "awb.pp": "PP (prepaid)",
+    "awb.pieces": "38",
+    "awb.gross": "798.0 K",
+    "awb.charge": "798.0",
+    "awb.rate": "2.10",
+    "awb.total": "1,675.80",
+    "awb.hs": "HS 0603.12",
+    "awb.dvc": "4,997.69",
+    "dex.exporter": "Oriente Flowers S.A.S., NIT 900.765.432-5",
+    "dex.hs": "0603.12.00.00",
+    "dex.dest": "United States of America",
+    "dex.mode": "Air (4)",
+    "dex.boxes": "38 boxes",
+    "dex.net": "646.0 kg",
+    "dex.gross": "798.0 kg",
+    "dex.fob": "3,300.00",
+    "dex.awb": "999-4110 7276",
+    "dex.inv": "INV-2027-047"
+   },
+   "errors": [
+    {
+     "id": "math",
+     "name": [
+      "Invoice line does not add up",
+      "Una línea de la factura no da"
+     ],
+     "term": "unit price",
+     "f": [
+      "inv.l0.amt"
+     ],
+     "x": [
+      "Hypnosis: 12,000 stems x USD 0.17 = USD 2,040.00, not 2,140.00.",
+      "Hypnosis: 12,000 tallos x USD 0.17 = USD 2,040.00, no 2,140.00."
+     ],
+     "memo": "On the invoice, the Hypnosis line should be USD 2,040.00 (12,000 x 0.17), not 2,140.00. Please correct the amount.",
+     "fx": {
+      "f": "inv.l0.amt",
+      "good": "2,040.00",
+      "o": [
+       "2,040.00",
+       "2,244.00",
+       "2,140.00"
+      ],
+      "k": 0
+     }
+    }
+   ]
+  },
+  {
+   "p": {
+    "key": "roses",
+    "name": "Fresh cut roses",
+    "bot": "Rosa spp.",
+    "hs": "0603.11",
+    "hs10": "0603.11.00.00",
+    "len": "50 cm",
+    "vars": [
+     [
+      "Freedom",
+      "red"
+     ],
+     [
+      "Explorer",
+      "red"
+     ],
+     [
+      "Vendela",
+      "white"
+     ],
+     [
+      "Mondial",
+      "white"
+     ],
+     [
+      "Quicksand",
+      "cream"
+     ]
+    ],
+    "per": 250,
+    "price": 0.46,
+    "spread": 0.05,
+    "bmin": 8,
+    "bmax": 30,
+    "box": {
+     "L": 100,
+     "W": 40,
+     "H": 30,
+     "net": 15,
+     "gross": 18
+    }
+   },
+   "ex": {
+    "n": "Oriente Flowers S.A.S.",
+    "city": "Rionegro, Antioquia",
+    "nit": "900.765.432-5",
+    "apt": "MDE"
+   },
+   "im": {
+    "n": "Pacific Stems LLC",
+    "alt": "Pacific Stem Co.",
+    "city": "Los Angeles, California",
+    "apt": "LAX"
+   },
+   "lines": [
+    {
+     "v": "Explorer",
+     "col": "red",
+     "boxes": 27,
+     "stems": 6750,
+     "price": 0.49,
+     "amt": 3307.5,
+     "net": 405,
+     "gross": 486
+    },
+    {
+     "v": "Vendela",
+     "col": "white",
+     "boxes": 16,
+     "stems": 4000,
+     "price": 0.49,
+     "amt": 1960,
+     "net": 240,
+     "gross": 288
+    }
+   ],
+   "boxes": 43,
+   "stems": 10750,
+   "net": 645,
+   "gross": 774,
+   "volBox": 20,
+   "vol": 860,
+   "charge": 860,
+   "rate": 2.35,
+   "freight": 2021,
+   "inc": "CPT",
+   "incText": "CPT Los Angeles (LAX) airport",
+   "goods": 5267.5,
+   "ins": 0,
+   "total": 7288.5,
+   "order": "ORD-2027-023",
+   "po": "PO-4655",
+   "inv": "INV-2027-023",
+   "awb": "999-4590 4784",
+   "flight": "SA358",
+   "d": {
+    "inv.exporter": "Oriente Flowers S.A.S.",
+    "inv.consignee": "Pacific Stems LLC",
+    "inv.incoterm": "CPT Los Angeles (LAX) airport (Incoterms 2020)",
+    "inv.route": "Air - MDE to LAX",
+    "inv.l0.hs": "0603.11",
+    "inv.l0.boxes": "27",
+    "inv.l0.stems": "6,750",
+    "inv.l0.price": "0.49",
+    "inv.l0.amt": "3,307.50",
+    "pl.l0.boxes": "27",
+    "pl.l0.stems": "6,750",
+    "pl.l0.net": "405.0",
+    "pl.l0.gross": "486.0",
+    "inv.l1.hs": "0603.11",
+    "inv.l1.boxes": "16",
+    "inv.l1.stems": "4,000",
+    "inv.l1.price": "0.49",
+    "inv.l1.amt": "1,960.00",
+    "pl.l1.boxes": "16",
+    "pl.l1.stems": "4,000",
+    "pl.l1.net": "240.0",
+    "pl.l1.gross": "288.0",
+    "inv.boxes": "43",
+    "inv.stems": "10,750",
+    "inv.goods": "5,267.50",
+    "inv.freight": "2,021.00",
+    "inv.ins": "Not included",
+    "inv.total": "7,288.50",
+    "pl.consignee": "Pacific Stems LLC",
+    "pl.boxes": "43",
+    "pl.stems": "10,750",
+    "pl.net": "645.0",
+    "pl.gross": "774.0",
+    "pl.dims": "100 x 40 x 30 cm",
+    "pl.vol": "20.00 kg/box",
+    "awb.shipper": "Oriente Flowers S.A.S.",
+    "awb.consignee": "Pacific Stems LLC",
+    "awb.from": "Rionegro / Medellin (MDE)",
+    "awb.to": "Los Angeles (LAX)",
+    "awb.pp": "PP (prepaid)",
+    "awb.pieces": "43",
+    "awb.gross": "774.0 K",
+    "awb.charge": "860.0",
+    "awb.rate": "2.35",
+    "awb.total": "2,021.00",
+    "awb.hs": "HS 0603.11",
+    "awb.dvc": "7,288.50",
+    "dex.exporter": "Oriente Flowers S.A.S., NIT 900.765.432-5",
+    "dex.hs": "0603.11.00.00",
+    "dex.dest": "United States of America",
+    "dex.mode": "Air (4)",
+    "dex.boxes": "43 boxes",
+    "dex.net": "645.0 kg",
+    "dex.gross": "774.0 kg",
+    "dex.fob": "5,267.50",
+    "dex.awb": "999-4590 4784",
+    "dex.inv": "INV-2027-023"
+   },
+   "errors": []
+  },
+  {
+   "p": {
+    "key": "roses",
+    "name": "Fresh cut roses",
+    "bot": "Rosa spp.",
+    "hs": "0603.11",
+    "hs10": "0603.11.00.00",
+    "len": "50 cm",
+    "vars": [
+     [
+      "Freedom",
+      "red"
+     ],
+     [
+      "Explorer",
+      "red"
+     ],
+     [
+      "Vendela",
+      "white"
+     ],
+     [
+      "Mondial",
+      "white"
+     ],
+     [
+      "Quicksand",
+      "cream"
+     ]
+    ],
+    "per": 250,
+    "price": 0.46,
+    "spread": 0.05,
+    "bmin": 8,
+    "bmax": 30,
+    "box": {
+     "L": 100,
+     "W": 40,
+     "H": 30,
+     "net": 15,
+     "gross": 18
+    }
+   },
+   "ex": {
+    "n": "Tocancipa Gardens S.A.S.",
+    "city": "Tocancipa, Cundinamarca",
+    "nit": "901.555.010-3",
+    "apt": "BOG"
+   },
+   "im": {
+    "n": "Big Apple Blooms Inc.",
+    "alt": "Big Apple Bloom LLC",
+    "city": "Queens, New York",
+    "apt": "JFK"
+   },
+   "lines": [
+    {
+     "v": "Vendela",
+     "col": "white",
+     "boxes": 17,
+     "stems": 4250,
+     "price": 0.45,
+     "amt": 1912.5,
+     "net": 255,
+     "gross": 306
+    },
+    {
+     "v": "Freedom",
+     "col": "red",
+     "boxes": 13,
+     "stems": 3250,
+     "price": 0.48,
+     "amt": 1560,
+     "net": 195,
+     "gross": 234
+    }
+   ],
+   "boxes": 30,
+   "stems": 7500,
+   "net": 450,
+   "gross": 540,
+   "volBox": 20,
+   "vol": 600,
+   "charge": 600,
+   "rate": 1.85,
+   "freight": 1110,
+   "inc": "CIP",
+   "incText": "CIP New York (JFK) airport",
+   "goods": 3472.5,
+   "ins": 20.16,
+   "total": 4602.66,
+   "order": "ORD-2027-022",
+   "po": "PO-2215",
+   "inv": "INV-2027-022",
+   "awb": "999-4999 3948",
+   "flight": "SA597",
+   "d": {
+    "inv.exporter": "Tocancipa Gardens S.A.S.",
+    "inv.consignee": "Big Apple Blooms Inc.",
+    "inv.incoterm": "CIP New York (JFK) airport (Incoterms 2020)",
+    "inv.route": "Air - BOG to JFK",
+    "inv.l0.hs": "0603.11",
+    "inv.l0.boxes": "17",
+    "inv.l0.stems": "4,250",
+    "inv.l0.price": "0.45",
+    "inv.l0.amt": "2,162.50",
+    "pl.l0.boxes": "17",
+    "pl.l0.stems": "4,250",
+    "pl.l0.net": "255.0",
+    "pl.l0.gross": "306.0",
+    "inv.l1.hs": "0603.11",
+    "inv.l1.boxes": "13",
+    "inv.l1.stems": "3,250",
+    "inv.l1.price": "0.48",
+    "inv.l1.amt": "1,560.00",
+    "pl.l1.boxes": "13",
+    "pl.l1.stems": "3,250",
+    "pl.l1.net": "195.0",
+    "pl.l1.gross": "234.0",
+    "inv.boxes": "30",
+    "inv.stems": "7,500",
+    "inv.goods": "3,472.50",
+    "inv.freight": "1,110.00",
+    "inv.ins": "20.16",
+    "inv.total": "4,602.66",
+    "pl.consignee": "Big Apple Blooms Inc.",
+    "pl.boxes": "30",
+    "pl.stems": "7,500",
+    "pl.net": "450.0",
+    "pl.gross": "540.0",
+    "pl.dims": "100 x 40 x 30 cm",
+    "pl.vol": "20.00 kg/box",
+    "awb.shipper": "Tocancipa Gardens S.A.S.",
+    "awb.consignee": "Big Apple Blooms Inc.",
+    "awb.from": "Bogota (BOG)",
+    "awb.to": "New York (JFK)",
+    "awb.pp": "PP (prepaid)",
+    "awb.pieces": "30",
+    "awb.gross": "540.0 K",
+    "awb.charge": "600.0",
+    "awb.rate": "1.85",
+    "awb.total": "1,110.00",
+    "awb.hs": "HS 0603.11",
+    "awb.dvc": "4,602.66",
+    "dex.exporter": "Tocancipa Gardens S.A.S., NIT 901.555.010-3",
+    "dex.hs": "0603.11.00.00",
+    "dex.dest": "United States of America",
+    "dex.mode": "Air (4)",
+    "dex.boxes": "30 boxes",
+    "dex.net": "450.0 kg",
+    "dex.gross": "540.0 kg",
+    "dex.fob": "3,472.50",
+    "dex.awb": "999-4999 3948",
+    "dex.inv": "INV-2027-022"
+   },
+   "errors": [
+    {
+     "id": "math",
+     "name": [
+      "Invoice line does not add up",
+      "Una línea de la factura no da"
+     ],
+     "term": "unit price",
+     "f": [
+      "inv.l0.amt"
+     ],
+     "x": [
+      "Vendela: 4,250 stems x USD 0.45 = USD 1,912.50, not 2,162.50.",
+      "Vendela: 4,250 tallos x USD 0.45 = USD 1,912.50, no 2,162.50."
+     ],
+     "memo": "On the invoice, the Vendela line should be USD 1,912.50 (4,250 x 0.45), not 2,162.50. Please correct the amount.",
+     "fx": {
+      "f": "inv.l0.amt",
+      "good": "1,912.50",
+      "o": [
+       "1,912.50",
+       "2,162.50",
+       "1,721.25"
+      ],
+      "k": 0
+     }
+    }
+   ]
+  },
+  {
+   "p": {
+    "key": "roses",
+    "name": "Fresh cut roses",
+    "bot": "Rosa spp.",
+    "hs": "0603.11",
+    "hs10": "0603.11.00.00",
+    "len": "50 cm",
+    "vars": [
+     [
+      "Freedom",
+      "red"
+     ],
+     [
+      "Explorer",
+      "red"
+     ],
+     [
+      "Vendela",
+      "white"
+     ],
+     [
+      "Mondial",
+      "white"
+     ],
+     [
+      "Quicksand",
+      "cream"
+     ]
+    ],
+    "per": 250,
+    "price": 0.46,
+    "spread": 0.05,
+    "bmin": 8,
+    "bmax": 30,
+    "box": {
+     "L": 100,
+     "W": 40,
+     "H": 30,
+     "net": 15,
+     "gross": 18
+    }
+   },
+   "ex": {
+    "n": "Sabana Petals S.A.S.",
+    "city": "Madrid, Cundinamarca",
+    "nit": "901.234.567-1",
+    "apt": "BOG"
+   },
+   "im": {
+    "n": "Big Apple Blooms Inc.",
+    "alt": "Big Apple Bloom LLC",
+    "city": "Queens, New York",
+    "apt": "JFK"
+   },
+   "lines": [
+    {
+     "v": "Vendela",
+     "col": "white",
+     "boxes": 14,
+     "stems": 3500,
+     "price": 0.41,
+     "amt": 1435,
+     "net": 210,
+     "gross": 252
+    },
+    {
+     "v": "Explorer",
+     "col": "red",
+     "boxes": 26,
+     "stems": 6500,
+     "price": 0.46,
+     "amt": 2990,
+     "net": 390,
+     "gross": 468
+    }
+   ],
+   "boxes": 40,
+   "stems": 10000,
+   "net": 600,
+   "gross": 720,
+   "volBox": 20,
+   "vol": 800,
+   "charge": 800,
+   "rate": 2.05,
+   "freight": 1640,
+   "inc": "CIP",
+   "incText": "CIP New York (JFK) airport",
+   "goods": 4425,
+   "ins": 26.69,
+   "total": 6091.69,
+   "order": "ORD-2027-055",
+   "po": "PO-8253",
+   "inv": "INV-2027-055",
+   "awb": "999-3234 9650",
+   "flight": "SA392",
+   "d": {
+    "inv.exporter": "Sabana Petals S.A.S.",
+    "inv.consignee": "Big Apple Blooms Inc.",
+    "inv.incoterm": "CIP New York (JFK) airport (Incoterms 2020)",
+    "inv.route": "Air - BOG to JFK",
+    "inv.l0.hs": "0603.11",
+    "inv.l0.boxes": "14",
+    "inv.l0.stems": "3,500",
+    "inv.l0.price": "0.41",
+    "inv.l0.amt": "1,435.00",
+    "pl.l0.boxes": "14",
+    "pl.l0.stems": "3,500",
+    "pl.l0.net": "210.0",
+    "pl.l0.gross": "252.0",
+    "inv.l1.hs": "0603.11",
+    "inv.l1.boxes": "26",
+    "inv.l1.stems": "6,500",
+    "inv.l1.price": "0.46",
+    "inv.l1.amt": "2,990.00",
+    "pl.l1.boxes": "26",
+    "pl.l1.stems": "6,500",
+    "pl.l1.net": "390.0",
+    "pl.l1.gross": "468.0",
+    "inv.boxes": "40",
+    "inv.stems": "10,000",
+    "inv.goods": "4,425.00",
+    "inv.freight": "1,640.00",
+    "inv.ins": "0.00",
+    "inv.total": "6,065.00",
+    "pl.consignee": "Big Apple Blooms Inc.",
+    "pl.boxes": "40",
+    "pl.stems": "10,000",
+    "pl.net": "600.0",
+    "pl.gross": "720.0",
+    "pl.dims": "100 x 40 x 30 cm",
+    "pl.vol": "20.00 kg/box",
+    "awb.shipper": "Sabana Petals S.A.S.",
+    "awb.consignee": "Big Apple Blooms Inc.",
+    "awb.from": "Bogota (BOG)",
+    "awb.to": "New York (JFK)",
+    "awb.pp": "PP (prepaid)",
+    "awb.pieces": "40",
+    "awb.gross": "720.0 K",
+    "awb.charge": "800.0",
+    "awb.rate": "2.05",
+    "awb.total": "1,640.00",
+    "awb.hs": "HS 0603.11",
+    "awb.dvc": "6,091.69",
+    "dex.exporter": "Sabana Petals S.A.S., NIT 901.234.567-1",
+    "dex.hs": "0603.11.00.00",
+    "dex.dest": "United States of America",
+    "dex.mode": "Air (4)",
+    "dex.boxes": "40 boxes",
+    "dex.net": "600.0 kg",
+    "dex.gross": "720.0 kg",
+    "dex.fob": "4,425.00",
+    "dex.awb": "999-3234 9650",
+    "dex.inv": "INV-2027-055"
+   },
+   "errors": [
+    {
+     "id": "cipins",
+     "name": [
+      "CIP without insurance",
+      "CIP sin seguro"
+     ],
+     "term": "CIP",
+     "f": [
+      "inv.ins",
+      "inv.total"
+     ],
+     "x": [
+      "Under CIP the seller must buy cargo insurance (at least 110% of the value). The invoice shows insurance 0.00 and a total of 6,065.00 instead of 6,091.69.",
+      "En CIP el vendedor debe comprar seguro de carga (mínimo 110 % del valor). La factura muestra seguro 0.00 y un total de 6,065.00 en vez de 6,091.69."
+     ],
+     "memo": "The invoice is CIP but shows no insurance. Under CIP we must cover at least 110% of the value. Please add the insurance (USD 26.69) and update the total.",
+     "fx": {
+      "f": "inv.ins",
+      "good": "26.69",
+      "o": [
+       "26.69",
+       "30.69",
+       "0.00"
+      ],
+      "k": 0
+     }
+    }
+   ]
+  },
+  {
+   "p": {
+    "key": "pompons",
+    "name": "Fresh cut chrysanthemums (pompons)",
+    "bot": "Chrysanthemum spp.",
+    "hs": "0603.14",
+    "hs10": "0603.14.10.00",
+    "len": "70 cm",
+    "vars": [
+     [
+      "Baltica",
+      "white"
+     ],
+     [
+      "Zembla",
+      "yellow"
+     ],
+     [
+      "Calimero",
+      "green"
+     ],
+     [
+      "Anastasia",
+      "pink"
+     ]
+    ],
+    "per": 400,
+    "price": 0.21,
+    "spread": 0.03,
+    "bmin": 10,
+    "bmax": 30,
+    "box": {
+     "L": 105,
+     "W": 42,
+     "H": 28,
+     "net": 16,
+     "gross": 19
+    }
+   },
+   "ex": {
+    "n": "Andes Bloom Export S.A.S.",
+    "city": "Funza, Cundinamarca",
+    "nit": "900.123.456-7",
+    "apt": "BOG"
+   },
+   "im": {
+    "n": "Peach State Florals Inc.",
+    "alt": "Peach State Floral LLC",
+    "city": "Atlanta, Georgia",
+    "apt": "ATL"
+   },
+   "lines": [
+    {
+     "v": "Anastasia",
+     "col": "pink",
+     "boxes": 29,
+     "stems": 11600,
+     "price": 0.18,
+     "amt": 2088,
+     "net": 464,
+     "gross": 551
+    },
+    {
+     "v": "Baltica",
+     "col": "white",
+     "boxes": 22,
+     "stems": 8800,
+     "price": 0.22,
+     "amt": 1936,
+     "net": 352,
+     "gross": 418
+    },
+    {
+     "v": "Zembla",
+     "col": "yellow",
+     "boxes": 11,
+     "stems": 4400,
+     "price": 0.23,
+     "amt": 1012,
+     "net": 176,
+     "gross": 209
+    }
+   ],
+   "boxes": 62,
+   "stems": 24800,
+   "net": 992,
+   "gross": 1178,
+   "volBox": 20.58,
+   "vol": 1276,
+   "charge": 1276,
+   "rate": 1.85,
+   "freight": 2360.6,
+   "inc": "CIP",
+   "incText": "CIP Atlanta (ATL) airport",
+   "goods": 5036,
+   "ins": 32.55,
+   "total": 7429.15,
+   "order": "ORD-2027-054",
+   "po": "PO-8281",
+   "inv": "INV-2027-054",
+   "awb": "999-7829 5978",
+   "flight": "SA798",
+   "d": {
+    "inv.exporter": "Andes Bloom Export S.A.S.",
+    "inv.consignee": "Peach State Florals Inc.",
+    "inv.incoterm": "CIP Atlanta (ATL) airport (Incoterms 2020)",
+    "inv.route": "Air - BOG to ATL",
+    "inv.l0.hs": "0603.14",
+    "inv.l0.boxes": "29",
+    "inv.l0.stems": "11,600",
+    "inv.l0.price": "0.18",
+    "inv.l0.amt": "2,088.00",
+    "pl.l0.boxes": "29",
+    "pl.l0.stems": "11,600",
+    "pl.l0.net": "464.0",
+    "pl.l0.gross": "551.0",
+    "inv.l1.hs": "0603.14",
+    "inv.l1.boxes": "22",
+    "inv.l1.stems": "8,800",
+    "inv.l1.price": "0.22",
+    "inv.l1.amt": "1,936.00",
+    "pl.l1.boxes": "22",
+    "pl.l1.stems": "8,800",
+    "pl.l1.net": "352.0",
+    "pl.l1.gross": "418.0",
+    "inv.l2.hs": "0603.14",
+    "inv.l2.boxes": "11",
+    "inv.l2.stems": "4,400",
+    "inv.l2.price": "0.23",
+    "inv.l2.amt": "1,012.00",
+    "pl.l2.boxes": "11",
+    "pl.l2.stems": "4,400",
+    "pl.l2.net": "176.0",
+    "pl.l2.gross": "209.0",
+    "inv.boxes": "62",
+    "inv.stems": "24,800",
+    "inv.goods": "5,036.00",
+    "inv.freight": "2,360.60",
+    "inv.ins": "32.55",
+    "inv.total": "7,429.15",
+    "pl.consignee": "Peach State Florals Inc.",
+    "pl.boxes": "62",
+    "pl.stems": "24,800",
+    "pl.net": "992.0",
+    "pl.gross": "1,178.0",
+    "pl.dims": "105 x 42 x 28 cm",
+    "pl.vol": "20.58 kg/box",
+    "awb.shipper": "Andes Bloom Export S.A.S.",
+    "awb.consignee": "Peach State Florals Inc.",
+    "awb.from": "Bogota (BOG)",
+    "awb.to": "Atlanta (ATL)",
+    "awb.pp": "PP (prepaid)",
+    "awb.pieces": "62",
+    "awb.gross": "1,178.0 K",
+    "awb.charge": "1,276.0",
+    "awb.rate": "1.85",
+    "awb.total": "2,360.60",
+    "awb.hs": "HS 0603.14",
+    "awb.dvc": "7,429.15",
+    "dex.exporter": "Andes Bloom Export S.A.S., NIT 900.123.456-7",
+    "dex.hs": "0603.14.10.00",
+    "dex.dest": "United States of America",
+    "dex.mode": "Air (4)",
+    "dex.boxes": "62 boxes",
+    "dex.net": "992.0 kg",
+    "dex.gross": "1,178.0 kg",
+    "dex.fob": "5,036.00",
+    "dex.awb": "999-7829 5978",
+    "dex.inv": "INV-2027-054"
+   },
+   "errors": []
+  },
+  {
+   "p": {
+    "key": "hydrangeas",
+    "name": "Fresh cut hydrangeas",
+    "bot": "Hydrangea macrophylla",
+    "hs": "0603.19",
+    "hs10": "0603.19.90.00",
+    "len": "select grade",
+    "vars": [
+     [
+      "Select White",
+      "white"
+     ],
+     [
+      "Premium Blue",
+      "blue"
+     ],
+     [
+      "Classic Green",
+      "green"
+     ]
+    ],
+    "per": 40,
+    "price": 1.05,
+    "spread": 0.15,
+    "bmin": 10,
+    "bmax": 40,
+    "box": {
+     "L": 100,
+     "W": 50,
+     "H": 30,
+     "net": 14,
+     "gross": 17
+    }
+   },
+   "ex": {
+    "n": "Andes Bloom Export S.A.S.",
+    "city": "Funza, Cundinamarca",
+    "nit": "900.123.456-7",
+    "apt": "BOG"
+   },
+   "im": {
+    "n": "Peach State Florals Inc.",
+    "alt": "Peach State Floral LLC",
+    "city": "Atlanta, Georgia",
+    "apt": "ATL"
+   },
+   "lines": [
+    {
+     "v": "Select White",
+     "col": "white",
+     "boxes": 36,
+     "stems": 1440,
+     "price": 0.91,
+     "amt": 1310.4,
+     "net": 504,
+     "gross": 612
+    },
+    {
+     "v": "Classic Green",
+     "col": "green",
+     "boxes": 13,
+     "stems": 520,
+     "price": 1.14,
+     "amt": 592.8,
+     "net": 182,
+     "gross": 221
+    },
+    {
+     "v": "Premium Blue",
+     "col": "blue",
+     "boxes": 28,
+     "stems": 1120,
+     "price": 1.03,
+     "amt": 1153.6,
+     "net": 392,
+     "gross": 476
+    }
+   ],
+   "boxes": 77,
+   "stems": 3080,
+   "net": 1078,
+   "gross": 1309,
+   "volBox": 25,
+   "vol": 1925,
+   "charge": 1925,
+   "rate": 2.2,
+   "freight": 4235,
+   "inc": "CPT",
+   "incText": "CPT Atlanta (ATL) airport",
+   "goods": 3056.8,
+   "ins": 0,
+   "total": 7291.8,
+   "order": "ORD-2027-017",
+   "po": "PO-8969",
+   "inv": "INV-2027-017",
+   "awb": "999-5980 4535",
+   "flight": "SA884",
+   "d": {
+    "inv.exporter": "Andes Bloom Export S.A.S.",
+    "inv.consignee": "Peach State Florals Inc.",
+    "inv.incoterm": "CPT Atlanta (ATL) airport (Incoterms 2020)",
+    "inv.route": "Air - BOG to ATL",
+    "inv.l0.hs": "0603.19",
+    "inv.l0.boxes": "36",
+    "inv.l0.stems": "1,440",
+    "inv.l0.price": "0.91",
+    "inv.l0.amt": "1,310.40",
+    "pl.l0.boxes": "36",
+    "pl.l0.stems": "1,440",
+    "pl.l0.net": "504.0",
+    "pl.l0.gross": "612.0",
+    "inv.l1.hs": "0603.19",
+    "inv.l1.boxes": "13",
+    "inv.l1.stems": "520",
+    "inv.l1.price": "1.14",
+    "inv.l1.amt": "592.80",
+    "pl.l1.boxes": "13",
+    "pl.l1.stems": "520",
+    "pl.l1.net": "182.0",
+    "pl.l1.gross": "221.0",
+    "inv.l2.hs": "0603.19",
+    "inv.l2.boxes": "28",
+    "inv.l2.stems": "1,120",
+    "inv.l2.price": "1.03",
+    "inv.l2.amt": "1,153.60",
+    "pl.l2.boxes": "28",
+    "pl.l2.stems": "1,120",
+    "pl.l2.net": "392.0",
+    "pl.l2.gross": "476.0",
+    "inv.boxes": "77",
+    "inv.stems": "3,080",
+    "inv.goods": "3,056.80",
+    "inv.freight": "4,235.00",
+    "inv.ins": "Not included",
+    "inv.total": "7,291.80",
+    "pl.consignee": "Peach State Florals Inc.",
+    "pl.boxes": "77",
+    "pl.stems": "3,080",
+    "pl.net": "1,078.0",
+    "pl.gross": "1,309.0",
+    "pl.dims": "100 x 50 x 30 cm",
+    "pl.vol": "25.00 kg/box",
+    "awb.shipper": "Andes Bloom Export S.A.S.",
+    "awb.consignee": "Peach State Florals Inc.",
+    "awb.from": "Bogota (BOG)",
+    "awb.to": "Atlanta (ATL)",
+    "awb.pp": "PP (prepaid)",
+    "awb.pieces": "76",
+    "awb.gross": "1,309.0 K",
+    "awb.charge": "1,925.0",
+    "awb.rate": "2.20",
+    "awb.total": "4,235.00",
+    "awb.hs": "HS 0603.19",
+    "awb.dvc": "7,291.80",
+    "dex.exporter": "Andes Bloom Export S.A.S., NIT 900.123.456-7",
+    "dex.hs": "0603.19.90.00",
+    "dex.dest": "United States of America",
+    "dex.mode": "Air (4)",
+    "dex.boxes": "77 boxes",
+    "dex.net": "1,078.0 kg",
+    "dex.gross": "1,309.0 kg",
+    "dex.fob": "3,056.80",
+    "dex.awb": "999-5980 4535",
+    "dex.inv": "INV-2027-017"
+   },
+   "errors": [
+    {
+     "id": "pieces",
+     "name": [
+      "Number of pieces differs",
+      "El número de piezas no coincide"
+     ],
+     "term": "mismatch",
+     "f": [
+      "awb.pieces"
+     ],
+     "x": [
+      "The AWB shows 76 pieces, but the packing list has 77 boxes. The airline counts pieces at check-in.",
+      "La guía dice 76 piezas, pero la lista de empaque tiene 77 cajas. La aerolínea cuenta las piezas al recibir la carga."
+     ],
+     "memo": "The AWB shows 76 pieces, but we are shipping 77 boxes. Please correct the number of pieces.",
+     "fx": {
+      "f": "awb.pieces",
+      "good": "77",
+      "o": [
+       "85",
+       "77",
+       "76"
+      ],
+      "k": 1
+     }
+    }
+   ]
+  },
+  {
+   "p": {
+    "key": "roses",
+    "name": "Fresh cut roses",
+    "bot": "Rosa spp.",
+    "hs": "0603.11",
+    "hs10": "0603.11.00.00",
+    "len": "50 cm",
+    "vars": [
+     [
+      "Freedom",
+      "red"
+     ],
+     [
+      "Explorer",
+      "red"
+     ],
+     [
+      "Vendela",
+      "white"
+     ],
+     [
+      "Mondial",
+      "white"
+     ],
+     [
+      "Quicksand",
+      "cream"
+     ]
+    ],
+    "per": 250,
+    "price": 0.46,
+    "spread": 0.05,
+    "bmin": 8,
+    "bmax": 30,
+    "box": {
+     "L": 100,
+     "W": 40,
+     "H": 30,
+     "net": 15,
+     "gross": 18
+    }
+   },
+   "ex": {
+    "n": "Sabana Petals S.A.S.",
+    "city": "Madrid, Cundinamarca",
+    "nit": "901.234.567-1",
+    "apt": "BOG"
+   },
+   "im": {
+    "n": "Pacific Stems LLC",
+    "alt": "Pacific Stem Co.",
+    "city": "Los Angeles, California",
+    "apt": "LAX"
+   },
+   "lines": [
+    {
+     "v": "Quicksand",
+     "col": "cream",
+     "boxes": 11,
+     "stems": 2750,
+     "price": 0.42,
+     "amt": 1155,
+     "net": 165,
+     "gross": 198
+    },
+    {
+     "v": "Vendela",
+     "col": "white",
+     "boxes": 16,
+     "stems": 4000,
+     "price": 0.44,
+     "amt": 1760,
+     "net": 240,
+     "gross": 288
+    },
+    {
+     "v": "Explorer",
+     "col": "red",
+     "boxes": 25,
+     "stems": 6250,
+     "price": 0.49,
+     "amt": 3062.5,
+     "net": 375,
+     "gross": 450
+    },
+    {
+     "v": "Mondial",
+     "col": "white",
+     "boxes": 30,
+     "stems": 7500,
+     "price": 0.49,
+     "amt": 3675,
+     "net": 450,
+     "gross": 540
+    }
+   ],
+   "boxes": 82,
+   "stems": 20500,
+   "net": 1230,
+   "gross": 1476,
+   "volBox": 20,
+   "vol": 1640,
+   "charge": 1640,
+   "rate": 2.35,
+   "freight": 3854,
+   "inc": "CIP",
+   "incText": "CIP Los Angeles (LAX) airport",
+   "goods": 9652.5,
+   "ins": 59.43,
+   "total": 13565.93,
+   "order": "ORD-2027-033",
+   "po": "PO-1229",
+   "inv": "INV-2027-033",
+   "awb": "999-7662 1854",
+   "flight": "SA140",
+   "d": {
+    "inv.exporter": "Sabana Petals S.A.S.",
+    "inv.consignee": "Pacific Stems LLC",
+    "inv.incoterm": "FOB Bogota (BOG) (Incoterms 2020)",
+    "inv.route": "Air - BOG to LAX",
+    "inv.l0.hs": "0603.11",
+    "inv.l0.boxes": "11",
+    "inv.l0.stems": "2,750",
+    "inv.l0.price": "0.42",
+    "inv.l0.amt": "1,155.00",
+    "pl.l0.boxes": "11",
+    "pl.l0.stems": "2,750",
+    "pl.l0.net": "165.0",
+    "pl.l0.gross": "198.0",
+    "inv.l1.hs": "0603.11",
+    "inv.l1.boxes": "16",
+    "inv.l1.stems": "4,000",
+    "inv.l1.price": "0.44",
+    "inv.l1.amt": "1,760.00",
+    "pl.l1.boxes": "16",
+    "pl.l1.stems": "4,000",
+    "pl.l1.net": "240.0",
+    "pl.l1.gross": "288.0",
+    "inv.l2.hs": "0603.11",
+    "inv.l2.boxes": "25",
+    "inv.l2.stems": "6,250",
+    "inv.l2.price": "0.49",
+    "inv.l2.amt": "3,062.50",
+    "pl.l2.boxes": "25",
+    "pl.l2.stems": "6,250",
+    "pl.l2.net": "375.0",
+    "pl.l2.gross": "450.0",
+    "inv.l3.hs": "0603.11",
+    "inv.l3.boxes": "30",
+    "inv.l3.stems": "7,500",
+    "inv.l3.price": "0.49",
+    "inv.l3.amt": "3,675.00",
+    "pl.l3.boxes": "30",
+    "pl.l3.stems": "7,500",
+    "pl.l3.net": "450.0",
+    "pl.l3.gross": "540.0",
+    "inv.boxes": "82",
+    "inv.stems": "20,500",
+    "inv.goods": "9,652.50",
+    "inv.freight": "3,854.00",
+    "inv.ins": "59.43",
+    "inv.total": "13,565.93",
+    "pl.consignee": "Pacific Stems LLC",
+    "pl.boxes": "82",
+    "pl.stems": "20,500",
+    "pl.net": "1,230.0",
+    "pl.gross": "1,476.0",
+    "pl.dims": "100 x 40 x 30 cm",
+    "pl.vol": "20.00 kg/box",
+    "awb.shipper": "Sabana Petals S.A.S.",
+    "awb.consignee": "Pacific Stems LLC",
+    "awb.from": "Bogota (BOG)",
+    "awb.to": "Los Angeles (LAX)",
+    "awb.pp": "PP (prepaid)",
+    "awb.pieces": "82",
+    "awb.gross": "1,476.0 K",
+    "awb.charge": "1,640.0",
+    "awb.rate": "2.35",
+    "awb.total": "3,854.00",
+    "awb.hs": "HS 0603.11",
+    "awb.dvc": "13,565.93",
+    "dex.exporter": "Sabana Petals S.A.S., NIT 901.234.567-1",
+    "dex.hs": "0603.11.00.00",
+    "dex.dest": "United States of America",
+    "dex.mode": "Air (4)",
+    "dex.boxes": "82 boxes",
+    "dex.net": "1,230.0 kg",
+    "dex.gross": "1,476.0 kg",
+    "dex.fob": "9,652.50",
+    "dex.awb": "999-7662 1854",
+    "dex.inv": "INV-2027-033"
+   },
+   "errors": [
+    {
+     "id": "incoterm",
+     "name": [
+      "Sea Incoterm on an air shipment",
+      "Incoterm marítimo en un envío aéreo"
+     ],
+     "term": "Incoterms",
+     "f": [
+      "inv.incoterm"
+     ],
+     "x": [
+      "The invoice says FOB, but FOB and CIF are only for sea and inland waterway transport. This is an air shipment, and the order says CIP Los Angeles (LAX) airport.",
+      "La factura dice FOB, pero FOB y CIF son solo para transporte marítimo y fluvial. Este envío es aéreo, y el pedido dice CIP Los Angeles (LAX) airport."
+     ],
+     "memo": "The invoice shows FOB, which is a sea-only Incoterm. The agreed term is CIP Los Angeles (LAX) airport. Please update the invoice.",
+     "fx": {
+      "f": "inv.incoterm",
+      "good": "CIP Los Angeles (LAX) airport (Incoterms 2020)",
+      "o": [
+       "FOB Bogota (BOG) (Incoterms 2020)",
+       "CIP Los Angeles (LAX) airport (Incoterms 2020)",
+       "DAP Los Angeles (LAX) airport (Incoterms 2020)"
+      ],
+      "k": 1
+     }
+    }
+   ]
+  },
+  {
+   "p": {
+    "key": "roses",
+    "name": "Fresh cut roses",
+    "bot": "Rosa spp.",
+    "hs": "0603.11",
+    "hs10": "0603.11.00.00",
+    "len": "50 cm",
+    "vars": [
+     [
+      "Freedom",
+      "red"
+     ],
+     [
+      "Explorer",
+      "red"
+     ],
+     [
+      "Vendela",
+      "white"
+     ],
+     [
+      "Mondial",
+      "white"
+     ],
+     [
+      "Quicksand",
+      "cream"
+     ]
+    ],
+    "per": 250,
+    "price": 0.46,
+    "spread": 0.05,
+    "bmin": 8,
+    "bmax": 30,
+    "box": {
+     "L": 100,
+     "W": 40,
+     "H": 30,
+     "net": 15,
+     "gross": 18
+    }
+   },
+   "ex": {
+    "n": "Sabana Petals S.A.S.",
+    "city": "Madrid, Cundinamarca",
+    "nit": "901.234.567-1",
+    "apt": "BOG"
+   },
+   "im": {
+    "n": "Big Apple Blooms Inc.",
+    "alt": "Big Apple Bloom LLC",
+    "city": "Queens, New York",
+    "apt": "JFK"
+   },
+   "lines": [
+    {
+     "v": "Freedom",
+     "col": "red",
+     "boxes": 17,
+     "stems": 4250,
+     "price": 0.43,
+     "amt": 1827.5,
+     "net": 255,
+     "gross": 306
+    },
+    {
+     "v": "Explorer",
+     "col": "red",
+     "boxes": 14,
+     "stems": 3500,
+     "price": 0.49,
+     "amt": 1715,
+     "net": 210,
+     "gross": 252
+    }
+   ],
+   "boxes": 31,
+   "stems": 7750,
+   "net": 465,
+   "gross": 558,
+   "volBox": 20,
+   "vol": 620,
+   "charge": 620,
+   "rate": 2.2,
+   "freight": 1364,
+   "inc": "CPT",
+   "incText": "CPT New York (JFK) airport",
+   "goods": 3542.5,
+   "ins": 0,
+   "total": 4906.5,
+   "order": "ORD-2027-073",
+   "po": "PO-3779",
+   "inv": "INV-2027-073",
+   "awb": "999-6424 7357",
+   "flight": "SA971",
+   "d": {
+    "inv.exporter": "Sabana Petals S.A.S.",
+    "inv.consignee": "Big Apple Blooms Inc.",
+    "inv.incoterm": "CPT New York (JFK) airport (Incoterms 2020)",
+    "inv.route": "Air - BOG to JFK",
+    "inv.l0.hs": "0603.11",
+    "inv.l0.boxes": "17",
+    "inv.l0.stems": "4,250",
+    "inv.l0.price": "0.43",
+    "inv.l0.amt": "1,827.50",
+    "pl.l0.boxes": "17",
+    "pl.l0.stems": "4,250",
+    "pl.l0.net": "255.0",
+    "pl.l0.gross": "306.0",
+    "inv.l1.hs": "0603.11",
+    "inv.l1.boxes": "14",
+    "inv.l1.stems": "3,500",
+    "inv.l1.price": "0.49",
+    "inv.l1.amt": "1,715.00",
+    "pl.l1.boxes": "14",
+    "pl.l1.stems": "3,500",
+    "pl.l1.net": "210.0",
+    "pl.l1.gross": "252.0",
+    "inv.boxes": "31",
+    "inv.stems": "7,750",
+    "inv.goods": "3,542.50",
+    "inv.freight": "1,364.00",
+    "inv.ins": "Not included",
+    "inv.total": "4,906.50",
+    "pl.consignee": "Big Apple Blooms Inc.",
+    "pl.boxes": "31",
+    "pl.stems": "7,750",
+    "pl.net": "465.0",
+    "pl.gross": "558.0",
+    "pl.dims": "100 x 40 x 30 cm",
+    "pl.vol": "20.00 kg/box",
+    "awb.shipper": "Sabana Petals S.A.S.",
+    "awb.consignee": "Big Apple Blooms Inc.",
+    "awb.from": "Bogota (BOG)",
+    "awb.to": "New York (JFK)",
+    "awb.pp": "PP (prepaid)",
+    "awb.pieces": "31",
+    "awb.gross": "558.0 K",
+    "awb.charge": "558.0",
+    "awb.rate": "2.20",
+    "awb.total": "1,227.60",
+    "awb.hs": "HS 0603.11",
+    "awb.dvc": "4,906.50",
+    "dex.exporter": "Sabana Petals S.A.S., NIT 901.234.567-1",
+    "dex.hs": "0603.11.00.00",
+    "dex.dest": "United States of America",
+    "dex.mode": "Air (4)",
+    "dex.boxes": "31 boxes",
+    "dex.net": "465.0 kg",
+    "dex.gross": "558.0 kg",
+    "dex.fob": "3,542.50",
+    "dex.awb": "999-6424 7357",
+    "dex.inv": "INV-2027-073"
+   },
+   "errors": [
+    {
+     "id": "charge",
+     "name": [
+      "Freight on the wrong weight",
+      "Flete sobre el peso equivocado"
+     ],
+     "term": "chargeable weight",
+     "f": [
+      "awb.charge",
+      "awb.total"
+     ],
+     "x": [
+      "Chargeable weight must be the higher of gross (558.0 kg) and volumetric (31 boxes x 20.00 kg = 620.0 kg). The AWB used the gross weight, so freight is understated by USD 136.40.",
+      "El peso cobrable es el mayor entre el bruto (558.0 kg) y el volumétrico (31 cajas x 20.00 kg = 620.0 kg). La guía usó el bruto, así que el flete quedó USD 136.40 por debajo."
+     ],
+     "memo": "The AWB shows a chargeable weight of 558.0 kg, but it should be 620.0 kg (volumetric 620.0 kg, rounded up to the next 0.5 kg). Freight should be USD 1,364.00. Could you please confirm with the airline?",
+     "fx": {
+      "f": "awb.charge",
+      "good": "620.0",
+      "o": [
+       "558.0",
+       "713.0",
+       "620.0"
+      ],
+      "k": 2
+     }
+    }
+   ]
+  },
+  {
+   "p": {
+    "key": "hydrangeas",
+    "name": "Fresh cut hydrangeas",
+    "bot": "Hydrangea macrophylla",
+    "hs": "0603.19",
+    "hs10": "0603.19.90.00",
+    "len": "select grade",
+    "vars": [
+     [
+      "Select White",
+      "white"
+     ],
+     [
+      "Premium Blue",
+      "blue"
+     ],
+     [
+      "Classic Green",
+      "green"
+     ]
+    ],
+    "per": 40,
+    "price": 1.05,
+    "spread": 0.15,
+    "bmin": 10,
+    "bmax": 40,
+    "box": {
+     "L": 100,
+     "W": 50,
+     "H": 30,
+     "net": 14,
+     "gross": 17
+    }
+   },
+   "ex": {
+    "n": "Andes Bloom Export S.A.S.",
+    "city": "Funza, Cundinamarca",
+    "nit": "900.123.456-7",
+    "apt": "BOG"
+   },
+   "im": {
+    "n": "Pacific Stems LLC",
+    "alt": "Pacific Stem Co.",
+    "city": "Los Angeles, California",
+    "apt": "LAX"
+   },
+   "lines": [
+    {
+     "v": "Select White",
+     "col": "white",
+     "boxes": 19,
+     "stems": 760,
+     "price": 0.98,
+     "amt": 744.8,
+     "net": 266,
+     "gross": 323
+    },
+    {
+     "v": "Premium Blue",
+     "col": "blue",
+     "boxes": 10,
+     "stems": 400,
+     "price": 1.08,
+     "amt": 432,
+     "net": 140,
+     "gross": 170
+    },
+    {
+     "v": "Classic Green",
+     "col": "green",
+     "boxes": 35,
+     "stems": 1400,
+     "price": 1.13,
+     "amt": 1582,
+     "net": 490,
+     "gross": 595
+    }
+   ],
+   "boxes": 64,
+   "stems": 2560,
+   "net": 896,
+   "gross": 1088,
+   "volBox": 25,
+   "vol": 1600,
+   "charge": 1600,
+   "rate": 2.05,
+   "freight": 3280,
+   "inc": "CIP",
+   "incText": "CIP Los Angeles (LAX) airport",
+   "goods": 2758.8,
+   "ins": 26.57,
+   "total": 6065.37,
+   "order": "ORD-2027-032",
+   "po": "PO-4757",
+   "inv": "INV-2027-032",
+   "awb": "999-7910 5575",
+   "flight": "SA206",
+   "d": {
+    "inv.exporter": "Andes Bloom Export S.A.S.",
+    "inv.consignee": "Pacific Stems LLC",
+    "inv.incoterm": "CIP Los Angeles (LAX) airport (Incoterms 2020)",
+    "inv.route": "Air - BOG to LAX",
+    "inv.l0.hs": "0603.19",
+    "inv.l0.boxes": "19",
+    "inv.l0.stems": "760",
+    "inv.l0.price": "0.98",
+    "inv.l0.amt": "744.80",
+    "pl.l0.boxes": "19",
+    "pl.l0.stems": "760",
+    "pl.l0.net": "266.0",
+    "pl.l0.gross": "323.0",
+    "inv.l1.hs": "0603.19",
+    "inv.l1.boxes": "10",
+    "inv.l1.stems": "400",
+    "inv.l1.price": "1.08",
+    "inv.l1.amt": "432.00",
+    "pl.l1.boxes": "10",
+    "pl.l1.stems": "400",
+    "pl.l1.net": "140.0",
+    "pl.l1.gross": "170.0",
+    "inv.l2.hs": "0603.19",
+    "inv.l2.boxes": "35",
+    "inv.l2.stems": "1,400",
+    "inv.l2.price": "1.13",
+    "inv.l2.amt": "1,582.00",
+    "pl.l2.boxes": "35",
+    "pl.l2.stems": "1,400",
+    "pl.l2.net": "490.0",
+    "pl.l2.gross": "595.0",
+    "inv.boxes": "64",
+    "inv.stems": "2,560",
+    "inv.goods": "2,758.80",
+    "inv.freight": "3,280.00",
+    "inv.ins": "26.57",
+    "inv.total": "6,065.37",
+    "pl.consignee": "Pacific Stems LLC",
+    "pl.boxes": "64",
+    "pl.stems": "2,560",
+    "pl.net": "896.0",
+    "pl.gross": "1,088.0",
+    "pl.dims": "100 x 50 x 30 cm",
+    "pl.vol": "25.00 kg/box",
+    "awb.shipper": "Andes Bloom Export S.A.S.",
+    "awb.consignee": "Pacific Stems LLC",
+    "awb.from": "Bogota (BOG)",
+    "awb.to": "Los Angeles (LAX)",
+    "awb.pp": "PP (prepaid)",
+    "awb.pieces": "64",
+    "awb.gross": "1,088.0 K",
+    "awb.charge": "1,088.0",
+    "awb.rate": "2.05",
+    "awb.total": "2,230.40",
+    "awb.hs": "HS 0603.19",
+    "awb.dvc": "6,065.37",
+    "dex.exporter": "Andes Bloom Export S.A.S., NIT 900.123.456-7",
+    "dex.hs": "0603.19.90.00",
+    "dex.dest": "United States of America",
+    "dex.mode": "Air (4)",
+    "dex.boxes": "64 boxes",
+    "dex.net": "896.0 kg",
+    "dex.gross": "1,088.0 kg",
+    "dex.fob": "2,758.80",
+    "dex.awb": "999-7910 5575",
+    "dex.inv": "INV-2027-032"
+   },
+   "errors": [
+    {
+     "id": "charge",
+     "name": [
+      "Freight on the wrong weight",
+      "Flete sobre el peso equivocado"
+     ],
+     "term": "chargeable weight",
+     "f": [
+      "awb.charge",
+      "awb.total"
+     ],
+     "x": [
+      "Chargeable weight must be the higher of gross (1,088.0 kg) and volumetric (64 boxes x 25.00 kg = 1,600.0 kg). The AWB used the gross weight, so freight is understated by USD 1,049.60.",
+      "El peso cobrable es el mayor entre el bruto (1,088.0 kg) y el volumétrico (64 cajas x 25.00 kg = 1,600.0 kg). La guía usó el bruto, así que el flete quedó USD 1,049.60 por debajo."
+     ],
+     "memo": "The AWB shows a chargeable weight of 1,088.0 kg, but it should be 1,600.0 kg (volumetric 1,600.0 kg, rounded up to the next 0.5 kg). Freight should be USD 3,280.00. Could you please confirm with the airline?",
+     "fx": {
+      "f": "awb.charge",
+      "good": "1,600.0",
+      "o": [
+       "1,600.0",
+       "1,760.0",
+       "1,088.0"
+      ],
+      "k": 0
+     }
+    }
+   ]
+  },
+  {
+   "p": {
+    "key": "roses",
+    "name": "Fresh cut roses",
+    "bot": "Rosa spp.",
+    "hs": "0603.11",
+    "hs10": "0603.11.00.00",
+    "len": "50 cm",
+    "vars": [
+     [
+      "Freedom",
+      "red"
+     ],
+     [
+      "Explorer",
+      "red"
+     ],
+     [
+      "Vendela",
+      "white"
+     ],
+     [
+      "Mondial",
+      "white"
+     ],
+     [
+      "Quicksand",
+      "cream"
+     ]
+    ],
+    "per": 250,
+    "price": 0.46,
+    "spread": 0.05,
+    "bmin": 8,
+    "bmax": 30,
+    "box": {
+     "L": 100,
+     "W": 40,
+     "H": 30,
+     "net": 15,
+     "gross": 18
+    }
+   },
+   "ex": {
+    "n": "Andes Bloom Export S.A.S.",
+    "city": "Funza, Cundinamarca",
+    "nit": "900.123.456-7",
+    "apt": "BOG"
+   },
+   "im": {
+    "n": "Peach State Florals Inc.",
+    "alt": "Peach State Floral LLC",
+    "city": "Atlanta, Georgia",
+    "apt": "ATL"
+   },
+   "lines": [
+    {
+     "v": "Explorer",
+     "col": "red",
+     "boxes": 30,
+     "stems": 7500,
+     "price": 0.44,
+     "amt": 3300,
+     "net": 450,
+     "gross": 540
+    },
+    {
+     "v": "Vendela",
+     "col": "white",
+     "boxes": 11,
+     "stems": 2750,
+     "price": 0.43,
+     "amt": 1182.5,
+     "net": 165,
+     "gross": 198
+    },
+    {
+     "v": "Mondial",
+     "col": "white",
+     "boxes": 15,
+     "stems": 3750,
+     "price": 0.48,
+     "amt": 1800,
+     "net": 225,
+     "gross": 270
+    }
+   ],
+   "boxes": 56,
+   "stems": 14000,
+   "net": 840,
+   "gross": 1008,
+   "volBox": 20,
+   "vol": 1120,
+   "charge": 1120,
+   "rate": 1.85,
+   "freight": 2072,
+   "inc": "CPT",
+   "incText": "CPT Atlanta (ATL) airport",
+   "goods": 6282.5,
+   "ins": 0,
+   "total": 8354.5,
+   "order": "ORD-2027-089",
+   "po": "PO-9656",
+   "inv": "INV-2027-089",
+   "awb": "999-4487 4222",
+   "flight": "SA640",
+   "d": {
+    "inv.exporter": "Andes Bloom Export S.A.S.",
+    "inv.consignee": "Peach State Florals Inc.",
+    "inv.incoterm": "CPT Atlanta (ATL) airport (Incoterms 2020)",
+    "inv.route": "Air - BOG to ATL",
+    "inv.l0.hs": "0603.11",
+    "inv.l0.boxes": "30",
+    "inv.l0.stems": "7,500",
+    "inv.l0.price": "0.44",
+    "inv.l0.amt": "3,300.00",
+    "pl.l0.boxes": "30",
+    "pl.l0.stems": "7,500",
+    "pl.l0.net": "450.0",
+    "pl.l0.gross": "540.0",
+    "inv.l1.hs": "0603.11",
+    "inv.l1.boxes": "11",
+    "inv.l1.stems": "2,750",
+    "inv.l1.price": "0.43",
+    "inv.l1.amt": "1,182.50",
+    "pl.l1.boxes": "11",
+    "pl.l1.stems": "2,750",
+    "pl.l1.net": "165.0",
+    "pl.l1.gross": "198.0",
+    "inv.l2.hs": "0603.11",
+    "inv.l2.boxes": "15",
+    "inv.l2.stems": "3,750",
+    "inv.l2.price": "0.48",
+    "inv.l2.amt": "1,800.00",
+    "pl.l2.boxes": "15",
+    "pl.l2.stems": "3,750",
+    "pl.l2.net": "225.0",
+    "pl.l2.gross": "270.0",
+    "inv.boxes": "56",
+    "inv.stems": "14,000",
+    "inv.goods": "6,282.50",
+    "inv.freight": "2,072.00",
+    "inv.ins": "Not included",
+    "inv.total": "8,354.50",
+    "pl.consignee": "Peach State Florals Inc.",
+    "pl.boxes": "56",
+    "pl.stems": "14,000",
+    "pl.net": "840.0",
+    "pl.gross": "1,008.0",
+    "pl.dims": "100 x 40 x 30 cm",
+    "pl.vol": "20.00 kg/box",
+    "awb.shipper": "Andes Bloom Export S.A.S.",
+    "awb.consignee": "Peach State Florals Inc.",
+    "awb.from": "Bogota (BOG)",
+    "awb.to": "Atlanta (ATL)",
+    "awb.pp": "PP (prepaid)",
+    "awb.pieces": "56",
+    "awb.gross": "958.0 K",
+    "awb.charge": "1,008.0",
+    "awb.rate": "1.85",
+    "awb.total": "1,864.80",
+    "awb.hs": "HS 0603.11",
+    "awb.dvc": "8,354.50",
+    "dex.exporter": "Andes Bloom Export S.A.S., NIT 900.123.456-7",
+    "dex.hs": "0603.11.00.00",
+    "dex.dest": "United States of America",
+    "dex.mode": "Air (4)",
+    "dex.boxes": "56 boxes",
+    "dex.net": "840.0 kg",
+    "dex.gross": "1,008.0 kg",
+    "dex.fob": "6,282.50",
+    "dex.awb": "999-4487 4222",
+    "dex.inv": "INV-2027-089"
+   },
+   "errors": [
+    {
+     "id": "charge",
+     "name": [
+      "Freight on the wrong weight",
+      "Flete sobre el peso equivocado"
+     ],
+     "term": "chargeable weight",
+     "f": [
+      "awb.charge",
+      "awb.total"
+     ],
+     "x": [
+      "Chargeable weight must be the higher of gross (1,008.0 kg) and volumetric (56 boxes x 20.00 kg = 1,120.0 kg). The AWB used the gross weight, so freight is understated by USD 207.20.",
+      "El peso cobrable es el mayor entre el bruto (1,008.0 kg) y el volumétrico (56 cajas x 20.00 kg = 1,120.0 kg). La guía usó el bruto, así que el flete quedó USD 207.20 por debajo."
+     ],
+     "memo": "The AWB shows a chargeable weight of 1,008.0 kg, but it should be 1,120.0 kg (volumetric 1,120.0 kg, rounded up to the next 0.5 kg). Freight should be USD 2,072.00. Could you please confirm with the airline?",
+     "fx": {
+      "f": "awb.charge",
+      "good": "1,120.0",
+      "o": [
+       "952.0",
+       "1,120.0",
+       "1,008.0"
+      ],
+      "k": 1
+     }
+    },
+    {
+     "id": "gross",
+     "name": [
+      "Gross weight mismatch",
+      "Diferencia en peso bruto"
+     ],
+     "term": "gross weight",
+     "f": [
+      "awb.gross",
+      "pl.gross"
+     ],
+     "x": [
+      "The air waybill shows 958.0 kg gross, but the packing list and the order show 1,008.0 kg. The airline and customs compare these weights first.",
+      "La guía aérea dice 958.0 kg brutos, pero la lista de empaque y el pedido dicen 1,008.0 kg. La aerolínea y la aduana comparan estos pesos primero."
+     ],
+     "memo": "The gross weight on the AWB (958.0 kg) does not match the packing list (1,008.0 kg). Kindly ask the cargo agent to correct it before check-in.",
+     "fx": {
+      "f": "awb.gross",
+      "good": "1,008.0 K",
+      "o": [
+       "1,159.2 K",
+       "958.0 K",
+       "1,008.0 K"
+      ],
+      "k": 2
+     }
+    }
+   ]
+  },
+  {
+   "p": {
+    "key": "roses",
+    "name": "Fresh cut roses",
+    "bot": "Rosa spp.",
+    "hs": "0603.11",
+    "hs10": "0603.11.00.00",
+    "len": "50 cm",
+    "vars": [
+     [
+      "Freedom",
+      "red"
+     ],
+     [
+      "Explorer",
+      "red"
+     ],
+     [
+      "Vendela",
+      "white"
+     ],
+     [
+      "Mondial",
+      "white"
+     ],
+     [
+      "Quicksand",
+      "cream"
+     ]
+    ],
+    "per": 250,
+    "price": 0.46,
+    "spread": 0.05,
+    "bmin": 8,
+    "bmax": 30,
+    "box": {
+     "L": 100,
+     "W": 40,
+     "H": 30,
+     "net": 15,
+     "gross": 18
+    }
+   },
+   "ex": {
+    "n": "Oriente Flowers S.A.S.",
+    "city": "Rionegro, Antioquia",
+    "nit": "900.765.432-5",
+    "apt": "MDE"
+   },
+   "im": {
+    "n": "Sunrise Fresh Flowers LLC",
+    "alt": "Sunrise Fresh Flower Inc.",
+    "city": "Doral, Florida",
+    "apt": "MIA"
+   },
+   "lines": [
+    {
+     "v": "Mondial",
+     "col": "white",
+     "boxes": 21,
+     "stems": 5250,
+     "price": 0.45,
+     "amt": 2362.5,
+     "net": 315,
+     "gross": 378
+    },
+    {
+     "v": "Explorer",
+     "col": "red",
+     "boxes": 27,
+     "stems": 6750,
+     "price": 0.47,
+     "amt": 3172.5,
+     "net": 405,
+     "gross": 486
+    },
+    {
+     "v": "Quicksand",
+     "col": "cream",
+     "boxes": 28,
+     "stems": 7000,
+     "price": 0.5,
+     "amt": 3500,
+     "net": 420,
+     "gross": 504
+    },
+    {
+     "v": "Vendela",
+     "col": "white",
+     "boxes": 12,
+     "stems": 3000,
+     "price": 0.49,
+     "amt": 1470,
+     "net": 180,
+     "gross": 216
+    }
+   ],
+   "boxes": 88,
+   "stems": 22000,
+   "net": 1320,
+   "gross": 1584,
+   "volBox": 20,
+   "vol": 1760,
+   "charge": 1760,
+   "rate": 2.2,
+   "freight": 3872,
+   "inc": "FCA",
+   "incText": "FCA Rionegro / Medellin (MDE) airport",
+   "goods": 10505,
+   "ins": 0,
+   "total": 10505,
+   "order": "ORD-2027-025",
+   "po": "PO-8910",
+   "inv": "INV-2027-025",
+   "awb": "999-4820 7152",
+   "flight": "SA145",
+   "d": {
+    "inv.exporter": "Oriente Flowers S.A.S.",
+    "inv.consignee": "Sunrise Fresh Flowers LLC",
+    "inv.incoterm": "FCA Rionegro / Medellin (MDE) airport (Incoterms 2020)",
+    "inv.route": "Air - MDE to MIA",
+    "inv.l0.hs": "0603.11",
+    "inv.l0.boxes": "21",
+    "inv.l0.stems": "5,250",
+    "inv.l0.price": "0.45",
+    "inv.l0.amt": "2,362.50",
+    "pl.l0.boxes": "21",
+    "pl.l0.stems": "5,250",
+    "pl.l0.net": "315.0",
+    "pl.l0.gross": "378.0",
+    "inv.l1.hs": "0603.11",
+    "inv.l1.boxes": "27",
+    "inv.l1.stems": "6,750",
+    "inv.l1.price": "0.47",
+    "inv.l1.amt": "3,172.50",
+    "pl.l1.boxes": "27",
+    "pl.l1.stems": "6,750",
+    "pl.l1.net": "405.0",
+    "pl.l1.gross": "486.0",
+    "inv.l2.hs": "0603.11",
+    "inv.l2.boxes": "28",
+    "inv.l2.stems": "7,000",
+    "inv.l2.price": "0.50",
+    "inv.l2.amt": "3,500.00",
+    "pl.l2.boxes": "28",
+    "pl.l2.stems": "7,000",
+    "pl.l2.net": "420.0",
+    "pl.l2.gross": "504.0",
+    "inv.l3.hs": "0603.11",
+    "inv.l3.boxes": "12",
+    "inv.l3.stems": "3,000",
+    "inv.l3.price": "0.49",
+    "inv.l3.amt": "1,470.00",
+    "pl.l3.boxes": "12",
+    "pl.l3.stems": "3,000",
+    "pl.l3.net": "180.0",
+    "pl.l3.gross": "216.0",
+    "inv.boxes": "88",
+    "inv.stems": "22,000",
+    "inv.goods": "10,505.00",
+    "inv.freight": "Not included (FCA)",
+    "inv.ins": "Not included",
+    "inv.total": "10,505.00",
+    "pl.consignee": "Sunrise Fresh Flowers LLC",
+    "pl.boxes": "88",
+    "pl.stems": "22,000",
+    "pl.net": "1,320.0",
+    "pl.gross": "1,584.0",
+    "pl.dims": "100 x 40 x 30 cm",
+    "pl.vol": "20.00 kg/box",
+    "awb.shipper": "Oriente Flowers S.A.S.",
+    "awb.consignee": "Sunrise Fresh Flowers LLC",
+    "awb.from": "Rionegro / Medellin (MDE)",
+    "awb.to": "Miami (MIA)",
+    "awb.pp": "CC (collect)",
+    "awb.pieces": "88",
+    "awb.gross": "1,644.0 K",
+    "awb.charge": "1,760.0",
+    "awb.rate": "2.20",
+    "awb.total": "3,872.00",
+    "awb.hs": "HS 0603.11",
+    "awb.dvc": "10,505.00",
+    "dex.exporter": "Oriente Flowers S.A.S., NIT 900.765.432-5",
+    "dex.hs": "0603.11.00.00",
+    "dex.dest": "United States of America",
+    "dex.mode": "Air (4)",
+    "dex.boxes": "88 boxes",
+    "dex.net": "1,320.0 kg",
+    "dex.gross": "1,584.0 kg",
+    "dex.fob": "10,505.00",
+    "dex.awb": "999-4820 7152",
+    "dex.inv": "INV-2027-025"
+   },
+   "errors": [
+    {
+     "id": "gross",
+     "name": [
+      "Gross weight mismatch",
+      "Diferencia en peso bruto"
+     ],
+     "term": "gross weight",
+     "f": [
+      "awb.gross",
+      "pl.gross"
+     ],
+     "x": [
+      "The air waybill shows 1,644.0 kg gross, but the packing list and the order show 1,584.0 kg. The airline and customs compare these weights first.",
+      "La guía aérea dice 1,644.0 kg brutos, pero la lista de empaque y el pedido dicen 1,584.0 kg. La aerolínea y la aduana comparan estos pesos primero."
+     ],
+     "memo": "The gross weight on the AWB (1,644.0 kg) does not match the packing list (1,584.0 kg). Kindly ask the cargo agent to correct it before check-in.",
+     "fx": {
+      "f": "awb.gross",
+      "good": "1,584.0 K",
+      "o": [
+       "1,584.0 K",
+       "1,644.0 K",
+       "1,821.6 K"
+      ],
+      "k": 0
+     }
+    }
+   ]
+  },
+  {
+   "p": {
+    "key": "carnations",
+    "name": "Fresh cut carnations",
+    "bot": "Dianthus caryophyllus",
+    "hs": "0603.12",
+    "hs10": "0603.12.00.00",
+    "len": "standard grade",
+    "vars": [
+     [
+      "Moonlight",
+      "white"
+     ],
+     [
+      "Don Pedro",
+      "red"
+     ],
+     [
+      "Zeus",
+      "pink"
+     ],
+     [
+      "Hypnosis",
+      "purple"
+     ]
+    ],
+    "per": 500,
+    "price": 0.19,
+    "spread": 0.03,
+    "bmin": 10,
+    "bmax": 35,
+    "box": {
+     "L": 105,
+     "W": 50,
+     "H": 22,
+     "net": 17,
+     "gross": 21
+    }
+   },
+   "ex": {
+    "n": "Sabana Petals S.A.S.",
+    "city": "Madrid, Cundinamarca",
+    "nit": "901.234.567-1",
+    "apt": "BOG"
+   },
+   "im": {
+    "n": "Peach State Florals Inc.",
+    "alt": "Peach State Floral LLC",
+    "city": "Atlanta, Georgia",
+    "apt": "ATL"
+   },
+   "lines": [
+    {
+     "v": "Don Pedro",
+     "col": "red",
+     "boxes": 14,
+     "stems": 7000,
+     "price": 0.21,
+     "amt": 1470,
+     "net": 238,
+     "gross": 294
+    },
+    {
+     "v": "Zeus",
+     "col": "pink",
+     "boxes": 30,
+     "stems": 15000,
+     "price": 0.19,
+     "amt": 2850,
+     "net": 510,
+     "gross": 630
+    }
+   ],
+   "boxes": 44,
+   "stems": 22000,
+   "net": 748,
+   "gross": 924,
+   "volBox": 19.25,
+   "vol": 847,
+   "charge": 924,
+   "rate": 1.85,
+   "freight": 1709.4,
+   "inc": "CPT",
+   "incText": "CPT Atlanta (ATL) airport",
+   "goods": 4320,
+   "ins": 0,
+   "total": 6029.4,
+   "order": "ORD-2027-086",
+   "po": "PO-5639",
+   "inv": "INV-2027-086",
+   "awb": "999-6148 7179",
+   "flight": "SA735",
+   "d": {
+    "inv.exporter": "Sabana Petals S.A.S.",
+    "inv.consignee": "Peach State Florals Inc.",
+    "inv.incoterm": "CPT Atlanta (ATL) airport (Incoterms 2020)",
+    "inv.route": "Air - BOG to ATL",
+    "inv.l0.hs": "0603.12",
+    "inv.l0.boxes": "14",
+    "inv.l0.stems": "7,000",
+    "inv.l0.price": "0.21",
+    "inv.l0.amt": "1,470.00",
+    "pl.l0.boxes": "14",
+    "pl.l0.stems": "6,750",
+    "pl.l0.net": "238.0",
+    "pl.l0.gross": "294.0",
+    "inv.l1.hs": "0603.12",
+    "inv.l1.boxes": "30",
+    "inv.l1.stems": "15,000",
+    "inv.l1.price": "0.19",
+    "inv.l1.amt": "2,850.00",
+    "pl.l1.boxes": "30",
+    "pl.l1.stems": "15,000",
+    "pl.l1.net": "510.0",
+    "pl.l1.gross": "630.0",
+    "inv.boxes": "44",
+    "inv.stems": "22,000",
+    "inv.goods": "4,320.00",
+    "inv.freight": "1,709.40",
+    "inv.ins": "Not included",
+    "inv.total": "6,029.40",
+    "pl.consignee": "Peach State Florals Inc.",
+    "pl.boxes": "44",
+    "pl.stems": "21,750",
+    "pl.net": "748.0",
+    "pl.gross": "924.0",
+    "pl.dims": "105 x 50 x 22 cm",
+    "pl.vol": "19.25 kg/box",
+    "awb.shipper": "Sabana Petals S.A.S.",
+    "awb.consignee": "Peach State Florals Inc.",
+    "awb.from": "Bogota (BOG)",
+    "awb.to": "Miami (MIA)",
+    "awb.pp": "PP (prepaid)",
+    "awb.pieces": "44",
+    "awb.gross": "924.0 K",
+    "awb.charge": "924.0",
+    "awb.rate": "1.85",
+    "awb.total": "1,709.40",
+    "awb.hs": "HS 0603.12",
+    "awb.dvc": "6,029.40",
+    "dex.exporter": "Sabana Petals S.A.S., NIT 901.234.567-1",
+    "dex.hs": "0603.12.00.00",
+    "dex.dest": "United States of America",
+    "dex.mode": "Air (4)",
+    "dex.boxes": "44 boxes",
+    "dex.net": "748.0 kg",
+    "dex.gross": "924.0 kg",
+    "dex.fob": "4,320.00",
+    "dex.awb": "999-6148 7179",
+    "dex.inv": "INV-2027-086"
+   },
+   "errors": [
+    {
+     "id": "qty",
+     "name": [
+      "Stem count mismatch",
+      "Diferencia en tallos"
+     ],
+     "term": "mismatch",
+     "f": [
+      "pl.l0.stems",
+      "pl.stems",
+      "inv.l0.stems"
+     ],
+     "x": [
+      "The packing list shows 6,750 stems of Don Pedro, but the invoice and the order summary show 7,000. U.S. inspectors open boxes and compare them with the packing list, so this can delay the release.",
+      "La lista de empaque dice 6,750 tallos de Don Pedro, pero la factura y el order summary dicen 7,000. Los inspectores de EE. UU. abren cajas y comparan con la lista, así que esto puede retrasar la liberación."
+     ],
+     "memo": "The packing list shows 6,750 stems of Don Pedro, but the invoice shows 7,000. Could you please correct the packing list before the truck leaves?",
+     "fx": {
+      "f": "pl.l0.stems",
+      "good": "7,000",
+      "o": [
+       "8,050",
+       "7,000",
+       "6,750"
+      ],
+      "k": 1
+     }
+    },
+    {
+     "id": "dest",
+     "name": [
+      "Wrong destination airport",
+      "Aeropuerto de destino equivocado"
+     ],
+     "term": "air waybill (AWB)",
+     "f": [
+      "awb.to"
+     ],
+     "x": [
+      "The AWB sends the cargo to Miami (MIA), but the buyer receives it in Atlanta (ATL).",
+      "La guía manda la carga a Miami (MIA), pero el comprador la recibe en Atlanta (ATL)."
+     ],
+     "memo": "The destination on the AWB is Miami (MIA). It should be Atlanta (ATL). This is urgent: please correct it before booking is confirmed.",
+     "fx": {
+      "f": "awb.to",
+      "good": "Atlanta (ATL)",
+      "o": [
+       "Miami (MIA)",
+       "Atlanta (ATL)",
+       "New York (JFK)"
+      ],
+      "k": 1
+     }
+    }
+   ]
+  },
+  {
+   "p": {
+    "key": "carnations",
+    "name": "Fresh cut carnations",
+    "bot": "Dianthus caryophyllus",
+    "hs": "0603.12",
+    "hs10": "0603.12.00.00",
+    "len": "standard grade",
+    "vars": [
+     [
+      "Moonlight",
+      "white"
+     ],
+     [
+      "Don Pedro",
+      "red"
+     ],
+     [
+      "Zeus",
+      "pink"
+     ],
+     [
+      "Hypnosis",
+      "purple"
+     ]
+    ],
+    "per": 500,
+    "price": 0.19,
+    "spread": 0.03,
+    "bmin": 10,
+    "bmax": 35,
+    "box": {
+     "L": 105,
+     "W": 50,
+     "H": 22,
+     "net": 17,
+     "gross": 21
+    }
+   },
+   "ex": {
+    "n": "Sabana Petals S.A.S.",
+    "city": "Madrid, Cundinamarca",
+    "nit": "901.234.567-1",
+    "apt": "BOG"
+   },
+   "im": {
+    "n": "Lone Star Petals LLC",
+    "alt": "Lone Star Petal Inc.",
+    "city": "Houston, Texas",
+    "apt": "IAH"
+   },
+   "lines": [
+    {
+     "v": "Zeus",
+     "col": "pink",
+     "boxes": 16,
+     "stems": 8000,
+     "price": 0.22,
+     "amt": 1760,
+     "net": 272,
+     "gross": 336
+    },
+    {
+     "v": "Don Pedro",
+     "col": "red",
+     "boxes": 28,
+     "stems": 14000,
+     "price": 0.21,
+     "amt": 2940,
+     "net": 476,
+     "gross": 588
+    },
+    {
+     "v": "Moonlight",
+     "col": "white",
+     "boxes": 29,
+     "stems": 14500,
+     "price": 0.21,
+     "amt": 3045,
+     "net": 493,
+     "gross": 609
+    },
+    {
+     "v": "Hypnosis",
+     "col": "purple",
+     "boxes": 31,
+     "stems": 15500,
+     "price": 0.22,
+     "amt": 3410,
+     "net": 527,
+     "gross": 651
+    }
+   ],
+   "boxes": 104,
+   "stems": 52000,
+   "net": 1768,
+   "gross": 2184,
+   "volBox": 19.25,
+   "vol": 2002,
+   "charge": 2184,
+   "rate": 2.1,
+   "freight": 4586.4,
+   "inc": "CPT",
+   "incText": "CPT Houston (IAH) airport",
+   "goods": 11155,
+   "ins": 0,
+   "total": 15741.4,
+   "order": "ORD-2027-011",
+   "po": "PO-4258",
+   "inv": "INV-2027-011",
+   "awb": "999-9493 9017",
+   "flight": "SA651",
+   "d": {
+    "inv.exporter": "Sabana Petals S.A.S.",
+    "inv.consignee": "Lone Star Petals LLC",
+    "inv.incoterm": "CPT Houston (IAH) airport (Incoterms 2020)",
+    "inv.route": "Air - BOG to IAH",
+    "inv.l0.hs": "0603.12",
+    "inv.l0.boxes": "16",
+    "inv.l0.stems": "8,000",
+    "inv.l0.price": "0.22",
+    "inv.l0.amt": "1,760.00",
+    "pl.l0.boxes": "16",
+    "pl.l0.stems": "8,000",
+    "pl.l0.net": "272.0",
+    "pl.l0.gross": "336.0",
+    "inv.l1.hs": "0603.12",
+    "inv.l1.boxes": "28",
+    "inv.l1.stems": "14,000",
+    "inv.l1.price": "0.21",
+    "inv.l1.amt": "2,940.00",
+    "pl.l1.boxes": "28",
+    "pl.l1.stems": "14,000",
+    "pl.l1.net": "476.0",
+    "pl.l1.gross": "588.0",
+    "inv.l2.hs": "0603.12",
+    "inv.l2.boxes": "29",
+    "inv.l2.stems": "14,500",
+    "inv.l2.price": "0.21",
+    "inv.l2.amt": "3,045.00",
+    "pl.l2.boxes": "29",
+    "pl.l2.stems": "14,500",
+    "pl.l2.net": "493.0",
+    "pl.l2.gross": "609.0",
+    "inv.l3.hs": "0603.12",
+    "inv.l3.boxes": "31",
+    "inv.l3.stems": "15,500",
+    "inv.l3.price": "0.22",
+    "inv.l3.amt": "3,410.00",
+    "pl.l3.boxes": "31",
+    "pl.l3.stems": "15,500",
+    "pl.l3.net": "527.0",
+    "pl.l3.gross": "651.0",
+    "inv.boxes": "104",
+    "inv.stems": "52,000",
+    "inv.goods": "11,155.00",
+    "inv.freight": "4,586.40",
+    "inv.ins": "Not included",
+    "inv.total": "15,741.40",
+    "pl.consignee": "Lone Star Petals LLC",
+    "pl.boxes": "104",
+    "pl.stems": "52,000",
+    "pl.net": "1,768.0",
+    "pl.gross": "2,184.0",
+    "pl.dims": "105 x 50 x 22 cm",
+    "pl.vol": "19.25 kg/box",
+    "awb.shipper": "Sabana Petals S.A.S.",
+    "awb.consignee": "Lone Star Petals LLC",
+    "awb.from": "Bogota (BOG)",
+    "awb.to": "Houston (IAH)",
+    "awb.pp": "PP (prepaid)",
+    "awb.pieces": "104",
+    "awb.gross": "2,184.0 K",
+    "awb.charge": "2,184.0",
+    "awb.rate": "2.10",
+    "awb.total": "4,586.40",
+    "awb.hs": "HS 0603.11",
+    "awb.dvc": "15,741.40",
+    "dex.exporter": "Sabana Petals S.A.S., NIT 901.234.567-1",
+    "dex.hs": "0603.12.00.00",
+    "dex.dest": "United States of America",
+    "dex.mode": "Air (4)",
+    "dex.boxes": "104 boxes",
+    "dex.net": "1,768.0 kg",
+    "dex.gross": "2,184.0 kg",
+    "dex.fob": "11,155.00",
+    "dex.awb": "999-9493 9017",
+    "dex.inv": "INV-2027-011"
+   },
+   "errors": [
+    {
+     "id": "hs",
+     "name": [
+      "Wrong HS code",
+      "Código HS equivocado"
+     ],
+     "term": "HS code",
+     "f": [
+      "awb.hs"
+     ],
+     "x": [
+      "The air waybill shows HS 0603.11, but this product is 0603.12. That is a different flower subheading.",
+      "La guía aérea dice HS 0603.11, pero este producto es 0603.12. Esa es otra subpartida de flores."
+     ],
+     "memo": "The AWB shows HS code 0603.11. The correct code for fresh cut carnations is 0603.12. Please correct it so all documents match.",
+     "fx": {
+      "f": "awb.hs",
+      "good": "HS 0603.12",
+      "o": [
+       "HS 0603.11",
+       "HS 0603.19",
+       "HS 0603.12"
+      ],
+      "k": 2
+     }
+    }
+   ]
+  },
+  {
+   "p": {
+    "key": "hydrangeas",
+    "name": "Fresh cut hydrangeas",
+    "bot": "Hydrangea macrophylla",
+    "hs": "0603.19",
+    "hs10": "0603.19.90.00",
+    "len": "select grade",
+    "vars": [
+     [
+      "Select White",
+      "white"
+     ],
+     [
+      "Premium Blue",
+      "blue"
+     ],
+     [
+      "Classic Green",
+      "green"
+     ]
+    ],
+    "per": 40,
+    "price": 1.05,
+    "spread": 0.15,
+    "bmin": 10,
+    "bmax": 40,
+    "box": {
+     "L": 100,
+     "W": 50,
+     "H": 30,
+     "net": 14,
+     "gross": 17
+    }
+   },
+   "ex": {
+    "n": "Andes Bloom Export S.A.S.",
+    "city": "Funza, Cundinamarca",
+    "nit": "900.123.456-7",
+    "apt": "BOG"
+   },
+   "im": {
+    "n": "Peach State Florals Inc.",
+    "alt": "Peach State Floral LLC",
+    "city": "Atlanta, Georgia",
+    "apt": "ATL"
+   },
+   "lines": [
+    {
+     "v": "Select White",
+     "col": "white",
+     "boxes": 35,
+     "stems": 1400,
+     "price": 1.09,
+     "amt": 1526,
+     "net": 490,
+     "gross": 595
+    },
+    {
+     "v": "Classic Green",
+     "col": "green",
+     "boxes": 33,
+     "stems": 1320,
+     "price": 1.02,
+     "amt": 1346.4,
+     "net": 462,
+     "gross": 561
+    }
+   ],
+   "boxes": 68,
+   "stems": 2720,
+   "net": 952,
+   "gross": 1156,
+   "volBox": 25,
+   "vol": 1700,
+   "charge": 1700,
+   "rate": 2.1,
+   "freight": 3570,
+   "inc": "CPT",
+   "incText": "CPT Atlanta (ATL) airport",
+   "goods": 2872.4,
+   "ins": 0,
+   "total": 6442.4,
+   "order": "ORD-2027-099",
+   "po": "PO-9748",
+   "inv": "INV-2027-099",
+   "awb": "999-9924 8089",
+   "flight": "SA465",
+   "d": {
+    "inv.exporter": "Andes Bloom Export S.A.S.",
+    "inv.consignee": "Peach State Florals Inc.",
+    "inv.incoterm": "CIF Atlanta (ATL) (Incoterms 2020)",
+    "inv.route": "Air - BOG to ATL",
+    "inv.l0.hs": "0603.19",
+    "inv.l0.boxes": "35",
+    "inv.l0.stems": "1,400",
+    "inv.l0.price": "1.09",
+    "inv.l0.amt": "1,526.00",
+    "pl.l0.boxes": "35",
+    "pl.l0.stems": "1,400",
+    "pl.l0.net": "490.0",
+    "pl.l0.gross": "595.0",
+    "inv.l1.hs": "0603.19",
+    "inv.l1.boxes": "33",
+    "inv.l1.stems": "1,320",
+    "inv.l1.price": "1.02",
+    "inv.l1.amt": "1,346.40",
+    "pl.l1.boxes": "33",
+    "pl.l1.stems": "1,320",
+    "pl.l1.net": "462.0",
+    "pl.l1.gross": "561.0",
+    "inv.boxes": "68",
+    "inv.stems": "2,720",
+    "inv.goods": "2,872.40",
+    "inv.freight": "3,570.00",
+    "inv.ins": "Not included",
+    "inv.total": "6,442.40",
+    "pl.consignee": "Peach State Florals Inc.",
+    "pl.boxes": "68",
+    "pl.stems": "2,720",
+    "pl.net": "952.0",
+    "pl.gross": "1,156.0",
+    "pl.dims": "100 x 50 x 30 cm",
+    "pl.vol": "25.00 kg/box",
+    "awb.shipper": "Andes Bloom Export S.A.S.",
+    "awb.consignee": "Peach State Florals Inc.",
+    "awb.from": "Bogota (BOG)",
+    "awb.to": "Atlanta (ATL)",
+    "awb.pp": "PP (prepaid)",
+    "awb.pieces": "68",
+    "awb.gross": "1,156.0 K",
+    "awb.charge": "1,700.0",
+    "awb.rate": "2.10",
+    "awb.total": "3,570.00",
+    "awb.hs": "HS 0603.19",
+    "awb.dvc": "6,442.40",
+    "dex.exporter": "Andes Bloom Export S.A.S., NIT 900.123.456-7",
+    "dex.hs": "0603.19.90.00",
+    "dex.dest": "United States of America",
+    "dex.mode": "Air (4)",
+    "dex.boxes": "68 boxes",
+    "dex.net": "952.0 kg",
+    "dex.gross": "1,156.0 kg",
+    "dex.fob": "2,872.40",
+    "dex.awb": "999-9924 8089",
+    "dex.inv": "INV-2027-099"
+   },
+   "errors": [
+    {
+     "id": "incoterm",
+     "name": [
+      "Sea Incoterm on an air shipment",
+      "Incoterm marítimo en un envío aéreo"
+     ],
+     "term": "Incoterms",
+     "f": [
+      "inv.incoterm"
+     ],
+     "x": [
+      "The invoice says CIF, but FOB and CIF are only for sea and inland waterway transport. This is an air shipment, and the order says CPT Atlanta (ATL) airport.",
+      "La factura dice CIF, pero FOB y CIF son solo para transporte marítimo y fluvial. Este envío es aéreo, y el pedido dice CPT Atlanta (ATL) airport."
+     ],
+     "memo": "The invoice shows CIF, which is a sea-only Incoterm. The agreed term is CPT Atlanta (ATL) airport. Please update the invoice.",
+     "fx": {
+      "f": "inv.incoterm",
+      "good": "CPT Atlanta (ATL) airport (Incoterms 2020)",
+      "o": [
+       "DAP Atlanta (ATL) airport (Incoterms 2020)",
+       "CIF Atlanta (ATL) (Incoterms 2020)",
+       "CPT Atlanta (ATL) airport (Incoterms 2020)"
+      ],
+      "k": 2
+     }
+    }
+   ]
+  },
+  {
+   "p": {
+    "key": "roses",
+    "name": "Fresh cut roses",
+    "bot": "Rosa spp.",
+    "hs": "0603.11",
+    "hs10": "0603.11.00.00",
+    "len": "50 cm",
+    "vars": [
+     [
+      "Freedom",
+      "red"
+     ],
+     [
+      "Explorer",
+      "red"
+     ],
+     [
+      "Vendela",
+      "white"
+     ],
+     [
+      "Mondial",
+      "white"
+     ],
+     [
+      "Quicksand",
+      "cream"
+     ]
+    ],
+    "per": 250,
+    "price": 0.46,
+    "spread": 0.05,
+    "bmin": 8,
+    "bmax": 30,
+    "box": {
+     "L": 100,
+     "W": 40,
+     "H": 30,
+     "net": 15,
+     "gross": 18
+    }
+   },
+   "ex": {
+    "n": "Oriente Flowers S.A.S.",
+    "city": "Rionegro, Antioquia",
+    "nit": "900.765.432-5",
+    "apt": "MDE"
+   },
+   "im": {
+    "n": "Lone Star Petals LLC",
+    "alt": "Lone Star Petal Inc.",
+    "city": "Houston, Texas",
+    "apt": "IAH"
+   },
+   "lines": [
+    {
+     "v": "Quicksand",
+     "col": "cream",
+     "boxes": 8,
+     "stems": 2000,
+     "price": 0.42,
+     "amt": 840,
+     "net": 120,
+     "gross": 144
+    },
+    {
+     "v": "Explorer",
+     "col": "red",
+     "boxes": 15,
+     "stems": 3750,
+     "price": 0.5,
+     "amt": 1875,
+     "net": 225,
+     "gross": 270
+    },
+    {
+     "v": "Mondial",
+     "col": "white",
+     "boxes": 20,
+     "stems": 5000,
+     "price": 0.43,
+     "amt": 2150,
+     "net": 300,
+     "gross": 360
+    }
+   ],
+   "boxes": 43,
+   "stems": 10750,
+   "net": 645,
+   "gross": 774,
+   "volBox": 20,
+   "vol": 860,
+   "charge": 860,
+   "rate": 1.85,
+   "freight": 1591,
+   "inc": "CPT",
+   "incText": "CPT Houston (IAH) airport",
+   "goods": 4865,
+   "ins": 0,
+   "total": 6456,
+   "order": "ORD-2027-039",
+   "po": "PO-2826",
+   "inv": "INV-2027-039",
+   "awb": "999-6041 8982",
+   "flight": "SA644",
+   "d": {
+    "inv.exporter": "Oriente Flowers S.A.S.",
+    "inv.consignee": "Lone Star Petals LLC",
+    "inv.incoterm": "CPT Houston (IAH) airport (Incoterms 2020)",
+    "inv.route": "Air - MDE to IAH",
+    "inv.l0.hs": "0603.11",
+    "inv.l0.boxes": "8",
+    "inv.l0.stems": "2,000",
+    "inv.l0.price": "0.42",
+    "inv.l0.amt": "840.00",
+    "pl.l0.boxes": "8",
+    "pl.l0.stems": "2,000",
+    "pl.l0.net": "120.0",
+    "pl.l0.gross": "144.0",
+    "inv.l1.hs": "0603.11",
+    "inv.l1.boxes": "15",
+    "inv.l1.stems": "3,750",
+    "inv.l1.price": "0.50",
+    "inv.l1.amt": "1,875.00",
+    "pl.l1.boxes": "15",
+    "pl.l1.stems": "3,750",
+    "pl.l1.net": "225.0",
+    "pl.l1.gross": "270.0",
+    "inv.l2.hs": "0603.11",
+    "inv.l2.boxes": "20",
+    "inv.l2.stems": "5,000",
+    "inv.l2.price": "0.43",
+    "inv.l2.amt": "2,150.00",
+    "pl.l2.boxes": "20",
+    "pl.l2.stems": "5,000",
+    "pl.l2.net": "300.0",
+    "pl.l2.gross": "360.0",
+    "inv.boxes": "43",
+    "inv.stems": "10,750",
+    "inv.goods": "4,865.00",
+    "inv.freight": "1,591.00",
+    "inv.ins": "Not included",
+    "inv.total": "6,456.00",
+    "pl.consignee": "Lone Star Petals LLC",
+    "pl.boxes": "43",
+    "pl.stems": "10,750",
+    "pl.net": "645.0",
+    "pl.gross": "774.0",
+    "pl.dims": "100 x 40 x 30 cm",
+    "pl.vol": "20.00 kg/box",
+    "awb.shipper": "Oriente Flowers S.A.S.",
+    "awb.consignee": "Lone Star Petals LLC",
+    "awb.from": "Rionegro / Medellin (MDE)",
+    "awb.to": "Houston (IAH)",
+    "awb.pp": "PP (prepaid)",
+    "awb.pieces": "43",
+    "awb.gross": "724.0 K",
+    "awb.charge": "860.0",
+    "awb.rate": "1.85",
+    "awb.total": "1,591.00",
+    "awb.hs": "HS 0603.11",
+    "awb.dvc": "6,456.00",
+    "dex.exporter": "Oriente Flowers S.A.S., NIT 900.765.432-5",
+    "dex.hs": "0603.11.00.00",
+    "dex.dest": "United States of America",
+    "dex.mode": "Air (4)",
+    "dex.boxes": "43 boxes",
+    "dex.net": "645.0 kg",
+    "dex.gross": "774.0 kg",
+    "dex.fob": "4,865.00",
+    "dex.awb": "999-6041 8982",
+    "dex.inv": "INV-2027-039"
+   },
+   "errors": [
+    {
+     "id": "gross",
+     "name": [
+      "Gross weight mismatch",
+      "Diferencia en peso bruto"
+     ],
+     "term": "gross weight",
+     "f": [
+      "awb.gross",
+      "pl.gross"
+     ],
+     "x": [
+      "The air waybill shows 724.0 kg gross, but the packing list and the order show 774.0 kg. The airline and customs compare these weights first.",
+      "La guía aérea dice 724.0 kg brutos, pero la lista de empaque y el pedido dicen 774.0 kg. La aerolínea y la aduana comparan estos pesos primero."
+     ],
+     "memo": "The gross weight on the AWB (724.0 kg) does not match the packing list (774.0 kg). Kindly ask the cargo agent to correct it before check-in.",
+     "fx": {
+      "f": "awb.gross",
+      "good": "774.0 K",
+      "o": [
+       "724.0 K",
+       "890.1 K",
+       "774.0 K"
+      ],
+      "k": 2
+     }
+    }
+   ]
+  },
+  {
+   "p": {
+    "key": "carnations",
+    "name": "Fresh cut carnations",
+    "bot": "Dianthus caryophyllus",
+    "hs": "0603.12",
+    "hs10": "0603.12.00.00",
+    "len": "standard grade",
+    "vars": [
+     [
+      "Moonlight",
+      "white"
+     ],
+     [
+      "Don Pedro",
+      "red"
+     ],
+     [
+      "Zeus",
+      "pink"
+     ],
+     [
+      "Hypnosis",
+      "purple"
+     ]
+    ],
+    "per": 500,
+    "price": 0.19,
+    "spread": 0.03,
+    "bmin": 10,
+    "bmax": 35,
+    "box": {
+     "L": 105,
+     "W": 50,
+     "H": 22,
+     "net": 17,
+     "gross": 21
+    }
+   },
+   "ex": {
+    "n": "Tocancipa Gardens S.A.S.",
+    "city": "Tocancipa, Cundinamarca",
+    "nit": "901.555.010-3",
+    "apt": "BOG"
+   },
+   "im": {
+    "n": "Peach State Florals Inc.",
+    "alt": "Peach State Floral LLC",
+    "city": "Atlanta, Georgia",
+    "apt": "ATL"
+   },
+   "lines": [
+    {
+     "v": "Don Pedro",
+     "col": "red",
+     "boxes": 26,
+     "stems": 13000,
+     "price": 0.2,
+     "amt": 2600,
+     "net": 442,
+     "gross": 546
+    },
+    {
+     "v": "Hypnosis",
+     "col": "purple",
+     "boxes": 22,
+     "stems": 11000,
+     "price": 0.21,
+     "amt": 2310,
+     "net": 374,
+     "gross": 462
+    }
+   ],
+   "boxes": 48,
+   "stems": 24000,
+   "net": 816,
+   "gross": 1008,
+   "volBox": 19.25,
+   "vol": 924,
+   "charge": 1008,
+   "rate": 2.1,
+   "freight": 2116.8,
+   "inc": "CIP",
+   "incText": "CIP Atlanta (ATL) airport",
+   "goods": 4910,
+   "ins": 30.92,
+   "total": 7057.72,
+   "order": "ORD-2027-029",
+   "po": "PO-4516",
+   "inv": "INV-2027-029",
+   "awb": "999-4174 1550",
+   "flight": "SA934",
+   "d": {
+    "inv.exporter": "Tocancipa Gardens S.A.S.",
+    "inv.consignee": "Peach State Florals Inc.",
+    "inv.incoterm": "CIP Atlanta (ATL) airport (Incoterms 2020)",
+    "inv.route": "Air - BOG to ATL",
+    "inv.l0.hs": "0603.12",
+    "inv.l0.boxes": "26",
+    "inv.l0.stems": "13,000",
+    "inv.l0.price": "0.20",
+    "inv.l0.amt": "2,600.00",
+    "pl.l0.boxes": "26",
+    "pl.l0.stems": "13,000",
+    "pl.l0.net": "442.0",
+    "pl.l0.gross": "546.0",
+    "inv.l1.hs": "0603.12",
+    "inv.l1.boxes": "22",
+    "inv.l1.stems": "11,000",
+    "inv.l1.price": "0.21",
+    "inv.l1.amt": "2,410.00",
+    "pl.l1.boxes": "22",
+    "pl.l1.stems": "11,000",
+    "pl.l1.net": "374.0",
+    "pl.l1.gross": "462.0",
+    "inv.boxes": "48",
+    "inv.stems": "24,000",
+    "inv.goods": "4,910.00",
+    "inv.freight": "2,116.80",
+    "inv.ins": "30.92",
+    "inv.total": "7,057.72",
+    "pl.consignee": "Peach State Florals Inc.",
+    "pl.boxes": "48",
+    "pl.stems": "24,000",
+    "pl.net": "816.0",
+    "pl.gross": "1,008.0",
+    "pl.dims": "105 x 50 x 22 cm",
+    "pl.vol": "19.25 kg/box",
+    "awb.shipper": "Tocancipa Gardens S.A.S.",
+    "awb.consignee": "Peach State Floral LLC",
+    "awb.from": "Bogota (BOG)",
+    "awb.to": "Atlanta (ATL)",
+    "awb.pp": "PP (prepaid)",
+    "awb.pieces": "48",
+    "awb.gross": "1,008.0 K",
+    "awb.charge": "1,008.0",
+    "awb.rate": "2.10",
+    "awb.total": "2,116.80",
+    "awb.hs": "HS 0603.12",
+    "awb.dvc": "7,057.72",
+    "dex.exporter": "Tocancipa Gardens S.A.S., NIT 901.555.010-3",
+    "dex.hs": "0603.12.00.00",
+    "dex.dest": "United States of America",
+    "dex.mode": "Air (4)",
+    "dex.boxes": "48 boxes",
+    "dex.net": "816.0 kg",
+    "dex.gross": "1,008.0 kg",
+    "dex.fob": "4,910.00",
+    "dex.awb": "999-4174 1550",
+    "dex.inv": "INV-2027-029"
+   },
+   "errors": [
+    {
+     "id": "math",
+     "name": [
+      "Invoice line does not add up",
+      "Una línea de la factura no da"
+     ],
+     "term": "unit price",
+     "f": [
+      "inv.l1.amt"
+     ],
+     "x": [
+      "Hypnosis: 11,000 stems x USD 0.21 = USD 2,310.00, not 2,410.00.",
+      "Hypnosis: 11,000 tallos x USD 0.21 = USD 2,310.00, no 2,410.00."
+     ],
+     "memo": "On the invoice, the Hypnosis line should be USD 2,310.00 (11,000 x 0.21), not 2,410.00. Please correct the amount.",
+     "fx": {
+      "f": "inv.l1.amt",
+      "good": "2,310.00",
+      "o": [
+       "2,079.00",
+       "2,410.00",
+       "2,310.00"
+      ],
+      "k": 2
+     }
+    },
+    {
+     "id": "consignee",
+     "name": [
+      "Consignee name differs",
+      "El nombre del consignatario no coincide"
+     ],
+     "term": "consignee",
+     "f": [
+      "awb.consignee"
+     ],
+     "x": [
+      "The AWB consignee is \"Peach State Floral LLC\", but the buyer is \"Peach State Florals Inc.\". The importer's customs broker may not be able to clear goods addressed to another company name.",
+      "En la guía el consignatario es \"Peach State Floral LLC\", pero el comprador es \"Peach State Florals Inc.\". El agente de aduanas del importador podría no liberar mercancía a nombre de otra empresa."
+     ],
+     "memo": "The consignee on the AWB reads \"Peach State Floral LLC\". It should be \"Peach State Florals Inc.\", as on the invoice. Kindly ask the agent to amend it.",
+     "fx": {
+      "f": "awb.consignee",
+      "good": "Peach State Florals Inc.",
+      "o": [
+       "Peach State Florals Inc.",
+       "Peach State Floral LLC",
+       "Lone Star Petals LLC"
+      ],
+      "k": 0
+     }
+    }
+   ]
+  },
+  {
+   "p": {
+    "key": "hydrangeas",
+    "name": "Fresh cut hydrangeas",
+    "bot": "Hydrangea macrophylla",
+    "hs": "0603.19",
+    "hs10": "0603.19.90.00",
+    "len": "select grade",
+    "vars": [
+     [
+      "Select White",
+      "white"
+     ],
+     [
+      "Premium Blue",
+      "blue"
+     ],
+     [
+      "Classic Green",
+      "green"
+     ]
+    ],
+    "per": 40,
+    "price": 1.05,
+    "spread": 0.15,
+    "bmin": 10,
+    "bmax": 40,
+    "box": {
+     "L": 100,
+     "W": 50,
+     "H": 30,
+     "net": 14,
+     "gross": 17
+    }
+   },
+   "ex": {
+    "n": "Andes Bloom Export S.A.S.",
+    "city": "Funza, Cundinamarca",
+    "nit": "900.123.456-7",
+    "apt": "BOG"
+   },
+   "im": {
+    "n": "Big Apple Blooms Inc.",
+    "alt": "Big Apple Bloom LLC",
+    "city": "Queens, New York",
+    "apt": "JFK"
+   },
+   "lines": [
+    {
+     "v": "Premium Blue",
+     "col": "blue",
+     "boxes": 15,
+     "stems": 600,
+     "price": 0.96,
+     "amt": 576,
+     "net": 210,
+     "gross": 255
+    },
+    {
+     "v": "Select White",
+     "col": "white",
+     "boxes": 10,
+     "stems": 400,
+     "price": 0.94,
+     "amt": 376,
+     "net": 140,
+     "gross": 170
+    }
+   ],
+   "boxes": 25,
+   "stems": 1000,
+   "net": 350,
+   "gross": 425,
+   "volBox": 25,
+   "vol": 625,
+   "charge": 625,
+   "rate": 2.35,
+   "freight": 1468.75,
+   "inc": "FCA",
+   "incText": "FCA Bogota (BOG) airport",
+   "goods": 952,
+   "ins": 0,
+   "total": 952,
+   "order": "ORD-2027-094",
+   "po": "PO-4103",
+   "inv": "INV-2027-094",
+   "awb": "999-9243 4986",
+   "flight": "SA367",
+   "d": {
+    "inv.exporter": "Andes Bloom Export S.A.S.",
+    "inv.consignee": "Big Apple Blooms Inc.",
+    "inv.incoterm": "FOB Bogota (BOG) (Incoterms 2020)",
+    "inv.route": "Air - BOG to JFK",
+    "inv.l0.hs": "0603.19",
+    "inv.l0.boxes": "15",
+    "inv.l0.stems": "600",
+    "inv.l0.price": "0.96",
+    "inv.l0.amt": "576.00",
+    "pl.l0.boxes": "15",
+    "pl.l0.stems": "600",
+    "pl.l0.net": "210.0",
+    "pl.l0.gross": "255.0",
+    "inv.l1.hs": "0603.19",
+    "inv.l1.boxes": "10",
+    "inv.l1.stems": "400",
+    "inv.l1.price": "0.94",
+    "inv.l1.amt": "376.00",
+    "pl.l1.boxes": "10",
+    "pl.l1.stems": "400",
+    "pl.l1.net": "140.0",
+    "pl.l1.gross": "170.0",
+    "inv.boxes": "25",
+    "inv.stems": "1,000",
+    "inv.goods": "952.00",
+    "inv.freight": "Not included (FCA)",
+    "inv.ins": "Not included",
+    "inv.total": "952.00",
+    "pl.consignee": "Big Apple Blooms Inc.",
+    "pl.boxes": "25",
+    "pl.stems": "1,000",
+    "pl.net": "350.0",
+    "pl.gross": "425.0",
+    "pl.dims": "100 x 50 x 30 cm",
+    "pl.vol": "25.00 kg/box",
+    "awb.shipper": "Andes Bloom Export S.A.S.",
+    "awb.consignee": "Big Apple Blooms Inc.",
+    "awb.from": "Bogota (BOG)",
+    "awb.to": "New York (JFK)",
+    "awb.pp": "CC (collect)",
+    "awb.pieces": "35",
+    "awb.gross": "425.0 K",
+    "awb.charge": "625.0",
+    "awb.rate": "2.35",
+    "awb.total": "1,468.75",
+    "awb.hs": "HS 0603.19",
+    "awb.dvc": "952.00",
+    "dex.exporter": "Andes Bloom Export S.A.S., NIT 900.123.456-7",
+    "dex.hs": "0603.19.90.00",
+    "dex.dest": "United States of America",
+    "dex.mode": "Air (4)",
+    "dex.boxes": "25 boxes",
+    "dex.net": "350.0 kg",
+    "dex.gross": "425.0 kg",
+    "dex.fob": "952.00",
+    "dex.awb": "999-9243 4986",
+    "dex.inv": "INV-2027-094"
+   },
+   "errors": [
+    {
+     "id": "pieces",
+     "name": [
+      "Number of pieces differs",
+      "El número de piezas no coincide"
+     ],
+     "term": "mismatch",
+     "f": [
+      "awb.pieces"
+     ],
+     "x": [
+      "The AWB shows 35 pieces, but the packing list has 25 boxes. The airline counts pieces at check-in.",
+      "La guía dice 35 piezas, pero la lista de empaque tiene 25 cajas. La aerolínea cuenta las piezas al recibir la carga."
+     ],
+     "memo": "The AWB shows 35 pieces, but we are shipping 25 boxes. Please correct the number of pieces.",
+     "fx": {
+      "f": "awb.pieces",
+      "good": "25",
+      "o": [
+       "25",
+       "28",
+       "35"
+      ],
+      "k": 0
+     }
+    },
+    {
+     "id": "incoterm",
+     "name": [
+      "Sea Incoterm on an air shipment",
+      "Incoterm marítimo en un envío aéreo"
+     ],
+     "term": "Incoterms",
+     "f": [
+      "inv.incoterm"
+     ],
+     "x": [
+      "The invoice says FOB, but FOB and CIF are only for sea and inland waterway transport. This is an air shipment, and the order says FCA Bogota (BOG) airport.",
+      "La factura dice FOB, pero FOB y CIF son solo para transporte marítimo y fluvial. Este envío es aéreo, y el pedido dice FCA Bogota (BOG) airport."
+     ],
+     "memo": "The invoice shows FOB, which is a sea-only Incoterm. The agreed term is FCA Bogota (BOG) airport. Please update the invoice.",
+     "fx": {
+      "f": "inv.incoterm",
+      "good": "FCA Bogota (BOG) airport (Incoterms 2020)",
+      "o": [
+       "FCA Bogota (BOG) airport (Incoterms 2020)",
+       "CFR Bogota (BOG) airport (Incoterms 2020)",
+       "FOB Bogota (BOG) (Incoterms 2020)"
+      ],
+      "k": 0
+     }
+    }
+   ]
+  },
+  {
+   "p": {
+    "key": "pompons",
+    "name": "Fresh cut chrysanthemums (pompons)",
+    "bot": "Chrysanthemum spp.",
+    "hs": "0603.14",
+    "hs10": "0603.14.10.00",
+    "len": "70 cm",
+    "vars": [
+     [
+      "Baltica",
+      "white"
+     ],
+     [
+      "Zembla",
+      "yellow"
+     ],
+     [
+      "Calimero",
+      "green"
+     ],
+     [
+      "Anastasia",
+      "pink"
+     ]
+    ],
+    "per": 400,
+    "price": 0.21,
+    "spread": 0.03,
+    "bmin": 10,
+    "bmax": 30,
+    "box": {
+     "L": 105,
+     "W": 42,
+     "H": 28,
+     "net": 16,
+     "gross": 19
+    }
+   },
+   "ex": {
+    "n": "Oriente Flowers S.A.S.",
+    "city": "Rionegro, Antioquia",
+    "nit": "900.765.432-5",
+    "apt": "MDE"
+   },
+   "im": {
+    "n": "Sunrise Fresh Flowers LLC",
+    "alt": "Sunrise Fresh Flower Inc.",
+    "city": "Doral, Florida",
+    "apt": "MIA"
+   },
+   "lines": [
+    {
+     "v": "Anastasia",
+     "col": "pink",
+     "boxes": 29,
+     "stems": 11600,
+     "price": 0.21,
+     "amt": 2436,
+     "net": 464,
+     "gross": 551
+    },
+    {
+     "v": "Calimero",
+     "col": "green",
+     "boxes": 10,
+     "stems": 4000,
+     "price": 0.18,
+     "amt": 720,
+     "net": 160,
+     "gross": 190
+    },
+    {
+     "v": "Zembla",
+     "col": "yellow",
+     "boxes": 15,
+     "stems": 6000,
+     "price": 0.23,
+     "amt": 1380,
+     "net": 240,
+     "gross": 285
+    },
+    {
+     "v": "Baltica",
+     "col": "white",
+     "boxes": 23,
+     "stems": 9200,
+     "price": 0.24,
+     "amt": 2208,
+     "net": 368,
+     "gross": 437
+    }
+   ],
+   "boxes": 77,
+   "stems": 30800,
+   "net": 1232,
+   "gross": 1463,
+   "volBox": 20.58,
+   "vol": 1584.7,
+   "charge": 1585,
+   "rate": 1.85,
+   "freight": 2932.25,
+   "inc": "CIP",
+   "incText": "CIP Miami (MIA) airport",
+   "goods": 6744,
+   "ins": 42.58,
+   "total": 9718.83,
+   "order": "ORD-2027-073",
+   "po": "PO-7346",
+   "inv": "INV-2027-073",
+   "awb": "999-5578 4823",
+   "flight": "SA710",
+   "d": {
+    "inv.exporter": "Oriente Flowers S.A.S.",
+    "inv.consignee": "Sunrise Fresh Flowers LLC",
+    "inv.incoterm": "CIP Miami (MIA) airport (Incoterms 2020)",
+    "inv.route": "Air - MDE to MIA",
+    "inv.l0.hs": "0603.14",
+    "inv.l0.boxes": "29",
+    "inv.l0.stems": "11,600",
+    "inv.l0.price": "0.21",
+    "inv.l0.amt": "2,436.00",
+    "pl.l0.boxes": "29",
+    "pl.l0.stems": "11,600",
+    "pl.l0.net": "464.0",
+    "pl.l0.gross": "551.0",
+    "inv.l1.hs": "0603.14",
+    "inv.l1.boxes": "10",
+    "inv.l1.stems": "4,000",
+    "inv.l1.price": "0.18",
+    "inv.l1.amt": "720.00",
+    "pl.l1.boxes": "10",
+    "pl.l1.stems": "4,000",
+    "pl.l1.net": "160.0",
+    "pl.l1.gross": "190.0",
+    "inv.l2.hs": "0603.14",
+    "inv.l2.boxes": "15",
+    "inv.l2.stems": "6,000",
+    "inv.l2.price": "0.23",
+    "inv.l2.amt": "1,380.00",
+    "pl.l2.boxes": "15",
+    "pl.l2.stems": "6,000",
+    "pl.l2.net": "240.0",
+    "pl.l2.gross": "285.0",
+    "inv.l3.hs": "0603.14",
+    "inv.l3.boxes": "23",
+    "inv.l3.stems": "9,200",
+    "inv.l3.price": "0.24",
+    "inv.l3.amt": "2,208.00",
+    "pl.l3.boxes": "23",
+    "pl.l3.stems": "9,200",
+    "pl.l3.net": "368.0",
+    "pl.l3.gross": "437.0",
+    "inv.boxes": "77",
+    "inv.stems": "30,800",
+    "inv.goods": "6,744.00",
+    "inv.freight": "2,932.25",
+    "inv.ins": "42.58",
+    "inv.total": "9,718.83",
+    "pl.consignee": "Sunrise Fresh Flowers LLC",
+    "pl.boxes": "77",
+    "pl.stems": "30,800",
+    "pl.net": "1,232.0",
+    "pl.gross": "1,463.0",
+    "pl.dims": "105 x 42 x 28 cm",
+    "pl.vol": "20.58 kg/box",
+    "awb.shipper": "Oriente Flowers S.A.S.",
+    "awb.consignee": "Sunrise Fresh Flowers LLC",
+    "awb.from": "Rionegro / Medellin (MDE)",
+    "awb.to": "Miami (MIA)",
+    "awb.pp": "PP (prepaid)",
+    "awb.pieces": "87",
+    "awb.gross": "1,463.0 K",
+    "awb.charge": "1,585.0",
+    "awb.rate": "1.85",
+    "awb.total": "2,932.25",
+    "awb.hs": "HS 0603.14",
+    "awb.dvc": "9,718.83",
+    "dex.exporter": "Oriente Flowers S.A.S., NIT 900.765.432-5",
+    "dex.hs": "0603.14.10.00",
+    "dex.dest": "United States of America",
+    "dex.mode": "Air (4)",
+    "dex.boxes": "77 boxes",
+    "dex.net": "1,232.0 kg",
+    "dex.gross": "1,463.0 kg",
+    "dex.fob": "6,744.00",
+    "dex.awb": "999-5578 4823",
+    "dex.inv": "INV-2027-073"
+   },
+   "errors": [
+    {
+     "id": "pieces",
+     "name": [
+      "Number of pieces differs",
+      "El número de piezas no coincide"
+     ],
+     "term": "mismatch",
+     "f": [
+      "awb.pieces"
+     ],
+     "x": [
+      "The AWB shows 87 pieces, but the packing list has 77 boxes. The airline counts pieces at check-in.",
+      "La guía dice 87 piezas, pero la lista de empaque tiene 77 cajas. La aerolínea cuenta las piezas al recibir la carga."
+     ],
+     "memo": "The AWB shows 87 pieces, but we are shipping 77 boxes. Please correct the number of pieces.",
+     "fx": {
+      "f": "awb.pieces",
+      "good": "77",
+      "o": [
+       "77",
+       "85",
+       "87"
+      ],
+      "k": 0
+     }
+    }
+   ]
+  },
+  {
+   "p": {
+    "key": "carnations",
+    "name": "Fresh cut carnations",
+    "bot": "Dianthus caryophyllus",
+    "hs": "0603.12",
+    "hs10": "0603.12.00.00",
+    "len": "standard grade",
+    "vars": [
+     [
+      "Moonlight",
+      "white"
+     ],
+     [
+      "Don Pedro",
+      "red"
+     ],
+     [
+      "Zeus",
+      "pink"
+     ],
+     [
+      "Hypnosis",
+      "purple"
+     ]
+    ],
+    "per": 500,
+    "price": 0.19,
+    "spread": 0.03,
+    "bmin": 10,
+    "bmax": 35,
+    "box": {
+     "L": 105,
+     "W": 50,
+     "H": 22,
+     "net": 17,
+     "gross": 21
+    }
+   },
+   "ex": {
+    "n": "Oriente Flowers S.A.S.",
+    "city": "Rionegro, Antioquia",
+    "nit": "900.765.432-5",
+    "apt": "MDE"
+   },
+   "im": {
+    "n": "Peach State Florals Inc.",
+    "alt": "Peach State Floral LLC",
+    "city": "Atlanta, Georgia",
+    "apt": "ATL"
+   },
+   "lines": [
+    {
+     "v": "Don Pedro",
+     "col": "red",
+     "boxes": 24,
+     "stems": 12000,
+     "price": 0.21,
+     "amt": 2520,
+     "net": 408,
+     "gross": 504
+    },
+    {
+     "v": "Zeus",
+     "col": "pink",
+     "boxes": 32,
+     "stems": 16000,
+     "price": 0.18,
+     "amt": 2880,
+     "net": 544,
+     "gross": 672
+    }
+   ],
+   "boxes": 56,
+   "stems": 28000,
+   "net": 952,
+   "gross": 1176,
+   "volBox": 19.25,
+   "vol": 1078,
+   "charge": 1176,
+   "rate": 1.85,
+   "freight": 2175.6,
+   "inc": "FCA",
+   "incText": "FCA Rionegro / Medellin (MDE) airport",
+   "goods": 5400,
+   "ins": 0,
+   "total": 5400,
+   "order": "ORD-2027-090",
+   "po": "PO-8973",
+   "inv": "INV-2027-090",
+   "awb": "999-8904 1969",
+   "flight": "SA514",
+   "d": {
+    "inv.exporter": "Oriente Flowers S.A.S.",
+    "inv.consignee": "Peach State Florals Inc.",
+    "inv.incoterm": "FCA Rionegro / Medellin (MDE) airport (Incoterms 2020)",
+    "inv.route": "Air - MDE to ATL",
+    "inv.l0.hs": "0603.12",
+    "inv.l0.boxes": "24",
+    "inv.l0.stems": "12,000",
+    "inv.l0.price": "0.21",
+    "inv.l0.amt": "2,520.00",
+    "pl.l0.boxes": "24",
+    "pl.l0.stems": "12,000",
+    "pl.l0.net": "408.0",
+    "pl.l0.gross": "504.0",
+    "inv.l1.hs": "0603.12",
+    "inv.l1.boxes": "32",
+    "inv.l1.stems": "16,000",
+    "inv.l1.price": "0.18",
+    "inv.l1.amt": "2,880.00",
+    "pl.l1.boxes": "32",
+    "pl.l1.stems": "16,000",
+    "pl.l1.net": "544.0",
+    "pl.l1.gross": "672.0",
+    "inv.boxes": "56",
+    "inv.stems": "28,000",
+    "inv.goods": "5,400.00",
+    "inv.freight": "Not included (FCA)",
+    "inv.ins": "Not included",
+    "inv.total": "5,400.00",
+    "pl.consignee": "Peach State Florals Inc.",
+    "pl.boxes": "56",
+    "pl.stems": "28,000",
+    "pl.net": "952.0",
+    "pl.gross": "1,176.0",
+    "pl.dims": "105 x 50 x 22 cm",
+    "pl.vol": "19.25 kg/box",
+    "awb.shipper": "Oriente Flowers S.A.S.",
+    "awb.consignee": "Peach State Floral LLC",
+    "awb.from": "Rionegro / Medellin (MDE)",
+    "awb.to": "Houston (IAH)",
+    "awb.pp": "CC (collect)",
+    "awb.pieces": "56",
+    "awb.gross": "1,176.0 K",
+    "awb.charge": "1,176.0",
+    "awb.rate": "1.85",
+    "awb.total": "2,175.60",
+    "awb.hs": "HS 0603.12",
+    "awb.dvc": "5,400.00",
+    "dex.exporter": "Oriente Flowers S.A.S., NIT 900.765.432-5",
+    "dex.hs": "0603.12.00.00",
+    "dex.dest": "United States of America",
+    "dex.mode": "Air (4)",
+    "dex.boxes": "56 boxes",
+    "dex.net": "952.0 kg",
+    "dex.gross": "1,176.0 kg",
+    "dex.fob": "5,400.00",
+    "dex.awb": "999-8904 1969",
+    "dex.inv": "INV-2027-090"
+   },
+   "errors": [
+    {
+     "id": "dest",
+     "name": [
+      "Wrong destination airport",
+      "Aeropuerto de destino equivocado"
+     ],
+     "term": "air waybill (AWB)",
+     "f": [
+      "awb.to"
+     ],
+     "x": [
+      "The AWB sends the cargo to Houston (IAH), but the buyer receives it in Atlanta (ATL).",
+      "La guía manda la carga a Houston (IAH), pero el comprador la recibe en Atlanta (ATL)."
+     ],
+     "memo": "The destination on the AWB is Houston (IAH). It should be Atlanta (ATL). This is urgent: please correct it before booking is confirmed.",
+     "fx": {
+      "f": "awb.to",
+      "good": "Atlanta (ATL)",
+      "o": [
+       "Los Angeles (LAX)",
+       "Houston (IAH)",
+       "Atlanta (ATL)"
+      ],
+      "k": 2
+     }
+    },
+    {
+     "id": "consignee",
+     "name": [
+      "Consignee name differs",
+      "El nombre del consignatario no coincide"
+     ],
+     "term": "consignee",
+     "f": [
+      "awb.consignee"
+     ],
+     "x": [
+      "The AWB consignee is \"Peach State Floral LLC\", but the buyer is \"Peach State Florals Inc.\". The importer's customs broker may not be able to clear goods addressed to another company name.",
+      "En la guía el consignatario es \"Peach State Floral LLC\", pero el comprador es \"Peach State Florals Inc.\". El agente de aduanas del importador podría no liberar mercancía a nombre de otra empresa."
+     ],
+     "memo": "The consignee on the AWB reads \"Peach State Floral LLC\". It should be \"Peach State Florals Inc.\", as on the invoice. Kindly ask the agent to amend it.",
+     "fx": {
+      "f": "awb.consignee",
+      "good": "Peach State Florals Inc.",
+      "o": [
+       "Sunrise Fresh Flowers LLC",
+       "Peach State Florals Inc.",
+       "Peach State Floral LLC"
+      ],
+      "k": 1
+     }
+    }
+   ]
+  },
+  {
+   "p": {
+    "key": "pompons",
+    "name": "Fresh cut chrysanthemums (pompons)",
+    "bot": "Chrysanthemum spp.",
+    "hs": "0603.14",
+    "hs10": "0603.14.10.00",
+    "len": "70 cm",
+    "vars": [
+     [
+      "Baltica",
+      "white"
+     ],
+     [
+      "Zembla",
+      "yellow"
+     ],
+     [
+      "Calimero",
+      "green"
+     ],
+     [
+      "Anastasia",
+      "pink"
+     ]
+    ],
+    "per": 400,
+    "price": 0.21,
+    "spread": 0.03,
+    "bmin": 10,
+    "bmax": 30,
+    "box": {
+     "L": 105,
+     "W": 42,
+     "H": 28,
+     "net": 16,
+     "gross": 19
+    }
+   },
+   "ex": {
+    "n": "Sabana Petals S.A.S.",
+    "city": "Madrid, Cundinamarca",
+    "nit": "901.234.567-1",
+    "apt": "BOG"
+   },
+   "im": {
+    "n": "Peach State Florals Inc.",
+    "alt": "Peach State Floral LLC",
+    "city": "Atlanta, Georgia",
+    "apt": "ATL"
+   },
+   "lines": [
+    {
+     "v": "Anastasia",
+     "col": "pink",
+     "boxes": 25,
+     "stems": 10000,
+     "price": 0.2,
+     "amt": 2000,
+     "net": 400,
+     "gross": 475
+    },
+    {
+     "v": "Zembla",
+     "col": "yellow",
+     "boxes": 25,
+     "stems": 10000,
+     "price": 0.19,
+     "amt": 1900,
+     "net": 400,
+     "gross": 475
+    }
+   ],
+   "boxes": 50,
+   "stems": 20000,
+   "net": 800,
+   "gross": 950,
+   "volBox": 20.58,
+   "vol": 1029,
+   "charge": 1029,
+   "rate": 2.2,
+   "freight": 2263.8,
+   "inc": "CIP",
+   "incText": "CIP Atlanta (ATL) airport",
+   "goods": 3900,
+   "ins": 27.12,
+   "total": 6190.92,
+   "order": "ORD-2027-098",
+   "po": "PO-4500",
+   "inv": "INV-2027-098",
+   "awb": "999-2565 7671",
+   "flight": "SA353",
+   "d": {
+    "inv.exporter": "Sabana Petals S.A.S.",
+    "inv.consignee": "Peach State Florals Inc.",
+    "inv.incoterm": "CIP Atlanta (ATL) airport (Incoterms 2020)",
+    "inv.route": "Air - BOG to ATL",
+    "inv.l0.hs": "0603.14",
+    "inv.l0.boxes": "25",
+    "inv.l0.stems": "10,000",
+    "inv.l0.price": "0.20",
+    "inv.l0.amt": "2,000.00",
+    "pl.l0.boxes": "25",
+    "pl.l0.stems": "10,000",
+    "pl.l0.net": "400.0",
+    "pl.l0.gross": "475.0",
+    "inv.l1.hs": "0603.14",
+    "inv.l1.boxes": "25",
+    "inv.l1.stems": "10,000",
+    "inv.l1.price": "0.19",
+    "inv.l1.amt": "1,900.00",
+    "pl.l1.boxes": "25",
+    "pl.l1.stems": "10,000",
+    "pl.l1.net": "400.0",
+    "pl.l1.gross": "475.0",
+    "inv.boxes": "50",
+    "inv.stems": "20,000",
+    "inv.goods": "3,900.00",
+    "inv.freight": "2,263.80",
+    "inv.ins": "27.12",
+    "inv.total": "6,190.92",
+    "pl.consignee": "Peach State Florals Inc.",
+    "pl.boxes": "50",
+    "pl.stems": "20,000",
+    "pl.net": "800.0",
+    "pl.gross": "950.0",
+    "pl.dims": "105 x 42 x 28 cm",
+    "pl.vol": "20.58 kg/box",
+    "awb.shipper": "Sabana Petals S.A.S.",
+    "awb.consignee": "Peach State Florals Inc.",
+    "awb.from": "Bogota (BOG)",
+    "awb.to": "Atlanta (ATL)",
+    "awb.pp": "PP (prepaid)",
+    "awb.pieces": "50",
+    "awb.gross": "950.0 K",
+    "awb.charge": "950.0",
+    "awb.rate": "2.20",
+    "awb.total": "2,090.00",
+    "awb.hs": "HS 0603.14",
+    "awb.dvc": "6,190.92",
+    "dex.exporter": "Sabana Petals S.A.S., NIT 901.234.567-1",
+    "dex.hs": "0603.14.10.00",
+    "dex.dest": "United States of America",
+    "dex.mode": "Air (4)",
+    "dex.boxes": "50 boxes",
+    "dex.net": "800.0 kg",
+    "dex.gross": "950.0 kg",
+    "dex.fob": "3,900.00",
+    "dex.awb": "999-2565 7671",
+    "dex.inv": "INV-2027-098"
+   },
+   "errors": [
+    {
+     "id": "charge",
+     "name": [
+      "Freight on the wrong weight",
+      "Flete sobre el peso equivocado"
+     ],
+     "term": "chargeable weight",
+     "f": [
+      "awb.charge",
+      "awb.total"
+     ],
+     "x": [
+      "Chargeable weight must be the higher of gross (950.0 kg) and volumetric (50 boxes x 20.58 kg = 1,029.0 kg). The AWB used the gross weight, so freight is understated by USD 173.80.",
+      "El peso cobrable es el mayor entre el bruto (950.0 kg) y el volumétrico (50 cajas x 20.58 kg = 1,029.0 kg). La guía usó el bruto, así que el flete quedó USD 173.80 por debajo."
+     ],
+     "memo": "The AWB shows a chargeable weight of 950.0 kg, but it should be 1,029.0 kg (volumetric 1,029.0 kg, rounded up to the next 0.5 kg). Freight should be USD 2,263.80. Could you please confirm with the airline?",
+     "fx": {
+      "f": "awb.charge",
+      "good": "1,029.0",
+      "o": [
+       "1,029.0",
+       "1,131.9",
+       "950.0"
+      ],
+      "k": 0
+     }
+    }
+   ]
+  }
+ ],
+ "level2": [
+  {
+   "p": {
+    "key": "hydrangeas",
+    "name": "Fresh cut hydrangeas",
+    "bot": "Hydrangea macrophylla",
+    "hs": "0603.19",
+    "hs10": "0603.19.90.00",
+    "len": "select grade",
+    "vars": [
+     [
+      "Select White",
+      "white"
+     ],
+     [
+      "Premium Blue",
+      "blue"
+     ],
+     [
+      "Classic Green",
+      "green"
+     ]
+    ],
+    "per": 40,
+    "price": 1.05,
+    "spread": 0.15,
+    "bmin": 10,
+    "bmax": 40,
+    "box": {
+     "L": 100,
+     "W": 50,
+     "H": 30,
+     "net": 14,
+     "gross": 17
+    }
+   },
+   "ex": {
+    "n": "Oriente Flowers S.A.S.",
+    "city": "Rionegro, Antioquia",
+    "nit": "900.765.432-5",
+    "apt": "MDE"
+   },
+   "im": {
+    "n": "Pacific Stems LLC",
+    "alt": "Pacific Stem Co.",
+    "city": "Los Angeles, California",
+    "apt": "LAX"
+   },
+   "boxes": 37,
+   "gross": 629,
+   "volBox": 25,
+   "vol": 925,
+   "ch": 925,
+   "drive": 1,
+   "ready": 8,
+   "deadline": 31,
+   "org": "MDE",
+   "flights": [
+    {
+     "code": "CB310",
+     "car": "Caribe Air Freight",
+     "via": "",
+     "dep": 23.5,
+     "arr": 31,
+     "rate": 2.7,
+     "min": 150,
+     "cap": 629,
+     "cold": true,
+     "cut": 20.5,
+     "cutH": 3
+    },
+    {
+     "code": "CC666",
+     "car": "Condor Cargo",
+     "via": "",
+     "dep": 14.5,
+     "arr": 22,
+     "rate": 2.3,
+     "min": 150,
+     "cap": 1163,
+     "cold": true,
+     "cut": 11.5,
+     "cutH": 3
+    },
+    {
+     "code": "SA627",
+     "car": "Sample Air Cargo",
+     "via": "",
+     "dep": 20.5,
+     "arr": 28,
+     "rate": 2.6,
+     "min": 150,
+     "cap": 1367,
+     "cold": true,
+     "cut": 17.5,
+     "cutH": 3
+    }
+   ],
+   "ref": "BK-97028",
+   "costs": [
+    2497.5,
+    2127.5,
+    2405
+   ],
+   "valid": [
+    false,
+    true,
+    true
+   ],
+   "best": 1
+  },
+  {
+   "p": {
+    "key": "pompons",
+    "name": "Fresh cut chrysanthemums (pompons)",
+    "bot": "Chrysanthemum spp.",
+    "hs": "0603.14",
+    "hs10": "0603.14.10.00",
+    "len": "70 cm",
+    "vars": [
+     [
+      "Baltica",
+      "white"
+     ],
+     [
+      "Zembla",
+      "yellow"
+     ],
+     [
+      "Calimero",
+      "green"
+     ],
+     [
+      "Anastasia",
+      "pink"
+     ]
+    ],
+    "per": 400,
+    "price": 0.21,
+    "spread": 0.03,
+    "bmin": 10,
+    "bmax": 30,
+    "box": {
+     "L": 105,
+     "W": 42,
+     "H": 28,
+     "net": 16,
+     "gross": 19
+    }
+   },
+   "ex": {
+    "n": "Andes Bloom Export S.A.S.",
+    "city": "Funza, Cundinamarca",
+    "nit": "900.123.456-7",
+    "apt": "BOG"
+   },
+   "im": {
+    "n": "Lone Star Petals LLC",
+    "alt": "Lone Star Petal Inc.",
+    "city": "Houston, Texas",
+    "apt": "IAH"
+   },
+   "boxes": 19,
+   "gross": 361,
+   "volBox": 20.58,
+   "vol": 391,
+   "ch": 391,
+   "drive": 1.5,
+   "ready": 9,
+   "deadline": 31,
+   "org": "BOG",
+   "flights": [
+    {
+     "code": "CC174",
+     "car": "Condor Cargo",
+     "via": "",
+     "dep": 17.5,
+     "arr": 23,
+     "rate": 2.2,
+     "min": 150,
+     "cap": 660,
+     "cold": true,
+     "cut": 14.5,
+     "cutH": 3
+    },
+    {
+     "code": "SA146",
+     "car": "Sample Air Cargo",
+     "via": "",
+     "dep": 24,
+     "arr": 29.5,
+     "rate": 2.5,
+     "min": 150,
+     "cap": 789,
+     "cold": true,
+     "cut": 21,
+     "cutH": 3
+    },
+    {
+     "code": "CB696",
+     "car": "Caribe Air Freight",
+     "via": "PTY",
+     "dep": 15.5,
+     "arr": 24,
+     "rate": 2,
+     "min": 150,
+     "cap": 691,
+     "cold": false,
+     "cut": 12.5,
+     "cutH": 3
+    }
+   ],
+   "ref": "BK-95231",
+   "costs": [
+    860.2,
+    977.5,
+    782
+   ],
+   "valid": [
+    true,
+    true,
+    false
+   ],
+   "best": 0
+  },
+  {
+   "p": {
+    "key": "carnations",
+    "name": "Fresh cut carnations",
+    "bot": "Dianthus caryophyllus",
+    "hs": "0603.12",
+    "hs10": "0603.12.00.00",
+    "len": "standard grade",
+    "vars": [
+     [
+      "Moonlight",
+      "white"
+     ],
+     [
+      "Don Pedro",
+      "red"
+     ],
+     [
+      "Zeus",
+      "pink"
+     ],
+     [
+      "Hypnosis",
+      "purple"
+     ]
+    ],
+    "per": 500,
+    "price": 0.19,
+    "spread": 0.03,
+    "bmin": 10,
+    "bmax": 35,
+    "box": {
+     "L": 105,
+     "W": 50,
+     "H": 22,
+     "net": 17,
+     "gross": 21
+    }
+   },
+   "ex": {
+    "n": "Oriente Flowers S.A.S.",
+    "city": "Rionegro, Antioquia",
+    "nit": "900.765.432-5",
+    "apt": "MDE"
+   },
+   "im": {
+    "n": "Sunrise Fresh Flowers LLC",
+    "alt": "Sunrise Fresh Flower Inc.",
+    "city": "Doral, Florida",
+    "apt": "MIA"
+   },
+   "boxes": 21,
+   "gross": 441,
+   "volBox": 19.25,
+   "vol": 404.3,
+   "ch": 441,
+   "drive": 1,
+   "ready": 10,
+   "deadline": 33,
+   "org": "MDE",
+   "flights": [
+    {
+     "code": "CB199",
+     "car": "Caribe Air Freight",
+     "via": "",
+     "dep": 25.5,
+     "arr": 29.5,
+     "rate": 2.35,
+     "min": 150,
+     "cap": 942,
+     "cold": true,
+     "cut": 22.5,
+     "cutH": 3
+    },
+    {
+     "code": "AF847",
+     "car": "Andes Freight",
+     "via": "",
+     "dep": 18,
+     "arr": 22,
+     "rate": 1.95,
+     "min": 150,
+     "cap": 833,
+     "cold": true,
+     "cut": 15,
+     "cutH": 3
+    },
+    {
+     "code": "SA880",
+     "car": "Sample Air Cargo",
+     "via": "",
+     "dep": 17,
+     "arr": 21,
+     "rate": 2.35,
+     "min": 150,
+     "cap": 231,
+     "cold": true,
+     "cut": 14,
+     "cutH": 3
+    }
+   ],
+   "ref": "BK-44596",
+   "costs": [
+    1036.35,
+    859.95,
+    1036.35
+   ],
+   "valid": [
+    true,
+    true,
+    false
+   ],
+   "best": 1
+  },
+  {
+   "p": {
+    "key": "pompons",
+    "name": "Fresh cut chrysanthemums (pompons)",
+    "bot": "Chrysanthemum spp.",
+    "hs": "0603.14",
+    "hs10": "0603.14.10.00",
+    "len": "70 cm",
+    "vars": [
+     [
+      "Baltica",
+      "white"
+     ],
+     [
+      "Zembla",
+      "yellow"
+     ],
+     [
+      "Calimero",
+      "green"
+     ],
+     [
+      "Anastasia",
+      "pink"
+     ]
+    ],
+    "per": 400,
+    "price": 0.21,
+    "spread": 0.03,
+    "bmin": 10,
+    "bmax": 30,
+    "box": {
+     "L": 105,
+     "W": 42,
+     "H": 28,
+     "net": 16,
+     "gross": 19
+    }
+   },
+   "ex": {
+    "n": "Oriente Flowers S.A.S.",
+    "city": "Rionegro, Antioquia",
+    "nit": "900.765.432-5",
+    "apt": "MDE"
+   },
+   "im": {
+    "n": "Lone Star Petals LLC",
+    "alt": "Lone Star Petal Inc.",
+    "city": "Houston, Texas",
+    "apt": "IAH"
+   },
+   "boxes": 52,
+   "gross": 988,
+   "volBox": 20.58,
+   "vol": 1070.2,
+   "ch": 1070.5,
+   "drive": 1,
+   "ready": 8,
+   "deadline": 34,
+   "org": "MDE",
+   "flights": [
+    {
+     "code": "SA181",
+     "car": "Sample Air Cargo",
+     "via": "",
+     "dep": 21.5,
+     "arr": 27,
+     "rate": 2.15,
+     "min": 150,
+     "cap": 1523,
+     "cold": true,
+     "cut": 18.5,
+     "cutH": 3
+    },
+    {
+     "code": "CB183",
+     "car": "Caribe Air Freight",
+     "via": "",
+     "dep": 29.5,
+     "arr": 35,
+     "rate": 1.55,
+     "min": 150,
+     "cap": 1371,
+     "cold": true,
+     "cut": 26.5,
+     "cutH": 3
+    },
+    {
+     "code": "AF296",
+     "car": "Andes Freight",
+     "via": "",
+     "dep": 26,
+     "arr": 31.5,
+     "rate": 1.85,
+     "min": 150,
+     "cap": 1357,
+     "cold": true,
+     "cut": 23,
+     "cutH": 3
+    }
+   ],
+   "ref": "BK-97171",
+   "costs": [
+    2301.57,
+    1659.28,
+    1980.43
+   ],
+   "valid": [
+    true,
+    false,
+    true
+   ],
+   "best": 2
+  },
+  {
+   "p": {
+    "key": "carnations",
+    "name": "Fresh cut carnations",
+    "bot": "Dianthus caryophyllus",
+    "hs": "0603.12",
+    "hs10": "0603.12.00.00",
+    "len": "standard grade",
+    "vars": [
+     [
+      "Moonlight",
+      "white"
+     ],
+     [
+      "Don Pedro",
+      "red"
+     ],
+     [
+      "Zeus",
+      "pink"
+     ],
+     [
+      "Hypnosis",
+      "purple"
+     ]
+    ],
+    "per": 500,
+    "price": 0.19,
+    "spread": 0.03,
+    "bmin": 10,
+    "bmax": 35,
+    "box": {
+     "L": 105,
+     "W": 50,
+     "H": 22,
+     "net": 17,
+     "gross": 21
+    }
+   },
+   "ex": {
+    "n": "Tocancipa Gardens S.A.S.",
+    "city": "Tocancipa, Cundinamarca",
+    "nit": "901.555.010-3",
+    "apt": "BOG"
+   },
+   "im": {
+    "n": "Pacific Stems LLC",
+    "alt": "Pacific Stem Co.",
+    "city": "Los Angeles, California",
+    "apt": "LAX"
+   },
+   "boxes": 27,
+   "gross": 567,
+   "volBox": 19.25,
+   "vol": 519.8,
+   "ch": 567,
+   "drive": 2,
+   "ready": 8,
+   "deadline": 33,
+   "org": "BOG",
+   "flights": [
+    {
+     "code": "SA818",
+     "car": "Sample Air Cargo",
+     "via": "",
+     "dep": 21,
+     "arr": 28.5,
+     "rate": 2.25,
+     "min": 150,
+     "cap": 1031,
+     "cold": true,
+     "cut": 18,
+     "cutH": 3
+    },
+    {
+     "code": "AF619",
+     "car": "Andes Freight",
+     "via": "",
+     "dep": 25.5,
+     "arr": 33,
+     "rate": 1.85,
+     "min": 150,
+     "cap": 772,
+     "cold": true,
+     "cut": 21.5,
+     "cutH": 4
+    },
+    {
+     "code": "CC758",
+     "car": "Condor Cargo",
+     "via": "",
+     "dep": 22,
+     "arr": 29.5,
+     "rate": 1.6,
+     "min": 150,
+     "cap": 288,
+     "cold": true,
+     "cut": 19,
+     "cutH": 3
+    }
+   ],
+   "ref": "BK-73509",
+   "costs": [
+    1275.75,
+    1048.95,
+    907.2
+   ],
+   "valid": [
+    true,
+    true,
+    false
+   ],
+   "best": 1
+  },
+  {
+   "p": {
+    "key": "roses",
+    "name": "Fresh cut roses",
+    "bot": "Rosa spp.",
+    "hs": "0603.11",
+    "hs10": "0603.11.00.00",
+    "len": "50 cm",
+    "vars": [
+     [
+      "Freedom",
+      "red"
+     ],
+     [
+      "Explorer",
+      "red"
+     ],
+     [
+      "Vendela",
+      "white"
+     ],
+     [
+      "Mondial",
+      "white"
+     ],
+     [
+      "Quicksand",
+      "cream"
+     ]
+    ],
+    "per": 250,
+    "price": 0.46,
+    "spread": 0.05,
+    "bmin": 8,
+    "bmax": 30,
+    "box": {
+     "L": 100,
+     "W": 40,
+     "H": 30,
+     "net": 15,
+     "gross": 18
+    }
+   },
+   "ex": {
+    "n": "Andes Bloom Export S.A.S.",
+    "city": "Funza, Cundinamarca",
+    "nit": "900.123.456-7",
+    "apt": "BOG"
+   },
+   "im": {
+    "n": "Peach State Florals Inc.",
+    "alt": "Peach State Floral LLC",
+    "city": "Atlanta, Georgia",
+    "apt": "ATL"
+   },
+   "boxes": 34,
+   "gross": 612,
+   "volBox": 20,
+   "vol": 680,
+   "ch": 680,
+   "drive": 1.5,
+   "ready": 8,
+   "deadline": 33,
+   "org": "BOG",
+   "flights": [
+    {
+     "code": "AF398",
+     "car": "Andes Freight",
+     "via": "",
+     "dep": 23.5,
+     "arr": 28.5,
+     "rate": 2.5,
+     "min": 150,
+     "cap": 1237,
+     "cold": true,
+     "cut": 20.5,
+     "cutH": 3
+    },
+    {
+     "code": "CB273",
+     "car": "Caribe Air Freight",
+     "via": "",
+     "dep": 22,
+     "arr": 27,
+     "rate": 2.3,
+     "min": 150,
+     "cap": 954,
+     "cold": true,
+     "cut": 19,
+     "cutH": 3
+    },
+    {
+     "code": "CC523",
+     "car": "Condor Cargo",
+     "via": "",
+     "dep": 29.5,
+     "arr": 34.5,
+     "rate": 2,
+     "min": 150,
+     "cap": 980,
+     "cold": true,
+     "cut": 26.5,
+     "cutH": 3
+    }
+   ],
+   "ref": "BK-55231",
+   "costs": [
+    1700,
+    1564,
+    1360
+   ],
+   "valid": [
+    true,
+    true,
+    false
+   ],
+   "best": 1
+  },
+  {
+   "p": {
+    "key": "roses",
+    "name": "Fresh cut roses",
+    "bot": "Rosa spp.",
+    "hs": "0603.11",
+    "hs10": "0603.11.00.00",
+    "len": "50 cm",
+    "vars": [
+     [
+      "Freedom",
+      "red"
+     ],
+     [
+      "Explorer",
+      "red"
+     ],
+     [
+      "Vendela",
+      "white"
+     ],
+     [
+      "Mondial",
+      "white"
+     ],
+     [
+      "Quicksand",
+      "cream"
+     ]
+    ],
+    "per": 250,
+    "price": 0.46,
+    "spread": 0.05,
+    "bmin": 8,
+    "bmax": 30,
+    "box": {
+     "L": 100,
+     "W": 40,
+     "H": 30,
+     "net": 15,
+     "gross": 18
+    }
+   },
+   "ex": {
+    "n": "Tocancipa Gardens S.A.S.",
+    "city": "Tocancipa, Cundinamarca",
+    "nit": "901.555.010-3",
+    "apt": "BOG"
+   },
+   "im": {
+    "n": "Pacific Stems LLC",
+    "alt": "Pacific Stem Co.",
+    "city": "Los Angeles, California",
+    "apt": "LAX"
+   },
+   "boxes": 60,
+   "gross": 1080,
+   "volBox": 20,
+   "vol": 1200,
+   "ch": 1200,
+   "drive": 2,
+   "ready": 13,
+   "deadline": 33,
+   "org": "BOG",
+   "flights": [
+    {
+     "code": "AF574",
+     "car": "Andes Freight",
+     "via": "",
+     "dep": 22,
+     "arr": 29.5,
+     "rate": 2.15,
+     "min": 150,
+     "cap": 1518,
+     "cold": true,
+     "cut": 19,
+     "cutH": 3
+    },
+    {
+     "code": "CB396",
+     "car": "Caribe Air Freight",
+     "via": "",
+     "dep": 24.5,
+     "arr": 32,
+     "rate": 1.85,
+     "min": 150,
+     "cap": 1461,
+     "cold": true,
+     "cut": 20.5,
+     "cutH": 4
+    },
+    {
+     "code": "CC653",
+     "car": "Condor Cargo",
+     "via": "",
+     "dep": 17,
+     "arr": 24.5,
+     "rate": 1.55,
+     "min": 150,
+     "cap": 1500,
+     "cold": true,
+     "cut": 14,
+     "cutH": 3
+    },
+    {
+     "code": "SA633",
+     "car": "Sample Air Cargo",
+     "via": "PTY",
+     "dep": 23.5,
+     "arr": 34,
+     "rate": 2.2,
+     "min": 150,
+     "cap": 1500,
+     "cold": false,
+     "cut": 20.5,
+     "cutH": 3
+    }
+   ],
+   "ref": "BK-95191",
+   "costs": [
+    2580,
+    2220,
+    1860,
+    2640
+   ],
+   "valid": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "best": 1
+  },
+  {
+   "p": {
+    "key": "roses",
+    "name": "Fresh cut roses",
+    "bot": "Rosa spp.",
+    "hs": "0603.11",
+    "hs10": "0603.11.00.00",
+    "len": "50 cm",
+    "vars": [
+     [
+      "Freedom",
+      "red"
+     ],
+     [
+      "Explorer",
+      "red"
+     ],
+     [
+      "Vendela",
+      "white"
+     ],
+     [
+      "Mondial",
+      "white"
+     ],
+     [
+      "Quicksand",
+      "cream"
+     ]
+    ],
+    "per": 250,
+    "price": 0.46,
+    "spread": 0.05,
+    "bmin": 8,
+    "bmax": 30,
+    "box": {
+     "L": 100,
+     "W": 40,
+     "H": 30,
+     "net": 15,
+     "gross": 18
+    }
+   },
+   "ex": {
+    "n": "Tocancipa Gardens S.A.S.",
+    "city": "Tocancipa, Cundinamarca",
+    "nit": "901.555.010-3",
+    "apt": "BOG"
+   },
+   "im": {
+    "n": "Lone Star Petals LLC",
+    "alt": "Lone Star Petal Inc.",
+    "city": "Houston, Texas",
+    "apt": "IAH"
+   },
+   "boxes": 36,
+   "gross": 648,
+   "volBox": 20,
+   "vol": 720,
+   "ch": 720,
+   "drive": 2,
+   "ready": 9,
+   "deadline": 33,
+   "org": "BOG",
+   "flights": [
+    {
+     "code": "AF427",
+     "car": "Andes Freight",
+     "via": "",
+     "dep": 27,
+     "arr": 32.5,
+     "rate": 2.1,
+     "min": 150,
+     "cap": 1041,
+     "cold": true,
+     "cut": 23,
+     "cutH": 4
+    },
+    {
+     "code": "SA219",
+     "car": "Sample Air Cargo",
+     "via": "PTY",
+     "dep": 23.5,
+     "arr": 32,
+     "rate": 1.9,
+     "min": 150,
+     "cap": 1020,
+     "cold": false,
+     "cut": 20.5,
+     "cutH": 3
+    },
+    {
+     "code": "CC763",
+     "car": "Condor Cargo",
+     "via": "",
+     "dep": 20.5,
+     "arr": 26,
+     "rate": 2.3,
+     "min": 150,
+     "cap": 1005,
+     "cold": true,
+     "cut": 17.5,
+     "cutH": 3
+    },
+    {
+     "code": "CB632",
+     "car": "Caribe Air Freight",
+     "via": "",
+     "dep": 23,
+     "arr": 28.5,
+     "rate": 1.85,
+     "min": 150,
+     "cap": 498,
+     "cold": true,
+     "cut": 20,
+     "cutH": 3
+    }
+   ],
+   "ref": "BK-29092",
+   "costs": [
+    1512,
+    1368,
+    1656,
+    1332
+   ],
+   "valid": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "best": 0
+  },
+  {
+   "p": {
+    "key": "roses",
+    "name": "Fresh cut roses",
+    "bot": "Rosa spp.",
+    "hs": "0603.11",
+    "hs10": "0603.11.00.00",
+    "len": "50 cm",
+    "vars": [
+     [
+      "Freedom",
+      "red"
+     ],
+     [
+      "Explorer",
+      "red"
+     ],
+     [
+      "Vendela",
+      "white"
+     ],
+     [
+      "Mondial",
+      "white"
+     ],
+     [
+      "Quicksand",
+      "cream"
+     ]
+    ],
+    "per": 250,
+    "price": 0.46,
+    "spread": 0.05,
+    "bmin": 8,
+    "bmax": 30,
+    "box": {
+     "L": 100,
+     "W": 40,
+     "H": 30,
+     "net": 15,
+     "gross": 18
+    }
+   },
+   "ex": {
+    "n": "Oriente Flowers S.A.S.",
+    "city": "Rionegro, Antioquia",
+    "nit": "900.765.432-5",
+    "apt": "MDE"
+   },
+   "im": {
+    "n": "Lone Star Petals LLC",
+    "alt": "Lone Star Petal Inc.",
+    "city": "Houston, Texas",
+    "apt": "IAH"
+   },
+   "boxes": 44,
+   "gross": 792,
+   "volBox": 20,
+   "vol": 880,
+   "ch": 880,
+   "drive": 1,
+   "ready": 8,
+   "deadline": 33,
+   "org": "MDE",
+   "flights": [
+    {
+     "code": "SA167",
+     "car": "Sample Air Cargo",
+     "via": "",
+     "dep": 29,
+     "arr": 34.5,
+     "rate": 1.55,
+     "min": 150,
+     "cap": 1180,
+     "cold": true,
+     "cut": 26,
+     "cutH": 3
+    },
+    {
+     "code": "CC874",
+     "car": "Condor Cargo",
+     "via": "",
+     "dep": 16,
+     "arr": 21.5,
+     "rate": 2.25,
+     "min": 150,
+     "cap": 1151,
+     "cold": true,
+     "cut": 13,
+     "cutH": 3
+    },
+    {
+     "code": "CB202",
+     "car": "Caribe Air Freight",
+     "via": "",
+     "dep": 10.5,
+     "arr": 16,
+     "rate": 1.55,
+     "min": 150,
+     "cap": 1180,
+     "cold": true,
+     "cut": 7.5,
+     "cutH": 3
+    },
+    {
+     "code": "AF569",
+     "car": "Andes Freight",
+     "via": "",
+     "dep": 24.5,
+     "arr": 30,
+     "rate": 1.85,
+     "min": 150,
+     "cap": 1110,
+     "cold": true,
+     "cut": 20.5,
+     "cutH": 4
+    }
+   ],
+   "ref": "BK-68603",
+   "costs": [
+    1364,
+    1980,
+    1364,
+    1628
+   ],
+   "valid": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "best": 3
+  },
+  {
+   "p": {
+    "key": "pompons",
+    "name": "Fresh cut chrysanthemums (pompons)",
+    "bot": "Chrysanthemum spp.",
+    "hs": "0603.14",
+    "hs10": "0603.14.10.00",
+    "len": "70 cm",
+    "vars": [
+     [
+      "Baltica",
+      "white"
+     ],
+     [
+      "Zembla",
+      "yellow"
+     ],
+     [
+      "Calimero",
+      "green"
+     ],
+     [
+      "Anastasia",
+      "pink"
+     ]
+    ],
+    "per": 400,
+    "price": 0.21,
+    "spread": 0.03,
+    "bmin": 10,
+    "bmax": 30,
+    "box": {
+     "L": 105,
+     "W": 42,
+     "H": 28,
+     "net": 16,
+     "gross": 19
+    }
+   },
+   "ex": {
+    "n": "Sabana Petals S.A.S.",
+    "city": "Madrid, Cundinamarca",
+    "nit": "901.234.567-1",
+    "apt": "BOG"
+   },
+   "im": {
+    "n": "Peach State Florals Inc.",
+    "alt": "Peach State Floral LLC",
+    "city": "Atlanta, Georgia",
+    "apt": "ATL"
+   },
+   "boxes": 26,
+   "gross": 494,
+   "volBox": 20.58,
+   "vol": 535.1,
+   "ch": 535.5,
+   "drive": 1.5,
+   "ready": 8,
+   "deadline": 31,
+   "org": "BOG",
+   "flights": [
+    {
+     "code": "SA112",
+     "car": "Sample Air Cargo",
+     "via": "",
+     "dep": 25,
+     "arr": 30,
+     "rate": 2.25,
+     "min": 150,
+     "cap": 981,
+     "cold": true,
+     "cut": 22,
+     "cutH": 3
+    },
+    {
+     "code": "AF266",
+     "car": "Andes Freight",
+     "via": "",
+     "dep": 11.5,
+     "arr": 16.5,
+     "rate": 1.75,
+     "min": 150,
+     "cap": 836,
+     "cold": true,
+     "cut": 8.5,
+     "cutH": 3
+    },
+    {
+     "code": "CC159",
+     "car": "Condor Cargo",
+     "via": "",
+     "dep": 27,
+     "arr": 32,
+     "rate": 1.75,
+     "min": 150,
+     "cap": 836,
+     "cold": true,
+     "cut": 24,
+     "cutH": 3
+    },
+    {
+     "code": "CB730",
+     "car": "Caribe Air Freight",
+     "via": "",
+     "dep": 23,
+     "arr": 28,
+     "rate": 2.05,
+     "min": 150,
+     "cap": 940,
+     "cold": true,
+     "cut": 19,
+     "cutH": 4
+    }
+   ],
+   "ref": "BK-81547",
+   "costs": [
+    1204.88,
+    937.13,
+    937.13,
+    1097.77
+   ],
+   "valid": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "best": 3
+  },
+  {
+   "p": {
+    "key": "carnations",
+    "name": "Fresh cut carnations",
+    "bot": "Dianthus caryophyllus",
+    "hs": "0603.12",
+    "hs10": "0603.12.00.00",
+    "len": "standard grade",
+    "vars": [
+     [
+      "Moonlight",
+      "white"
+     ],
+     [
+      "Don Pedro",
+      "red"
+     ],
+     [
+      "Zeus",
+      "pink"
+     ],
+     [
+      "Hypnosis",
+      "purple"
+     ]
+    ],
+    "per": 500,
+    "price": 0.19,
+    "spread": 0.03,
+    "bmin": 10,
+    "bmax": 35,
+    "box": {
+     "L": 105,
+     "W": 50,
+     "H": 22,
+     "net": 17,
+     "gross": 21
+    }
+   },
+   "ex": {
+    "n": "Sabana Petals S.A.S.",
+    "city": "Madrid, Cundinamarca",
+    "nit": "901.234.567-1",
+    "apt": "BOG"
+   },
+   "im": {
+    "n": "Big Apple Blooms Inc.",
+    "alt": "Big Apple Bloom LLC",
+    "city": "Queens, New York",
+    "apt": "JFK"
+   },
+   "boxes": 18,
+   "gross": 378,
+   "volBox": 19.25,
+   "vol": 346.5,
+   "ch": 378,
+   "drive": 1.5,
+   "ready": 13,
+   "deadline": 30,
+   "org": "BOG",
+   "flights": [
+    {
+     "code": "CB226",
+     "car": "Caribe Air Freight",
+     "via": "",
+     "dep": 20,
+     "arr": 26,
+     "rate": 1.85,
+     "min": 150,
+     "cap": 827,
+     "cold": true,
+     "cut": 17,
+     "cutH": 3
+    },
+    {
+     "code": "CC329",
+     "car": "Condor Cargo",
+     "via": "",
+     "dep": 20,
+     "arr": 26,
+     "rate": 1.6,
+     "min": 150,
+     "cap": 172,
+     "cold": true,
+     "cut": 17,
+     "cutH": 3
+    },
+    {
+     "code": "AF320",
+     "car": "Andes Freight",
+     "via": "",
+     "dep": 22.5,
+     "arr": 28.5,
+     "rate": 2.25,
+     "min": 150,
+     "cap": 644,
+     "cold": true,
+     "cut": 19.5,
+     "cutH": 3
+    },
+    {
+     "code": "SA766",
+     "car": "Sample Air Cargo",
+     "via": "",
+     "dep": 16.5,
+     "arr": 22.5,
+     "rate": 1.55,
+     "min": 150,
+     "cap": 678,
+     "cold": true,
+     "cut": 13.5,
+     "cutH": 3
+    }
+   ],
+   "ref": "BK-51681",
+   "costs": [
+    699.3,
+    604.8,
+    850.5,
+    585.9
+   ],
+   "valid": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "best": 0
+  },
+  {
+   "p": {
+    "key": "hydrangeas",
+    "name": "Fresh cut hydrangeas",
+    "bot": "Hydrangea macrophylla",
+    "hs": "0603.19",
+    "hs10": "0603.19.90.00",
+    "len": "select grade",
+    "vars": [
+     [
+      "Select White",
+      "white"
+     ],
+     [
+      "Premium Blue",
+      "blue"
+     ],
+     [
+      "Classic Green",
+      "green"
+     ]
+    ],
+    "per": 40,
+    "price": 1.05,
+    "spread": 0.15,
+    "bmin": 10,
+    "bmax": 40,
+    "box": {
+     "L": 100,
+     "W": 50,
+     "H": 30,
+     "net": 14,
+     "gross": 17
+    }
+   },
+   "ex": {
+    "n": "Andes Bloom Export S.A.S.",
+    "city": "Funza, Cundinamarca",
+    "nit": "900.123.456-7",
+    "apt": "BOG"
+   },
+   "im": {
+    "n": "Big Apple Blooms Inc.",
+    "alt": "Big Apple Bloom LLC",
+    "city": "Queens, New York",
+    "apt": "JFK"
+   },
+   "boxes": 39,
+   "gross": 663,
+   "volBox": 25,
+   "vol": 975,
+   "ch": 975,
+   "drive": 1.5,
+   "ready": 11,
+   "deadline": 34,
+   "org": "BOG",
+   "flights": [
+    {
+     "code": "CB836",
+     "car": "Caribe Air Freight",
+     "via": "",
+     "dep": 14,
+     "arr": 20,
+     "rate": 2.55,
+     "min": 150,
+     "cap": 1275,
+     "cold": true,
+     "cut": 11,
+     "cutH": 3
+    },
+    {
+     "code": "SA833",
+     "car": "Sample Air Cargo",
+     "via": "",
+     "dep": 26,
+     "arr": 32,
+     "rate": 1.85,
+     "min": 150,
+     "cap": 582,
+     "cold": true,
+     "cut": 23,
+     "cutH": 3
+    },
+    {
+     "code": "AF820",
+     "car": "Andes Freight",
+     "via": "",
+     "dep": 28,
+     "arr": 34,
+     "rate": 2.1,
+     "min": 150,
+     "cap": 1320,
+     "cold": true,
+     "cut": 25,
+     "cutH": 3
+    },
+    {
+     "code": "CC675",
+     "car": "Condor Cargo",
+     "via": "",
+     "dep": 22.5,
+     "arr": 28.5,
+     "rate": 2.5,
+     "min": 150,
+     "cap": 1130,
+     "cold": true,
+     "cut": 19.5,
+     "cutH": 3
+    }
+   ],
+   "ref": "BK-64077",
+   "costs": [
+    2486.25,
+    1803.75,
+    2047.5,
+    2437.5
+   ],
+   "valid": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "best": 2
+  }
+ ]
+}

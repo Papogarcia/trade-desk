@@ -1,0 +1,1797 @@
+{
+ "version": 1,
+ "updated": "2026-12-24",
+ "note": "file y dur se llenan con tools/voice/generate.mjs",
+ "entries": [
+  {
+   "id": "2d23b755",
+   "who": "juan",
+   "text": "All documents use the same figures.",
+   "pack": "lesson1-0",
+   "packTitle": "Level 1 · Welcome to the trade desk",
+   "file": "voice/lesson1-0/2d23b755.mp3",
+   "dur": 2.56,
+   "provider": "kokoro"
+  },
+  {
+   "id": "c149bc6e",
+   "who": "juan",
+   "text": "The invoice shows a quantity that is different from the order summary.",
+   "pack": "lesson1-0",
+   "packTitle": "Level 1 · Welcome to the trade desk",
+   "file": "voice/lesson1-0/c149bc6e.mp3",
+   "dur": 3.97,
+   "provider": "kokoro"
+  },
+  {
+   "id": "12358e77",
+   "who": "juan",
+   "text": "Which one do you trust?",
+   "pack": "lesson1-0",
+   "packTitle": "Level 1 · Welcome to the trade desk",
+   "file": "voice/lesson1-0/12358e77.mp3",
+   "dur": 1.64,
+   "provider": "kokoro"
+  },
+  {
+   "id": "35713d95",
+   "who": "juan",
+   "text": "What must match across all the documents?",
+   "pack": "lesson1-0",
+   "packTitle": "Level 1 · Welcome to the trade desk",
+   "file": "voice/lesson1-0/35713d95.mp3",
+   "dur": 2.58,
+   "provider": "kokoro"
+  },
+  {
+   "id": "b7aa8105",
+   "who": "juan",
+   "text": "Where do you copy the gross weight from?",
+   "pack": "lesson1-0",
+   "packTitle": "Level 1 · Welcome to the trade desk",
+   "file": "voice/lesson1-0/b7aa8105.mp3",
+   "dur": 2.33,
+   "provider": "kokoro"
+  },
+  {
+   "id": "4e97e134",
+   "who": "juan",
+   "text": "Please find attached the commercial invoice.",
+   "pack": "lesson1-1",
+   "packTitle": "Level 1 · The commercial invoice",
+   "file": "voice/lesson1-1/4e97e134.mp3",
+   "dur": 2.65,
+   "provider": "kokoro"
+  },
+  {
+   "id": "522a11f9",
+   "who": "juan",
+   "text": "2,500 stems at USD 0.",
+   "pack": "lesson1-1",
+   "packTitle": "Level 1 · The commercial invoice",
+   "file": "voice/lesson1-1/522a11f9.mp3",
+   "dur": 3.33,
+   "provider": "kokoro"
+  },
+  {
+   "id": "aadb647f",
+   "who": "juan",
+   "text": "44 per stem.",
+   "pack": "lesson1-1",
+   "packTitle": "Level 1 · The commercial invoice",
+   "file": "voice/lesson1-1/aadb647f.mp3",
+   "dur": 1.64,
+   "provider": "kokoro"
+  },
+  {
+   "id": "cf91eb9b",
+   "who": "juan",
+   "text": "What is the amount?",
+   "pack": "lesson1-1",
+   "packTitle": "Level 1 · The commercial invoice",
+   "file": "voice/lesson1-1/cf91eb9b.mp3",
+   "dur": 1.3,
+   "provider": "kokoro"
+  },
+  {
+   "id": "1df162b0",
+   "who": "juan",
+   "text": "4,000 stems at USD 0.",
+   "pack": "lesson1-1",
+   "packTitle": "Level 1 · The commercial invoice",
+   "file": "voice/lesson1-1/1df162b0.mp3",
+   "dur": 2.45,
+   "provider": "kokoro"
+  },
+  {
+   "id": "a2a35156",
+   "who": "juan",
+   "text": "25.",
+   "pack": "lesson1-1",
+   "packTitle": "Level 1 · The commercial invoice",
+   "file": "voice/lesson1-1/a2a35156.mp3",
+   "dur": 1.17,
+   "provider": "kokoro"
+  },
+  {
+   "id": "4ee45c83",
+   "who": "juan",
+   "text": "A line says 1,000 stems x USD 0.",
+   "pack": "lesson1-1",
+   "packTitle": "Level 1 · The commercial invoice",
+   "file": "voice/lesson1-1/4ee45c83.mp3",
+   "dur": 3.48,
+   "provider": "kokoro"
+  },
+  {
+   "id": "a2e7fb49",
+   "who": "juan",
+   "text": "50 = USD 600.",
+   "pack": "lesson1-1",
+   "packTitle": "Level 1 · The commercial invoice",
+   "file": "voice/lesson1-1/a2e7fb49.mp3",
+   "dur": 2.3,
+   "provider": "kokoro"
+  },
+  {
+   "id": "4a7fb8ed",
+   "who": "juan",
+   "text": "00.",
+   "pack": "lesson1-1",
+   "packTitle": "Level 1 · The commercial invoice",
+   "file": "voice/lesson1-1/4a7fb8ed.mp3",
+   "dur": 1.34,
+   "provider": "kokoro"
+  },
+  {
+   "id": "165411b5",
+   "who": "juan",
+   "text": "What do you do?",
+   "pack": "lesson1-1",
+   "packTitle": "Level 1 · The commercial invoice",
+   "file": "voice/lesson1-1/165411b5.mp3",
+   "dur": 1.15,
+   "provider": "kokoro"
+  },
+  {
+   "id": "a7a9b994",
+   "who": "juan",
+   "text": "The packing list does not match the invoice.",
+   "pack": "lesson1-2",
+   "packTitle": "Level 1 · The packing list",
+   "file": "voice/lesson1-2/a7a9b994.mp3",
+   "dur": 2.62,
+   "provider": "kokoro"
+  },
+  {
+   "id": "c92d0703",
+   "who": "juan",
+   "text": "The invoice says 100 boxes and the packing list says 98.",
+   "pack": "lesson1-2",
+   "packTitle": "Level 1 · The packing list",
+   "file": "voice/lesson1-2/c92d0703.mp3",
+   "dur": 4.67,
+   "provider": "kokoro"
+  },
+  {
+   "id": "b50a4568",
+   "who": "juan",
+   "text": "20 boxes, 17 kg gross per box.",
+   "pack": "lesson1-2",
+   "packTitle": "Level 1 · The packing list",
+   "file": "voice/lesson1-2/b50a4568.mp3",
+   "dur": 3.35,
+   "provider": "kokoro"
+  },
+  {
+   "id": "3154e947",
+   "who": "juan",
+   "text": "What is the gross weight?",
+   "pack": "lesson1-2",
+   "packTitle": "Level 1 · The packing list",
+   "file": "voice/lesson1-2/3154e947.mp3",
+   "dur": 1.54,
+   "provider": "kokoro"
+  },
+  {
+   "id": "ca448b12",
+   "who": "juan",
+   "text": "What is the difference between net and gross weight?",
+   "pack": "lesson1-2",
+   "packTitle": "Level 1 · The packing list",
+   "file": "voice/lesson1-2/ca448b12.mp3",
+   "dur": 2.97,
+   "provider": "kokoro"
+  },
+  {
+   "id": "7e90fe61",
+   "who": "juan",
+   "text": "Freight is billed on chargeable weight.",
+   "pack": "lesson1-3",
+   "packTitle": "Level 1 · The air waybill",
+   "file": "voice/lesson1-3/7e90fe61.mp3",
+   "dur": 2.39,
+   "provider": "kokoro"
+  },
+  {
+   "id": "ac99919e",
+   "who": "juan",
+   "text": "100 boxes of 100 x 40 x 30 cm, 18 kg gross each.",
+   "pack": "lesson1-3",
+   "packTitle": "Level 1 · The air waybill",
+   "file": "voice/lesson1-3/ac99919e.mp3",
+   "dur": 6.46,
+   "provider": "kokoro"
+  },
+  {
+   "id": "d3e9605c",
+   "who": "juan",
+   "text": "Chargeable weight?",
+   "pack": "lesson1-3",
+   "packTitle": "Level 1 · The air waybill",
+   "file": "voice/lesson1-3/d3e9605c.mp3",
+   "dur": 1.34,
+   "provider": "kokoro"
+  },
+  {
+   "id": "2ed9c575",
+   "who": "juan",
+   "text": "A box of 105 x 50 x 22 cm weighs 21 kg gross.",
+   "pack": "lesson1-3",
+   "packTitle": "Level 1 · The air waybill",
+   "file": "voice/lesson1-3/2ed9c575.mp3",
+   "dur": 6.68,
+   "provider": "kokoro"
+  },
+  {
+   "id": "d3a20336",
+   "who": "juan",
+   "text": "What does the airline charge per box?",
+   "pack": "lesson1-3",
+   "packTitle": "Level 1 · The air waybill",
+   "file": "voice/lesson1-3/d3a20336.mp3",
+   "dur": 2.47,
+   "provider": "kokoro"
+  },
+  {
+   "id": "cc9dca81",
+   "who": "juan",
+   "text": "Chargeable weight 2,000 kg, rate USD 2.",
+   "pack": "lesson1-3",
+   "packTitle": "Level 1 · The air waybill",
+   "file": "voice/lesson1-3/cc9dca81.mp3",
+   "dur": 3.8,
+   "provider": "kokoro"
+  },
+  {
+   "id": "92277343",
+   "who": "juan",
+   "text": "10 per kg.",
+   "pack": "lesson1-3",
+   "packTitle": "Level 1 · The air waybill",
+   "file": "voice/lesson1-3/92277343.mp3",
+   "dur": 1.39,
+   "provider": "kokoro"
+  },
+  {
+   "id": "90ac4dfe",
+   "who": "juan",
+   "text": "What is the freight?",
+   "pack": "lesson1-3",
+   "packTitle": "Level 1 · The air waybill",
+   "file": "voice/lesson1-3/90ac4dfe.mp3",
+   "dur": 1.32,
+   "provider": "kokoro"
+  },
+  {
+   "id": "b5a930fc",
+   "who": "juan",
+   "text": "We quote CIP Miami, Incoterms 2020.",
+   "pack": "lesson1-4",
+   "packTitle": "Level 1 · Incoterms for air freight",
+   "file": "voice/lesson1-4/b5a930fc.mp3",
+   "dur": 3.95,
+   "provider": "kokoro"
+  },
+  {
+   "id": "0ebe4004",
+   "who": "juan",
+   "text": "Roses flying from Bogota to Miami.",
+   "pack": "lesson1-4",
+   "packTitle": "Level 1 · Incoterms for air freight",
+   "file": "voice/lesson1-4/0ebe4004.mp3",
+   "dur": 2.75,
+   "provider": "kokoro"
+  },
+  {
+   "id": "b6a5c195",
+   "who": "juan",
+   "text": "Which Incoterm on the invoice is a red flag?",
+   "pack": "lesson1-4",
+   "packTitle": "Level 1 · Incoterms for air freight",
+   "file": "voice/lesson1-4/b6a5c195.mp3",
+   "dur": 2.71,
+   "provider": "kokoro"
+  },
+  {
+   "id": "c45a3cc4",
+   "who": "juan",
+   "text": "Under CIP, who must buy the cargo insurance?",
+   "pack": "lesson1-4",
+   "packTitle": "Level 1 · Incoterms for air freight",
+   "file": "voice/lesson1-4/c45a3cc4.mp3",
+   "dur": 3.73,
+   "provider": "kokoro"
+  },
+  {
+   "id": "1558b676",
+   "who": "juan",
+   "text": "Under CPT Miami, where does the risk pass to the buyer?",
+   "pack": "lesson1-4",
+   "packTitle": "Level 1 · Incoterms for air freight",
+   "file": "voice/lesson1-4/1558b676.mp3",
+   "dur": 4.1,
+   "provider": "kokoro"
+  },
+  {
+   "id": "0c7270f5",
+   "who": "juan",
+   "text": "The declared FOB value is USD 7,523.",
+   "pack": "lesson1-5",
+   "packTitle": "Level 1 · The export declaration (DEX)",
+   "file": "voice/lesson1-5/0c7270f5.mp3",
+   "dur": 5.23,
+   "provider": "kokoro"
+  },
+  {
+   "id": "96407a04",
+   "who": "juan",
+   "text": "38.",
+   "pack": "lesson1-5",
+   "packTitle": "Level 1 · The export declaration (DEX)",
+   "file": "voice/lesson1-5/96407a04.mp3",
+   "dur": 1.11,
+   "provider": "kokoro"
+  },
+  {
+   "id": "a8b61fa6",
+   "who": "juan",
+   "text": "CIP total USD 11,775.",
+   "pack": "lesson1-5",
+   "packTitle": "Level 1 · The export declaration (DEX)",
+   "file": "voice/lesson1-5/a8b61fa6.mp3",
+   "dur": 4.86,
+   "provider": "kokoro"
+  },
+  {
+   "id": "82729334",
+   "who": "juan",
+   "text": "00, freight USD 4,200.",
+   "pack": "lesson1-5",
+   "packTitle": "Level 1 · The export declaration (DEX)",
+   "file": "voice/lesson1-5/82729334.mp3",
+   "dur": 3.69,
+   "provider": "kokoro"
+  },
+  {
+   "id": "a7b3fbc7",
+   "who": "juan",
+   "text": "00, insurance USD 51.",
+   "pack": "lesson1-5",
+   "packTitle": "Level 1 · The export declaration (DEX)",
+   "file": "voice/lesson1-5/a7b3fbc7.mp3",
+   "dur": 3.16,
+   "provider": "kokoro"
+  },
+  {
+   "id": "b83c08d9",
+   "who": "juan",
+   "text": "62.",
+   "pack": "lesson1-5",
+   "packTitle": "Level 1 · The export declaration (DEX)",
+   "file": "voice/lesson1-5/b83c08d9.mp3",
+   "dur": 1.17,
+   "provider": "kokoro"
+  },
+  {
+   "id": "aae1e336",
+   "who": "juan",
+   "text": "FOB value?",
+   "pack": "lesson1-5",
+   "packTitle": "Level 1 · The export declaration (DEX)",
+   "file": "voice/lesson1-5/aae1e336.mp3",
+   "dur": 1.54,
+   "provider": "kokoro"
+  },
+  {
+   "id": "96ea78b1",
+   "who": "juan",
+   "text": "CPT invoice total USD 6,000.",
+   "pack": "lesson1-5",
+   "packTitle": "Level 1 · The export declaration (DEX)",
+   "file": "voice/lesson1-5/96ea78b1.mp3",
+   "dur": 3.2,
+   "provider": "kokoro"
+  },
+  {
+   "id": "392505ce",
+   "who": "juan",
+   "text": "00, freight USD 1,500.",
+   "pack": "lesson1-5",
+   "packTitle": "Level 1 · The export declaration (DEX)",
+   "file": "voice/lesson1-5/392505ce.mp3",
+   "dur": 3.84,
+   "provider": "kokoro"
+  },
+  {
+   "id": "3b55a7d1",
+   "who": "juan",
+   "text": "FOB value for the DEX?",
+   "pack": "lesson1-5",
+   "packTitle": "Level 1 · The export declaration (DEX)",
+   "file": "voice/lesson1-5/3b55a7d1.mp3",
+   "dur": 2.24,
+   "provider": "kokoro"
+  },
+  {
+   "id": "b619dade",
+   "who": "juan",
+   "text": "The AWB shows HS 0603.",
+   "pack": "lesson1-5",
+   "packTitle": "Level 1 · The export declaration (DEX)",
+   "file": "voice/lesson1-5/b619dade.mp3",
+   "dur": 3.48,
+   "provider": "kokoro"
+  },
+  {
+   "id": "fe9f9a21",
+   "who": "juan",
+   "text": "11 and the DEX shows 0306.",
+   "pack": "lesson1-5",
+   "packTitle": "Level 1 · The export declaration (DEX)",
+   "file": "voice/lesson1-5/fe9f9a21.mp3",
+   "dur": 3.48,
+   "provider": "kokoro"
+  },
+  {
+   "id": "ddeaadaf",
+   "who": "juan",
+   "text": "11.",
+   "pack": "lesson1-5",
+   "packTitle": "Level 1 · The export declaration (DEX)",
+   "file": "voice/lesson1-5/ddeaadaf.mp3",
+   "dur": 0.92,
+   "provider": "kokoro"
+  },
+  {
+   "id": "84264001",
+   "who": "juan",
+   "text": "What is wrong?",
+   "pack": "lesson1-5",
+   "packTitle": "Level 1 · The export declaration (DEX)",
+   "file": "voice/lesson1-5/84264001.mp3",
+   "dur": 1.15,
+   "provider": "kokoro"
+  },
+  {
+   "id": "54914a06",
+   "who": "juan",
+   "text": "We have booked your cargo on flight SA812.",
+   "pack": "lesson2-0",
+   "packTitle": "Level 2 · The logistics coordinator",
+   "file": "voice/lesson2-0/54914a06.mp3",
+   "dur": 3.86,
+   "provider": "kokoro"
+  },
+  {
+   "id": "bf13d57c",
+   "who": "juan",
+   "text": "What is your main goal when you book a shipment?",
+   "pack": "lesson2-0",
+   "packTitle": "Level 2 · The logistics coordinator",
+   "file": "voice/lesson2-0/bf13d57c.mp3",
+   "dur": 2.52,
+   "provider": "kokoro"
+  },
+  {
+   "id": "c938d89b",
+   "who": "juan",
+   "text": "Who sends you a booking request?",
+   "pack": "lesson2-0",
+   "packTitle": "Level 2 · The logistics coordinator",
+   "file": "voice/lesson2-0/c938d89b.mp3",
+   "dur": 1.92,
+   "provider": "kokoro"
+  },
+  {
+   "id": "4b8bc3eb",
+   "who": "juan",
+   "text": "What do you send after booking?",
+   "pack": "lesson2-0",
+   "packTitle": "Level 2 · The logistics coordinator",
+   "file": "voice/lesson2-0/4b8bc3eb.mp3",
+   "dur": 1.96,
+   "provider": "kokoro"
+  },
+  {
+   "id": "a76b89c9",
+   "who": "juan",
+   "text": "The chargeable weight is 960 kg.",
+   "pack": "lesson2-1",
+   "packTitle": "Level 2 · Chargeable weight and cost",
+   "file": "voice/lesson2-1/a76b89c9.mp3",
+   "dur": 3.58,
+   "provider": "kokoro"
+  },
+  {
+   "id": "d5337ded",
+   "who": "juan",
+   "text": "40 boxes of 100 x 40 x 30 cm, 18 kg gross each.",
+   "pack": "lesson2-1",
+   "packTitle": "Level 2 · Chargeable weight and cost",
+   "file": "voice/lesson2-1/d5337ded.mp3",
+   "dur": 6.23,
+   "provider": "kokoro"
+  },
+  {
+   "id": "972f767a",
+   "who": "juan",
+   "text": "Chargeable 1,000 kg, rate USD 2.",
+   "pack": "lesson2-1",
+   "packTitle": "Level 2 · Chargeable weight and cost",
+   "file": "voice/lesson2-1/972f767a.mp3",
+   "dur": 3.56,
+   "provider": "kokoro"
+  },
+  {
+   "id": "77f662c8",
+   "who": "juan",
+   "text": "00/kg, minimum charge USD 150.",
+   "pack": "lesson2-1",
+   "packTitle": "Level 2 · Chargeable weight and cost",
+   "file": "voice/lesson2-1/77f662c8.mp3",
+   "dur": 4.95,
+   "provider": "kokoro"
+  },
+  {
+   "id": "0a2b0529",
+   "who": "juan",
+   "text": "Cost?",
+   "pack": "lesson2-1",
+   "packTitle": "Level 2 · Chargeable weight and cost",
+   "file": "voice/lesson2-1/0a2b0529.mp3",
+   "dur": 0.79,
+   "provider": "kokoro"
+  },
+  {
+   "id": "6e621c25",
+   "who": "juan",
+   "text": "Chargeable 60 kg, rate USD 2.",
+   "pack": "lesson2-1",
+   "packTitle": "Level 2 · Chargeable weight and cost",
+   "file": "voice/lesson2-1/6e621c25.mp3",
+   "dur": 3.18,
+   "provider": "kokoro"
+  },
+  {
+   "id": "aa20a83f",
+   "who": "juan",
+   "text": "Cargo cut-off is at 18:00.",
+   "pack": "lesson2-2",
+   "packTitle": "Level 2 · Cut-off and truck timing",
+   "file": "voice/lesson2-2/aa20a83f.mp3",
+   "dur": 3.14,
+   "provider": "kokoro"
+  },
+  {
+   "id": "2f91d52e",
+   "who": "juan",
+   "text": "Departure 22:00, cut-off 3 h before, drive 1.",
+   "pack": "lesson2-2",
+   "packTitle": "Level 2 · Cut-off and truck timing",
+   "file": "voice/lesson2-2/2f91d52e.mp3",
+   "dur": 4.99,
+   "provider": "kokoro"
+  },
+  {
+   "id": "a4c947d6",
+   "who": "juan",
+   "text": "5 h.",
+   "pack": "lesson2-2",
+   "packTitle": "Level 2 · Cut-off and truck timing",
+   "file": "voice/lesson2-2/a4c947d6.mp3",
+   "dur": 1.05,
+   "provider": "kokoro"
+  },
+  {
+   "id": "667a1e6c",
+   "who": "juan",
+   "text": "Latest truck pickup?",
+   "pack": "lesson2-2",
+   "packTitle": "Level 2 · Cut-off and truck timing",
+   "file": "voice/lesson2-2/667a1e6c.mp3",
+   "dur": 1.62,
+   "provider": "kokoro"
+  },
+  {
+   "id": "6cc2364f",
+   "who": "juan",
+   "text": "Flowers ready 14:00, drive 2 h, cut-off 15:00.",
+   "pack": "lesson2-2",
+   "packTitle": "Level 2 · Cut-off and truck timing",
+   "file": "voice/lesson2-2/6cc2364f.mp3",
+   "dur": 5.82,
+   "provider": "kokoro"
+  },
+  {
+   "id": "a1022c77",
+   "who": "juan",
+   "text": "What happens?",
+   "pack": "lesson2-2",
+   "packTitle": "Level 2 · Cut-off and truck timing",
+   "file": "voice/lesson2-2/a1022c77.mp3",
+   "dur": 1.15,
+   "provider": "kokoro"
+  },
+  {
+   "id": "bc6c42dd",
+   "who": "juan",
+   "text": "The cargo reaches the terminal after the cut-off.",
+   "pack": "lesson2-2",
+   "packTitle": "Level 2 · Cut-off and truck timing",
+   "file": "voice/lesson2-2/bc6c42dd.mp3",
+   "dur": 3.2,
+   "provider": "kokoro"
+  },
+  {
+   "id": "cc4a105a",
+   "who": "juan",
+   "text": "The flight has 800 kg of space left.",
+   "pack": "lesson2-3",
+   "packTitle": "Level 2 · Space and cold chain",
+   "file": "voice/lesson2-3/cc4a105a.mp3",
+   "dur": 3.14,
+   "provider": "kokoro"
+  },
+  {
+   "id": "69c4d18b",
+   "who": "juan",
+   "text": "Space left 600 kg, your chargeable weight is 800 kg.",
+   "pack": "lesson2-3",
+   "packTitle": "Level 2 · Space and cold chain",
+   "file": "voice/lesson2-3/69c4d18b.mp3",
+   "dur": 5.33,
+   "provider": "kokoro"
+  },
+  {
+   "id": "d5e28cc7",
+   "who": "juan",
+   "text": "Which offer is wrong for roses?",
+   "pack": "lesson2-3",
+   "packTitle": "Level 2 · Space and cold chain",
+   "file": "voice/lesson2-3/d5e28cc7.mp3",
+   "dur": 2.22,
+   "provider": "kokoro"
+  },
+  {
+   "id": "89ce2e50",
+   "who": "juan",
+   "text": "Why avoid unnecessary connections?",
+   "pack": "lesson2-3",
+   "packTitle": "Level 2 · Space and cold chain",
+   "file": "voice/lesson2-3/89ce2e50.mp3",
+   "dur": 2.41,
+   "provider": "kokoro"
+  },
+  {
+   "id": "9bd0448f",
+   "who": "juan",
+   "text": "Please have the cargo ready for pickup at 13:00.",
+   "pack": "lesson2-4",
+   "packTitle": "Level 2 · Choosing the flight",
+   "file": "voice/lesson2-4/9bd0448f.mp3",
+   "dur": 4.16,
+   "provider": "kokoro"
+  },
+  {
+   "id": "6dd2b29f",
+   "who": "juan",
+   "text": "Two offers pass every check: USD 1,800 and USD 2,100.",
+   "pack": "lesson2-4",
+   "packTitle": "Level 2 · Choosing the flight",
+   "file": "voice/lesson2-4/6dd2b29f.mp3",
+   "dur": 6.78,
+   "provider": "kokoro"
+  },
+  {
+   "id": "18b8da4f",
+   "who": "juan",
+   "text": "Which one?",
+   "pack": "lesson2-4",
+   "packTitle": "Level 2 · Choosing the flight",
+   "file": "voice/lesson2-4/18b8da4f.mp3",
+   "dur": 1,
+   "provider": "kokoro"
+  },
+  {
+   "id": "4547311e",
+   "who": "juan",
+   "text": "The cheapest offer arrives after the customer's deadline.",
+   "pack": "lesson2-4",
+   "packTitle": "Level 2 · Choosing the flight",
+   "file": "voice/lesson2-4/4547311e.mp3",
+   "dur": 3.71,
+   "provider": "kokoro"
+  },
+  {
+   "id": "11825165",
+   "who": "juan",
+   "text": "An offer is cheap, cold and has space, but its cut-off is before your truck can arrive.",
+   "pack": "lesson2-4",
+   "packTitle": "Level 2 · Choosing the flight",
+   "file": "voice/lesson2-4/11825165.mp3",
+   "dur": 5.95,
+   "provider": "kokoro"
+  },
+  {
+   "id": "dbd55b41",
+   "who": "juan",
+   "text": "Is it valid?",
+   "pack": "lesson2-4",
+   "packTitle": "Level 2 · Choosing the flight",
+   "file": "voice/lesson2-4/dbd55b41.mp3",
+   "dur": 1.26,
+   "provider": "kokoro"
+  },
+  {
+   "id": "f220776d",
+   "who": "juan",
+   "text": "Tell me a little about yourself.",
+   "pack": "interview1",
+   "packTitle": "Job interview · Level 1",
+   "file": "voice/interview1/f220776d.mp3",
+   "dur": 2.09,
+   "provider": "kokoro"
+  },
+  {
+   "id": "083d76d7",
+   "who": "juan",
+   "text": "I study International Trade.",
+   "pack": "interview1",
+   "packTitle": "Job interview · Level 1",
+   "file": "voice/interview1/083d76d7.mp3",
+   "dur": 2.2,
+   "provider": "kokoro"
+  },
+  {
+   "id": "05c72279",
+   "who": "juan",
+   "text": "I am detail-oriented, I work well with Excel, and I want to grow in export logistics.",
+   "pack": "interview1",
+   "packTitle": "Job interview · Level 1",
+   "file": "voice/interview1/05c72279.mp3",
+   "dur": 6.31,
+   "provider": "kokoro"
+  },
+  {
+   "id": "798370c3",
+   "who": "juan",
+   "text": "Why do you want to work in air cargo?",
+   "pack": "interview1",
+   "packTitle": "Job interview · Level 1",
+   "file": "voice/interview1/798370c3.mp3",
+   "dur": 2.5,
+   "provider": "kokoro"
+  },
+  {
+   "id": "290b7cb9",
+   "who": "juan",
+   "text": "Colombia is a leading flower exporter, and I want to help those shipments arrive on time and without errors.",
+   "pack": "interview1",
+   "packTitle": "Job interview · Level 1",
+   "file": "voice/interview1/290b7cb9.mp3",
+   "dur": 7.15,
+   "provider": "kokoro"
+  },
+  {
+   "id": "271be9cc",
+   "who": "juan",
+   "text": "What would you do if you found an error in a customer's documents?",
+   "pack": "interview1",
+   "packTitle": "Job interview · Level 1",
+   "file": "voice/interview1/271be9cc.mp3",
+   "dur": 3.86,
+   "provider": "kokoro"
+  },
+  {
+   "id": "bd3ee887",
+   "who": "juan",
+   "text": "I would hold the shipment, tell the exporter exactly which value is wrong, and ask for a corrected document.",
+   "pack": "interview1",
+   "packTitle": "Job interview · Level 1",
+   "file": "voice/interview1/bd3ee887.mp3",
+   "dur": 7.34,
+   "provider": "kokoro"
+  },
+  {
+   "id": "8edf00b5",
+   "who": "juan",
+   "text": "What is your greatest strength?",
+   "pack": "interview1",
+   "packTitle": "Job interview · Level 1",
+   "file": "voice/interview1/8edf00b5.mp3",
+   "dur": 1.79,
+   "provider": "kokoro"
+  },
+  {
+   "id": "d6755dcb",
+   "who": "juan",
+   "text": "Attention to detail.",
+   "pack": "interview1",
+   "packTitle": "Job interview · Level 1",
+   "file": "voice/interview1/d6755dcb.mp3",
+   "dur": 1.64,
+   "provider": "kokoro"
+  },
+  {
+   "id": "d7a7b955",
+   "who": "juan",
+   "text": "I compare documents line by line and I always recheck the numbers.",
+   "pack": "interview1",
+   "packTitle": "Job interview · Level 1",
+   "file": "voice/interview1/d7a7b955.mp3",
+   "dur": 4.65,
+   "provider": "kokoro"
+  },
+  {
+   "id": "42d8fd79",
+   "who": "juan",
+   "text": "Tell me about a time you worked under pressure.",
+   "pack": "interview1",
+   "packTitle": "Job interview · Level 1",
+   "file": "voice/interview1/42d8fd79.mp3",
+   "dur": 2.77,
+   "provider": "kokoro"
+  },
+  {
+   "id": "f6919202",
+   "who": "juan",
+   "text": "At university we had two days to deliver a project.",
+   "pack": "interview1",
+   "packTitle": "Job interview · Level 1",
+   "file": "voice/interview1/f6919202.mp3",
+   "dur": 3.69,
+   "provider": "kokoro"
+  },
+  {
+   "id": "13b70d7d",
+   "who": "juan",
+   "text": "I split the tasks, made a schedule, and we delivered on time.",
+   "pack": "interview1",
+   "packTitle": "Job interview · Level 1",
+   "file": "voice/interview1/13b70d7d.mp3",
+   "dur": 3.93,
+   "provider": "kokoro"
+  },
+  {
+   "id": "600014c6",
+   "who": "juan",
+   "text": "Where do you see yourself in five years?",
+   "pack": "interview1",
+   "packTitle": "Job interview · Level 1",
+   "file": "voice/interview1/600014c6.mp3",
+   "dur": 2.41,
+   "provider": "kokoro"
+  },
+  {
+   "id": "645d08e0",
+   "who": "juan",
+   "text": "Coordinating export logistics, and working with international clients, maybe remotely.",
+   "pack": "interview1",
+   "packTitle": "Job interview · Level 1",
+   "file": "voice/interview1/645d08e0.mp3",
+   "dur": 6.12,
+   "provider": "kokoro"
+  },
+  {
+   "id": "cf1368ad",
+   "who": "juan",
+   "text": "The flight you planned has no space left.",
+   "pack": "interview2",
+   "packTitle": "Job interview · Level 2",
+   "file": "voice/interview2/cf1368ad.mp3",
+   "dur": 2.47,
+   "provider": "kokoro"
+  },
+  {
+   "id": "db2169a0",
+   "who": "juan",
+   "text": "I check other flights for space, cold room, arrival and cut-off, book the cheapest valid one, and inform the exporter.",
+   "pack": "interview2",
+   "packTitle": "Job interview · Level 2",
+   "file": "voice/interview2/db2169a0.mp3",
+   "dur": 8.51,
+   "provider": "kokoro"
+  },
+  {
+   "id": "c76fada6",
+   "who": "juan",
+   "text": "How do you calculate chargeable weight?",
+   "pack": "interview2",
+   "packTitle": "Job interview · Level 2",
+   "file": "voice/interview2/c76fada6.mp3",
+   "dur": 2.54,
+   "provider": "kokoro"
+  },
+  {
+   "id": "6eec5c08",
+   "who": "juan",
+   "text": "I compare gross and volumetric weight, L x W x H / 6,000 per box, take the higher, and round up to the next half kilo.",
+   "pack": "interview2",
+   "packTitle": "Job interview · Level 2",
+   "file": "voice/interview2/6eec5c08.mp3",
+   "dur": 10.47,
+   "provider": "kokoro"
+  },
+  {
+   "id": "9c7beb09",
+   "who": "juan",
+   "text": "A customer is angry because the cargo arrived late.",
+   "pack": "interview2",
+   "packTitle": "Job interview · Level 2",
+   "file": "voice/interview2/9c7beb09.mp3",
+   "dur": 3.71,
+   "provider": "kokoro"
+  },
+  {
+   "id": "8f4e12ba",
+   "who": "juan",
+   "text": "How do you answer?",
+   "pack": "interview2",
+   "packTitle": "Job interview · Level 2",
+   "file": "voice/interview2/8f4e12ba.mp3",
+   "dur": 1.41,
+   "provider": "kokoro"
+  },
+  {
+   "id": "5475e062",
+   "who": "juan",
+   "text": "I apologize, explain the cause with facts, and offer a concrete solution with a new time.",
+   "pack": "interview2",
+   "packTitle": "Job interview · Level 2",
+   "file": "voice/interview2/5475e062.mp3",
+   "dur": 6.4,
+   "provider": "kokoro"
+  },
+  {
+   "id": "b25ecf52",
+   "who": "juan",
+   "text": "How do you organize many bookings on the same day?",
+   "pack": "interview2",
+   "packTitle": "Job interview · Level 2",
+   "file": "voice/interview2/b25ecf52.mp3",
+   "dur": 3.03,
+   "provider": "kokoro"
+  },
+  {
+   "id": "93d8d413",
+   "who": "juan",
+   "text": "I sort them by cut-off time, check each flight's conditions, and confirm every booking in writing.",
+   "pack": "interview2",
+   "packTitle": "Job interview · Level 2",
+   "file": "voice/interview2/93d8d413.mp3",
+   "dur": 6.59,
+   "provider": "kokoro"
+  },
+  {
+   "id": "56b234aa",
+   "who": "juan",
+   "text": "Why should we give you this position?",
+   "pack": "interview2",
+   "packTitle": "Job interview · Level 2",
+   "file": "voice/interview2/56b234aa.mp3",
+   "dur": 2.03,
+   "provider": "kokoro"
+  },
+  {
+   "id": "f8283781",
+   "who": "juan",
+   "text": "At the booth I learned the documents well and made fewer errors every week.",
+   "pack": "interview2",
+   "packTitle": "Job interview · Level 2",
+   "file": "voice/interview2/f8283781.mp3",
+   "dur": 4.65,
+   "provider": "kokoro"
+  },
+  {
+   "id": "05b60ffb",
+   "who": "juan",
+   "text": "I am ready to coordinate flights.",
+   "pack": "interview2",
+   "packTitle": "Job interview · Level 2",
+   "file": "voice/interview2/05b60ffb.mp3",
+   "dur": 2.3,
+   "provider": "kokoro"
+  },
+  {
+   "id": "a3eaf00a",
+   "who": "juan",
+   "text": "The invoice shows 4,000 stems of Freedom, but the packing list shows 3,875.",
+   "pack": "review",
+   "packTitle": "Notebook review",
+   "file": "voice/review/a3eaf00a.mp3",
+   "dur": 7.49,
+   "provider": "kokoro"
+  },
+  {
+   "id": "729a8e24",
+   "who": "juan",
+   "text": "The AWB says 640 kg gross.",
+   "pack": "review",
+   "packTitle": "Notebook review",
+   "file": "voice/review/729a8e24.mp3",
+   "dur": 3.75,
+   "provider": "kokoro"
+  },
+  {
+   "id": "bd860fec",
+   "who": "juan",
+   "text": "The packing list says 580 kg.",
+   "pack": "review",
+   "packTitle": "Notebook review",
+   "file": "voice/review/bd860fec.mp3",
+   "dur": 2.86,
+   "provider": "kokoro"
+  },
+  {
+   "id": "0ad4aad0",
+   "who": "juan",
+   "text": "Which document must match the packing list?",
+   "pack": "review",
+   "packTitle": "Notebook review",
+   "file": "voice/review/0ad4aad0.mp3",
+   "dur": 2.52,
+   "provider": "kokoro"
+  },
+  {
+   "id": "c6cdc4a5",
+   "who": "juan",
+   "text": "Gross weight is 500 kg and volumetric weight is 620 kg.",
+   "pack": "review",
+   "packTitle": "Notebook review",
+   "file": "voice/review/c6cdc4a5.mp3",
+   "dur": 6.08,
+   "provider": "kokoro"
+  },
+  {
+   "id": "ffcf9777",
+   "who": "juan",
+   "text": "What is the chargeable weight?",
+   "pack": "review",
+   "packTitle": "Notebook review",
+   "file": "voice/review/ffcf9777.mp3",
+   "dur": 1.9,
+   "provider": "kokoro"
+  },
+  {
+   "id": "3ef7ea00",
+   "who": "juan",
+   "text": "Which Incoterm can you use for an air shipment?",
+   "pack": "review",
+   "packTitle": "Notebook review",
+   "file": "voice/review/3ef7ea00.mp3",
+   "dur": 2.71,
+   "provider": "kokoro"
+  },
+  {
+   "id": "d1699bc0",
+   "who": "juan",
+   "text": "A CPT invoice totals USD 12,000, with USD 1,500 of freight.",
+   "pack": "review",
+   "packTitle": "Notebook review",
+   "file": "voice/review/d1699bc0.mp3",
+   "dur": 6.63,
+   "provider": "kokoro"
+  },
+  {
+   "id": "94c69cec",
+   "who": "juan",
+   "text": "What value goes on the DEX?",
+   "pack": "review",
+   "packTitle": "Notebook review",
+   "file": "voice/review/94c69cec.mp3",
+   "dur": 2.2,
+   "provider": "kokoro"
+  },
+  {
+   "id": "39bc0eea",
+   "who": "juan",
+   "text": "Fresh cut roses are classified under which HS code?",
+   "pack": "review",
+   "packTitle": "Notebook review",
+   "file": "voice/review/39bc0eea.mp3",
+   "dur": 3.95,
+   "provider": "kokoro"
+  },
+  {
+   "id": "b6408e7e",
+   "who": "juan",
+   "text": "An invoice line says 2,500 stems x USD 0.",
+   "pack": "review",
+   "packTitle": "Notebook review",
+   "file": "voice/review/b6408e7e.mp3",
+   "dur": 4.99,
+   "provider": "kokoro"
+  },
+  {
+   "id": "9c1f8468",
+   "who": "juan",
+   "text": "32 = USD 850.",
+   "pack": "review",
+   "packTitle": "Notebook review",
+   "file": "voice/review/9c1f8468.mp3",
+   "dur": 3.01,
+   "provider": "kokoro"
+  },
+  {
+   "id": "d2be5b8d",
+   "who": "juan",
+   "text": "Is it correct?",
+   "pack": "review",
+   "packTitle": "Notebook review",
+   "file": "voice/review/d2be5b8d.mp3",
+   "dur": 1.28,
+   "provider": "kokoro"
+  },
+  {
+   "id": "e5393930",
+   "who": "juan",
+   "text": "Who is the consignee on an export air waybill?",
+   "pack": "review",
+   "packTitle": "Notebook review",
+   "file": "voice/review/e5393930.mp3",
+   "dur": 3.18,
+   "provider": "kokoro"
+  },
+  {
+   "id": "d76bf578",
+   "who": "juan",
+   "text": "The packing list shows 42 boxes.",
+   "pack": "review",
+   "packTitle": "Notebook review",
+   "file": "voice/review/d76bf578.mp3",
+   "dur": 2.62,
+   "provider": "kokoro"
+  },
+  {
+   "id": "9e1ad0f1",
+   "who": "juan",
+   "text": "How many pieces should the AWB show?",
+   "pack": "review",
+   "packTitle": "Notebook review",
+   "file": "voice/review/9e1ad0f1.mp3",
+   "dur": 2.67,
+   "provider": "kokoro"
+  },
+  {
+   "id": "8bda8b9f",
+   "who": "juan",
+   "text": "Under CIP (Incoterms 2020), what must the seller provide?",
+   "pack": "review",
+   "packTitle": "Notebook review",
+   "file": "voice/review/8bda8b9f.mp3",
+   "dur": 5.46,
+   "provider": "kokoro"
+  },
+  {
+   "id": "0f6555be",
+   "who": "juan",
+   "text": "The buyer is in Miami and the AWB destination says JFK.",
+   "pack": "review",
+   "packTitle": "Notebook review",
+   "file": "voice/review/0f6555be.mp3",
+   "dur": 5.38,
+   "provider": "kokoro"
+  },
+  {
+   "id": "898bad82",
+   "who": "juan",
+   "text": "What is the problem?",
+   "pack": "review",
+   "packTitle": "Notebook review",
+   "file": "voice/review/898bad82.mp3",
+   "dur": 1.45,
+   "provider": "kokoro"
+  },
+  {
+   "id": "05ba1ae6",
+   "who": "juan",
+   "text": "Your chargeable weight is 900 kg and the flight has 700 kg of space left.",
+   "pack": "review",
+   "packTitle": "Notebook review",
+   "file": "voice/review/05ba1ae6.mp3",
+   "dur": 6.7,
+   "provider": "kokoro"
+  },
+  {
+   "id": "97c83844",
+   "who": "juan",
+   "text": "Fresh roses must stay at 2-4 °C.",
+   "pack": "review",
+   "packTitle": "Notebook review",
+   "file": "voice/review/97c83844.mp3",
+   "dur": 3.5,
+   "provider": "kokoro"
+  },
+  {
+   "id": "f00f53ea",
+   "who": "juan",
+   "text": "Which flight option is acceptable?",
+   "pack": "review",
+   "packTitle": "Notebook review",
+   "file": "voice/review/f00f53ea.mp3",
+   "dur": 2.33,
+   "provider": "kokoro"
+  },
+  {
+   "id": "d4cb8b41",
+   "who": "juan",
+   "text": "The buyer needs the cargo before Tomorrow 08:00.",
+   "pack": "review",
+   "packTitle": "Notebook review",
+   "file": "voice/review/d4cb8b41.mp3",
+   "dur": 4.37,
+   "provider": "kokoro"
+  },
+  {
+   "id": "bb3fd9d5",
+   "who": "juan",
+   "text": "A flight arrives Tomorrow 09:30.",
+   "pack": "review",
+   "packTitle": "Notebook review",
+   "file": "voice/review/bb3fd9d5.mp3",
+   "dur": 3.09,
+   "provider": "kokoro"
+  },
+  {
+   "id": "ad6cca89",
+   "who": "juan",
+   "text": "Can you book it?",
+   "pack": "review",
+   "packTitle": "Notebook review",
+   "file": "voice/review/ad6cca89.mp3",
+   "dur": 1.19,
+   "provider": "kokoro"
+  },
+  {
+   "id": "4da849b3",
+   "who": "juan",
+   "text": "Cargo is ready at 13:00, the truck takes 2 h and the cut-off is 14:30.",
+   "pack": "review",
+   "packTitle": "Notebook review",
+   "file": "voice/review/4da849b3.mp3",
+   "dur": 6.83,
+   "provider": "kokoro"
+  },
+  {
+   "id": "44a5a73a",
+   "who": "juan",
+   "text": "Can you make it?",
+   "pack": "review",
+   "packTitle": "Notebook review",
+   "file": "voice/review/44a5a73a.mp3",
+   "dur": 1.28,
+   "provider": "kokoro"
+  },
+  {
+   "id": "9618b250",
+   "who": "juan",
+   "text": "30 boxes of 100 x 40 x 30 cm, 18 kg each.",
+   "pack": "review",
+   "packTitle": "Notebook review",
+   "file": "voice/review/9618b250.mp3",
+   "dur": 5.74,
+   "provider": "kokoro"
+  },
+  {
+   "id": "69813425",
+   "who": "juan",
+   "text": "I copied the weights from the order summary.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/69813425.mp3",
+   "dur": 2.39,
+   "provider": "kokoro"
+  },
+  {
+   "id": "31a919a9",
+   "who": "juan",
+   "text": "Please send your purchase order so we can book the flight.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/31a919a9.mp3",
+   "dur": 3.37,
+   "provider": "kokoro"
+  },
+  {
+   "id": "17926121",
+   "who": "juan",
+   "text": "The shipment leaves Bogota tonight.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/17926121.mp3",
+   "dur": 2.2,
+   "provider": "kokoro"
+  },
+  {
+   "id": "a37bfac1",
+   "who": "juan",
+   "text": "The unit price is USD 0.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/a37bfac1.mp3",
+   "dur": 2.26,
+   "provider": "kokoro"
+  },
+  {
+   "id": "8a6e262b",
+   "who": "juan",
+   "text": "48 per stem.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/8a6e262b.mp3",
+   "dur": 1.56,
+   "provider": "kokoro"
+  },
+  {
+   "id": "af2d8363",
+   "who": "juan",
+   "text": "The consignee is Sunrise Fresh Flowers LLC.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/af2d8363.mp3",
+   "dur": 3.33,
+   "provider": "kokoro"
+  },
+  {
+   "id": "e7e6987e",
+   "who": "juan",
+   "text": "The shipper must sign the declaration.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/e7e6987e.mp3",
+   "dur": 2.24,
+   "provider": "kokoro"
+  },
+  {
+   "id": "443ed740",
+   "who": "juan",
+   "text": "Net weight is 1,500 kg.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/443ed740.mp3",
+   "dur": 3.03,
+   "provider": "kokoro"
+  },
+  {
+   "id": "ff419648",
+   "who": "juan",
+   "text": "Gross weight is 1,800 kg.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/ff419648.mp3",
+   "dur": 3.2,
+   "provider": "kokoro"
+  },
+  {
+   "id": "34f1ba7f",
+   "who": "juan",
+   "text": "I found a mismatch in the stem count.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/34f1ba7f.mp3",
+   "dur": 2.47,
+   "provider": "kokoro"
+  },
+  {
+   "id": "a1b2fb5e",
+   "who": "juan",
+   "text": "The AWB number is 999-12345675.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/a1b2fb5e.mp3",
+   "dur": 8.9,
+   "provider": "kokoro"
+  },
+  {
+   "id": "a636677c",
+   "who": "juan",
+   "text": "The volumetric weight is 20 kg per box.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/a636677c.mp3",
+   "dur": 3.31,
+   "provider": "kokoro"
+  },
+  {
+   "id": "2084cfee",
+   "who": "juan",
+   "text": "Freight is prepaid under CPT.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/2084cfee.mp3",
+   "dur": 2.26,
+   "provider": "kokoro"
+  },
+  {
+   "id": "6f48025f",
+   "who": "juan",
+   "text": "Our price is FCA Bogota airport.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/6f48025f.mp3",
+   "dur": 2.79,
+   "provider": "kokoro"
+  },
+  {
+   "id": "0a48f5e7",
+   "who": "juan",
+   "text": "We can offer CPT Miami.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/0a48f5e7.mp3",
+   "dur": 2.15,
+   "provider": "kokoro"
+  },
+  {
+   "id": "500b3606",
+   "who": "juan",
+   "text": "Under CIP we buy the cargo insurance.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/500b3606.mp3",
+   "dur": 3.11,
+   "provider": "kokoro"
+  },
+  {
+   "id": "e709dfbe",
+   "who": "juan",
+   "text": "Risk passes to the buyer when the airline receives the goods.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/e709dfbe.mp3",
+   "dur": 3.88,
+   "provider": "kokoro"
+  },
+  {
+   "id": "ec156fe5",
+   "who": "juan",
+   "text": "The customs agency filed the DEX this morning.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/ec156fe5.mp3",
+   "dur": 3.58,
+   "provider": "kokoro"
+  },
+  {
+   "id": "4c932520",
+   "who": "juan",
+   "text": "The HS code for fresh roses is 0603.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/4c932520.mp3",
+   "dur": 4.16,
+   "provider": "kokoro"
+  },
+  {
+   "id": "12a448a2",
+   "who": "juan",
+   "text": "Please forward the documents to your customs broker.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/12a448a2.mp3",
+   "dur": 3.07,
+   "provider": "kokoro"
+  },
+  {
+   "id": "1670e0bc",
+   "who": "juan",
+   "text": "Please find attached the packing list.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/1670e0bc.mp3",
+   "dur": 2.22,
+   "provider": "kokoro"
+  },
+  {
+   "id": "78c60ee6",
+   "who": "juan",
+   "text": "Kindly confirm receipt.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/78c60ee6.mp3",
+   "dur": 1.86,
+   "provider": "kokoro"
+  },
+  {
+   "id": "b25d5a77",
+   "who": "juan",
+   "text": "Please correct it before check-in.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/b25d5a77.mp3",
+   "dur": 2.13,
+   "provider": "kokoro"
+  },
+  {
+   "id": "45ac179b",
+   "who": "juan",
+   "text": "I got a citation for approving a wrong AWB.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/45ac179b.mp3",
+   "dur": 3.69,
+   "provider": "kokoro"
+  },
+  {
+   "id": "a734b6bb",
+   "who": "juan",
+   "text": "Valentine's rush starts next week.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/a734b6bb.mp3",
+   "dur": 2.41,
+   "provider": "kokoro"
+  },
+  {
+   "id": "114ab79d",
+   "who": "juan",
+   "text": "DIAN is running an audit today.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/114ab79d.mp3",
+   "dur": 2.24,
+   "provider": "kokoro"
+  },
+  {
+   "id": "dda65c4b",
+   "who": "juan",
+   "text": "Our freight forwarder booked the flight.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/dda65c4b.mp3",
+   "dur": 2.26,
+   "provider": "kokoro"
+  },
+  {
+   "id": "aaffad74",
+   "who": "juan",
+   "text": "Booking confirmed on flight AF210.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/aaffad74.mp3",
+   "dur": 3.26,
+   "provider": "kokoro"
+  },
+  {
+   "id": "fd9a7358",
+   "who": "juan",
+   "text": "The minimum charge is USD 150.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/fd9a7358.mp3",
+   "dur": 3.39,
+   "provider": "kokoro"
+  },
+  {
+   "id": "2d55aedb",
+   "who": "juan",
+   "text": "Cut-off is four hours before departure.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/2d55aedb.mp3",
+   "dur": 2.77,
+   "provider": "kokoro"
+  },
+  {
+   "id": "663c5418",
+   "who": "juan",
+   "text": "The flight has 600 kg of space left.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/663c5418.mp3",
+   "dur": 2.99,
+   "provider": "kokoro"
+  },
+  {
+   "id": "03245707",
+   "who": "juan",
+   "text": "Part of the cargo was offloaded.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/03245707.mp3",
+   "dur": 2.18,
+   "provider": "kokoro"
+  },
+  {
+   "id": "d2aa0ef0",
+   "who": "juan",
+   "text": "We never break the cold chain.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/d2aa0ef0.mp3",
+   "dur": 1.9,
+   "provider": "kokoro"
+  },
+  {
+   "id": "58f020a3",
+   "who": "juan",
+   "text": "The route has a connection in Panama.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/58f020a3.mp3",
+   "dur": 2.22,
+   "provider": "kokoro"
+  },
+  {
+   "id": "1be8cc64",
+   "who": "juan",
+   "text": "Transit time to Miami is four hours.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/1be8cc64.mp3",
+   "dur": 2.84,
+   "provider": "kokoro"
+  },
+  {
+   "id": "4684efcf",
+   "who": "juan",
+   "text": "Welcome, analyst.",
+   "pack": "cine-intro",
+   "packTitle": "Scene · intro",
+   "file": "voice/cine-intro/4684efcf.mp3",
+   "dur": 1.45,
+   "provider": "kokoro"
+  },
+  {
+   "id": "980f6b45",
+   "who": "juan",
+   "text": "Here every paper must tell the same story, or it doesn't fly.",
+   "pack": "cine-intro",
+   "packTitle": "Scene · intro",
+   "file": "voice/cine-intro/980f6b45.mp3",
+   "dur": 4.18,
+   "provider": "kokoro"
+  },
+  {
+   "id": "9a958c94",
+   "who": "juan",
+   "text": "Feed your family, save for that exam, and don't let a single error get past you.",
+   "pack": "cine-intro",
+   "packTitle": "Scene · intro",
+   "file": "voice/cine-intro/9a958c94.mp3",
+   "dur": 5.27,
+   "provider": "kokoro"
+  },
+  {
+   "id": "e6d9015d",
+   "who": "juan",
+   "text": "Ready?",
+   "pack": "cine-intro",
+   "packTitle": "Scene · intro",
+   "file": "voice/cine-intro/e6d9015d.mp3",
+   "dur": 0.75,
+   "provider": "kokoro"
+  },
+  {
+   "id": "f5484e23",
+   "who": "juan",
+   "text": "Welcome.",
+   "pack": "cine-intro",
+   "packTitle": "Scene · intro",
+   "file": "voice/cine-intro/f5484e23.mp3",
+   "dur": 0.94,
+   "provider": "kokoro"
+  },
+  {
+   "id": "f2a71964",
+   "who": "juan",
+   "text": "Your first package is on the counter.",
+   "pack": "cine-intro",
+   "packTitle": "Scene · intro",
+   "file": "voice/cine-intro/f2a71964.mp3",
+   "dur": 2.26,
+   "provider": "kokoro"
+  },
+  {
+   "id": "9fe646d6",
+   "who": "juan",
+   "text": "Check it against the order summary.",
+   "pack": "cine-intro",
+   "packTitle": "Scene · intro",
+   "file": "voice/cine-intro/9fe646d6.mp3",
+   "dur": 1.96,
+   "provider": "kokoro"
+  },
+  {
+   "id": "bf79c1e6",
+   "who": "juan",
+   "text": "Twelve days at the booth, analyst, and the cargo keeps flying.",
+   "pack": "cine-promotion",
+   "packTitle": "Scene · promotion",
+   "file": "voice/cine-promotion/bf79c1e6.mp3",
+   "dur": 4.14,
+   "provider": "kokoro"
+  },
+  {
+   "id": "68d84b12",
+   "who": "juan",
+   "text": "Twelve days at the booth, and the cargo keeps flying.",
+   "pack": "cine-promotion",
+   "packTitle": "Scene · promotion",
+   "file": "voice/cine-promotion/68d84b12.mp3",
+   "dur": 3.37,
+   "provider": "kokoro"
+  },
+  {
+   "id": "5386eae0",
+   "who": "juan",
+   "text": "I want you upstairs, at the logistics desk.",
+   "pack": "cine-promotion",
+   "packTitle": "Scene · promotion",
+   "file": "voice/cine-promotion/5386eae0.mp3",
+   "dur": 2.77,
+   "provider": "kokoro"
+  },
+  {
+   "id": "1f416b1b",
+   "who": "juan",
+   "text": "From today you book flights, trucks and space for our exporters.",
+   "pack": "cine-promotion",
+   "packTitle": "Scene · promotion",
+   "file": "voice/cine-promotion/1f416b1b.mp3",
+   "dur": 4.01,
+   "provider": "kokoro"
+  },
+  {
+   "id": "ed7d8a94",
+   "who": "juan",
+   "text": "Congratulations, analyst.",
+   "pack": "cine-end_good",
+   "packTitle": "Scene · end_good",
+   "file": "voice/cine-end_good/ed7d8a94.mp3",
+   "dur": 2.01,
+   "provider": "kokoro"
+  },
+  {
+   "id": "e758d59e",
+   "who": "juan",
+   "text": "You earned it.",
+   "pack": "cine-end_good",
+   "packTitle": "Scene · end_good",
+   "file": "voice/cine-end_good/e758d59e.mp3",
+   "dur": 1.11,
+   "provider": "kokoro"
+  },
+  {
+   "id": "23c0b5cb",
+   "who": "juan",
+   "text": "The booth will miss you.",
+   "pack": "cine-end_good",
+   "packTitle": "Scene · end_good",
+   "file": "voice/cine-end_good/23c0b5cb.mp3",
+   "dur": 1.37,
+   "provider": "kokoro"
+  },
+  {
+   "id": "800ed1a2",
+   "who": "juan",
+   "text": "Congratulations.",
+   "pack": "cine-end_good",
+   "packTitle": "Scene · end_good",
+   "file": "voice/cine-end_good/800ed1a2.mp3",
+   "dur": 1.43,
+   "provider": "kokoro"
+  }
+ ]
+}

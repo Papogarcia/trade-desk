@@ -1,0 +1,132 @@
+[
+ {
+  "file": "v5.json",
+  "version": "v5",
+  "label": "V5 (preparada, sin publicar)",
+  "steps": [
+   "fresh",
+   "midshift",
+   "day2",
+   "code"
+  ],
+  "errors": [],
+  "pageErrors": 0
+ },
+ {
+  "file": "v02.json",
+  "version": "v02",
+  "label": "V2 (antes de GitHub)",
+  "steps": [
+   "fresh",
+   "midshift",
+   "day2",
+   "code"
+  ],
+  "errors": [],
+  "pageErrors": 0
+ },
+ {
+  "file": "v01.json",
+  "version": "v01",
+  "label": "V1 (antes de GitHub, clave tradeDesk.v1)",
+  "steps": [
+   "fresh"
+  ],
+  "errors": [
+   "midshift_error: TypeError: Cannot read properties of undefined (reading 'cases')",
+   "day2_error: TypeError: Cannot read properties of undefined (reading 'res')"
+  ],
+  "pageErrors": 0
+ },
+ {
+  "file": "590afb2.json",
+  "version": "590afb2",
+  "label": "publicada 590afb2",
+  "steps": [
+   "fresh",
+   "midshift",
+   "day2",
+   "code"
+  ],
+  "errors": [],
+  "pageErrors": 0
+ },
+ {
+  "file": "5b7fc0e.json",
+  "version": "5b7fc0e",
+  "label": "publicada 5b7fc0e",
+  "steps": [
+   "fresh",
+   "midshift",
+   "day2",
+   "code"
+  ],
+  "errors": [],
+  "pageErrors": 0
+ },
+ {
+  "file": "a205836.json",
+  "version": "a205836",
+  "label": "publicada a205836",
+  "steps": [
+   "fresh",
+   "midshift",
+   "day2",
+   "code"
+  ],
+  "errors": [],
+  "pageErrors": 0
+ },
+ {
+  "file": "25f9132.json",
+  "version": "25f9132",
+  "label": "publicada 25f9132",
+  "steps": [
+   "fresh",
+   "midshift",
+   "day2",
+   "code"
+  ],
+  "errors": [],
+  "pageErrors": 0
+ },
+ {
+  "file": "4a888b4.json",
+  "version": "4a888b4",
+  "label": "publicada 4a888b4",
+  "steps": [
+   "fresh",
+   "midshift",
+   "day2",
+   "code"
+  ],
+  "errors": [],
+  "pageErrors": 0
+ },
+ {
+  "file": "9577157.json",
+  "version": "9577157",
+  "label": "publicada 9577157",
+  "steps": [
+   "fresh",
+   "midshift",
+   "day2",
+   "code"
+  ],
+  "errors": [],
+  "pageErrors": 0
+ },
+ {
+  "file": "5ad98b6.json",
+  "version": "5ad98b6",
+  "label": "publicada 5ad98b6",
+  "steps": [
+   "fresh",
+   "midshift",
+   "day2",
+   "code"
+  ],
+  "errors": [],
+  "pageErrors": 0
+ }
+]

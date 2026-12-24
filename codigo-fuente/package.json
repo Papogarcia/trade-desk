@@ -1,0 +1,29 @@
+{
+  "name": "trade-desk-simulator",
+  "private": true,
+  "version": "5.1.0",
+  "description": "Simulador educativo de comercio internacional (pixel art, ES/EN).",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:baseline": "playwright test tests/baseline",
+    "shots": "playwright test tests/screens --workers=1",
+    "fixtures:saves": "node tests/tools/make-save-fixtures.mjs",
+    "serve": "node tests/serve.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "build:test": "vite build --mode test",
+    "preview": "vite preview",
+    "voice:kokoro": "python3 tools/voice/kokoro_generate.py --models ${KOKORO_MODELS:-.}"
+  },
+  "devDependencies": {
+    "@babel/parser": "^7.29.21",
+    "@babel/traverse": "^7.29.20",
+    "@playwright/test": "1.63.0",
+    "magic-string": "^1.5.3",
+    "vite": "^8.4.5"
+  },
+  "dependencies": {
+    "phaser": "^4.3.0"
+  }
+}
