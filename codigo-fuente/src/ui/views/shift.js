@@ -100,6 +100,7 @@ table.dt,table.kv{width:100%;border-collapse:collapse;margin-bottom:8px}
 .tabs button.on{background:var(--paper)}
 .paper.flat{position:relative;width:auto;transform:none;font-size:calc(15px * var(--z))}
 .paper.flat .ph{cursor:default}
+body:has(.rstamp.armed) .paper{cursor:pointer}
 .sumStrip{position:sticky;z-index:20;background:#e7f4ea;color:#1d3a26;border:2px solid #2a241c;border-radius:6px;margin:0 0 8px;box-shadow:0 4px 0 #0004;font-size:13px}
 .ssH{display:flex;justify-content:space-between;align-items:center;width:100%;background:#cfe9d4;color:#1d3a26;border-radius:4px 4px 0 0;min-height:38px;padding:4px 10px;font:700 14px Inter;box-shadow:none}
 .ssH small{font-weight:600;color:#3d6b4a}
@@ -212,6 +213,10 @@ addEventListener('wheel',e=>{if(store.view==='shift'&&(e.ctrlKey||e.metaKey)&&e.
 store.stamping=false;
 store.armed=null;
 export function wireStamps(){
+ /* iPhone Safari only sends a tap as a click to elements that look clickable or have their own click handler,
+    so "tap the stamp, then tap a paper" needs the paper areas to have one (the stamping itself is the window
+    listener below) */
+ for(const id of ['surf','docArea']){const a=document.getElementById(id);if(a&&!a.onclick)a.onclick=()=>{}}
  document.querySelectorAll('.rstamp').forEach(st=>{const dec=st.dataset.st;
   st.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();stampIt(dec)}};
   st.onpointerdown=e=>{if(store.stamping||store.S.cur.phase!=='inspect')return;e.preventDefault();const sx=e.clientX,sy=e.clientY;let moved=false,gh=null;
