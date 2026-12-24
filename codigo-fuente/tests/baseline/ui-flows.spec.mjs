@@ -11,9 +11,19 @@ test('día 1: paquete guiado, marcar los errores y rechazar',async({page},ti)=>{
  await go('#tutNx');await page.waitForTimeout(500);
  if(mob&&await page.locator('#tabs .tuthl').count()){await go('#tabs .tuthl');await page.waitForTimeout(500)}
  await go('#tutNx');await page.waitForTimeout(600);
- await go('.f.tuthl');await page.waitForTimeout(700);await go('.f.tuthl');await page.waitForTimeout(700);
- if(!mob){await page.keyboard.press('r')}else{await go('.rstamp.rj');await page.waitForTimeout(300);const bb=await page.locator('#docArea .paper, #surf .paper.front').first().boundingBox();await page.touchscreen.tap(bb.x+bb.width/2,bb.y+bb.height-60)}
- await page.waitForTimeout(1800);
+ /* mark the two highlighted errors; wait for each mark to count (a tap can be lost on a slow machine) */
+ const flags=()=>page.evaluate(()=>window.__td.S.cur.flags.length);
+ for(const want of [1,2])for(let k=0;k<5&&(await flags())<want;k++){if(await page.locator('.f.tuthl').count())await go('.f.tuthl');await page.waitForTimeout(700)}
+ expect(await flags()).toBe(2);
+ if(!mob){await page.keyboard.press('r')}else{
+  /* arm the red stamp, then tap a blank spot of the paper (not a value, which would mark it instead) */
+  for(let k=0;k<4&&!(await page.locator('.rstamp.rj.armed').count());k++){await go('.rstamp.rj');await page.waitForTimeout(400)}
+  await expect(page.locator('.rstamp.rj.armed')).toHaveCount(1);
+  const ok=await page.evaluate(()=>{const p=document.querySelector('#surf .paper.front')||document.querySelector('#docArea .paper');
+   const c=[...p.querySelectorAll('*')].find(el=>{const r=el.getBoundingClientRect();return r.width>60&&r.height>12&&r.top>0&&r.bottom<innerHeight&&!el.closest('.f,.ph,.tm,button,a,input')&&!el.querySelector('.f,.ph,.tm,button,a,input')});
+   if(c)c.setAttribute('data-blank','1');return !!c});
+  expect(ok).toBe(true);await page.locator('[data-blank]').first().tap()}
+ await expect(page.locator('.vh')).toBeVisible({timeout:8000});
  await expect(page.locator('.vh')).toContainText(/atrapada|Buena/i);await expect(page.locator('#tut')).toHaveCount(0);
  const r=await page.evaluate(()=>window.__td.S.cur.res[0]);expect(r.ok).toBe(true);expect(e).toEqual([]);
 });
