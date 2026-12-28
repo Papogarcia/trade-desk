@@ -184,3 +184,10 @@ test('ronda 3: sin inscripción no se pide mostrarla, el embarque automático en
  for(let i=0;i<200;i++)expect(genCase6(i,2,FIX6,{inherit:['ponal']}).polAsk).toBe('open');
  many(600,c=>{if(c.sel==='auto')expect(selMail6(c,'es',true)).toMatch(/NO queda autorizado/);else if(anyOk6(c)&&!c.noPolice&&!c.delay){const a={...perfect6(c),slot:'roll'};a.notice={...a.notice,status:'inspection',etd:'next'};expect(noticeText6(c,a,'es')).toContain('se dejó para antes')}});
  const c=genCase6(3,1,FIX6,{}),a=perfect6(c);expect(item(grade6(c,{...a,sae:{...a.sae,gross:'6x20'}}),'gross').ok).toBe(false)});
+
+test('ronda 4: con factura de seis dígitos se acepta esa subpartida o la nacional del instructivo, en la SAE y en el acta',()=>{
+ for(const P of PRODUCTS0){const id=P.id==='rose'?'rose':'fl_'+P.id,c5=genCase5(8800,1,'2027-01-18'),h={...grade5(c5,perfect5(c5)).handoff,product:id,mode:'air',port:'bog'};
+  const c=genCase6(5,1,FIX6,{sel:'phys',from:{...h,doc4:{...(h.doc4||{}),pi:{...((h.doc4||{}).pi||{}),hs:P.code.slice(0,7)},inv:null}}}),p=perfect6(c);
+  for(const v of [P.code.slice(0,7),P.code]){const b={...p,sae:{...p.sae,hs:v}};expect(rowsOf6(c,b).hs.act).toBe('ok');expect(grade6(c,b).score).toBe(100)}
+  expect(item(grade6(c,{...p,sae:{...p.sae,hs:P.trap}}),'hs').ok).toBe(false)}
+ expect(RULE6.sae[1]).toContain('instructivo')});

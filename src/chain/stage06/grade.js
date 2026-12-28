@@ -1,7 +1,7 @@
 /* Cadena exportadora · Etapa 6 — calificación: expediente de soportes (20), SAE (30), cita y acta de inspección (30)
    y aviso al comprador (20). En embarque automático no hay inspección: el puntaje se lleva a 100 sobre 70.
    Cada error nombra su regla, su fuente y su consecuencia en la etapa 7, 8 o 9. */
-import {DOC_ORDER6,RULE_SRC6,DESTS2,ENT_ORDER6,entsFor} from './data.js';
+import {DOC_ORDER6,RULE_SRC6,DESTS2,ENT_ORDER6,entsFor,hsOf6} from './data.js';
 import {slotOk6,anyOk6,hsSame,INSP6,freightIn6,insIn6} from './cases.js';
 import {num,near} from '../kit/num.js';
 export const MAX6={docs:20,sae:30,insp:30,notice:20};
@@ -29,10 +29,13 @@ export const bookingBad6=(c,a)=>{const q=a.sae||{};return [['office',c.port],['m
 /* empty, zero or "does not apply" in words */
 const zero=v=>{const s=norm(v);return s===''||['na','n a','no aplica','none','no','sin flete','sin seguro','not applicable'].includes(s)||numU(v)===0};
 
+/* the right subheading: the one of the goods when the invoice is wrong; else the invoice's, or the same one with its national digits */
+export const hsOk6=(c,v)=>c.hsReal?hsSame(v,c.hsReal):hsSame(v,c.doc.hs)||hsSame(v,hsOf6(c.product));
+
 /* each row of the inspection record: what was declared, what the documents (or the cargo) say, and the right action */
 export function rowsOf6(c,a){const q=a.sae||{},d=c.doc,S=c.seeds||{},phys=c.sel==='phys';
  const decl={pkgs:numU(q.pkgs),gross:numU(q.gross),hs:String(q.hs||''),fob:numU(q.fob)},doc={pkgs:d.pallets,gross:d.gross,hs:c.hsReal||d.hs,fob:c.fob};
- const same={pkgs:decl.pkgs===doc.pkgs,gross:near(decl.gross,doc.gross,.5),hs:hsSame(decl.hs,doc.hs),fob:near(decl.fob,doc.fob,1)};
+ const same={pkgs:decl.pkgs===doc.pkgs,gross:near(decl.gross,doc.gross,.5),hs:hsOk6(c,decl.hs),fob:near(decl.fob,doc.fob,1)};
  const out={};for(const k of ROWS6){const s=phys||(S[k]&&S[k].k==='ticket')?S[k]||null:null;let found=doc[k],act='ok',val=null;
   if(s&&s.k==='extra'){found=null;act='hold'}
   else if(s&&s.k==='ticket'){found=s.v;if(near(decl.gross,s.v,.5))act='ok';else{act='fix';val=s.v}}
@@ -69,7 +72,7 @@ export function grade6(c,a){const X=expected6(c,a),items=[],miss=new Set(),later
  /* a box the system sent back keeps part of its points once corrected */const rej=a.saeRej||[],bk=(id,rule,pts,want)=>{const right=rs&&q[id]===want,back=rej.includes(id);add('sae',id,rule,pts,right&&!back,{got:q[id],want,back:right&&back,lat:right&&back?'booking':id==='office'?'office':'mode',partial:right&&back?Math.floor(pts/2):0})};
  add('sae','type','booking',2,rs&&q.type==='single',{got:q.type,want:'single',lat:'type'});
  bk('office','office',3,c.port);bk('mode','booking',1,c.mode);bk('place','booking',2,c.port);
- add('sae','hs','sae',3,rs&&hsSame(q.hs,c.hsReal||c.doc.hs),{got:q.hs,want:c.hsReal||c.doc.hs});
+ add('sae','hs','sae',3,rs&&hsOk6(c,q.hs),{got:q.hs,want:c.hsReal||c.doc.hs});
  add('sae','qty','sae',2,rs&&numU(q.qty)===c.doc.qty,{got:q.qty,want:c.doc.qty});
  add('sae','pkgs','sae',2,rs&&numU(q.pkgs)===c.doc.pallets,{got:q.pkgs,want:c.doc.pallets});
  add('sae','net','sae',2,rs&&near(numU(q.net),c.doc.net,.5),{got:q.net,want:c.doc.net});
@@ -85,7 +88,7 @@ export function grade6(c,a){const X=expected6(c,a),items=[],miss=new Set(),later
   const ph=c.sel==='phys',A=ph?4:5,F=ph?2:3;
   add('insp','slot','slot',ph?8:10,ss&&(X.anyOk?slotOk6(c,s):!!s.roll),{got:a.slot,want:X.anyOk?X.okSlots:['roll'],lat:'slot'});
   const rec=ss&&!!a.recSent;for(const k of ROWS6){const R=X.rows[k],act=a.act[k]||'';
-   if(R.act==='fix'){add('insp','act:'+k,'insp',F,rec&&act==='fix',{field:k,got:act,want:'fix',lat:'insp'});add('insp','val:'+k,'insp',2,rec&&act==='fix'&&valOk6(k,R.val,(a.val||{})[k]),{field:k,got:(a.val||{})[k],want:R.val,lat:'insp'})}
+   if(R.act==='fix'){add('insp','act:'+k,'insp',F,rec&&act==='fix',{field:k,got:act,want:'fix',lat:'insp'});add('insp','val:'+k,'insp',2,rec&&act==='fix'&&(k==='hs'?hsOk6(c,(a.val||{}).hs):valOk6(k,R.val,(a.val||{})[k])),{field:k,got:(a.val||{})[k],want:R.val,lat:'insp'})}
    else add('insp','act:'+k,'insp',A,rec&&act===R.act,{field:k,got:act,want:R.act,lat:'insp'})}
   /* the simultaneous inspection: what each entity gets */
   if(ph)for(const k of ENT_ORDER6)add('insp','ent:'+k,'ent',2,rec&&(a.ent||{})[k]===X.ents[k]&&!(X.ents[k]==='fito'&&!D.fito),{field:k,got:(a.ent||{})[k],want:X.ents[k],lat:'ent',noDoc:X.ents[k]==='fito'&&!D.fito})}

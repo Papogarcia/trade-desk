@@ -84,6 +84,7 @@ const B=c=>BUYERS2.find(b=>b.id===c.buyer)||BUYERS2[0];
 function carryLine6(c,i){const o=[];
  if(c.rutLate)o.push(P2('Our RUT did not show code 22 (exporter). We updated it today, so the SAE can only be filed now.','Nuestro RUT no tenía el código 22 (exportador). Lo actualizamos hoy; por eso la SAE solo se puede presentar ahora.'));
  if(c.noPolice)o.push(P2('Our registration in the anti-narcotics police module of the VUCE is still pending.','Nuestra inscripción en el módulo de la Policía Antinarcóticos de la VUCE sigue pendiente.'));
+ if(c.hsReal)o.push(P2('Please check the subheading of the invoice against your instructions.','Por favor, revisen la subpartida de la factura con su instructivo.'));
  if(c.tight)o.push(P2(`The truck arrives almost at the cut-off: the terminal will only have the cargo ready for inspection ${whenOf(c.base,c.recv,'en')}.`,`El camión llega casi sobre el cierre: la terminal solo tendrá la carga lista para inspección ${whenOf(c.base,c.recv,'es')}.`));
  if(c.doc.fixTotal!=null)o.push(P2(`The invoice first said USD ${money(c.doc.fixTotal,'en')}; it was reissued with the agreed total, USD ${money(c.doc.total,'en')}.`,`La factura decía USD ${money(c.doc.fixTotal,'es')}; se reexpidió con el total acordado, USD ${money(c.doc.total,'es')}.`));
  if(Object.keys(c.invDiff||{}).length)o.push(P2('Careful: the invoice and the packing list do not show the same figures.','Ojo: la factura y la lista de empaque no traen las mismas cifras.'));
