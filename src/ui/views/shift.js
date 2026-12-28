@@ -121,7 +121,7 @@ ${calcCss}
 .rstamp.ap .base{background:#2f7d47}.rstamp.rj .base{background:#b8362d}
 .rstamp:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .stamps .nsShort{display:none}
-@media(max-width:700px){#stage.shift{height:150px;min-height:150px;border-width:6px}
+@media(max-width:700px){#stage.shift{height:200px;min-height:200px;touch-action:pan-y;border-width:6px}
 .stamps{padding:6px 0 calc(6px + env(safe-area-inset-bottom))}.stamps .wrap{gap:8px;flex-wrap:nowrap;padding:0 10px}
 .stamps .grow{font-size:12.5px;line-height:1.35;min-width:0}.stamps .nsLong{display:none}.stamps .nsShort{display:inline}
 .tray{gap:10px;padding:4px 8px 3px;flex:none}.rstamp{width:70px;height:50px}.rstamp .base{width:70px;height:20px;font-size:11px;letter-spacing:0}.rstamp .knob{width:24px;height:20px}.rstamp .neck{height:6px}}

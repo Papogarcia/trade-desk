@@ -81,3 +81,48 @@ test('un solo envío: la etapa 3 toma producto, cajas, comprador, destino, fecha
  const g3=grade3(c3,perfect3(c3));expect(g3.score).toBe(100);
  const h=g3.handoff;for(const k of ['product','qty','pallets','palletType','totNet','totGross','dims','released','ispmOk','tempOk','ref'])expect(h[k]).not.toBeUndefined();
  expect(h.pallets).toBe(plan(c3).pallets);expect(h.released).toBe(c3.defective<=c3.plan.ac)});
+
+import {changeMail,countMail,buyerMail,inheritText3} from '../../src/chain/stage03/lessons.js';
+import {inheritedOf,carryLater} from '../../src/chain/kit/inherit.js';
+import {tempSrc} from '../../src/chain/stage03/data.js';
+import {genCase4} from '../../src/chain/stage04/cases.js';
+import {LATER2} from '../../src/chain/stage02/data.js';
+
+test('el catálogo de estibas no se resuelve con una regla fija',()=>{let first=0,second=0;const N=1500,good=new Set(),bad=new Set();
+ for(let i=0;i<N;i++){const c=genCase3(100+i,i%9,B),s=[...c.offers].sort((a,b)=>a.price-b.price),best=bestOffer(c).price;if(s[0].price===best)first++;if(s[1].price===best)second++;for(const o of c.offers)if(o.type==='wood')(o.fault==='none'?good:bad).add(o.sup)}
+ expect(first/N).toBeGreaterThan(.2);expect(first/N).toBeLessThan(.65);expect(second/N).toBeLessThan(.6);expect([...good].sort()).toEqual([...bad].sort())});
+
+test('dificultad por escalones: primero lotes claros y sin cambios; después lotes en el límite y el cambio de altura',()=>{
+ let edge=0,ev=0,hardEdge=0;const subtle=new Set(['noTreat','noCountry','badCode','hand']);
+ for(let i=0;i<400;i++){const a=genCase3(i,0,B),b=genCase3(i,3,B);expect(a.lotKind).not.toBe('edge');expect(a.event).toBeUndefined();expect(['noMark','hand','sticker']).toContain(a.offers.find(o=>o.type==='wood'&&o.fault!=='none').fault);
+  expect(subtle.has(b.offers.find(o=>o.type==='wood'&&o.fault!=='none').fault)).toBe(true);if(b.lotKind==='edge')hardEdge++;if(b.event)ev++}
+ expect(hardEdge).toBeGreaterThan(150);expect(ev).toBeGreaterThan(200)});
+
+test('el cambio de altura a mitad del turno obliga a rehacer camas, estibas, peso y lista',()=>{let n=0;
+ for(let i=0;i<600;i++){const c=genCase3(i,3,B);if(!c.event)continue;n++;const old=perfect3({...c,event:undefined}),g=grade3(c,perfect3(c));expect(g.score).toBe(100);
+  const stale=grade3(c,{...old,ev:true});expect(item(stale,'layers').ok).toBe(false);expect(stale.later).toContain('height');expect(g.handoff.maxH).toBe(c.event.maxH);
+  expect(changeMail(c,'en')).toContain(`${c.event.maxH} cm`)}
+ expect(n).toBeGreaterThan(300)});
+
+test('lotes de menos de 16 unidades: no se rompe, se inspecciona todo y se puede sacar 100',()=>{
+ for(const product of ['rose','gulupa','physalis','cosmetic','coffee','candy','swim','fl_carn','fl_rosepres'].filter(p=>PRODUCTS2[p]))for(let q=1;q<=15;q++){const c=genCase3(q,q%4,B,{product,qty:q});expect(grade3(c,perfect3(c)).score).toBe(100);if(c.lot<16){expect(c.plan.letter).toBe('T');expect(c.plan.n).toBe(c.lot)}}});
+
+test('secos y flores sin fuente citan el estimado del juego; la planta de rosa con fruta es error de etileno',()=>{
+ for(const p of Object.keys(PRODUCTS2)){expect(tempSrc(p)).not.toBe('plan');const c=genCase3(5,1,B,{product:p}),a=perfect3(c);a.room=a.room==='dry'?'fruit':'dry';a.temp=a.temp==='amb'?'4':'amb';for(const i of grade3(c,a).items.filter(i=>['room','temp'].includes(i.id)&&!i.ok))expect(i.src).not.toBe('plan')}
+ const c=genCase3(5,1,B,{product:'fl_roseplant'}),a=perfect3(c);a.room='fruit';expect(grade3(c,a).miss).toContain('eth')});
+
+test('error heredado: una proforma de la etapa 2 con otro número de cajas cambia el correo del comprador',()=>{
+ let done=0;for(let i=0;i<40&&done<8;i++){const c2=genCase2(20270101+i,1,'2027-01-11'),a2=perfect2(c2,'en');a2.piQty=String(c2.qty+10);const g2=grade2(c2,a2);expect(g2.later).toContain('piBox');
+  const C={};carryLater(C,2,g2.later.map(k=>({k,st:LATER2[k].st,t:LATER2[k].t})));const inh=inheritedOf(C.pendingLater,3);expect(inh.map(x=>x.k)).toEqual(['piBox']);
+  const c=genCase3(20270101,1,B,{from:g2.handoff,inherit:inh.map(x=>x.k)});done++;expect(c.piQty).toBe(c2.qty+10);expect(c.qty).toBe(c2.qty);
+  expect(buyerMail(c,'en')).toContain(String(c.piQty));expect(countMail(c,'es')).toContain(`${c.qty} `);expect(inheritText3(inh[0],c)[1]).toContain(String(c.piQty));
+  expect(grade3(c,perfect3(c)).score).toBe(100);const fooled=perfect3(c);fooled.lN=String(c.piQty);expect(item(grade3(c,fooled),'pkgs').ok).toBe(false)}
+ expect(done).toBe(8);
+ /* without the mistake nothing changes */
+ const c2=genCase2(20270101,1,'2027-01-11'),g2=grade2(c2,perfect2(c2,'en'));expect(genCase3(1,1,B,{from:g2.handoff,inherit:[]}).piQty).toBeUndefined()});
+
+test('relevo a la etapa 4: estibas, pesos y medidas escritos por el estudiante, no los de la solución',()=>{
+ const c=tourCase3(),a=perfect3(c);a.plPallets='7';a.plNet='111';a.plGross='222';const h=grade3(c,a).handoff;expect(h.pallets).toBe(7);expect(h.palletDims[0]).toBe(120);expect(h.palletDims[2]).toBeLessThanOrEqual(c.maxH);
+ const c4=genCase4(1,1,'2027-01-15',{from:h});expect(c4.pl).toMatchObject({pallets:7,net:111,gross:222})});
+
+test('ningún texto de la etapa 3 enseña que solo valen HT o MB',async()=>{const fs=await import('node:fs');for(const f of ['cases','data','grade','lessons'].map(x=>`src/chain/stage03/${x}.js`).concat('src/chain/st03.js'))expect(fs.readFileSync(f,'utf8')).not.toMatch(/HT o MB|HT or MB|HT<\/b> (heat|calor) (or|o) <b>MB/)});

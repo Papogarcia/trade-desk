@@ -4,6 +4,7 @@
    cafetera y, al frente, el escritorio de madera. La luz la calcula lux.js. Nada lleva marcas reales. */
 import {dk,lt,mix,hash,fr,floor,ySort,iso,desk,chair,monitor,rowsUI,keyboard,mug,papers,lampDesk,clock,plant,shelf,cork,pinned,bin,person,crate} from './props.js';
 import {roomLight,hourOf} from './lux.js';
+import {shuttle,dog,farmTractor} from '../../cinematics/art/actors.js';
 import {store} from '../../core/store.js';
 const es=()=>!store.G||store.G.lang!=='en';
 const S=Math.sin,C=Math.cos,FL=60;
@@ -35,9 +36,11 @@ function sabana(p,x,y,w,h,t,day,gold){
  nave(p,x+w*.11,y+h*.93,w*.14,h*.36,vx,vy,t,day,0,false);
  nave(p,x+w*.89,y+h*.93,w*.14,h*.36,vx,vy,t,day,1,false);
  nave(p,x+w*.5,y+h*.9,w*.17,h*.4,vx,vy,t,day,2,true);
+ /* the farm tractor on the dirt road, far away */
+ {const u=fr(t/46),d=u<.5?1:-1,a=u<.5?u*2:2-u*2;farmTractor(p,x+w*(.16+a*.2),hz+h*.13,h*.17,{t,f:d,dist:a*w*.2})}
  /* a worker pushes the cart of buckets along the front */
  const q=fr(t/34),dir=q<.5?1:-1,cx=x+w*.06+(q<.5?q*2:2-q*2)*w*.86,cy=y+h-1;
- person(p,cx,cy,t,{i:1,top:'#2f5d8a',pants:'#27304a',act:'walk',f:dir,helmet:'#e8e2d4',sc:.62});
+ person(p,cx,cy,t,{i:1,top:'#2f5d8a',pants:'#27304a',act:'push',f:dir,dist:(q<.5?q*2:2-q*2)*w*.86,outfit:'farm',sc:.62});
  p.r(cx+dir*3-(dir<0?11:0),cy-4.4,11,2,'#5b636b');for(let i=0;i<3;i++){const bx=cx+dir*4.4+dir*i*3.4-1.4;p.r(bx,cy-8,2.8,3.8,'#3b7fa0');for(let k=0;k<3;k++)p.ell(bx+.4+k,cy-9-(k%2),.8,.8,PETAL[(i*2+k)%6])}
  p.ell(cx+dir*5,cy-1.6,1.4,1.4,'#14161a');p.ell(cx+dir*11,cy-1.6,1.4,1.4,'#14161a')}
 
@@ -60,7 +63,7 @@ function nave(p,cx,by,rw,rh,vx,vy,t,day,seed,open){
   else{p.r(cx-rw,by-rh*.72,.9,rh*.72,'#9aa8ae');p.r(cx+rw-.9,by-rh*.72,.9,rh*.72,'#9aa8ae')}});
  /* the white rim of the arch and a lamp inside */
  for(let i=0;i<F.length-1;i++)for(let s=0;s<1;s+=.2)p.r(F[i][0]+(F[i+1][0]-F[i][0])*s-.4,F[i][1]+(F[i+1][1]-F[i][1])*s,1,1,night?'#9a8a6a':i%2?'#e4eef0':'#fbfdfc');
- if(open){person(p,cx+rw*.04+S(t/5)*1.4,by-rh*.12,t,{i:2,top:'#b0543a',act:'check',helmet:'#f0e6c8',sc:.45,long:true});
+ if(open){person(p,cx+rw*.04+S(t/5)*1.4,by-rh*.12,t,{i:2,top:'#b0543a',act:'reach',outfit:'farm',sc:.45,long:true});
   if(night)p.mat(null,.3,1,()=>{for(let d=0;d<4;d++){const m=1-d*.2;p.ell(vx+(cx-vx)*m,vy+(by-rh*.75-vy)*m,1.4*m,.8*m,'#ffe0a0')}})}}
 
 /* ---------- the house ---------- */
@@ -178,9 +181,13 @@ export function drawFarmOffice(p,{W,H=90,t=0,now=null}){const L=lay(W),{n}=L,{da
   {x:W*.305,y:66,w:14,draw:()=>bucket(p,W*.305,66,t,'#f2e9e4',5,'#9aa4ae')},
   /* coffee corner */
   {x:W*.757,y:66,w:W*.085,draw:()=>sideboard(p,W*.715,66,W*.08,t)},
-  {x:W*.822,y:68,w:10,draw:()=>person(p,W*.822,68,t,{i:2,top:'#8a4a5a',act:'check',f:-1,long:true})},
+  {x:W*.822,y:68,w:10,draw:()=>person(p,W*.822,68,t,{i:2,top:'#8a4a5a',act:'drink',f:-1,long:true})},
   /* one comes in from the greenhouse with a fresh bunch */
-  {x:W*.905,y:73,w:11,draw:()=>{const x=W*(.905+.014*S(t/4));person(p,x,73,t,{i:3,top:'#c2571d',pants:'#27304a',act:'stand',f:-1,helmet:'#e6c98a'});for(let i=0;i<6;i++){const a=x-7+(i%3)*2.4,b=54+Math.floor(i/3)*2.2;p.r(a+.6,b,.5,6,'#3f7a3f');p.ell(a+1,b,1.5,1.3,i%2?'#e86a8a':'#c8203f')}p.poly([[x-8,59],[x-1,57],[x-4,63]],'#d6e8ec')}},
+  (R=>({x:R.x,y:73,w:11,draw:()=>{person(p,R.x,73,t,{i:3,top:'#c2571d',pants:'#27304a',outfit:'farm',act:R.act,from:R.from,k:R.k,lift:R.lift,dist:R.dist,f:R.f,box:false});
+    const up=R.act==='lift'?Math.max(0,(R.lift-.5)*2):1,bx=R.hasBox?R.x+R.f*5:R.boxAt==='a'?W*.915+4:W*.865-5,by=R.hasBox?73-11-up*4:71;
+    for(let i=0;i<6;i++){const a=bx-2.4+(i%3)*2.4,b=by-5+Math.floor(i/3)*2.2;p.r(a+.6,b,.5,6,'#3f7a3f');p.ell(a+1,b,1.5,1.3,i%2?'#e86a8a':'#c8203f')}p.poly([[bx-3,by],[bx+4,by-1],[bx+1,by+5]],'#d6e8ec')}}))(shuttle(t,{a:W*.915,b:W*.865,speed:5,rest:3,restAct:'talk'})),
+  /* the farm dog keeps the door */
+  {x:W*.29,y:80,w:14,draw:()=>dog(p,W*.29,80,11,{t,act:'sit',breed:'lab',harness:false,shadow:false,f:-1})},
   /* sample buckets and the boots by the door */
   {x:W*.75,y:78,w:13,draw:()=>bucket(p,W*.75,78,t,'#c8203f',1)},
   {x:W*.785,y:83,w:13,draw:()=>bucket(p,W*.785,83,t,'#f2b23a',3,'#9aa4ae')},

@@ -4,6 +4,7 @@
    pantallas y un contenedor a escala. Azules y luz de pantallas; la calcula lux.js. Sin marcas reales. */
 import {dk,lt,mix,hash,fr,floor,ySort,iso,chair,keyboard,monitor,mug,papers,lampDesk,clock,plant,person,desk} from './props.js';
 import {roomLight,hourOf} from './lux.js';
+import {crane,truck,shuttle} from '../../cinematics/art/actors.js';
 import {store} from '../../core/store.js';
 const es=()=>!store.G||store.G.lang!=='en';
 const S=Math.sin,FL=60;
@@ -28,14 +29,12 @@ function port(p,x,y,w,h,t,day,n){const hz=y+h*.52,quay=y+h*.82;
  /* quay, stacks and the two gantry cranes */
  p.r(x,quay,w,y+h-quay,mix('#232a3c','#8b939c',day));p.r(x,quay,w,.7,'#e5b323');
  for(let c=0;c<Math.floor(w/11);c++)for(let r=0;r<1+Math.floor(hash(c*29)*3);r++)containerBox(p,x+1+c*11,y+h-4-r*3.6,10,3.4,BOX[(c+r*2)%6]);
- for(const [j,k] of [[0,.56],[1,.79]]){const cx=x+w*k,cw=w*.14,leg=mix('#b8741c','#f0a32e',day),top=y+h*.14+j*2;
-  p.r(cx,top,1.6,quay-top,leg);p.r(cx+cw,top,1.6,quay-top,leg);p.r(cx-w*.14,top,cw+w*.19,2,leg);p.r(cx,top+8,cw,1,leg);p.poly([[cx,top+8],[cx+1,top+8],[cx+cw+1,top],[cx+cw,top]],leg);p.poly([[cx+.5,top],[cx+cw*.5,top-6],[cx+cw*.5+.8,top-6],[cx+1.5,top]],leg);
-  const q=fr(t/(13+j*4)+j*.4),tx=cx-w*.11+(q<.5?q*2:2-q*2)*(cw+w*.08),drop=(1-Math.abs(S(q*6.283)))*(quay-top-14)+4;
-  p.r(tx-1,top+2,4,1.6,'#2b3138');p.r(tx-.6,top+3.6,.4,drop,'#1c2028');p.r(tx+2.2,top+3.6,.4,drop,'#1c2028');containerBox(p,tx-4,top+3.6+drop,10,3.6,BOX[(j*2+Math.floor(t/13))%6]);
-  if(day<.6){p.r(cx,top-1.6,1.6,1.6,fr(t)<.5?'#ff5040':'#70221c');p.glow(cx+cw*.5,top+4,8,'#ffe2a0',.3)}}
+ for(const [j,k] of [[0,.63],[1,.87]]){const cx=x+w*k,ch=(quay-y-h*.14-j*2)*1.08,q=fr(t/(13+j*4)+j*.4),tr=q<.5?q*2:2-q*2;
+  crane(p,cx,quay+.5,ch,{t:t+j*.5,trolley:tr,drop:(1-Math.abs(S(q*6.283)))*.92,cargo:BOX[(j*2+Math.floor(t/13))%6]});
+  if(day<.6)p.glow(cx,quay-ch*.8,8,'#ffe2a0',.3)}
  /* at night the city, the ship and the quay switch on */
  if(day<.5)p.mat(null,null,1,()=>{for(let i=2;i<w;i+=5)if(hash(i*23)>.35)p.r(x+i,hz-1-hash(i*7)*2,.8,.8,'#ffd27a');for(let k=0;k<3;k++)p.r(sx+sw-8,sy-10.6+k*3,4,1,'#ffd98a');for(let i=6;i<w;i+=22){p.r(x+i,quay+.8,1,1,'#ffedb8');p.alpha(.35,()=>p.r(x+i,quay-5-hash(i)*5,.6,5,'#ffd27a'))}});
- /* yard truck */const tr=x+fr(t/17)*(w+24)-12;p.r(tr,quay+1,4,3.4,'#e8edf2');containerBox(p,tr-11,quay+1.4,10,3,'#2a6fc4');for(const a of [-9,-3,2])p.ell(tr+a,quay+4.8,1,1,'#14161a');
+ /* yard truck */{const q=fr(t/17);truck(p,x+q*(w+40)-20,quay+5.6,8,{t,kind:'container',dist:q*(w+40),color:'#e8edf2',trailer:'#2a6fc4',lights:day<.5})}
  /* the plane that takes off */
  const u=fr(t/16),px=x+u*(w+44)-20,py=y+h*.4-Math.pow(u,1.7)*h*.4,a=-u*.28,cs=Math.cos(a),sn=S(a),R=(dx,dy)=>[px+dx*cs-dy*sn,py+dx*sn+dy*cs];
  p.poly([R(-9,-1),R(9,-1),R(12,.4),R(9,1.6),R(-8,1.4)],'#f4f7fa');p.poly([R(-9,-1),R(-10.6,-6),R(-8,-6),R(-4.6,-1)],'#2a6fc4');p.poly([R(-1,.6),R(3.4,.6),R(-3.4,5.4),R(-5.4,5.4)],'#c3ccd6');p.r(...R(7,-.6),1.2,.7,'#23344e');
@@ -122,7 +121,8 @@ export function drawLogisticsOffice(p,{W,H=90,t=0,now=null}){const L=lay(W),{n,w
   {x:W*.035,y:68,w:22,draw:()=>server(p,W*.012,68,t)},
   {x:W*.082,y:68,w:22,draw:()=>server(p,W*.012+19,68,t+5)},
   {x:W*.165,y:70,w:40,draw:()=>console_(p,W*.135,70,t,0,{top:'#2f6f9a'})},
-  {x:W*.53,y:63,w:9,draw:()=>person(p,W*.515+S(t/4)*W*.02,63,t,{i:2,top:'#4a78b0',pants:'#1c2438',act:S(t/4+1.57)>-.3&&S(t/4+1.57)<.3?'check':'walk',f:S(t/4+1.57)>0?1:-1})},
+  /* a coordinator walks between the board and the consoles, stops to check and goes back */
+  (R=>({x:R.x,y:63,w:9,draw:()=>person(p,R.x,63,t,{i:2,top:'#4a78b0',pants:'#1c2438',act:R.act,from:R.from,k:R.k,dist:R.dist,f:R.f})}))(shuttle(t,{a:W*.475,b:W*.575,carry:false,speed:6,rest:4,restAct:'check'})),
   {x:W*.77,y:71,w:40,draw:()=>console_(p,W*.735,71,t,1,{f:-1,top:'#3f6fa8',long:true})},
   {x:W*.965,y:70,w:10,draw:()=>plant(p,W*.966,70,t,{h:24,pot:'#4a5a80'})},
   {x:W*.82,y:86,w:20,draw:()=>radios(p,W*.8,86,t)},

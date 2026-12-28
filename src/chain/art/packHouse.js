@@ -4,6 +4,7 @@
    coordinador. La luz la calcula lux.js. Nada lleva marcas reales. */
 import {dk,lt,mix,hash,fr,floor,ySort,iso,crate,palletLoad,keyboard,monitor,mug,papers,lampDesk,clock,person} from './props.js';
 import {roomLight,hourOf} from './lux.js';
+import {forklift,palletJack,drive,shuttle} from '../../cinematics/art/actors.js';
 import {store} from '../../core/store.js';
 /* signs follow the language of the interface */
 const es=()=>!store.G||store.G.lang!=='en';
@@ -81,12 +82,6 @@ function inspection(p,x,y,t){p.r(x+1,y-13,1.4,13,'#5b636b');p.r(x+30,y-13,1.4,13
  iso(p,x+2,y-15,11,3.4,6,'#d9b27a');for(let i=0;i<8;i++){const fx=x+3.4+i*1.25;p.r(fx,y-22+(i%3),.5,4,'#3f8f55');p.ell(fx,y-22.6+(i%3),.9,.9,['#d94a5c','#f2e9e4','#f08aa0'][i%3])}
  for(let i=0;i<4;i++)p.ell(x+18+i*2.6,y-16-(i%2),1.3,1.2,i===3?'#c0392b':'#e9a62c');p.r(x+26,y-19,5,4,'#f4efe2');p.r(x+26,y-19,5,.9,'#5b636b');
  p.r(x+15,y-34,.9,19,'#3c434a');p.r(x+15,y-34,7,1,'#3c434a');p.poly([[x+18,y-33],[x+26,y-33],[x+24,y-30],[x+20,y-30]],'#2f7d6d');p.mat(null,.5,1,()=>p.r(x+19,y-30,6,.9,'#fff2c0'));p.alpha(.09,()=>p.poly([[x+19,y-29],[x+25,y-29],[x+31,y-15],[x+12,y-15]],'#fff2c0'))}
-function forklift(p,x,y,t,dir){p.c.save();p.c.translate(x,y);p.c.scale(dir,1);
- iso(p,-13,-3,16,7,8,'#e5a823');p.r(-13,-7,3,3,'#b8821a');p.r(-9,-12,1,3,'#2b3138');p.r(-11,-24,1,15,'#2b3138');p.r(1,-24,1,15,'#2b3138');p.r(-12,-25,15,1.6,'#3a3f45');
- person(p,-5,-7,t,{i:3,top:'#c2571d',act:'type',vest:'#f2a12c',helmet:'#f2c22c',sc:.72});
- p.r(4,-25,1.4,24,'#3a3f45');p.r(6.4,-25,.9,24,'#2b3138');const up=3+S(t*.9)*1.5;p.r(5,-up,12,1,'#4a525a');crate(p,7,-up-1,8,6.5,5);
- for(const [wx,r] of [[-9,3],[0,2.6]]){p.ell(wx,-r,r,r,'#17191d');p.ell(wx,-r,1.1,1.1,'#aab3bb');p.r(wx+S(t*8*dir)*1.6-.3,-r+Math.cos(t*8*dir)*1.6-.3,.7,.7,'#6b737c')}
- p.mat(null,.6,1,()=>p.r(-6,-27,2,1.6,fr(t*1.6)<.5?'#ffb020':'#6a4a10'));p.mat(null,.6,.9,()=>p.r(3,-10,1.2,1.4,'#fff2c0'));p.c.restore()}
 function buckets(p,x,y,t){for(let b=0;b<3;b++){const bx=x+b*7,by=y-(b%2)*1.6;for(let i=0;i<7;i++){const a=(i-3)*.9+S(t*.7+i+b)*.15,h=8+hash(b*9+i)*4;p.poly([[bx+2.6,by-6],[bx+3,by-6-h*.6],[bx+3+a*1.5,by-6-h],[bx+3.6,by-6-h*.5]],'#3f8f55');p.ell(bx+3+a*1.5,by-6.4-h,1.1,1,['#d94a5c','#f2e9e4','#e9c46a'][b])}iso(p,bx,by,6,7,3.6,'#3b7fa0')}}
 
 function bench(p,x,y,w,t){const q=x+w,top=y-18;
@@ -136,12 +131,13 @@ export function drawPackHouse(p,{W,H=90,t=0,now=null}){const L=lay(W),{n}=L,{day
   p.mat(.12,.1,0,()=>{p.r(W*.752,30,9,13,'#fffdf2');p.r(W*.752,30,9,3,'#e5b323');for(let i=0;i<4;i++){p.r(W*.752+1,34.4+i*2,1.2,1.2,'#1f8a4c');p.r(W*.752+3,34.8+i*2,5,.5,'#77736a')}})}
  else{p.mat(.28,.4,0,()=>clock(p,W*.6,27,5,now));wallKit(p,W*.53,t)}
  dock(p,L.dk,L.dw,t,day,n);
- const span=fr(t/24),q=span<.5?span*2:2-span*2,fx=n?W*(.68+q*.1):W*(.755+q*.08),fdir=span<.5?1:-1;
+ const F=drive(t,{a:n?W*.66:W*.695,b:n?W*.74:W*.772,speed:7}),lifter=y=>forklift(p,F.x,y,28,{t,dist:F.dist,lift:F.lift,load:F.loaded?'pallet':null,brake:F.brake});
+ const C=shuttle(t,{a:W*.958,b:W*.842,speed:8,rest:2.4,restAct:'check'}),J=drive(t,{a:W*.385,b:W*.495,speed:6,rest:2,offset:5});
  const bx=n?W*.14:W*.285,bw=n?W*.68:W*.43;
  ySort(p,n?[
   {x:W*.11,y:69,w:24,draw:()=>buckets(p,W*.04,69,t)},
   {x:W*.55,y:65,w:30,draw:()=>palletLoad(p,W*.475,65,{cols:3,rows:3,w:7,h:5.6,d:11,wrap:true})},
-  {x:fx,y:74,w:30,draw:()=>forklift(p,fx,74,t,fdir)},
+  {x:F.x,y:74,w:34,draw:()=>lifter(74)},
   {x:W*.88,y:86,w:30,draw:()=>scale(p,W*.8,86,t)},
   {x:W*.63,y:67,w:8,draw:()=>person(p,W*.63,67,t,{i:1,top:'#2f6f8a',act:'check',vest:'#f2a12c',helmet:'#f4f4f4',long:true})},
   {x:bx+bw/2,y:89,w:bw,gl:.55,z:.8,sh:.4,draw:()=>{bench(p,bx,89,bw,t);p.mat(.87,.5,0,()=>benchTop(p,bx,89,bw,t))}}
@@ -149,15 +145,18 @@ export function drawPackHouse(p,{W,H=90,t=0,now=null}){const L=lay(W),{n}=L,{day
   {x:W*.075,y:74,w:24,draw:()=>palletLoad(p,W*.03,74,{cols:3,rows:2,w:8,h:6,d:12})},
   {x:W*.155,y:68,w:24,draw:()=>buckets(p,W*.128,68,t)},
   {x:W*.235,y:69,w:28,draw:()=>strapper(p,W*.205,69,t)},
-  {x:W*.195,y:70,w:8,draw:()=>person(p,W*.194,70,t,{i:2,top:'#46607a',act:'type',vest:'#f2a12c',helmet:'#f4f4f4'})},
+  {x:W*.195,y:70,w:8,draw:()=>person(p,W*.19,70,t,{i:2,top:'#46607a',act:'reach',vest:'#f2a12c',helmet:'#f4f4f4'})},
   {x:W*.335,y:65,w:30,draw:()=>palletLoad(p,W*.3,65,{cols:3,rows:3,w:7.6,h:5.6,d:11,wrap:true})},
   {x:W*.45,y:64.6,w:26,draw:()=>palletLoad(p,W*.425,64.6,{cols:3,rows:2,w:7,h:5.6,d:11,col:'#d6b27e'})},
   {x:W*.56,y:65,w:34,draw:()=>inspection(p,W*.527,65,t)},
-  {x:W*.6,y:64,w:8,draw:()=>person(p,W*.618,64,t,{i:1,top:'#2f6f8a',act:'check',f:-1,vest:'#c6e04a',helmet:'#f4f4f4',long:true})},
-  {x:fx,y:71,w:32,draw:()=>forklift(p,fx,71,t,fdir)},
+  {x:W*.6,y:64,w:8,draw:()=>person(p,W*.618,64,t,{i:1,top:'#2f6f8a',act:'scan',f:-1,vest:'#c6e04a',helmet:'#f4f4f4',long:true})},
+  {x:F.x,y:71,w:36,draw:()=>lifter(71)},
+  /* a pallet jack takes boxes to the inspection table and comes back */
+  {x:J.x,y:70.5,w:30,draw:()=>{palletJack(p,J.x,70.5,13,{dist:J.dist,load:J.loaded?'pallet':null});person(p,J.x-12.5,70.5,t,{i:4,act:J.moving?'push':'idle',from:J.moving?null:'push',k:J.moving?1:.8,dist:J.dist,vest:'#c6e04a',helmet:'#f4f4f4'})}},
   {x:W*.768,y:86,w:36,draw:()=>scale(p,W*.732,86,t)},
   {x:W*.9,y:79,w:36,draw:()=>palletLoad(p,W*.868,79,{cols:3,rows:4,w:8,h:5.6,d:12,wrap:true})},
-  {x:W*.955,y:85,w:12,draw:()=>{const wq=fr(t/14),x=W*(.945+.02*S(t/3));person(p,x,85,t,{i:0,top:'#5a6b3a',act:'carry',f:wq<.5?-1:1,vest:'#f2a12c',helmet:'#f2c22c'})}},
+  {x:C.x,y:85,w:12,draw:()=>{person(p,C.x,85,t,{i:0,top:'#5a6b3a',act:C.act,from:C.from,k:C.k,lift:C.lift,dist:C.dist,f:C.f,box:C.hasBox,vest:'#f2a12c',helmet:'#f2c22c'});
+    if(!C.hasBox)crate(p,(C.boxAt==='a'?W*.958+2:W*.842-10),85,7,5.6,4)}},
   {x:bx+bw/2,y:89,w:bw,gl:.55,z:.8,sh:.4,draw:()=>{bench(p,bx,89,bw,t);p.mat(.87,.5,0,()=>benchTop(p,bx,89,bw,t))}}
  ],FL,H);
  p.mat(.3,0,0,()=>{vapor(p,L.c1,L.cw,t);vapor(p,L.c2,L.cw,t+2.7)})}

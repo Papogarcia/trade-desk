@@ -3,6 +3,7 @@
    trabajo y, al frente, el escritorio con la pantalla de la SAE, sellos y tampón. La luz la calcula lux.js. */
 import {dk,lt,mix,hash,fr,wall,floor,windowBox,blinds,ySort,desk,chair,monitor,rowsUI,keyboard,mug,papers,lampDesk,lampCeil,clock,plant,shelf,cabinet,board,cork,pinned,bin,person,palletLoad,iso,crate} from './props.js';
 import {roomLight,hourOf} from './lux.js';
+import {forklift,dog,drive,shuttle} from '../../cinematics/art/actors.js';
 const S=Math.sin,FL=60;
 const lay=W=>{const n=W<260;return {n,wx:n?W*.05:W*.235,ww:n?W*.5:W*.36,wy:15,wh:31}};
 function yard(p,x,y,w,h,t,day){p.grad(x,y,w,h*.62,[[0,mix('#18203c','#8fc0e6',day)],[1,mix('#3a4468','#e8f1f6',day)]]);
@@ -11,10 +12,11 @@ function yard(p,x,y,w,h,t,day){p.grad(x,y,w,h*.62,[[0,mix('#18203c','#8fc0e6',da
  p.r(x+w*.82,y+h*.1,3,h*.4,mix('#39425e','#c3ced6',day));p.r(x+w*.82-2,y+h*.06,7,4,mix('#4a5578','#dfe8ee',day));p.r(x+w*.82-1.4,y+h*.08,5.8,1.4,'#7fd0e8');
  p.r(x,y+h*.5,w,h*.5,mix('#4a4f5c','#a4abb1',day));for(let i=0;i<w;i+=11)p.poly([[x+i,y+h*.72],[x+i+6,y+h*.72],[x+i+4,y+h*.76],[x+i-2,y+h*.76]],'#e9c46a');
  for(let i=0;i<3;i++)palletLoad(p,x+w*(.07+i*.17),y+h*.72,{cols:2,rows:2+(i%2),w:5,h:4,d:7,wrap:i===1});
- const fx=x+w*(.62+S(t/7)*.12),fy=y+h*.86;p.r(fx,fy-7,9,5,'#e0a52e');p.r(fx+1.4,fy-13,5.6,6,'#2b3138');p.r(fx+2.4,fy-12,3.6,3.6,'#9fd3ea');p.r(fx+9.4,fy-14,1,13,'#2b3138');crate(p,fx+10.4,fy-3,5,4,3);p.ell(fx+2,fy-1,1.5,1.5,'#16181c');p.ell(fx+7,fy-1,1.5,1.5,'#16181c');
- /* the detector dog and its handler go along the pallets */
- const q=fr(t/22),dx=x+w*.04+(q<.5?q*2:2-q*2)*w*.44,dir=q<.5?1:-1,gy=y+h*.9,g=Math.floor(t*6)%2;person(p,dx-dir*7,gy,t,{i:2,top:'#2f3e5a',pants:'#20283a',act:'walk',f:dir,sc:.62});
- p.c.save();p.c.translate(dx,gy);p.c.scale(dir,1);p.r(-3,-4.4,6,2.6,'#7a5230');p.r(-2,-4.4,3,.7,'#a5744a');p.r(2.4,-6,2.6,2.4,'#7a5230');p.r(4.6,-4.8,1.4,1,'#4a2f1a');p.r(2.6,-6.8,.9,1.2,'#4a2f1a');p.r(-4.4,-5.4,1.8,.8,'#7a5230');for(const a of [-2.4,-1,1.2,2.4])p.r(a+(g?.3:-.3),-2,.8,2,'#5a3a20');p.c.restore()}
+ const F=drive(t,{a:x+w*.57,b:x+w*.74,speed:5});forklift(p,F.x,y+h*.87,21,{t,dist:F.dist,lift:F.lift,load:F.loaded?'pallet':null,brake:F.brake});
+ /* the detector dog sniffs along the pallets and sits to mark one; its handler stops and takes note */
+ const R=shuttle(t,{a:x+w*.07,b:x+w*.36,carry:false,speed:3.6,rest:3.4,restAct:'check'}),gy=y+h*.93,moving=R.act==='walk';
+ person(p,R.x,gy,t,{i:2,outfit:'customs',act:R.act,from:R.from,k:R.k,dist:R.dist,f:R.f,sc:.62});
+ dog(p,R.x+R.f*9,gy+.6,8.6,{t,f:R.f,act:moving?'sniff':'sit',dist:moving?R.dist:undefined,harness:'#2f4f7a',leash:[R.x+R.f*2.6,gy-8]})}
 export function drawCustomsAgency(p,{W,H=90,t=0,now=null}){const {n,wx,ww,wy,wh}=lay(W),{day}=hourOf(now);
  wall(p,W,FL,'#d8cfbd',{low:'#8b7458',lowH:13,rail:'#5e4a35',beam:'#5a4a3a'});floor(p,W,FL,H,'#75604a',{kind:'wood',gl:.55});
  windowBox(p,wx,wy,ww,wh,(x,y,w,h)=>yard(p,x,y,w,h,t,day),{cols:n?2:4,rows:1});blinds(p,wx,wy,ww,6);
@@ -30,7 +32,10 @@ export function drawCustomsAgency(p,{W,H=90,t=0,now=null}){const {n,wx,ww,wy,wh}
   {x:n?W*.93:W*.605,y:66,w:9,draw:()=>plant(p,n?W*.93:W*.605,66,t,{h:24})},
   /* a colleague who types at a side desk, and another who checks a file on his feet */
   !n&&{x:W*.8,y:71,w:40,gl:.4,draw:()=>{person(p,W*.768,70,t,{i:1,top:'#8a4a5a',act:'type',long:true});desk(p,W*.775,71,34,{h:12,d:9,col:'#8a6543'});monitor(p,W*.805,58.6,14,9,(x,y,w,h)=>rowsUI(p,x,y,w,h,t+3,{head:'#1f4f8f'}));papers(p,W*.857,58,4,8)}},
-  !n&&{x:W*.945,y:74,w:11,draw:()=>person(p,W*.945,74,t,{i:0,top:'#46607a',act:'check',f:-1})},
+  !n&&{x:W*.945,y:74,w:11,draw:()=>person(p,W*.945,74,t,{i:0,top:'#46607a',act:'scan',f:-1})},
+  /* an auxiliary takes a sample from the pile to the inspection spot, sets it down and comes back */
+  !n&&(R=>({x:R.x,y:73,w:11,draw:()=>{person(p,R.x,73,t,{i:5,outfit:'customs',act:R.act,from:R.from,k:R.k,lift:R.lift,dist:R.dist,f:R.f,box:R.hasBox});
+    if(!R.hasBox)crate(p,(R.boxAt==='a'?W*.262-8:W*.575+3),73,6,5,4)}}))(shuttle(t,{a:W*.262,b:W*.575,speed:11,rest:3,restAct:'talk'})),
   /* boxes with samples that arrived for the inspection */
   !n&&{x:W*.235,y:76,w:22,draw:()=>{crate(p,W*.205,76,11,8,7);crate(p,W*.238,77,10,7,6,'#b98f58');crate(p,W*.212,67.6,9,6,6,'#d6b27e')}},
   {x:n?W*.08:W*.735,y:82,w:8,draw:()=>bin(p,n?W*.06:W*.735,82)},

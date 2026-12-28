@@ -21,6 +21,8 @@ export function sizeStage(){const r=stage.getBoundingClientRect();if(r.width<2||
  const shift=stage.classList.contains('shift');store.RSo=shift?1:Math.max(1,Math.min(r.height/150,r.width/300));let w=Math.round(r.width);const h=Math.round(r.height);
  /* a tall screen: the place fills most of it and is wider than the screen (scene/pan.js moves the view) */
  if(!shift&&r.width/300<r.height/150*.8){store.RSo=Math.max(store.RSo,r.height*(r.height>r.width*1.15?.62:.92)/150);w=Math.max(w,Math.round(330*store.RSo))}
+ /* the terminal of the levels, on a phone: also wider than the screen */
+ if(shift&&r.width<r.height*2.4)w=Math.round(r.height*2.9);
  setPan(w,Math.round(r.width));
  if(w!==store.SW||h!==store.SH){store.SW=w;store.SH=h;cv.width=w;cv.height=h;store.cx.imageSmoothingEnabled=false;store.MT=null}return true}
 addEventListener('resize',()=>{if(!stage.classList.contains('off'))sizeStage()});

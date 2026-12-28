@@ -43,6 +43,13 @@ test('práctica de la etapa 3: estiba de madera con marca inválida y origen sin
  /* the plan is computed with the pallet bought (its height and tare): read what the page expects for that pallet */
  const pw=await page.evaluate(()=>{const S=window.__td.chainState();return window.__td.s03.expected(S.c,S.ans)});
  await go('[data-app="plan"]');for(const k of ['perLayer','layers','perPallet','pallets','full'])await fill(page,'#in_'+k,pw[k]);
+ await go('[data-app="label"]');
+ /* this case has the change of height: the notice arrives when the student leaves the plan, and the plan is redone */
+ /* practice cases draw the change at random: force it so this run always covers it */
+ await page.evaluate(()=>{const S=window.__td.chainState();if(!S.c.event)S.c.event={k:'height',maxH:S.c.maxH-window.__td.s03.expected(S.c,S.ans).lH};S.ans.ev=false;window.__td.render()});c.event=await page.evaluate(()=>window.__td.chainState().c.event);
+ await go('[data-app="cold"]');await go('[data-app="mail"]');await go('[data-mail="chg"]');await expect(page.locator('.dkRead')).toContainText(`${c.event.maxH} cm`);
+ await go('[data-app="plan"]');await expect(page.locator('#evNote')).toBeVisible();const pn=await page.evaluate(()=>{const S=window.__td.chainState();return window.__td.s03.expected(S.c,S.ans)});expect(pn.layers).toBe(pw.layers-1);
+ for(const k of ['perLayer','layers','perPallet','pallets','full'])await fill(page,'#in_'+k,pn[k]);
  await go('[data-app="label"]');for(const k of ['lMark','lDest','lPO','lN','lGross','lNet','lL','lW','lH'])await fill(page,'#in_'+k,p[k]);await page.locator('#selOrigin').selectOption('city');for(const k of p.syms)await go(`[data-sym="${k}"]`);
  await go('[data-app="cold"]');await go(`[data-room="${p.room}"]`);if(p.temp==='amb')await go('#tAmb');else await fill(page,'#in_temp',p.temp);if(p.logger)await page.locator('#chkLogger').check();
  await go('[data-app="insp"]');for(const k of ['qLetter','qN','qAc','qRe','qDef'])await fill(page,'#in_'+k,p[k]);await go(`input[name=qdec][value=${p.qDec}]`);
@@ -93,3 +100,9 @@ test('en celular la bandeja del informe del inspector y el rótulo caben en la p
  const e=await openGame(page,{storage:store()});await openStage3(page,go);await go('#mPractice');await P('pc');
  for(const app of ['insp','label','catalog','plan']){await go(`[data-app="${app}"]`);const over=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);expect(over).toBeLessThanOrEqual(1)}
  expect(e).toEqual([])});
+
+test('modo cadena con una proforma mala de la etapa 2: se anuncia arriba, llega el conteo de bodega y sellar avisa el cambio antes de entregar',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob),P=pane(page,mob);
+ const h={stage:2,po:'PO-25555',product:'fl_carn',qty:24,piQty:34,mode:'air',term:'FCA',place:'bog',destPlace:'Miami (MIA)',dest:'us',buyer:'b9',ship:'2027-01-20',termOk:true,insOk:true,payOk:true,priceOk:true,piOk:false};
+ const lat=[{from:2,k:'piBox',st:3,t:['x','y']}];
+ const e=await openGame(page,{storage:store({},'en','es',{lastHandoff:h,pendingLater:lat})});await openStage3(page,go);await go('#mChain');
+ await expect(page.locator('#kInh')).toContainText('34 cajas');await P('pc');await go('[data-app="mail"]');await go('[data-mail="count"]');await expect(page.locator('.dkRead')).toContainText('24 boxes');expect(e).toEqual([])});

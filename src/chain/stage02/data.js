@@ -122,6 +122,7 @@ export const RULE_SRC2={term:'icc',place:'icc',exw:'policy',fca:'cost',freight:'
 
 /* what each error causes later in the chain (st = stage where it shows up) */
 export const LATER2={
+ piBox:{st:3,t:P2('The pro forma declares another number of boxes: the buyer repeats it in the packing instructions and the packing coordinator has to catch it.','La proforma declara otro número de cajas: el comprador lo repite en las instrucciones de empaque y el coordinador de empaque tiene que detectarlo.')},
  ctrTerm:{st:7,t:P2('FOB, CFR or CIF on a container: the risk passes at the ship\'s rail, but the container was handed over days before at the terminal; any damage in between is nobody\'s and the claim stalls.','FOB, CFR o CIF con un contenedor: el riesgo pasa en la borda del barco, pero el contenedor se entregó días antes en el terminal; un daño en medio no es de nadie y el reclamo se traba.')},
  longValid:{st:4,t:P2('Validity longer than the 30-day policy: if freight or the exchange rate moves, we must honour the old price.','Validez mayor a la política de 30 días: si se mueve el flete o la tasa, debemos respetar el precio viejo.')},
  seaTerm:{st:5,t:P2('A sea-only Incoterm on air cargo: the logistics coordinator does not know who books the flight or where the risk passes, and the boxes wait in the cold room.','Un Incoterm marítimo en carga aérea: el coordinador de logística no sabe quién reserva el vuelo ni dónde pasa el riesgo, y las cajas esperan en el cuarto frío.')},

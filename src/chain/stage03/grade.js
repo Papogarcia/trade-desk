@@ -1,21 +1,22 @@
 /* Cadena exportadora · Etapa 3 — calificación. Cada parte compara lo que hizo el estudiante con lo que sale de las
    reglas y de los datos del caso; cada error trae su regla, su fuente y lo que causa más adelante. */
 import {boxOf,PRODUCTS2,DESTS2,PACK3,PALLETS3,SYMS3,RULE3,WHY3,SRC3,RULE_SRC3,LATER3,tempRange,roomOf,tempSrc,planFor} from './data.js';
-import {plan,planWith,okOffer,bestOffer} from './cases.js';
+import {plan,planWith,okOffer,bestOffer,maxHOf} from './cases.js';
 import {num,near} from '../kit/num.js';
 export const MAX3={plan:25,pallet:15,label:20,cold:15,quality:20,list:5};
 export const ORIGINS3=['poc','mic','city','region','none'];
 export const originOk=o=>o==='poc'||o==='mic';
-export function emptyAns3(){return {perLayer:'',layers:'',perPallet:'',pallets:'',full:'',offer:'',lMark:'',lDest:'',lPO:'',lN:'',lGross:'',lNet:'',lL:'',lW:'',lH:'',lOrigin:'',lContents:false,syms:[],room:'',temp:'',logger:false,qLetter:'',qN:'',qAc:'',qRe:'',qDef:'',qDec:'',plPallets:'',plNet:'',plGross:'',mail:{}}}
+export function emptyAns3(){return {perLayer:'',layers:'',perPallet:'',pallets:'',full:'',offer:'',lMark:'',lDest:'',lPO:'',lN:'',lGross:'',lNet:'',lL:'',lW:'',lH:'',lOrigin:'',lContents:false,syms:[],room:'',temp:'',logger:false,qLetter:'',qN:'',qAc:'',qRe:'',qDef:'',qDec:'',plPallets:'',plNet:'',plGross:'',mail:{},ev:false}}
 
 /* what the answers should be, given the pallet the student bought (the plan depends on its height and tare) */
-export function expected3(c,a={}){const off=c.offers.find(o=>o.id===a.offer),pal=off?off.type:bestOffer(c).type,P=planWith(c,pal),p=PRODUCTS2[c.product],k=PACK3[c.product],[L,W,H]=P.box;
- return {pal,best:bestOffer(c),...P,lN:c.qty,lGross:p.kg,lNet:k.net,lL:L,lW:W,lH:H,syms:k.sym.slice().sort(),room:roomOf(c.product),temp:tempRange(c.product),logger:!!k.cold,
+export function expected3(c,a={}){const off=c.offers.find(o=>o.id===a.offer),pal=off?off.type:bestOffer(c).type,maxH=maxHOf(c,a),P=planWith({...c,maxH},pal),p=PRODUCTS2[c.product],k=PACK3[c.product],[L,W,H]=P.box;
+ return {pal,maxH,best:bestOffer(c),...P,lN:c.qty,lGross:p.kg,lNet:k.net,lL:L,lW:W,lH:H,syms:k.sym.slice().sort(),room:roomOf(c.product),temp:tempRange(c.product),logger:!!k.cold,
   qLetter:c.plan.letter,qN:c.plan.n,qAc:c.plan.ac,qRe:c.plan.re,qDef:c.defective,qDec:c.defective<=c.plan.ac?'accept':'reject',lDest:c.destPlace,lPO:c.ref,lMark:c.mark}}
 
 const has=(a,k)=>String(a[k]??'').trim()!=='';
 const same=(s,t)=>String(s||'').trim().toUpperCase().replace(/\s+/g,' ')===String(t||'').trim().toUpperCase().replace(/\s+/g,' ');
 export function grade3(c,a){const X=expected3(c,a),items=[],miss=new Set(),later=new Set(),parts={};
+ const perish=!!X.temp;
  const add=(part,id,pts,ok,rule,label,why=null,src=null,lat=null)=>{items.push({part,id,pts:ok?pts:0,max:pts,ok,rule,label,src:src||RULE_SRC3[rule]||'plan',why:why||rule});if(!ok){miss.add(rule);if(lat)later.add(lat)}};
  /* 1 · pallet plan */
  const pL=num(a.perLayer),ly=num(a.layers),pp=num(a.perPallet),pa=num(a.pallets),fu=num(a.full);
@@ -33,44 +34,46 @@ export function grade3(c,a){const X=expected3(c,a),items=[],miss=new Set(),later
  add('label','origin',5,originOk(a.lOrigin),c.dest==='us'?'origin':'marks',['Country of origin in English','País de origen en inglés'],null,null,c.dest==='us'?'origin':'marks');
  add('label','contents',2,!a.lContents&&has(a,'lMark'),'marks',['No description of the contents on the outer box','Sin describir el contenido en la caja'],null,null,'marks');
  add('label','pkgs',2,num(a.lN)===X.lN,'marks',['Package count "1 of N"','Número de bultos «1 de N»'],null,null,'marks');
- add('label','weights',4,near(num(a.lGross),X.lGross,.5)&&near(num(a.lNet),X.lNet,.5)&&num(a.lGross)>num(a.lNet),'marks',['Gross and net weight per box','Pesos bruto y neto por caja'],null,null,'weight');
+ add('label','weights',4,near(num(a.lGross),X.lGross,.5)&&near(num(a.lNet),X.lNet,.5)&&num(a.lGross)>num(a.lNet),'marks',['Gross and net weight per box','Pesos bruto y neto por caja'],null,null,'boxWeight');
  const dims=[num(a.lL),num(a.lW),num(a.lH)],dimsOk=dims.every(Number.isFinite)&&dims.slice().sort((x,y)=>x-y).join()===[X.lL,X.lW,X.lH].sort((x,y)=>x-y).join();
  add('label','dims',2,dimsOk,'marks',['Box dimensions in cm','Medidas de la caja en cm'],null,null,'marks');
  add('label','ids',2,same(a.lMark,X.lMark)&&same(a.lPO,X.lPO)&&has(a,'lDest'),'marks',['Buyer\'s mark, order number and destination','Marca del comprador, pedido y destino'],null,null,'marks');
  const got=(a.syms||[]).slice().sort().join(),symOk=got===X.syms.join();
  add('label','syms',3,symOk,'syms',['Handling symbols that apply','Pictogramas que aplican'],null,null,'syms');
  /* 4 · cold chain */
- const R=X.temp,perish=!!R,t=String(a.temp).trim();
+ const R=X.temp,t=String(a.temp).trim();
  /* passion fruit gives off ethylene; roses and the other fresh cut flowers are sensitive: they never share a room */
  const flower=c.product==='rose'||(c.product.startsWith('fl_')&&c.product!=='fl_preserved'),eth=(c.product==='gulupa'&&a.room==='rose')||(flower&&a.room==='fruit');
- add('cold','room',5,a.room===X.room,eth?'eth':'temp',['Storage room','Cuarto de almacenamiento'],null,eth?'compat':tempSrc(c.product),eth?'eth':'temp');
+ add('cold','room',5,a.room===X.room,eth?'eth':'temp',['Storage room','Cuarto de almacenamiento'],null,eth?'compat':tempSrc(c.product),eth?'eth':perish?'temp':'dry');
  const tv=num(a.temp),tOk=perish?Number.isFinite(tv)&&tv>=R[0]&&tv<=R[1]:t==='amb';
- add('cold','temp',7,tOk,'temp',['Set-point inside the range of the product','Temperatura dentro del rango del producto'],null,tempSrc(c.product),'temp');
+ add('cold','temp',7,tOk,'temp',['Set-point inside the range of the product','Temperatura dentro del rango del producto'],null,tempSrc(c.product),perish?'temp':'dry');
  add('cold','logger',3,perish?!!a.logger:a.room!=='','logger',['Temperature logger on a perishable load','Registrador de temperatura en carga perecedera'],null,null,'logger');
  /* 5 · quality inspection */
- add('quality','plan',4,same(a.qLetter,X.qLetter)&&num(a.qN)===X.qN,'aql',['Code letter and sample size','Letra código y tamaño de muestra']);
- add('quality','acre',4,num(a.qAc)===X.qAc&&num(a.qRe)===X.qRe,'aql',['Acceptance and rejection numbers','Números de aceptación y rechazo']);
- add('quality','count',6,num(a.qDef)===X.qDef,'aql',['Defective units counted (not defects)','Unidades defectuosas contadas (no defectos)']);
+ add('quality','plan',4,same(a.qLetter,X.qLetter)&&num(a.qN)===X.qN,'aql',['Code letter and sample size','Letra código y tamaño de muestra'],null,null,'sampling');
+ add('quality','acre',4,num(a.qAc)===X.qAc&&num(a.qRe)===X.qRe,'aql',['Acceptance and rejection numbers','Números de aceptación y rechazo'],null,null,'sampling');
+ add('quality','count',6,num(a.qDef)===X.qDef,'aql',['Defective units counted (not defects)','Unidades defectuosas contadas (no defectos)'],null,null,'sampling');
  const decOk=a.qDec===X.qDec;
  add('quality','dec',6,decOk,'aql',['Decision on the lot','Decisión sobre el lote'],null,null,!decOk&&a.qDec?(a.qDec==='accept'?'badLot':'goodLot'):(a.qDec?null:'badLot'));
  /* 6 · packing list handed to documents (built from the student's own pallet count) */
  const pq=Number.isFinite(pa)?pa:X.pallets,tare=off?PALLETS3[off.type].tare:PALLETS3[X.pal].tare,wantGross=Math.round((c.qty*PRODUCTS2[c.product].kg+pq*tare)*100)/100;
+ X.plPallets=pq;X.plGross=wantGross;
  add('list','plPallets',1,num(a.plPallets)===pq,'pallets',['Pallets on the packing list','Estibas en la lista de empaque'],null,null,'weight');
  add('list','plNet',1,near(num(a.plNet),X.totNet,Math.max(1,X.totNet*.005)),'pallets',['Total net weight','Peso neto total'],null,null,'weight');
  add('list','plGross',1,near(num(a.plGross),wantGross,Math.max(1,wantGross*.005)),'pallets',['Total gross weight','Peso bruto total'],null,null,'weight');
  const m=a.mail||{},want=X.qDec==='accept'?['pass','ship']:['fail','hold'];
- add('list','mail',1,m.res===want[0]&&m.act===want[1],'aql',['Reply to the buyer with the true result','Respuesta al comprador con el resultado real']);
- add('list','mailFig',1,num(m.def)===c.defective&&num(m.ac)===X.qAc,'aql',['The figures in the reply (defective units and Ac)','Las cifras de la respuesta (defectuosas y Ac)']);
+ add('list','mail',1,m.res===want[0]&&m.act===want[1],'aql',['Reply to the buyer with the true result','Respuesta al comprador con el resultado real'],null,null,'badMail');
+ add('list','mailFig',1,num(m.def)===c.defective&&num(m.ac)===X.qAc,'aql',['The figures in the reply (defective units and Ac)','Las cifras de la respuesta (defectuosas y Ac)'],null,null,'figures');
  for(const k of Object.keys(MAX3))parts[k]=items.filter(i=>i.part===k).reduce((s,i)=>s+i.pts,0);
  const score=Object.values(parts).reduce((s,v)=>s+v,0);
- const handoff={stage:3,product:c.product,qty:c.qty,dest:c.dest,destPlace:c.destPlace,buyer:c.buyer,mode:c.mode,term:c.term,ship:c.ship,ref:c.ref,
-  pallets:Number.isFinite(num(a.plPallets))?num(a.plPallets):Number.isFinite(pa)?pa:null,palletBase:off?PALLETS3[off.type].base:null,palletType:off?off.type:null,totNet:num(a.plNet),totGross:num(a.plGross),dims:dims,maxH:c.maxH,
+ const pal=off?PALLETS3[off.type]:null,palletDims=pal&&Number.isFinite(ly)?[...pal.base,pal.h+ly*boxOf(c.product)[2]]:null;
+ const handoff={stage:3,palletDims,product:c.product,qty:c.qty,dest:c.dest,destPlace:c.destPlace,buyer:c.buyer,mode:c.mode,term:c.term,ship:c.ship,ref:c.ref,
+  pallets:Number.isFinite(num(a.plPallets))?num(a.plPallets):Number.isFinite(pa)?pa:null,palletBase:off?PALLETS3[off.type].base:null,palletType:off?off.type:null,totNet:num(a.plNet),totGross:num(a.plGross),dims:dims,maxH:X.maxH,
   heightOk:!over,ispmOk:comp,originOk:originOk(a.lOrigin),symsOk:symOk,tempOk:tOk&&!eth,released:a.qDec==='accept',lotOk:decOk,room:a.room,temp:a.temp,logger:!!a.logger,marks:{mark:a.lMark,dest:a.lDest,po:a.lPO,origin:a.lOrigin,syms:(a.syms||[]).slice()},carry:c.carry||null,pi:c.pi||null,mark:c.mark,boxDims:boxOf(c.product),netBox:PACK3[c.product].net,grossBox:PRODUCTS2[c.product].kg,po:c.ref};
  return {score,max:100,parts,items,miss:[...miss],later:[...later],exp:X,handoff}}
 
 /* the answers a perfect coordinator gives (for tests and for the solution) */
-export function perfect3(c){const X=expected3(c,{offer:bestOffer(c).id});
- return {perLayer:String(X.perLayer),layers:String(X.layers),perPallet:String(X.perPallet),pallets:String(X.pallets),full:String(X.full),offer:X.best.id,
+export function perfect3(c){const X=expected3(c,{offer:bestOffer(c).id,ev:!!c.event});
+ return {ev:!!c.event,perLayer:String(X.perLayer),layers:String(X.layers),perPallet:String(X.perPallet),pallets:String(X.pallets),full:String(X.full),offer:X.best.id,
   lMark:X.lMark,lDest:X.lDest,lPO:X.lPO,lN:String(X.lN),lGross:String(X.lGross),lNet:String(X.lNet),lL:String(X.lL),lW:String(X.lW),lH:String(X.lH),lOrigin:'poc',lContents:false,syms:X.syms.slice(),
   room:X.room,temp:X.temp?String(X.temp[0]+(X.temp[1]-X.temp[0])/2):'amb',logger:X.logger,qLetter:X.qLetter,qN:String(X.qN),qAc:String(X.qAc),qRe:String(X.qRe),qDef:String(X.qDef),qDec:X.qDec,
   plPallets:String(X.pallets),plNet:String(X.totNet),plGross:String(X.totGross),mail:X.qDec==='accept'?{res:'pass',act:'ship',def:String(c.defective),ac:String(X.qAc)}:{res:'fail',act:'hold',def:String(c.defective),ac:String(X.qAc)}}}

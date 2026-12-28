@@ -3,6 +3,7 @@
    frente, el puesto de trabajo del agente de carga. De día y de noche. La luz la calcula lux.js. Sin marcas reales. */
 import {dk,lt,mix,hash,fr,floor,ySort,iso,crate,keyboard,monitor,rowsUI,mug,papers,lampDesk,clock,person} from './props.js';
 import {roomLight,hourOf} from './lux.js';
+import {forklift,highLoader,tug,drive,shuttle} from '../../cinematics/art/actors.js';
 import {store} from '../../core/store.js';
 const es=()=>!store.G||store.G.lang!=='en';
 const S=Math.sin,C=Math.cos,FL=60;
@@ -67,18 +68,12 @@ function freighter(p,x,y,w,h,t,day,n){
  const ex=X(.46),ey=Y(.68),er=h*.115;p.r(ex+2,ey-er-1,w*.05,3,shade);p.rr(ex-.8,ey-er-.8,w*.12+1.6,er*2+1.6,belly);p.rr(ex,ey-er,w*.12,er*2,mix('#28606c','#2f9a94',day));p.r(ex+1,ey-er+.6,w*.12-2,1,lt(teal,.45));p.r(ex,ey+er*.3,w*.12,er*.7,teal);p.r(ex+w*.035,ey-er,1.2,er*2,'#e9a62c');p.ell(ex+1,ey,2.4,er,'#59606c');p.ell(ex+1,ey,1.6,er*.8,'#14161c');
  for(let j=0;j<4;j++){const a=t*9+j*1.57;for(let r=1;r<er*.7;r+=.8)p.r(ex+1+S(a)*r*.25,ey+C(a)*r,.6,.6,'#7d8694')}p.r(ex+w*.12,ey-er*.55,2.4,er*1.1,'#4a515c');
  /* landing gear */for(const [u,r] of [[.17,2.2],[.55,2.8],[.61,2.8]]){p.r(X(u),Y(.68),1.2,gy-Y(.68)-r,'#59606c');p.ell(X(u)+.5,gy-r,r,r,'#0e1016');p.ell(X(u)+.5,gy-r,r*.4,r*.4,'#8a93a0')}
- /* high loader with scissor legs raising a unit to the door */
- const up=(S(t*.45)+1)/2,ly=gy-4-(gy-4-Y(.57))*up,lx=dx-2,lw=dw+4;
- p.r(lx-4,gy-4,lw+8,3,'#d9a41f');p.r(lx-4,gy-4,lw+8,.6,'#ffd35a');for(let i=0;i<4;i++)p.ell(lx+i*lw/3,gy-.8,1.2,1.2,'#0e1016');
- for(let k=0;k<=1;k+=.07){const yy=gy-4-(gy-4-ly)*k;p.r(lx+2+(lw-6)*k,yy,1.2,1.4,'#4a515c');p.r(lx+lw-4-(lw-6)*k,yy,1.2,1.4,'#3a414c')}
- p.r(lx-1,ly,lw+2,2,'#e5b323');p.r(lx-1,ly-6,.6,6,'#e5b323');p.r(lx+lw+.6,ly-6,.6,6,'#e5b323');uld(p,lx+2,ly,dw*.62,Math.min(9,h*.18),6,'#c3ccd4');
- person(p,lx+lw-1,ly,t,{i:2,top:'#d9791e',act:'stand',vest:'#f2c22c',helmet:'#f4f4f4',sc:.34,f:-1});
- beacon(p,lx-3,gy-6,t);
+ /* high loader raising a pallet to the door, its operator on the platform */
+ {const up=(S(t*.45)+1)/2*.56,lx=dx+dw*.55,py=gy-(7+up*21)*.6;highLoader(p,lx,gy,18,{t,up,load:'net'});person(p,lx-9,py,t,{i:2,act:'signal',vest:'#f2c22c',helmet:'#f4f4f4',sc:.36});beacon(p,lx-14,gy-5,t)}
  /* tug pulling dollies across the apron */
- const q=fr(t/21),tx=x+w*(1.12-q*1.35),ty=y+h*.86;p.r(tx,ty-4.6,9,3.6,'#e8e8ee');p.r(tx+4.4,ty-8,4,3.6,'#2b3138');beacon(p,tx+6,ty-8.6,t,2);
- for(let i=0;i<3;i++){const ox=tx+12+i*11;p.r(ox-3,ty-2.6,3,.6,'#14161c');p.r(ox,ty-2.8,9,1.4,'#59606c');uld(p,ox+.6,ty-2.8,7,5.4,3,i===1?'#8fa9c2':'#c9d1da');p.ell(ox+1.6,ty-.6,.9,.9,'#0e1016');p.ell(ox+7.4,ty-.6,.9,.9,'#0e1016')}p.ell(tx+2,ty-.8,1.4,1.4,'#0e1016');p.ell(tx+7.4,ty-.8,1.4,1.4,'#0e1016');
+ {const q=fr(t/21);tug(p,x+w*(1.12-q*1.35),y+h*.88,8.4,{t,f:-1,dist:q*1.35*w,carts:3})}
  /* marshaller with light wands */
- const mx=X(.02)+4,sw=S(t*2.2);person(p,mx,gy+2,t,{i:1,top:'#2f3e5a',act:'stand',vest:'#c6e04a',helmet:'#f4f4f4',sc:.44});p.mat(null,.5,1,()=>{p.r(mx-3.4,gy-9-sw*2,.8,3,'#ff7a2a');p.r(mx+3,gy-9+sw*2,.8,3,'#ff7a2a')});
+ person(p,X(.02)+4,gy+2,t,{i:1,top:'#2f3e5a',act:'signal',vest:'#c6e04a',helmet:'#f4f4f4',sc:.48});
  /* aircraft lights */p.mat(null,.3,1,()=>{if(fr(t/1.6)<.14){p.px(X(.5),Y(.32),'#ff3a30');p.px(X(.45),Y(.7),'#ff3a30')}if(fr(t/1.1)<.1)p.px(X(.99),Y(.41),'#ffffff');p.px(X(.785),Y(.69),'#59f08a')})}
 
 /* ---------- the warehouse ---------- */
@@ -113,12 +108,6 @@ function xray(p,x,y,w,t){const top=y-10;
  p.mat(null,.5,.8,()=>{p.r(tx+2,top-10.6,tw-4,.6,'#6fd8ff');p.r(tx+tw*.2,top-14,2,1.4,'#ffb020');p.r(tx+tw*.2+3,top-14,2,1.4,fr(t)<.5?'#59f08a':'#1d5a38')});
  /* the operator's screen with the false-colour image */
  const mx=x+Math.min(w*.7,w-17),my=top-22;p.r(mx+6,my+11,.9,11,'#3a434e');p.rr(mx-1,my-1,16,12.6,'#14171d');p.mat(null,.8,.85,()=>{p.r(mx,my,14,10.6,'#e9eef2');const k=Math.floor(t/3)%3;p.r(mx+2,my+3,9,6,'#e8a04a');p.r(mx+3+k,my+4,4,3,'#4a9a5a');p.ell(mx+9-k,my+6,1.8,1.8,'#2f6fd1');p.r(mx+2,my+1,6,.8,'#59606c');p.r(mx,my+2+fr(t/2)*8,14,.4,'#2f8a86')})}
-function forklift(p,x,y,t,dir){p.c.save();p.c.translate(x,y);p.c.scale(dir,1);
- iso(p,-13,-2.6,15,7,8,'#e07b1c');p.r(-13,-7,3,3,'#b35f10');p.r(-10,-23,1,14,'#1c2026');p.r(1,-23,1,14,'#1c2026');p.r(-11,-24,14,1.4,'#2b3138');
- person(p,-5,-6,t,{i:3,top:'#2f5d8a',act:'type',vest:'#c6e04a',helmet:'#f2c22c',sc:.7});
- p.r(3.4,-25,1.3,23,'#2b3138');p.r(5.8,-25,.9,23,'#1c2026');const up=2.6+S(t*.8)*1.4;p.r(4.4,-up,12,1,'#59606c');netted(p,6.6,-up-.4,10,9,5,2);
- for(const [wx,r] of [[-9,2.8],[0,2.5]]){p.ell(wx,-r,r,r,'#0e1016');p.ell(wx,-r,1,1,'#aab3bb');p.r(wx+S(t*8*dir)*1.5-.3,-r+C(t*8*dir)*1.5-.3,.7,.7,'#6b737c')}
- p.mat(null,.6,.9,()=>p.r(2,-9.6,1.2,1.4,'#fff2c0'));beacon(p,-5,-24.6,t,1);p.c.restore()}
 function fixtures(p,x,y){/* dangerous goods placards, extinguisher and first aid */
  p.mat(.3,.5,0,()=>{for(const [i,c] of [['#c0392b'],['#f2b22c'],['#f4f4f0'],['#2f6fd1']].entries()){const a=x+i*7,b=y;p.poly([[a,b],[a+3,b-3],[a+6,b],[a+3,b+3]],c[0]);p.r(a+2.6,b-1,.8,2,'#14161c')}
   p.rr(x+31,y+3,4,11,'#c0392b');p.r(x+32.2,y+1.4,1.6,1.8,'#14161c');p.r(x+31.6,y+6,2.8,3,'#f4efe2')})}
@@ -167,24 +156,26 @@ export function drawCargoTerminal(p,{W,H=90,t=0,now=null}){const L=lay(W),{n}=L,
   p.mat(.28,.4,0,()=>{clock(p,W*.73,23,5.4,now);p.rr(W*.752,18,W*.078,12,'#0f1a28')});p.mat(.3,.7,.7,()=>{p.text(es()?'VUELO 7C':'FLIGHT 7C',W*.791,19.4,'#ffd34d',3.8,'monospace','center');p.text(es()?'CIERRE 18:30':'CUT-OFF 18:30',W*.791,24.6,fr(t/2)<.7?'#6dff9c':'#2f8a58',4,'monospace','center')});
   p.mat(.3,.5,0,()=>fixtures(p,W*.833,23));beaconAt(p,D.x-2,dy+9,t);beaconAt(p,D.x+D.w+2,dy+9,t+1)}
  else p.mat(.28,.4,0,()=>clock(p,W*.87,23,5,now));
- const sp=fr(t/28),q=sp<.5?sp*2:2-sp*2,fx=D.x+D.w*((n?.08:.06)+q*(n?.3:.34)),fd=sp<.5?1:-1;
+ const F=drive(t,{a:D.x+D.w*.09,b:D.x+D.w*(n?.3:.38),speed:8}),lifter=()=>forklift(p,F.x,66.5,26,{t,dist:F.dist,lift:F.lift,load:F.loaded?'net':null,brake:F.brake,color:'#e07b1c'});
+ const C=shuttle(t,{a:W*.885,b:L.xr-4,speed:6,rest:2.2,restAct:'check'});
  ySort(p,n?[
   {x:W*.11,y:72,w:24,draw:()=>uld(p,W*.035,72,19,17,10,'#b9c5d0','AKE')},
-  {x:fx,y:66.5,w:30,draw:()=>forklift(p,fx,66.5,t,fd)},
+  {x:F.x,y:66.5,w:32,draw:lifter},
   {x:W*.89,y:72,w:36,draw:()=>xray(p,L.xr,72,L.xw,t)},
   {x:W*.87,y:85,w:24,draw:()=>netted(p,W*.79,85,W*.16,14,9,0)},
   {x:L.dx+L.dw/2,y:89,w:L.dw,gl:.55,z:.8,sh:.4,draw:()=>workstation(p,L,L.dx,L.dw,t,now)}
  ]:[
   {x:W*.055,y:73,w:30,draw:()=>uld(p,W*.018,73,24,21,13,'#b9c5d0','AKE 2041')},
   {x:W*.135,y:69,w:28,draw:()=>netted(p,W*.105,69,24,19,11,3)},
-  {x:W*.175,y:72,w:10,draw:()=>person(p,W*.176,72,t,{i:1,top:'#2f6f8a',act:'check',vest:'#f2a12c',helmet:'#f4f4f4',long:true})},
-  {x:fx,y:66.5,w:32,draw:()=>forklift(p,fx,66.5,t,fd)},
+  {x:W*.175,y:72,w:10,draw:()=>person(p,W*.176,72,t,{i:1,top:'#2f6f8a',act:'scan',vest:'#f2a12c',helmet:'#f4f4f4',long:true})},
+  {x:F.x,y:66.5,w:34,draw:lifter},
   {x:W*.8,y:73,w:W*.2,draw:()=>xray(p,L.xr,73,L.xw,t)},
-  {x:W*.73,y:76,w:10,draw:()=>person(p,W*.725,77,t,{i:0,top:'#2f3e5a',pants:'#20283a',act:'stand',vest:'#c6e04a'})},
+  {x:W*.73,y:76,w:10,draw:()=>person(p,W*.725,77,t,{i:0,top:'#2f3e5a',pants:'#20283a',act:'phone',vest:'#c6e04a'})},
   {x:W*.955,y:71,w:22,draw:()=>uld(p,W*.93,71,19,17,10,'#8fa9c2','PMC')},
   {x:W*.94,y:86,w:34,draw:()=>netted(p,W*.9,86,32,22,13,0)},
   /* a colleague carries a box to the X-ray */
-  {x:W*.855,y:84,w:10,draw:()=>{const x=W*(.84+.035*S(t/5));person(p,x,84,t,{i:2,top:'#46607a',act:'carry',f:C(t/5)<0?-1:1,vest:'#f2a12c',helmet:'#f2c22c'})}},
+  {x:C.x,y:84,w:10,draw:()=>{person(p,C.x,84,t,{i:2,top:'#46607a',act:C.act,from:C.from,k:C.k,lift:C.lift,dist:C.dist,f:C.f,box:C.hasBox,vest:'#f2a12c',helmet:'#f2c22c'});
+    if(!C.hasBox)crate(p,(C.boxAt==='a'?W*.885+2:L.xr-13),84,7,5.6,4)}},
   {x:L.dx+L.dw/2,y:89,w:L.dw,gl:.55,z:.8,sh:.4,draw:()=>workstation(p,L,L.dx,L.dw,t,now)}
  ],FL,H)}
 function beaconAt(p,x,y,t){p.mat(.34,.4,0,()=>beacon(p,x,y,t))}

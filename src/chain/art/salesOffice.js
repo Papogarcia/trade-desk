@@ -4,6 +4,7 @@
    compañeros de ventas y, al frente, el escritorio de cotizar. La luz la calcula lux.js. */
 import {dk,lt,mix,hash,fr,wall,floor,ySort,shadow,desk,chair,monitor,keyboard,mug,papers,lampDesk,clock,plant,iso,person} from './props.js';
 import {roomLight,hourOf} from './lux.js';
+import {shuttle} from '../../cinematics/art/actors.js';
 const S=Math.sin,FL=60;
 
 const lay=W=>{const n=W<260;return n?
@@ -158,12 +159,13 @@ export function drawSalesOffice(p,{W,H=90,t=0,now=null}){const L=lay(W),{day,gol
  ySort(p,[
   {x:n?W*.42:W*.292,y:n?64:66,w:12,draw:()=>plant(p,n?W*.43:W*.295,n?64:66,t,{h:n?22:30,pot:'#e8e2d4'})},
   /* a seller with a headset at a side desk */
-  !n&&{x:W*.228,y:73,w:38,gl:.4,draw:()=>{const x=W*.2;chair(p,x-1,72.6,'#8a3b30');person(p,x,73,t,{i:2,top:'#2f7d72',act:'type',long:true});p.r(x-2.4,73-19.4,4.6,.8,'#1c1e24');p.r(x+1.6,73-15.6,3,.7,'#1c1e24');
+  !n&&{x:W*.228,y:73,w:38,gl:.4,draw:()=>{const x=W*.2;chair(p,x-1,72.6,'#8a3b30');person(p,x,73,t,{i:2,top:'#2f7d72',act:'type',long:true});p.r(x-2.2,73-22.6,3.8,.8,'#1c1e24');p.rr(x-1.8,73-20.6,2.2,3,'#1c1e24');p.r(x,73-17.4,3.2,.6,'#1c1e24');
     desk(p,x+6,73.4,30,{h:12,d:9,col:'#c9a070',drawers:false});monitor(p,x+17,73.4-12,14,9.4,(a,b,w,h)=>{p.r(a,b,w,h,'#eef4fb');p.r(a,b,w,2,'#1f4f8f');for(let i=0;i<4;i++){p.ell(a+2,b+3.6+i*1.6,.6,.5,'#c25f3e');p.r(a+4,b+3.4+i*1.6,5+((i+Math.floor(t))%3),.6,'#7d8a99')}});mug(p,x+32,61,t+1,'#f4efe2');papers(p,x+8,61.6,3,6)}},
   /* a colleague with coffee notes by the window */
-  !n&&{x:W*.318,y:70,w:10,draw:()=>person(p,W*.318,70,t,{i:3,top:'#c9a24a',pants:'#3a3040',act:'check'})},
+  !n&&{x:W*.318,y:70,w:10,draw:()=>person(p,W*.318,70,t,{i:3,top:'#c9a24a',pants:'#3a3040',act:'drink'})},
   /* another one prepares a sample at the showcase */
-  !n&&{x:W*.748,y:72,w:11,draw:()=>person(p,W*.748,72,t,{i:1,top:'#e8e2d4',pants:'#46475c',act:'check',long:true})},
+  !n&&(R=>({x:R.x,y:72,w:11,draw:()=>{person(p,R.x,72,t,{i:1,top:'#e8e2d4',pants:'#46475c',long:true,act:R.act,from:R.from,k:R.k,lift:R.lift,dist:R.dist,f:R.f,box:R.hasBox});
+    if(!R.hasBox)iso(p,R.boxAt==='a'?W*.752:W*.655-9,72,7,5,4,'#2f5d46')}}))(shuttle(t,{a:W*.752,b:W*.655,speed:6,rest:4,restAct:'talk'})),
   {x:n?W*.875:W*.875,y:n?75:78,w:n?44:76,gl:.55,draw:()=>n?showcase(p,W*.76,78,W*.21,22,t):showcase(p,W*.775,78,W*.195,31,t)},
   !n&&{x:W*.985,y:80,w:12,draw:()=>plant(p,W*.987,80,t+2,{h:24,pot:'#c25f3e',kind:1})},
   /* the student's desk, in front */

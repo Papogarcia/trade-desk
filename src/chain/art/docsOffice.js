@@ -5,6 +5,7 @@
    lux.js. Clientes y lugares ficticios. */
 import {dk,lt,mix,hash,fr,wall,floor,ySort,desk,chair,monitor,keyboard,mug,papers,iso,person,plant} from './props.js';
 import {roomLight,hourOf} from './lux.js';
+import {shuttle,cat} from '../../cinematics/art/actors.js';
 const S=Math.sin,FL=60;
 
 const lay=W=>{const n=W<260;return n?
@@ -156,12 +157,15 @@ export function drawDocsOffice(p,{W,H=90,t=0,now=null}){const L=lay(W),{day,gold
  p.mat(.23,.1,0,()=>{p.poly([[dx-8,75],[dx+dw+14,75],[dx+dw+34,90],[dx-24,90]],'#6e2430');p.poly([[dx-3,77],[dx+dw+12,77],[dx+dw+27,88],[dx-17,88]],'#8e3540');for(let i=0;i<dw/5;i++){const x=dx-10+i*5.6;p.r(x,79,2,1,'#d9a45a');p.r(x+2.4,84,2,1,'#2f4a38');p.r(x+1,81.6,1,1,'#f1e5c4')}});
  ySort(p,[
   /* a colleague files a folder at the archive */
-  !n&&{x:W*.3,y:69,w:11,draw:()=>{person(p,W*.3,69,t,{i:1,top:'#6a2f3a',pants:'#2c2a3a',act:'check',long:true})}},
+  !n&&{x:W*.3,y:69,w:11,draw:()=>{person(p,W*.3,69,t,{i:1,top:'#6a2f3a',pants:'#2c2a3a',act:'reach',long:true})}},
   /* the one who stamps, behind the stamp table */
-  !n&&{x:W*.875,y:66,w:10,draw:()=>person(p,W*.838,69,t,{i:2,top:'#d9c9a0',pants:'#3a2a24',act:'type'})},
+  !n&&{x:W*.875,y:66,w:10,draw:()=>person(p,W*.838,69,t,{i:2,top:'#d9c9a0',pants:'#3a2a24',act:'stamp'})},
   !n&&{x:W*.875,y:74,w:38,gl:.45,draw:()=>stampTable(p,W*.848,74,32,t)},
   /* another walks by with a box of files */
-  !n&&{x:W*(.73+S(t/9)*.012),y:70,w:11,draw:()=>person(p,W*(.732+S(t/9)*.012),70,t,{i:3,top:'#3d5a6e',act:'carry',f:-1})},
+  !n&&(R=>({x:R.x,y:70,w:11,draw:()=>{person(p,R.x,70,t,{i:3,top:'#3d5a6e',act:R.act,from:R.from,k:R.k,lift:R.lift,dist:R.dist,f:R.f,box:R.hasBox});
+    if(!R.hasBox)iso(p,R.boxAt==='a'?W*.765:W*.565-8,70,8,5,4,'#c98f3a')}}))(shuttle(t,{a:W*.765,b:W*.565,speed:8,rest:3,restAct:'check'})),
+  /* the cat of the old house */
+  !n&&{x:W*.19,y:69,w:8,sh:0,draw:()=>cat(p,W*.19,69,9,{t,coat:'#b9793f'})},
   {x:n?W*.9:W*.955,y:n?78:82,w:26,gl:.45,draw:()=>printer(p,n?W*.82:W*.932,n?78:82,t)},
   /* umbrella stand by the door, because of the rain */
   !n&&{x:W*.162,y:66,w:8,draw:()=>{const x=W*.162;iso(p,x-2.6,66,5.2,8,3,'#3a2014');[['#2f4f7a',-2],['#8a2b23',1]].forEach(([c,o])=>{line(p,x+o,58,x+o*2.2,45,'#2a1c14',.7);p.poly([[x+o*1.1,57],[x+o*1.4-2,49],[x+o*1.9,46],[x+o*1.6+2,50]],c)});if(rain>0)p.mat(null,.95,0,()=>p.alpha(.4*rain,()=>p.ell(x+1,67,5,.8,'#9fc0e0')))}},

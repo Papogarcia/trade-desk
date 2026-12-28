@@ -71,13 +71,13 @@ export function grade2(c,a){const X=expected2(c,a.term),items=[],miss=new Set(),
  const base=near(tot,total,1)||near(tot,c.qty*r2(total/c.qty),.011)?total:Number.isFinite(own)&&(near(tot,own,1)||near(tot,c.qty*r2(own/c.qty),.011))?own:total,qOk=num(a.piQty)===c.qty,un=num(a.piUnit),unOk=near(un,r2(base/c.qty),.011);
  /* a real pro forma: total = quantity × unit price (rounded to cents), or the agreed total within USD 1 */
  const toOk=near(tot,base,1)||(unOk&&near(tot,r2(c.qty*un),.011));
- const pvOk=qOk&&toOk&&unOk;add('pi','piVals','pi',(qOk?3:0)+(toOk?4:0)+(unOk?3:0),10,pvOk,{qOk,toOk,unOk,total});if(!pvOk)later.add('piDiff');
+ const pvOk=qOk&&toOk&&unOk;add('pi','piVals','pi',(qOk?3:0)+(toOk?4:0)+(unOk?3:0),10,pvOk,{qOk,toOk,unOk,total});if(!pvOk)later.add('piDiff');if(!qOk&&num(a.piQty)>0)later.add('piBox');
  const days=a.piValid?daysBetween(c.base,a.piValid):NaN,vOk=Number.isFinite(days)&&days>0&&days<=POLICY2.validity;add('pi','piValid','valid',vOk?3:0,3,vOk,{days});if(!vOk)later.add(Number.isFinite(days)&&days>POLICY2.validity?'longValid':'noValid');
  const ppOk=!!a.piPay&&a.piPay===a.pay;add('pi','piPay','pi',ppOk?3:0,3,ppOk);if(!ppOk)later.add('piDiff');
  const ldOk=num(a.piLead)===c.lead;add('pi','piLead','lead',ldOk?2:0,2,ldOk,{got:a.piLead,want:c.lead});if(!ldOk)later.add('piDiff');
  const score=Math.round(Object.values(parts).reduce((x,y)=>x+y,0));
  const res=outcome(c,a);
- const handoff={stage:2,profit:res.profit,buyerQty:res.qty,lead:c.lead,floorOk:!floorBroken,po:c.po||null,unitPrice:Number.isFinite(un)?un:null,freight:X.freight,premium:/CIP|CIF/.test(a.term||'')?X.premium:0,placeTxt:a.placeTxt||'',cond:(a.mail||{}).cond||null,hs:c.hs||PRODUCTS2[c.product].hs,currency:'USD',origin:'Colombia',market:c.dest,product:c.product,qty:c.qty,unit:PRODUCTS2[c.product].unit,mode:c.mode,term:a.term,place:a.place,destPlace:c.destPlace,dest:c.dest,buyer:c.buyer,total:Number.isFinite(tot)?tot:total,pay:a.pay,ship:c.ship,valid:a.piValid,termOk:tOk,insOk:c.want!=='insured'||items.find(i=>i.id==='cip').ok,payOk:payOK,priceOk:!low,piOk:pvOk&&ppOk};
+ const handoff={stage:2,piQty:num(a.piQty)>0?num(a.piQty):null,profit:res.profit,buyerQty:res.qty,lead:c.lead,floorOk:!floorBroken,po:c.po||null,unitPrice:Number.isFinite(un)?un:null,freight:X.freight,premium:/CIP|CIF/.test(a.term||'')?X.premium:0,placeTxt:a.placeTxt||'',cond:(a.mail||{}).cond||null,hs:c.hs||PRODUCTS2[c.product].hs,currency:'USD',origin:'Colombia',market:c.dest,product:c.product,qty:c.qty,unit:PRODUCTS2[c.product].unit,mode:c.mode,term:a.term,place:a.place,destPlace:c.destPlace,dest:c.dest,buyer:c.buyer,total:Number.isFinite(tot)?tot:total,pay:a.pay,ship:c.ship,valid:a.piValid,termOk:tOk,insOk:c.want!=='insured'||items.find(i=>i.id==='cip').ok,payOk:payOK,priceOk:!low,piOk:pvOk&&ppOk};
  return {score,max:100,parts,items,miss:[...miss],later:[...later],exp:X,handoff}}
 
 /* what the buyer does with the final offer and what the sale earns (game estimate, the rule is shown before deciding):

@@ -3,6 +3,7 @@
    Cada pieza dice su material con p.mat(z, brillo, luz propia, fn): z = cercanía (0 pared del fondo … 1 frente).
    Medidas en unidades del mundo (la escena tiene 90 de alto). Sin marcas reales. */
 import {dk,lt,mix,hash} from '../../cinematics/art/pen.js';
+import {worker} from '../../cinematics/art/actors.js';
 const S=Math.sin,fr=x=>x-Math.floor(x);
 /* depth of something standing on the floor at height y (fl = where the floor starts) */
 export const zAt=(y,fl=62,H=90)=>Math.max(.12,Math.min(.95,.3+(y-fl)/(H-fl)*.6));
@@ -76,18 +77,8 @@ export function pinned(p,x,y,w,h,col='#fffdf2',head=null){p.alpha(.3,()=>p.r(x+.
 export function bin(p,x,y){iso(p,x,y,5,6,3.6,'#4a505a');p.poly([[x+.6,y-6],[x+2.6,y-7.4],[x+5.6,y-7],[x+5,y-6]],'#efe8d6')}
 export function cooler(p,x,y,t){iso(p,x,y,7,15,5,'#e4e8ec');p.r(x+1,y-11,5,3,'#c3ccd4');p.r(x+1.6,y-9.6,1,1,'#2f6fb0');p.r(x+4,y-9.6,1,1,'#c0392b');p.mat(null,.85,.05,()=>{p.rr(x+1,y-25,5.6,9,'#9fd3ea');p.r(x+1.6,y-24,1,7,'#d9f0fa');const v=fr(t/5);if(v<.4)p.ell(x+3.6,y-17-v*16,.6,.6,'#eaf8ff')})}
 
-/* ---------- people of the company (never the student) ----------
-   act: 'type' | 'stand' | 'walk' | 'carry' | 'check' ; about 26 units high; f=-1 looks left */
-const SKIN=['#c98e6a','#e0b18c','#a8714e','#8a5a3c'],HAIR=['#2a1c14','#4a2f1e','#1c1a1e','#6b4a2e'];
-export function person(p,x,y,t,{i=0,top='#2f5d8a',pants='#2c3040',act='stand',f=1,vest=null,helmet=null,sc=1,long=false}={}){const c=p.c,sk=SKIN[i%4],hr=HAIR[(i*3+1)%4],walk=act==='walk'||act==='carry',st=S(t*7+i),br=S(t*1.8+i)*.18;
- c.save();c.translate(x,y);c.scale(f*sc,sc);const seat=act==='type'?5:0;
- /* legs and shoes */const a=walk?st*1.9:0;p.r(-2.6+a,-9.6+seat,2.4,9-seat,pants);p.r(.3-a,-9.6+seat,2.4,9-seat,dk(pants,.18));p.r(-2.8+a,-1,3.4,1.1,'#1c1a1e');p.r(.2-a,-1,3.4,1.1,'#1c1a1e');
- /* body, with light on one side */const ty=-18.6+seat+br;p.rr(-3.6,ty,7.4,9.6,top);p.r(-3.4,ty+1,1.1,7.6,lt(top,.18));p.r(2.6,ty+1,1.1,7.6,dk(top,.22));p.r(-.4,ty+.4,1,8.6,dk(top,.12));p.poly([[-1.6,ty],[1.8,ty],[.2,ty+2.6]],'#f4efe2');if(vest){p.r(-3.6,ty+.6,2.4,8.4,vest);p.r(1.6,ty+.6,2.2,8.4,vest);p.mat(null,.8,.12,()=>p.r(-3.6,ty+5,7.4,1,'#eef2a8'))}
- /* head */const hy=ty-6.6;p.r(-.9,ty-1.2,2,1.6,dk(sk,.18));p.rr(-2.5,hy,5.4,6,sk);p.r(2,hy+1.6,.9,2.6,lt(sk,.12));p.r(1.5,hy+2.4,.7,.8,'#1c1a1e');p.r(2.8,hy+2.9,.6,.9,dk(sk,.08));p.r(1.3,hy+4.6,1.2,.4,dk(sk,.35));p.r(-2.9,hy-1.2,5.6,2.2,hr);p.r(-2.9,hy-.4,1.9,long?7.4:4,hr);p.r(-2.2,hy-1.2,3.6,.5,lt(hr,.18));if(helmet){p.rr(-3.1,hy-2,6.4,2.8,helmet);p.r(-3.1,hy+.5,7,.7,dk(helmet,.15))}
- /* arms */const arm=(ax,ay,bx,by,col)=>{p.poly([[ax-1,ay],[ax+1,ay],[bx+.9,by],[bx-.9,by]],col);p.ell(bx,by+.3,.9,.8,sk)};
- if(act==='type'){const k=S(t*11+i)*.5;arm(1.6,ty+1.6,6.4,ty+7+k,dk(top,.1));arm(-.6,ty+1.8,5.2,ty+7.4-k,lt(top,.06))}
- else if(act==='carry'){arm(1.8,ty+1.6,6,ty+6,dk(top,.1));crate(p,3.4,ty+7,6.4,5,3.4)}
- else if(act==='check'){const k=S(t*1.4+i);arm(1.8,ty+1.6,5,ty+5.4,dk(top,.1));p.r(3.6,ty+2.6,4,5.4,'#6b4a2e');p.r(4,ty+3.2,3.2,4.4,'#fffdf2');arm(-.4,ty+1.8,4.6+k*.7,ty+5.6+k*.6,lt(top,.06));p.r(4.8+k*.7,ty+3.8+k*.6,.4,1.8,'#1f6fd1')}
- else{arm(2.8,ty+1.6,3.2+(walk?-st*1.4:0),ty+9,dk(top,.12));arm(-2.8,ty+1.6,-3.2+(walk?st*1.4:0),ty+9,lt(top,.05))}
- c.restore()}
+/* ---------- people of the company (never the student): the common library draws them ----------
+   act: any action of worker() ('type' is seated) ; about 26 units high; f=-1 looks left.
+   Extra options (dist, from, k, lift, seed, outfit…) pass straight through. */
+export function person(p,x,y,t,{i=0,act='stand',sc=1,long=false,...o}={}){worker(p,x,y,26*sc,{t,seed:i,act,long,...o})}
 export {dk,lt,mix,hash,fr};

@@ -77,7 +77,9 @@ export const PLAN3=[
  [3201,10000,'L',200,{'1.0':[5,6],'1.5':[7,8],'2.5':[10,11],'4.0':[14,15]}]];
 export const AQLS3=['1.0','1.5','2.5','4.0'];
 /* letter G with AQL 1.0 is an arrow in table II-A (the plan moves to another sample size): the game never asks for it */
-export function planFor(lot,aql){const r=PLAN3.find(p=>lot>=p[0]&&lot<=p[1]);if(!r||!r[4][aql])return null;const [ac,re]=r[4][aql];return {letter:r[2],n:r[3],ac,re}}
+/* lots under 16 units are inspected completely, zero defects accepted (game estimate: the plan table starts at 16) */
+export const SMALL3=15;
+export function planFor(lot,aql){if(lot>=1&&lot<=SMALL3)return {letter:'T',n:lot,ac:0,re:1};const r=PLAN3.find(p=>lot>=p[0]&&lot<=p[1]);if(!r||!r[4][aql])return null;const [ac,re]=r[4][aql];return {letter:r[2],n:r[3],ac,re}}
 
 /* defects found by the inspector, by product family: major ones make the unit defective, minor ones do not
    (the buyer's AQL is for major defects) */
@@ -134,12 +136,12 @@ export const SRC3={
  compat:P2('UC Davis Postharvest Center, Compatibility chart for short-term transport or storage (ethylene below 1 ppm; keep producers and sensitive products apart) — consulted 28 Dec. 2026','UC Davis Postharvest Center, tabla de compatibilidad para transporte o almacenamiento corto (etileno bajo 1 ppm; separar productores y sensibles) — consultado el 28 dic. 2026'),
  aql:P2('U.S. DoD, MIL-STD-105E (1989): 3.1, 4.9.1, 4.10.1.1, tables I and II-A (numbers kept in ANSI/ASQ Z1.4 and ISO 2859-1). Values pending validation by a quality expert — consulted 28 Dec. 2026','U.S. DoD, MIL-STD-105E (1989): 3.1, 4.9.1, 4.10.1.1, tablas I y II-A (números conservados en ANSI/ASQ Z1.4 e ISO 2859-1). Valores pendientes de validación por un experto en calidad — consultado el 28 dic. 2026'),
  policy:P2('Ruta Andina Export internal policy: packing purchases and temperature loggers (fictional company; game estimate)','Política interna de Ruta Andina Export: compras de empaque y registradores de temperatura (empresa ficticia; estimado del juego)'),
- gameT:P2('Rose plants 2–8 °C and preserved flowers dry at ambient temperature: estimates of the game, pending validation','Plantas de rosa a 2–8 °C y flores preservadas en seco a temperatura ambiente: estimados del juego, pendientes de validación'),
+ gameT:P2('Game estimate (estimado del juego), no source (pending validation): rose plants at 2–8 °C; preserved flowers and dry goods (sets, coffee, candy, swimwear) at ambient temperature in the dry warehouse','Dato estimado del juego, sin fuente (pendiente de validación): plantas de rosa a 2–8 °C; flores preservadas y mercancía seca (sets, café, caramelos, ropa de baño) a temperatura ambiente en la bodega seca'),
  plan:P2('The forwarder\'s instruction in the case and the arithmetic of the pallet plan (pallet tares: game estimate)','La instrucción del agente de carga del caso y la aritmética del plan de estiba (taras de estiba: estimado del juego)'),
  job:P2('Real job offers in Colombia (elempleo, computrabajo, magneto365) — consulted 28 Dec. 2026','Ofertas de empleo reales en Colombia (elempleo, computrabajo, magneto365) — consultado el 28 dic. 2026')};
 export const RULE_SRC3={layer:'plan',layers:'plan',pallets:'plan',ispm:'ispm',cheap:'policy',origin:'cfr',marks:'marks',syms:'iso780',temp:'rose',eth:'compat',logger:'policy',aql:'aql'};
 /* temperature source depends on the product */
-export const tempSrc=p=>p==='rose'?'rose':p==='gulupa'?'passion':p==='physalis'?'physalis':p==='fl_roseplant'||p==='fl_preserved'?'gameT':p.startsWith('fl_')?'temperate':'plan';
+export const tempSrc=p=>p==='rose'?'rose':p==='gulupa'?'passion':p==='physalis'?'physalis':p==='fl_roseplant'||p==='fl_preserved'?'gameT':p.startsWith('fl_')?'temperate':'gameT';
 
 /* what each mistake causes later in the chain (stage number) */
 export const LATER3={
@@ -155,4 +157,9 @@ export const LATER3={
  eth:{st:9,t:P2('Flowers stored with passion fruit arrive wilted by ethylene.','Las flores guardadas con gulupa llegan marchitas por el etileno.')},
  logger:{st:9,t:P2('Without the temperature record the claim cannot be proved.','Sin el registro de temperatura no se puede probar el reclamo.')},
  badLot:{st:9,t:P2('A lot over the rejection number reaches the buyer: quality claim.','Un lote sobre el número de rechazo llega al comprador: reclamo de calidad.')},
- goodLot:{st:5,t:P2('A lot that complied was held: the booking is lost and repacking is paid.','Se retuvo un lote que cumplía: se pierde la reserva y se paga reempaque.')}};
+ goodLot:{st:5,t:P2('A lot that complied was held: the booking is lost and repacking is paid.','Se retuvo un lote que cumplía: se pierde la reserva y se paga reempaque.')},
+ dry:{st:9,t:P2('Dry goods stored in the wrong conditions reach the buyer with condensation or heat damage.','La mercancía seca guardada en malas condiciones llega al comprador con condensación o daño por calor.')},
+ boxWeight:{st:7,t:P2('The weights printed on the boxes do not match the scale: the terminal weighs the cargo again.','Los pesos impresos en las cajas no cuadran con la báscula: la terminal vuelve a pesar la carga.')},
+ sampling:{st:9,t:P2('The inspection record does not match the sampling plan: if the buyer claims, we cannot defend the result.','El registro de inspección no cuadra con el plan de muestreo: si el comprador reclama, no podemos defender el resultado.')},
+ badMail:{st:9,t:P2('The buyer was told a result or an action that is not the real one: dispute when the goods arrive.','Al comprador se le informó un resultado o una acción que no es la real: disputa cuando llegue la mercancía.')},
+ figures:{st:8,t:P2('The inspection figures sent to the buyer do not match the record: the buyer holds the payment until it is explained.','Las cifras de inspección enviadas al comprador no cuadran con el registro: el comprador retiene el pago hasta que se expliquen.')}};

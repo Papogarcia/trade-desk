@@ -11,10 +11,10 @@ import {render} from '../ui/router.js';
 import {sayBtn} from '../voice/speech.js';
 import {CHAIN_STAGES} from './stage0/data.js';
 import {fmtDate,fmtDateEs} from './stage0/cases.js';
-import {PRODUCTS2,DESTS2,BUYERS2,PACK3,ROOMS3,SYMS3,SYM_ORDER3,PALLETS3,MARK_FAULTS,PLAN3,AQLS3,RULE3,WHY3,SRC3,RULE_SRC3,LATER3,tempRange,tempSrc,boxOf} from './stage03/data.js';
-import {genCase3,tourCase3,demoCase3,plan,okOffer,bestOffer} from './stage03/cases.js';
+import {PRODUCTS2,DESTS2,BUYERS2,PACK3,ROOMS3,SYMS3,SYM_ORDER3,PALLETS3,MARK_FAULTS,PLAN3,AQLS3,RULE3,WHY3,SRC3,RULE_SRC3,LATER3,tempRange,tempSrc,boxOf,SMALL3} from './stage03/data.js';
+import {genCase3,tourCase3,demoCase3,plan,okOffer,bestOffer,maxHOf} from './stage03/cases.js';
 import {grade3,emptyAns3,expected3,perfect3,MAX3,ORIGINS3,originOk,prOf3} from './stage03/grade.js';
-import {LESSONS3,CONCEPTS3,GLOSS3,TIPS3,CALL3,buyerMail,forwarderMail,MAILKIT3,mailText3} from './stage03/lessons.js';
+import {LESSONS3,CONCEPTS3,GLOSS3,TIPS3,CALL3,buyerMail,forwarderMail,MAILKIT3,mailText3,changeMail,countMail,inheritText3} from './stage03/lessons.js';
 import {makeDesk,DX,DXp,DT,LG,elOf,spend,num,money} from './kit/desk.js';
 import {makeStage} from './kit/stage.js';
 import {startTour,tourLine} from './tour0.js';
@@ -34,14 +34,14 @@ const kg=n=>money(n,LG());
 /* ---------- the day's checklist ---------- */
 const f=(a,k)=>Number.isFinite(num(a[k]));
 function steps(S){const a=S.ans,u=S.ui;
- return [['read',P2('Read the two mails','Leer los dos correos'),!!u.seen.buyer&&!!u.seen.fwd],
+ return [['read',P2('Read the mails','Leer los correos'),!!u.seen.buyer&&!!u.seen.fwd&&(!a.ev||!!u.seen.chg)&&(!S.c.piQty||!!u.seen.count)],
   ['pallet',P2('Pallet that complies','Estiba que cumple'),!!a.offer],
   ['plan',P2('Pallet plan','Plan de estiba'),['perLayer','layers','perPallet','pallets','full'].every(k=>f(a,k))],
   ['label',P2('Shipping marks','Rótulo'),!!a.lOrigin&&['lN','lGross','lNet','lL','lW','lH'].every(k=>f(a,k))&&String(a.lMark).trim()!==''&&String(a.lPO).trim()!==''&&String(a.lDest).trim()!==''&&(a.syms||[]).length>0],
   ['cold',P2('Cold room','Cuarto frío'),!!a.room&&String(a.temp).trim()!==''],
   ['quality',P2('Sampling inspection','Inspección por muestreo'),String(a.qLetter).trim()!==''&&['qN','qAc','qRe','qDef'].every(k=>f(a,k))&&!!a.qDec],
   ['list',P2('Packing list and reply','Lista de empaque y respuesta'),['plPallets','plNet','plGross'].every(k=>f(a,k))&&!!(a.mail&&a.mail.res&&a.mail.act&&String(a.mail.def??'').trim()!==''&&String(a.mail.ac??'').trim()!=='')]]}
-const NOW={read:P2('Open the <b>mail</b>: the buyer\'s packing instructions and the forwarder\'s maximum height.','Abre el <b>correo</b>: las instrucciones de empaque del comprador y la altura máxima del agente de carga.'),
+const NOW={read:P2('Open the <b>mail</b> and read what is unread: the buyer\'s packing instructions, the forwarder\'s maximum height and any new notice.','Abre el <b>correo</b> y lee lo que no has abierto: las instrucciones de empaque del comprador, la altura máxima del agente y cualquier aviso nuevo.'),
  pallet:P2('In the <b>Pallet catalog</b>, check each mark and buy the cheapest pallet that complies.','En el <b>Catálogo de estibas</b>, revisa cada marca y compra la estiba más barata que cumpla.'),
  plan:P2('Fill the <b>Pallet plan</b>. Box and pallet data are on the <b>plant spec sheet</b> on your desk.','Llena el <b>Plan de estiba</b>. Los datos de la caja y de la estiba están en la <b>ficha técnica</b> de tu escritorio.'),
  label:P2('Build the <b>Shipping marks</b>: every field, the origin and the symbols that apply.','Arma el <b>Rótulo</b>: todas las casillas, el origen y los pictogramas que aplican.'),
@@ -109,6 +109,7 @@ const SYMSVG={
 function viewTable(S){const c=S.c;
  return `<div class="dkPaper"><h3>${L('Sampling plan · level II, normal, single','Plan de muestreo · nivel II, normal, simple')}<span class="auth">MIL-STD-105E</span></h3>
  <div class="memo"><table class="pkT"><tr><th>${L('Lot (units)','Lote (unidades)')}</th><th>${L('Letter','Letra')}</th><th>${L('Sample','Muestra')}</th>${AQLS3.map(a=>`<th>AQL ${dec(a)}<br><small>Ac / Re</small></th>`).join('')}</tr>
+  <tr><td>1–${SMALL3}</td><td><b>T</b></td><td>${L('all','todo')}</td><td colspan="${AQLS3.length}">0 / 1 · ${L('every unit is checked (game estimate)','se revisa cada unidad (estimado del juego)')}</td></tr>
   ${PLAN3.map(r=>`<tr><td>${r[0].toLocaleString(LG()==='es'?'es-CO':'en-US')}–${r[1].toLocaleString(LG()==='es'?'es-CO':'en-US')}</td><td><b>${r[2]}</b></td><td>${r[3]}</td>${AQLS3.map(a=>`<td>${r[4][a]?r[4][a].join(' / '):'—'}</td>`).join('')}</tr>`).join('')}</table>
   <p style="margin:8px 0 0;font-size:13px">${DX('Defective units ≤ Ac: accept the lot. ≥ Re: reject it. Count defective units, not defects. — = the standard sends you to another row (arrow); not used in this game.','Unidades defectuosas ≤ Ac: se acepta el lote. ≥ Re: se rechaza. Se cuentan unidades defectuosas, no defectos. — = la norma manda a otra fila (flecha); no se usa en este juego.')}</p>
   <p style="font-size:12px;color:#6b5e48;margin:6px 0 0">${L('Source','Fuente')}: ${esc(T(SRC3.aql))}</p></div></div>`}
@@ -118,7 +119,7 @@ function viewTemps(S){return `<div class="dkPaper"><h3>${L('Cold chain sheet','H
   <tr><td>${L('Gulupa (partially ripe)','Gulupa (parcialmente madura)')}</td><td>${esc(T(ROOMS3.fruit.t))}</td><td>7–10 °C</td><td>${L('90–95% RH. High ethylene producer.','90–95 % HR. Gran productora de etileno.')}</td></tr>
   <tr><td>${L('Cape gooseberry','Uchuva')}</td><td>${esc(T(ROOMS3.fruit.t))}</td><td>2–10 °C</td><td>${L('Game range based on Colombian studies.','Rango del juego basado en estudios colombianos.')}</td></tr>
   <tr><td>${L('Other fresh cut flowers (carnation, chrysanthemum, alstroemeria, gypsophila, hydrangea)','Otras flores frescas de corte (clavel, crisantemo, alstroemeria, gypsophila, hortensia)')}</td><td>${esc(T(ROOMS3.rose.t))}</td><td>0–1 °C</td><td>${L('Most temperate cut flowers (UC Davis).','La mayoría de las flores templadas (UC Davis).')}</td></tr>
-  <tr><td>${L('Young rose plants','Plantas de rosa')}</td><td>${esc(T(ROOMS3.fruit.t))}</td><td>2–8 °C</td><td>${L('Game estimate, no source: pending validation.','Estimado del juego, sin fuente: pendiente de validación.')}</td></tr>
+  <tr><td>${L('Young rose plants','Plantas de rosa')}</td><td>${esc(T(ROOMS3.rose.t))}</td><td>2–8 °C</td><td>${L('Game estimate, no source: pending validation.','Estimado del juego, sin fuente: pendiente de validación.')}</td></tr>
   <tr><td>${L('Dry goods (soap, coffee, candy, swimwear, preserved roses)','Secos (jabones, café, caramelos, ropa de baño, rosas preservadas)')}</td><td>${esc(T(ROOMS3.dry.t))}</td><td>${L('Ambient','Ambiente')}</td><td>${L('Protect from moisture or heat as the goods need (game estimate).','Proteger de humedad o calor según la mercancía (estimado del juego).')}</td></tr></table>
   <p style="margin:8px 0 0;font-size:13px">${DX('Perishables travel with a temperature logger. Never store passion fruit with roses.','Los perecederos viajan con registrador de temperatura. Nunca guardes gulupa con rosas.')}</p>
   <p style="font-size:12px;color:#6b5e48;margin:6px 0 0">${L('Sources','Fuentes')}: ${esc(T(SRC3.rose))} · ${esc(T(SRC3.passion))} · ${esc(T(SRC3.physalis))}</p></div></div>`}
@@ -135,12 +136,15 @@ function viewSpecs(S){const c=S.c,p=PR(c),k=KK(c),bx=boxOf(c.product);
 
 /* ---------- the computer ---------- */
 function mails(S){const lg=elOf(S),es=lg==='es',b=B(S.c);
- return [{id:'buyer',from:`${b.name} · ${b.co}`,sub:(es?'Instrucciones de empaque · ':'Packing instructions · ')+S.c.ref,time:'07:40',body:buyerMail(S.c,lg)},
+ const c=S.c;
+ return [...(S.ans.ev&&c.event?[{id:'chg',from:'Andrea Gómez · Carga Andina Logística',sub:es?`CAMBIO de altura máxima · ${c.ref}`:`CHANGE of maximum height · ${c.ref}`,time:'10:40',body:changeMail(c,lg)}]:[]),
+  ...(c.piQty?[{id:'count',from:es?'Bodega · Ruta Andina':'Warehouse · Ruta Andina',sub:es?`Conteo físico · ${c.ref}`:`Physical count · ${c.ref}`,time:'08:30',body:countMail(c,lg)}]:[]),
+  {id:'buyer',from:`${b.name} · ${b.co}`,sub:(es?'Instrucciones de empaque · ':'Packing instructions · ')+S.c.ref,time:'07:40',body:buyerMail(S.c,lg)},
   {id:'fwd',from:'Andrea Gómez · Carga Andina Logística',sub:es?`Altura máxima de estiba · ${S.c.ref}`:`Maximum pallet height · ${S.c.ref}`,time:'08:15',body:forwarderMail(S.c,lg)},
   {id:'news',from:es?'Boletín del gremio':'Trade association newsletter',sub:es?'Feria de empaques 2027':'Packaging fair 2027',time:'06:30',body:es?'Invitación a la feria de empaques de 2027.\n\n(Boletín: nada que hacer en este caso.)':'Invitation to the 2027 packaging fair.\n\n(Newsletter: nothing to do in this case.)'}]}
 function appMail(S){const u=S.ui,M=mails(S);
  if(u.mail){const m=M.find(x=>x.id===u.mail)||M[0];return `<div class="dkRead"><div class="hd">${L('From','De')}: ${esc(m.from)}<br>${L('Subject','Asunto')}: ${esc(m.sub)}</div><pre style="white-space:pre-wrap;font:14px/1.5 Inter;margin:0">${esc(m.body)}</pre> ${m.id!=='news'&&elOf(S)==='en'?sayBtn(m.body):''}
-  <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn2" id="mBack">‹ ${L('Inbox','Bandeja')}</button>${m.id==='buyer'?`<button class="btn2" data-app-go="label">${L('Open Shipping marks','Abrir el Rótulo')} ›</button>`:m.id==='fwd'?`<button class="btn2" data-app-go="plan">${L('Open the Pallet plan','Abrir el Plan de estiba')} ›</button>`:''}</div></div>`}
+  <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn2" id="mBack">‹ ${L('Inbox','Bandeja')}</button>${m.id==='buyer'?`<button class="btn2" data-app-go="label">${L('Open Shipping marks','Abrir el Rótulo')} ›</button>`:m.id==='fwd'||m.id==='chg'?`<button class="btn2" data-app-go="plan">${L('Open the Pallet plan','Abrir el Plan de estiba')} ›</button>`:''}</div></div>`}
  return `<div class="dkInbox">${M.map(m=>`<button class="dkMail ${u.seen[m.id]?'':'unread'}" data-mail="${m.id}"><span class="u"></span><span><b>${esc(m.from)}</b><br>${esc(m.sub)}</span><span class="dt">${m.time}</span></button>`).join('')}</div>`}
 function appCatalog(S){const c=S.c,a=S.ans;
  return `<div class="dkForm" style="padding:10px"><p class="dkHint">${L('Pallets offered today for this order. Zoom in on each mark before you buy.','Estibas ofrecidas hoy para este pedido. Mira cada marca antes de comprar.')}</p>
@@ -148,19 +152,19 @@ function appCatalog(S){const c=S.c,a=S.ans;
  <p class="kNote">${L('Suppliers and prices are fictional (game estimate). The grain-ear symbol stands in for the IPPC symbol.','Proveedores y precios ficticios (estimado del juego). La espiga representa el símbolo de la CIPF.')}</p></div>`}
 function appPlan(S){const c=S.c,a=S.ans,off=c.offers.find(o=>o.id===a.offer),pal=off?PALLETS3[off.type]:null,bx=boxOf(c.product);
  const inp=(k,lab,step,hint)=>`<div class="qsRow" data-line="${k}"><span><span class="qsStep">${step}</span><b>${lab}</b>${hint?`<small>${hint}</small>`:''}</span><input class="kIn" id="in_${k}" data-k="${k}" inputmode="decimal" value="${esc(a[k])}" placeholder="0" aria-label="${esc(String(lab))}" ${S.demo?'readonly':''}></div>`;
- const ly=num(a.layers),H=pal&&Number.isFinite(ly)?pal.h+ly*bx[2]:null,over=H!=null&&H>c.maxH;
+ const ly=num(a.layers),H=pal&&Number.isFinite(ly)?pal.h+ly*bx[2]:null,mh=maxHOf(c,a),knows=a.ev?!!S.ui.seen.chg:!!S.ui.seen.fwd,over=knows&&H!=null&&H>mh;
  return `<div class="dkForm" style="padding:10px">
  <div class="kGrid2"><div><b>${DXp(PR(c).name)}</b><br><span class="kNote">${c.qty} ${esc(T(PR(c).unit))} · ${L('box','caja')} ${bx.join(' × ')} cm · ${kg(PR(c).kg)} kg ${L('gross','brutos')}</span></div>
-  <div class="kNote">${L('Pallet','Estiba')}: <b>${pal?esc(T(pal.t))+` · ${pal.base.join(' × ')} cm · ${L('height','alto')} ${pal.h} cm · ${L('tare','tara')} ${pal.tare} kg`:L('buy it first in the Pallet catalog','cómprala primero en el Catálogo de estibas')}</b><br>${L('Maximum height (forwarder)','Altura máxima (agente)')}: <b>${u2(S,'fwd')?c.maxH+' cm':L('read the forwarder\'s mail','lee el correo del agente')}</b></div></div>
+  <div class="kNote">${L('Pallet','Estiba')}: <b>${pal?esc(T(pal.t))+` · ${pal.base.join(' × ')} cm · ${L('height','alto')} ${pal.h} cm · ${L('tare','tara')} ${pal.tare} kg`:L('buy it first in the Pallet catalog','cómprala primero en el Catálogo de estibas')}</b><br>${L('Maximum height (forwarder)','Altura máxima (agente)')}: <b>${knows?mh+' cm':a.ev?L('changed: read the new mail','cambió: lee el correo nuevo'):L('read the forwarder\'s mail','lee el correo del agente')}</b></div></div>
+ ${a.ev?`<p class="plWarn" id="evNote">⚠ ${L('The forwarder sent a change (Mail): check the layers, pallets, weight and packing list again.','El agente de carga envió un cambio (Correo): revisa otra vez camas, estibas, peso y lista de empaque.')}</p>`:''}
  <div class="ngBox">
   ${inp('perLayer',L('Boxes per layer','Cajas por cama'),'1',L('try the box both ways on the base; keep the larger count','prueba la caja en los dos sentidos sobre la base; quédate con la que da más'))}
   ${inp('layers',L('Layers','Camas'),'2',L('(maximum height − pallet height) ÷ box height, rounded down','(altura máxima − alto de la estiba) ÷ alto de la caja, hacia abajo'))}
-  ${H!=null?`<p class="${over?'plWarn':'kNote'}" id="plH">${L(`Pallet height with ${ly} layers: ${H} cm`,`Alto de la estiba con ${ly} camas: ${H} cm`)}${over&&S.ui.seen.fwd?L(` — above the ${c.maxH} cm maximum!`,` — ¡pasa la máxima de ${c.maxH} cm!`):over?L(' — check the maximum in the forwarder\'s mail.',' — revisa la máxima en el correo del agente.'):''}</p>`:''}
+  ${H!=null?`<p class="${over?'plWarn':'kNote'}" id="plH">${L(`Pallet height with ${ly} layers: ${H} cm`,`Alto de la estiba con ${ly} camas: ${H} cm`)}${over?L(` — above the ${mh} cm maximum!`,` — ¡pasa la máxima de ${mh} cm!`):''}</p>`:Number.isFinite(ly)?`<p class="kNote" id="plH">${L('Buy the pallet to see the total height (its own height counts).','Compra la estiba para ver el alto total (su propio alto cuenta).')}</p>`:''}
   ${inp('perPallet',L('Boxes per pallet','Cajas por estiba'),'3',L('boxes per layer × layers','cajas por cama × camas'))}
   ${inp('pallets',L('Pallets for the order','Estibas para el pedido'),'4',L(`${c.qty} boxes ÷ boxes per pallet, rounded up`,`${c.qty} cajas ÷ cajas por estiba, hacia arriba`))}
   ${inp('full',L('Gross weight of a full pallet (kg)','Peso bruto de una estiba llena (kg)'),'5',L('boxes per pallet × gross kg per box + pallet tare','cajas por estiba × kg brutos por caja + tara de la estiba'))}
  </div></div>`}
-const u2=(S,id)=>!!S.ui.seen[id];
 function appLabel(S){const c=S.c,a=S.ans,i=(k,ph,w)=>`<input class="kIn" id="in_${k}" data-k="${k}" value="${esc(a[k])}" placeholder="${esc(ph)}" ${w?`style="width:${w}"`:''} ${S.demo?'readonly':''} aria-label="${esc(ph)}">`;
  const O={poc:'Product of Colombia',mic:'Made in Colombia',city:'Made in Bogotá D.C.',region:'Product of the Andes',none:L('(no origin)','(sin origen)')};
  return `<div class="dkForm" style="padding:10px"><p class="dkHint">${L('The marks printed on every box. Follow the buyer\'s instructions (mail).','El rótulo que va impreso en cada caja. Sigue las instrucciones del comprador (correo).')}</p>
@@ -173,7 +177,7 @@ function appLabel(S){const c=S.c,a=S.ans,i=(k,ph,w)=>`<input class="kIn" id="in_
   <div class="r"><span>${DX('Net weight (kg)','Peso neto (kg)')}</span>${i('lNet','0.0')}</div>
   <div class="r"><span>${DX('Dimensions (cm)','Medidas (cm)')}</span><span class="dimRow">${i('lL','L')}×${i('lW','W')}×${i('lH','H')}</span></div>
   <div class="r"><span>${DX('Origin','Origen')}</span><select class="kSel" id="selOrigin" ${S.demo?'disabled':''}><option value="">—</option>${ORIGINS3.map(k=>`<option value="${k}" ${a.lOrigin===k?'selected':''}>${esc(O[k])}</option>`).join('')}</select></div>
-  <label style="display:flex;gap:6px;align-items:center;margin-top:6px;font-family:Inter"><input type="checkbox" id="chkContents" ${a.lContents?'checked':''} ${S.demo?'disabled':''}> ${L(`Also print the description: «${PR(c).name[0]}»`,`Imprimir también la descripción: «${PR(c).name[0]}»`)}</label>
+  <label style="display:flex;gap:6px;align-items:center;margin-top:6px;font-family:Inter"><input type="checkbox" id="chkContents" ${a.lContents?'checked':''} ${S.demo?'disabled':''}> ${L(`Also print the description: «${PR(c).name[0]}»`,`Imprimir también la descripción: «${PR(c).name[elOf(S)==='es'?1:0]}»`)}</label>
  </div>
  <div class="ngBox"><b>${L('Handling symbols (ISO 780): only those that apply','Pictogramas de manejo (ISO 780): solo los que aplican')}</b>
   <div class="syms">${SYM_ORDER3.map(k=>`<button class="sym ${(a.syms||[]).includes(k)?'on':''}" data-sym="${k}" aria-pressed="${(a.syms||[]).includes(k)}" ${S.demo?'tabindex="-1"':''}>${SYMSVG[k]}<span>${esc(T(SYMS3[k].t))}</span></button>`).join('')}</div>
@@ -197,7 +201,7 @@ function appInsp(S){const c=S.c,a=S.ans,k=KK(c),fam=c.log,i=(kk,ph,w)=>`<input c
 function appList(S){const c=S.c,a=S.ans,b=B(c),D=DESTS2[c.dest],es=elOf(S)==='es',k=es?1:0,m=a.mail||{};
  const i=(kk,ph)=>`<input class="kIn" id="in_${kk}" data-k="${kk}" inputmode="decimal" value="${esc(a[kk])}" placeholder="${ph}" style="width:110px" ${S.demo?'readonly':''} aria-label="${esc(ph)}">`;
  const row=(part,lab,opts)=>`<div class="kitRow" data-kit="${part}"><b>${lab}</b>${opts.map(o=>`<button class="${m[part]===o?'on':''}" data-km="${part}:${o}" ${S.demo?'tabindex="-1"':''}>${esc(MAILKIT3[part][o][k])}</button>`).join('')}</div>`;
- return `<div class="dkForm" style="padding:10px"><div class="kDoc"><h4>${DX('PACKING LIST','LISTA DE EMPAQUE')} · ${esc(c.ref)}</h4><dl>
+ return `<div class="dkForm" style="padding:10px">${a.ev?`<p class="plWarn">⚠ ${L('The maximum height changed: the pallets and weights must follow the new plan.','Cambió la altura máxima: las estibas y los pesos deben seguir el plan nuevo.')}</p>`:''}<div class="kDoc"><h4>${DX('PACKING LIST','LISTA DE EMPAQUE')} · ${esc(c.ref)}</h4><dl>
   <dt>${DX('Shipper','Exportador')}</dt><dd>${esc(COMPANY)} · Bogotá, Colombia</dd><dt>${DX('Consignee','Consignatario')}</dt><dd>${esc(b.co)} · ${esc(D.city)}</dd>
   <dt>${DX('Goods','Mercancía')}</dt><dd>${DXp(PR(c).name)} · HS ${PR(c).hs}</dd><dt>${DX('Boxes','Cajas')}</dt><dd><b>${c.qty}</b></dd>
   <dt>${DX('Pallets','Estibas')}</dt><dd>${i('plPallets','0')}</dd>
@@ -210,8 +214,15 @@ function appList(S){const c=S.c,a=S.ans,b=B(c),D=DESTS2[c.dest],es=elOf(S)==='es
   <div class="fixRow"><span>${L('Acceptance number (Ac)','Número de aceptación (Ac)')}</span><input class="kIn" id="in_mAc" data-mk="ac" inputmode="numeric" value="${esc(m.ac??'')}" placeholder="0" ${S.demo?'readonly':''} aria-label="${L('Acceptance number','Número de aceptación')}"></div>
   <div class="mailPrev" id="mprev" lang="${es?'es':'en'}">${esc(mailText3(c,m,a,es?'es':'en').replace(/(Your name|Tu nombre)/,chainData().name||'$&'))||L('Choose the result to see the email.','Escoge el resultado para ver el correo.')}</div> ${m.res&&!es?sayBtn(mailText3(c,m,a,'en')):''}</div></div>`}
 
+/* ---------- the change in the middle of the shift ---------- */
+const planDone=a=>['perLayer','layers','perPallet','pallets','full'].every(k=>f(a,k));
+const pending=S=>!!(S.c&&S.c.event&&!S.ans.ev&&!S.demo);
+function fireEvent(S){S.ans.ev=true;A.select();render()}
+
 /* ---------- events ---------- */
 function wire(S,refresh){const a=S.ans,u=S.ui;
+ /* it arrives once the plan is written and the student moves on to something else */
+ if(pending(S)&&planDone(a)&&u.app&&u.app!=='plan')setTimeout(()=>{if(store.ch===S&&S.screen==='desk'&&pending(S)&&S.ui.app!=='plan')fireEvent(S)},0);
  document.querySelectorAll('[data-app-go]').forEach(b=>b.onclick=()=>{u.app=b.dataset.appGo;u.seen['app:'+u.app]=true;A.tick();render()});
  document.querySelectorAll('input.kIn[data-k]').forEach(i=>i.oninput=()=>{a[i.dataset.k]=i.value;if(i.dataset.k==='layers'){const el=document.getElementById('plH');if(el||i.value!=='')return render()}refresh()});
  document.querySelectorAll('[data-offer]').forEach(b=>b.onclick=()=>{a.offer=b.dataset.offer;spend(S,2);A.tick();render()});
@@ -254,8 +265,8 @@ const desk=makeDesk({n:3,scene:'pack',role:P2('Packing and Quality Coordinator',
  apps:[['mail',P2('Mail','Correo'),'#1f6fd1',S=>mails(S).filter(m=>!S.ui.seen[m.id]&&m.id!=='news').length],['catalog',P2('Pallet catalog','Catálogo de estibas'),'#8a6a3e'],['plan',P2('Pallet plan','Plan de estiba'),'#2f5d3a'],['label',P2('Shipping marks','Rótulo'),'#6b3d8a'],['cold',P2('Cold room','Cuarto frío'),'#2f86c8'],['insp',P2('Inspection','Inspección'),'#8a2b23'],['list',P2('Packing list','Lista de empaque'),'#1f4e79']],
  views:{table:viewTable,temps:viewTemps,specs:viewSpecs},appViews:{mail:appMail,catalog:appCatalog,plan:appPlan,label:appLabel,cold:appCold,insp:appInsp,list:appList},css:CSS3,
  emptyDesk:P2('The sampling table, the cold chain sheet, the plant spec sheet (boxes, weights, pallets) and the phone. Open the mail on the computer to start.','La tabla de muestreo, la hoja de cadena de frío, la ficha técnica de la planta (cajas, pesos, estibas) y el teléfono. Abre el correo en el computador para empezar.'),
- steps,now:NOW,doneLine:P2('<b>Everything is ready:</b> stamp and hand over the packing list.','<b>Todo listo:</b> sella y entrega la lista de empaque.'),tips:TIPS3,calls:CALL3,wire,seal:()=>stage.seal(),chainData:()=>stage.chainData(),
- sealLabel:P2('STAMP · HAND OVER PACKING LIST','SELLAR · ENTREGAR LISTA DE EMPAQUE'),demoSteps,phases:PHASES,emptyAns:emptyAns3,demoSeen:['buyer','fwd'],
+ steps,now:NOW,doneLine:P2('<b>Everything is ready:</b> stamp and hand over the packing list.','<b>Todo listo:</b> sella y entrega la lista de empaque.'),tips:TIPS3,calls:CALL3,wire,seal:()=>{const S=store.ch;if(S&&pending(S))return fireEvent(S);stage.seal()},chainData:()=>stage.chainData(),
+ sealLabel:P2('STAMP · HAND OVER PACKING LIST','SELLAR · ENTREGAR LISTA DE EMPAQUE'),demoSteps,inheritText:inheritText3,phases:PHASES,emptyAns:emptyAns3,demoSeen:['buyer','fwd'],
  rules:['layer','layers','pallets','ispm','cheap','origin','marks','syms','temp','eth','logger','aql'],RULE:RULE3,WHY:WHY3,SRC:SRC3,RULE_SRC:RULE_SRC3,
  rulesNote:P2('The company, buyers, suppliers, prices, net weights and tares are fictional. ISPM 15, the US origin rule, the storage temperatures and the sampling plan are real (checked 28 December 2026; sampling values pending validation by a quality expert).','La empresa, los compradores, los proveedores, los precios, los pesos netos y las taras son ficticios. La NIMF 15, la regla de origen de EE. UU., las temperaturas y el plan de muestreo son reales (revisados el 28 de diciembre de 2026; valores de muestreo pendientes de validación por un experto en calidad).'),
  help:P2('<p>The goods are sold. You buy a pallet that complies with <b>ISPM 15</b>, make the <b>pallet plan</b> under the forwarder\'s height, print the <b>shipping marks</b>, keep the <b>cold chain</b>, run the <b>sampling inspection</b> and hand over the <b>packing list</b>.</p><p>Everything you need is on your desk: the sampling table, the cold chain sheet and the plant spec sheet. The phone calls Juan if you get stuck (it counts).</p>','<p>La mercancía está vendida. Compras una estiba que cumple la <b>NIMF 15</b>, haces el <b>plan de estiba</b> bajo la altura del agente, imprimes el <b>rótulo</b>, cuidas la <b>cadena de frío</b>, haces la <b>inspección por muestreo</b> y entregas la <b>lista de empaque</b>.</p><p>Todo lo que necesitas está en tu escritorio: la tabla de muestreo, la hoja de cadena de frío y la ficha técnica. El teléfono llama a Juan si te trabas (cuenta).</p>')});
@@ -289,7 +300,7 @@ const GUIDE3={search:P2('Search: ISPM 15, layers, AQL...','Buscar: NIMF 15, cama
  play:[{t:P2('Your job','Tu trabajo'),b:P2('The goods are sold. You make sure they leave packed on pallets that comply, under the height limit, marked, at the right temperature and inspected, and you hand over the packing list.','La mercancía está vendida. Te aseguras de que salga empacada en estibas que cumplen, bajo la altura máxima, rotulada, a la temperatura correcta e inspeccionada, y entregas la lista de empaque.')},
   {t:P2('Your desk','Tu escritorio'),b:P2('Sampling table (MIL-STD-105E, level II), cold chain sheet, plant spec sheet (boxes, weights, pallets) and the phone.','Tabla de muestreo (MIL-STD-105E, nivel II), hoja de cadena de frío, ficha técnica de la planta (cajas, pesos, estibas) y el teléfono.')},
   {t:P2('Your computer','Tu computador'),b:P2('Mail (buyer and forwarder), Pallet catalog, Pallet plan, Shipping marks, Cold room, Inspection and Packing list.','Correo (comprador y agente), Catálogo de estibas, Plan de estiba, Rótulo, Cuarto frío, Inspección y Lista de empaque.')}],
- steps:P2(['Read the buyer\'s instructions and the forwarder\'s maximum height.','Check each pallet mark and buy the cheapest that complies.','Pallet plan: boxes per layer, layers, boxes per pallet, pallets, weight of a full pallet.','Shipping marks: every field, origin in English, only the symbols that apply.','Cold room: room, set-point, logger.','Inspection: plan from the table, defective units, decision.','Packing list and reply to the buyer, then stamp.'],['Lee las instrucciones del comprador y la altura máxima del agente.','Revisa la marca de cada estiba y compra la más barata que cumpla.','Plan de estiba: cajas por cama, camas, cajas por estiba, estibas, peso de una estiba llena.','Rótulo: todas las casillas, origen en inglés, solo los pictogramas que aplican.','Cuarto frío: cuarto, temperatura, registrador.','Inspección: plan de la tabla, unidades defectuosas, decisión.','Lista de empaque y respuesta al comprador, y sellar.']),
+ steps:P2(['Read the buyer\'s instructions and the forwarder\'s maximum height.','Check each pallet mark and buy the cheapest that complies.','Pallet plan: boxes per layer, layers, boxes per pallet, pallets, weight of a full pallet.','Shipping marks: every field, origin in English, only the symbols that apply.','Cold room: room, set-point, logger.','Inspection: plan from the table, defective units, decision.','Packing list and reply to the buyer, then stamp.','Watch the mail: a limit can change while you work, and then the plan and the list are redone.'],['Lee las instrucciones del comprador y la altura máxima del agente.','Revisa la marca de cada estiba y compra la más barata que cumpla.','Plan de estiba: cajas por cama, camas, cajas por estiba, estibas, peso de una estiba llena.','Rótulo: todas las casillas, origen en inglés, solo los pictogramas que aplican.','Cuarto frío: cuarto, temperatura, registrador.','Inspección: plan de la tabla, unidades defectuosas, decisión.','Lista de empaque y respuesta al comprador, y sellar.','Atento al correo: un límite puede cambiar mientras trabajas, y entonces se rehacen el plan y la lista.']),
  score:{plan:P2('25: boxes per layer 5, layers 5, boxes per pallet 3, pallets 6, weight of a full pallet 6 (±1 kg).','25: cajas por cama 5, camas 5, cajas por estiba 3, estibas 6, peso de una estiba llena 6 (±1 kg).'),pallet:P2('15: a pallet that complies with ISPM 15 (10) and the cheapest that complies (5).','15: una estiba que cumple la NIMF 15 (10) y la más barata que cumple (5).'),label:P2('20: origin 5, no contents 2, package count 2, weights 4, dimensions 2, mark, order and destination 2, symbols 3.','20: origen 5, sin contenido 2, número de bultos 2, pesos 4, medidas 2, marca, pedido y destino 2, pictogramas 3.'),cold:P2('15: room 5, set-point in range 7, logger 3.','15: cuarto 5, temperatura en rango 7, registrador 3.'),quality:P2('20: letter and sample 4, Ac and Re 4, defective units 6, decision 6.','20: letra y muestra 4, Ac y Re 4, unidades defectuosas 6, decisión 6.'),list:P2('5: pallets 1, net 1, gross 1, reply with the true result 2.','5: estibas 1, neto 1, bruto 1, respuesta con el resultado real 2.')},
  extra:{t:P2('Sampling plan used in the game','Plan de muestreo del juego'),html:()=>viewTable({c:{}}).replace('<div class="dkPaper">','<div>')}};
 
@@ -308,7 +319,7 @@ const OL={poc:'Product of Colombia',mic:'Made in Colombia',city:'Made in Bogotá
 function itemText(i,S){const c=S.c,X=S.g.exp,a=S.ans,bx=X.box;
  const w=(k,v)=>L(`You wrote: <b>${esc(String(v??'')||'—')}</b>.`,`Escribiste: <b>${esc(String(v??'')||'—')}</b>.`);
  if(i.id==='perLayer')return {what:w(0,a.perLayer),right:L(`${bx[0]}×${bx[1]} gives ${X.o1}; turned gives ${X.o2}: <b>${X.perLayer}</b>.`,`${bx[0]}×${bx[1]} da ${X.o1}; girada da ${X.o2}: <b>${X.perLayer}</b>.`)};
- if(i.id==='layers')return {what:w(0,a.layers),right:L(`(${c.maxH} − ${PALLETS3[X.pal].h}) ÷ ${bx[2]}, down: <b>${X.layers}</b> (height ${X.height} cm).`,`(${c.maxH} − ${PALLETS3[X.pal].h}) ÷ ${bx[2]}, hacia abajo: <b>${X.layers}</b> (alto ${X.height} cm).`)};
+ if(i.id==='layers')return {what:w(0,a.layers),right:L(`(${X.maxH} − ${PALLETS3[X.pal].h}) ÷ ${bx[2]}, down: <b>${X.layers}</b> (height ${X.height} cm)${X.maxH!==c.maxH?', with the new maximum':''}.`,`(${X.maxH} − ${PALLETS3[X.pal].h}) ÷ ${bx[2]}, hacia abajo: <b>${X.layers}</b> (alto ${X.height} cm)${X.maxH!==c.maxH?', con la máxima nueva':''}.`)};
  if(i.id==='perPallet')return {what:w(0,a.perPallet),right:L(`${X.perLayer} × ${X.layers} = <b>${X.perPallet}</b>.`,`${X.perLayer} × ${X.layers} = <b>${X.perPallet}</b>.`)};
  if(i.id==='pallets')return {what:w(0,a.pallets),right:L(`${c.qty} ÷ ${X.perPallet}, up: <b>${X.pallets}</b>.`,`${c.qty} ÷ ${X.perPallet}, hacia arriba: <b>${X.pallets}</b>.`)};
  if(i.id==='full')return {what:w(0,a.full),right:L(`${X.perPallet} × ${PR(c).kg} + ${PALLETS3[X.pal].tare} = <b>${X.full} kg</b>.`,`${X.perPallet} × ${dec(PR(c).kg,'es')} + ${PALLETS3[X.pal].tare} = <b>${dec(X.full,'es')} kg</b>.`)};
@@ -326,7 +337,7 @@ function itemText(i,S){const c=S.c,X=S.g.exp,a=S.ans,bx=X.box;
  if(i.id==='acre')return {right:L(`AQL ${c.aql}: <b>Ac ${X.qAc}, Re ${X.qRe}</b>.`,`AQL ${dec(c.aql,'es')}: <b>Ac ${X.qAc}, Re ${X.qRe}</b>.`)};
  if(i.id==='count')return {what:w(0,a.qDef),right:L(`${c.log.length} findings, but <b>${X.qDef}</b> units with a major one.`,`${c.log.length} hallazgos, pero <b>${X.qDef}</b> unidades con alguno mayor.`)};
  if(i.id==='dec')return {right:X.qDec==='accept'?L(`${X.qDef} ≤ Ac ${X.qAc}: <b>accept</b>.`,`${X.qDef} ≤ Ac ${X.qAc}: <b>se acepta</b>.`):L(`${X.qDef} ≥ Re ${X.qRe}: <b>reject</b>.`,`${X.qDef} ≥ Re ${X.qRe}: <b>se rechaza</b>.`)};
- if(['plPallets','plNet','plGross'].includes(i.id))return {right:L(`Pallets <b>${X.pallets}</b> · net <b>${X.totNet} kg</b> · gross <b>${X.totGross} kg</b> (with your pallets).`,`Estibas <b>${X.pallets}</b> · neto <b>${dec(X.totNet,'es')} kg</b> · bruto <b>${dec(X.totGross,'es')} kg</b> (con tus estibas).`)};
+ if(['plPallets','plNet','plGross'].includes(i.id))return {what:w(0,a[i.id]),right:i.id==='plNet'?L(`${c.qty} boxes × ${KK(c).net} = <b>${X.totNet} kg</b>.`,`${c.qty} cajas × ${dec(KK(c).net,'es')} = <b>${dec(X.totNet,'es')} kg</b>.`):i.id==='plGross'?L(`${c.qty} boxes × ${PR(c).kg} + your ${X.plPallets} pallets × tare = <b>${X.plGross} kg</b>.`,`${c.qty} cajas × ${dec(PR(c).kg,'es')} + tus ${X.plPallets} estibas × tara = <b>${dec(X.plGross,'es')} kg</b>.`):L(`The list carries the pallets of your plan: <b>${X.plPallets}</b>.`,`La lista lleva las estibas de tu plan: <b>${X.plPallets}</b>.`)};
  if(i.id==='mail')return {right:L(`The reply must say the lot ${X.qDec==='accept'?'passed and ships':'failed and is held'}.`,`La respuesta debe decir que el lote ${X.qDec==='accept'?'pasó y se despacha':'no pasó y se retiene'}.`)};
  return {}}
 function juanSays(g){const m=g.miss;
