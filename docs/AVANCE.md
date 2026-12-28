@@ -9,8 +9,8 @@ Documentos de trabajo: `docs/VARA.md` (vara de calidad), `docs/RUBRICA.md` (41 p
 |---|---|---|---|---|
 | 0 Diagnóstico exportador | Analista de inteligencia de mercados | Jugable | pasan | preguntas propias (agente aparte), cinemática, tema claro |
 | 1 Antes de exportar | Asistente de comercio exterior | Jugable | pasan | preguntas propias (agente aparte), cinemática, tema claro |
-| 2 Negociación y venta | Ejecutivo de ventas internacionales | Construida con el kit; abierta solo en el build de pruebas (`stages.js`, OPEN=[]) | 24 propias pasan (logic 12 + UI 12) | voces grabándose; sabotaje ronda 1 (agente); cinemática; calificación con su rúbrica (agente aparte); abrir en producción |
-| 3 Empaque y cadena de frío | Coordinador de empaque y calidad | Próximamente | — | — |
+| 2 Negociación y venta | Ejecutivo de ventas internacionales | Construida; arreglos de evaluación ronda 1 y sabotaje ronda 1 hechos; ronda 2 de evaluación en curso; abierta solo en el build de pruebas | 21 lógica + 19 pantalla (escritorio y celular) | ronda 2 de evaluación; sabotaje ronda 2; abrir en producción |
+| 3 Empaque y cadena de frío | Coordinador de empaque y calidad | Ficha con fuentes, preguntas (revisión de agente pendiente: espera permiso de WebFetch del usuario), lógica, escritorio, bodega, cinemática, voces grabándose; solo en el build de pruebas | 9 lógica + 14 pantalla | revisión de preguntas; evaluación; sabotaje; tema claro |
 | 4 Documentos de exportación | Analista documental (integra nivel 1) | Próximamente | — | — |
 | 5 Reserva y transporte | Coordinador de logística (integra nivel 2) | Próximamente | — | — |
 | 6 Trámite aduanero | Auxiliar de agencia de aduanas | Próximamente | — | — |
@@ -37,11 +37,11 @@ Las etapas 0 y 1 repiten mucho código. Para que 8 etapas tengan el mismo nivel 
 - `view.js` despacha por un registro de etapas en vez de `S.stg===0`.
 
 ## Siguiente paso
-1. Voces de la etapa 2: 186 frases grabándose (`/tmp/kokoro2.log`); al terminar: `npm run build:test && node tools/voice/build-manifest.mjs` (0 pendientes).
-2. Leer `docs/sabotaje/ETAPA-2-RONDA-1.md` (agente aparte), arreglar cada falla con su prueba y anotarla en `docs/FALLAS.md`; repetir una ronda sin fallas nuevas.
-3. Cinemática de llegada para las etapas de la cadena (falta también en 0 y 1): hacer un kit de cinemática corto con el motor de `src/cinematics`, voz en español solo ahí, sin personaje del jugador.
-4. Calificar la etapa 2 con `docs/RUBRICA-ETAPAS.md` (agente aparte que busque razones para no dar 4); arreglar todo lo demostrable < 4.
-5. Cerrar la etapa 2: agregarla a OPEN en `src/chain/stages.js`, correr TODAS las pruebas, commit, push, actualizar el artefacto.
-6. Seguir con la etapa 3 (Empaque y cadena de frío): investigar, ficha, preguntas antes de programar (agente revisa), construir con el kit.
+1. Leer `docs/evaluacion/ETAPA-2-RONDA-2.md` (agente aparte) y arreglar lo demostrable < 4. Pendientes ya conocidos de la ronda 1: cambio de tarifa a mitad del caso (pregunta 8), reacción del comprador a la respuesta (pregunta 6), redacción en inglés más libre (16).
+2. Sabotaje ronda 2 de la etapa 2 (agente aparte) sobre el código nuevo.
+3. Etapa 3: cuando el agente revise las preguntas (`docs/RUBRICA-ETAPAS.md`), evaluación y sabotaje con agentes aparte; revisar tema claro.
+4. Cerrar 2 y 3: agregarlas a OPEN en `src/chain/stages.js`, suite completa, commit, push y artefacto.
+5. Etapa 4 (Documentos), integrando el nivel 1 del modo historia sin romperlo.
 
-Hecho en esta sesión: kit común (`src/chain/kit/`), registro de etapas en `view.js`, guía genérica, panel del profesor lee `d2`, escena `art/salesOffice.js`, etapa 2 completa con pruebas.
+Hecho en esta sesión (28 dic.): arreglos de 24 fallas (docs/FALLAS.md), guardado a mitad de caso, protección de dos pestañas, movimiento reducido del sistema, etapa 3 completa en el build de pruebas.
+Antes: kit común (`src/chain/kit/`), registro de etapas en `view.js`, guía genérica, panel del profesor lee `d2`, escena `art/salesOffice.js`, etapa 2 completa con pruebas.

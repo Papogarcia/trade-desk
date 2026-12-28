@@ -9709,9 +9709,10 @@
    "text": "Lot size gives the letter and the sample; the AQL column gives Ac and Re.",
    "pack": "chain03-tips",
    "packTitle": "Chain · stage 3 packing · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-tips/a3aa6478.mp3",
+   "dur": 5.44,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "a71110ff",
@@ -9719,9 +9720,10 @@
    "text": "Count units, not lines: a unit with two defects counts once.",
    "pack": "chain03-tips",
    "packTitle": "Chain · stage 3 packing · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-tips/a71110ff.mp3",
+   "dur": 4.35,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "90a07163",
@@ -9729,9 +9731,10 @@
    "text": "Minor defects do not count.",
    "pack": "chain03-tips",
    "packTitle": "Chain · stage 3 packing · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-tips/90a07163.mp3",
+   "dur": 2.05,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "2b565b17",
@@ -9739,9 +9742,10 @@
    "text": "The packing list carries your pallets and the total weights: net is boxes × net kg; gross adds the boxes' gross kg and the pallets' tare.",
    "pack": "chain03-tips",
    "packTitle": "Chain · stage 3 packing · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-tips/2b565b17.mp3",
+   "dur": 10.11,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "f767a1a2",
@@ -9749,9 +9753,10 @@
    "text": "Stamp it and hand it over.",
    "pack": "chain03-tips",
    "packTitle": "Chain · stage 3 packing · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-tips/f767a1a2.mp3",
+   "dur": 1.92,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "def6289b",
@@ -9759,9 +9764,10 @@
    "text": "Hi, For order PO-2027-411 (200 boxes of 12 clamshells of fresh cape gooseberry (uchuva) with husk), these are our packing instructions: • Buyer's mark: TULIP/NL • Destination: Amsterdam Schiphol (AMS) • Order number on every carton, and \"package 1 of N\" • Gross and net weight in kg, dimensions in cm • Country of origin • Do not write the contents on the carton • Pallets: ISPM 15 if wooden Keep refrigerated and place a temperature logger in the load.",
    "pack": "chain03-mail-en",
    "packTitle": "Chain · stage 3 packing · emails",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-mail-en/def6289b.mp3",
+   "dur": 37.86,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "1fbb34e0",
@@ -9769,9 +9775,10 @@
    "text": "Quality: sampling inspection, level II, AQL 2.5 for major defects.",
    "pack": "chain03-mail-en",
    "packTitle": "Chain · stage 3 packing · emails",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-mail-en/1fbb34e0.mp3",
+   "dur": 6.36,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "09e7bcce",
@@ -9779,9 +9786,10 @@
    "text": "Please send us the result before shipping.",
    "pack": "chain03-mail-en",
    "packTitle": "Chain · stage 3 packing · emails",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-mail-en/09e7bcce.mp3",
+   "dur": 2.37,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "1dc58787",
@@ -9789,9 +9797,10 @@
    "text": "Thanks, Sanne de Vries Tulip Gate Trading B.V",
    "pack": "chain03-mail-en",
    "packTitle": "Chain · stage 3 packing · emails",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-mail-en/1dc58787.mp3",
+   "dur": 2.77,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "571f7484",
@@ -9799,9 +9808,10 @@
    "text": "Good morning, For the shipment of Jan 18, 2027 by air to Amsterdam Schiphol (AMS): • Maximum pallet height: 150 cm, pallet included. • Pallet base: 120 × 100 cm. • Wooden pallets only with the ISPM 15 mark; otherwise the terminal will not accept them.",
    "pack": "chain03-mail-en",
    "packTitle": "Chain · stage 3 packing · emails",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-mail-en/571f7484.mp3",
+   "dur": 22.7,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "c047cb1f",
@@ -9809,9 +9819,10 @@
    "text": "Please send the packing list with pallets and weights for the booking.",
    "pack": "chain03-mail-en",
    "packTitle": "Chain · stage 3 packing · emails",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-mail-en/c047cb1f.mp3",
+   "dur": 3.61,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "39761e20",
@@ -9819,9 +9830,10 @@
    "text": "Regards, Andrea Gómez Carga Andina Logística (freight forwarder)",
    "pack": "chain03-mail-en",
    "packTitle": "Chain · stage 3 packing · emails",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-mail-en/39761e20.mp3",
+   "dur": 4.78,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "91ad3791",
@@ -9829,9 +9841,10 @@
    "text": "Hi, For order PO-2027-416 (40 cartons of 24 sets of natural soap bars and creams (gift sets)), these are our packing instructions: • Buyer's mark: HARBOR/US • Destination: Miami (MIA) • Order number on every carton, and \"package 1 of N\" • Gross and net weight in kg, dimensions in cm • Country of origin • Do not write the contents on the carton • Pallets: ISPM 15 if wooden Quality: sampling inspection, level II, AQL 2.5 for major defects.",
    "pack": "chain03-mail-en",
    "packTitle": "Chain · stage 3 packing · emails",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-mail-en/91ad3791.mp3",
+   "dur": 38.65,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "e396cd9a",
@@ -9839,9 +9852,10 @@
    "text": "Thanks, Laura Bennett Harbor Lane Produce LLC",
    "pack": "chain03-mail-en",
    "packTitle": "Chain · stage 3 packing · emails",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-mail-en/e396cd9a.mp3",
+   "dur": 3.07,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "3cfa9528",
@@ -9849,9 +9863,10 @@
    "text": "Good morning, For the shipment of Jan 18, 2027 by air to Miami (MIA): • Maximum pallet height: 160 cm, pallet included. • Pallet base: 120 × 100 cm. • Wooden pallets only with the ISPM 15 mark; otherwise the terminal will not accept them.",
    "pack": "chain03-mail-en",
    "packTitle": "Chain · stage 3 packing · emails",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-mail-en/3cfa9528.mp3",
+   "dur": 22.06,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "d387d707",
@@ -9859,9 +9874,10 @@
    "text": "The lot passed the sampling inspection",
    "pack": "chain03-mail-en",
    "packTitle": "Chain · stage 3 packing · emails",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-mail-en/d387d707.mp3",
+   "dur": 2.2,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "ff47ad46",
@@ -9869,9 +9885,10 @@
    "text": "The lot did not pass the sampling inspection",
    "pack": "chain03-mail-en",
    "packTitle": "Chain · stage 3 packing · emails",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-mail-en/ff47ad46.mp3",
+   "dur": 2.52,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "9ff43dcc",
@@ -9879,9 +9896,10 @@
    "text": "We will ship it as planned.",
    "pack": "chain03-mail-en",
    "packTitle": "Chain · stage 3 packing · emails",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-mail-en/9ff43dcc.mp3",
+   "dur": 1.73,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "3addc53c",
@@ -9889,9 +9907,10 @@
    "text": "We are holding it to sort and re-inspect before shipping.",
    "pack": "chain03-mail-en",
    "packTitle": "Chain · stage 3 packing · emails",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-mail-en/3addc53c.mp3",
+   "dur": 3.48,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "4ad70b85",
@@ -9899,9 +9918,10 @@
    "text": "Welcome to the packing house.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/4ad70b85.mp3",
+   "dur": 1.47,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "b3c7b6ed",
@@ -9909,9 +9929,10 @@
    "text": "You are the new packing and quality coordinator.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/b3c7b6ed.mp3",
+   "dur": 2.62,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "1dcef6a6",
@@ -9919,9 +9940,10 @@
    "text": "Sales closed the deal; you make sure the goods leave well packed, marked, cold and inspected.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/1dcef6a6.mp3",
+   "dur": 5.59,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "125dbdd6",
@@ -9929,9 +9951,10 @@
    "text": "The sampling table, the cold chain sheet, the plant spec sheet and the phone to call Juan.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/125dbdd6.mp3",
+   "dur": 5.33,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "461f51e7",
@@ -9939,9 +9962,10 @@
    "text": "The buyer's instructions.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/461f51e7.mp3",
+   "dur": 1.28,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "c34978e6",
@@ -9949,9 +9973,10 @@
    "text": "Every order comes with how the buyer wants it marked and inspected.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/c34978e6.mp3",
+   "dur": 3.88,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "56372fc4",
@@ -9959,9 +9984,10 @@
    "text": "Your turn: Open the Mail and the buyer's instructions.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/56372fc4.mp3",
+   "dur": 3.26,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "a0ee757e",
@@ -9969,9 +9995,10 @@
    "text": "The forwarder's limit.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/a0ee757e.mp3",
+   "dur": 1.13,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "6d0d1d0d",
@@ -9979,9 +10006,10 @@
    "text": "The forwarder accepts pallets up to 150 cm, pallet included.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/6d0d1d0d.mp3",
+   "dur": 4.67,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "33f40c1c",
@@ -9989,9 +10017,10 @@
    "text": "Your turn: Open the forwarder's mail.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/33f40c1c.mp3",
+   "dur": 2.22,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "1a909e25",
@@ -9999,9 +10028,10 @@
    "text": "Check the marks.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/1a909e25.mp3",
+   "dur": 0.92,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "5efb1121",
@@ -10009,9 +10039,10 @@
    "text": "One wooden pallet is cheap but its mark fails: the treatment code (ht or mb) is missing.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/5efb1121.mp3",
+   "dur": 6.19,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "dbec4628",
@@ -10019,9 +10050,10 @@
    "text": "The valid wooden one is the cheapest that complies.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/dbec4628.mp3",
+   "dur": 2.86,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "98602264",
@@ -10029,9 +10061,10 @@
    "text": "Your turn: Buy the wooden pallet with the complete mark.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/98602264.mp3",
+   "dur": 3.22,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "8cbe5758",
@@ -10039,9 +10072,10 @@
    "text": "The plant spec sheet.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/8cbe5758.mp3",
+   "dur": 1.19,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "f1e946d7",
@@ -10049,9 +10083,10 @@
    "text": "Box 40 × 30 × 11 cm, 3.4 kg gross; the pallet's height and tare.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/f1e946d7.mp3",
+   "dur": 7.06,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "78a6d21c",
@@ -10059,9 +10094,10 @@
    "text": "Your turn: Open the plant spec sheet.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/78a6d21c.mp3",
+   "dur": 2.24,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "d560e54f",
@@ -10069,9 +10105,10 @@
    "text": "Boxes per layer.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/d560e54f.mp3",
+   "dur": 1.11,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "2d9ef05f",
@@ -10079,9 +10116,10 @@
    "text": "40 along 120 and 30 along 100: 9.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/2d9ef05f.mp3",
+   "dur": 4.16,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "acf90862",
@@ -10089,9 +10127,10 @@
    "text": "Turned: 8.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/acf90862.mp3",
+   "dur": 1.15,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "6d8272a4",
@@ -10099,9 +10138,10 @@
    "text": "Keep 9.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/6d8272a4.mp3",
+   "dur": 0.87,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "117d9736",
@@ -10109,9 +10149,10 @@
    "text": "Your turn: Type the boxes per layer.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/117d9736.mp3",
+   "dur": 2.33,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "4a215928",
@@ -10119,9 +10160,10 @@
    "text": "Layers.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/4a215928.mp3",
+   "dur": 0.64,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "76a5f8d7",
@@ -10129,9 +10171,10 @@
    "text": "(150 − 15) ÷ 11 = 12.27: down to 12.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/76a5f8d7.mp3",
+   "dur": 6.51,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "c0a1b78f",
@@ -10139,9 +10182,10 @@
    "text": "Your turn: Type the layers.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/c0a1b78f.mp3",
+   "dur": 1.73,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "d4285533",
@@ -10149,9 +10193,10 @@
    "text": "Pallets.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/d4285533.mp3",
+   "dur": 0.7,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "7d3b218b",
@@ -10159,9 +10204,10 @@
    "text": "9 × 12 = 108 per pallet; 200 ÷ 108 → 2 pallets (always up).",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/7d3b218b.mp3",
+   "dur": 8.64,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "23c3e7d4",
@@ -10169,9 +10215,10 @@
    "text": "Your turn: Type boxes per pallet and pallets.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/23c3e7d4.mp3",
+   "dur": 2.82,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "7e25d5e7",
@@ -10179,9 +10226,10 @@
    "text": "Weight of a full pallet.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/7e25d5e7.mp3",
+   "dur": 1.22,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "9e30a154",
@@ -10189,9 +10237,10 @@
    "text": "108 × 3.4 + 25 = 392.2 kg.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/9e30a154.mp3",
+   "dur": 6.44,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "06351512",
@@ -10199,9 +10248,10 @@
    "text": "Your turn: Type the gross weight of a full pallet.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/06351512.mp3",
+   "dur": 2.9,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "29260319",
@@ -10209,9 +10259,10 @@
    "text": "The shipping marks.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/29260319.mp3",
+   "dur": 1.02,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "b6d1a233",
@@ -10219,9 +10270,10 @@
    "text": "Mark TULIP/NL, destination, order PO-2027-411, package 1 of 200, weights, dimensions and «Product of Colombia».",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/b6d1a233.mp3",
+   "dur": 11.82,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "05b73733",
@@ -10229,9 +10281,10 @@
    "text": "Nothing about the contents.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/05b73733.mp3",
+   "dur": 1.37,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "faeda763",
@@ -10239,9 +10292,10 @@
    "text": "Your turn: Fill every field of the marks and choose the origin.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/faeda763.mp3",
+   "dur": 3.65,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "d87af21e",
@@ -10249,9 +10303,10 @@
    "text": "Handling symbols.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/d87af21e.mp3",
+   "dur": 1.05,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "01875868",
@@ -10259,9 +10314,10 @@
    "text": "Cape gooseberry is perishable and travels upright in clamshells: temperature limits and this way up.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/01875868.mp3",
+   "dur": 6.12,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "f6058c5c",
@@ -10269,9 +10325,10 @@
    "text": "Nothing else.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/f6058c5c.mp3",
+   "dur": 0.85,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "c1cbb3a3",
@@ -10279,9 +10336,10 @@
    "text": "Your turn: Choose only those two symbols.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/c1cbb3a3.mp3",
+   "dur": 2.37,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "059be7e4",
@@ -10289,9 +10347,10 @@
    "text": "The cold room.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/059be7e4.mp3",
+   "dur": 0.98,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "9ada0f74",
@@ -10299,9 +10358,10 @@
    "text": "Cape gooseberry goes to the fruit room, refrigerated (2–10 °C), with a logger.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/9ada0f74.mp3",
+   "dur": 5.93,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "fe640627",
@@ -10309,9 +10369,10 @@
    "text": "Your turn: Choose the fruit room, type a set-point in the range and place the logger.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/fe640627.mp3",
+   "dur": 4.93,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "cd88dad7",
@@ -10319,9 +10380,10 @@
    "text": "The sampling plan.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/cd88dad7.mp3",
+   "dur": 1.09,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "31b4c2b3",
@@ -10329,9 +10391,10 @@
    "text": "Lot of 2400 clamshells: letter K, sample 125.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/31b4c2b3.mp3",
+   "dur": 5.48,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "dd5f2feb",
@@ -10339,9 +10402,10 @@
    "text": "AQL 2.5: Ac 7, Re 8.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/dd5f2feb.mp3",
+   "dur": 2.9,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "66c5affb",
@@ -10349,9 +10413,10 @@
    "text": "Your turn: Type the letter, sample, Ac and Re.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/66c5affb.mp3",
+   "dur": 3.01,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "fb84b01c",
@@ -10359,9 +10424,10 @@
    "text": "Count and decide.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/fb84b01c.mp3",
+   "dur": 1.13,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "b87ffedd",
@@ -10369,9 +10435,10 @@
    "text": "Units with a major finding, each counted once: 7.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/b87ffedd.mp3",
+   "dur": 3.61,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "315b9c9e",
@@ -10379,9 +10446,10 @@
    "text": "7 ≤ Ac 7: the lot is accepted, just at the limit.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/315b9c9e.mp3",
+   "dur": 5.1,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "2df5ac46",
@@ -10389,9 +10457,10 @@
    "text": "Your turn: Type the defective units and accept the lot.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/2df5ac46.mp3",
+   "dur": 3.33,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "258d34ae",
@@ -10399,9 +10468,10 @@
    "text": "Packing list and reply.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/258d34ae.mp3",
+   "dur": 1.47,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "d2c03bb2",
