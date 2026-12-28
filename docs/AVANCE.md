@@ -39,13 +39,13 @@ Las etapas 0 y 1 repiten mucho código. Para que 8 etapas tengan el mismo nivel 
 ## Siguiente paso
 Estado al 28 dic. 2026, 10:45 (hora de Bogotá). Último commit: 54f6a78. Suite completa después de los arreglos: 449 pasan, 111 omitidas, 0 fallan (13,2 min). Ninguna etapa nueva está cerrada todavía (siguen «Próximamente» para jugadores; se juegan en el build de pruebas).
 
-**Rondas hechas:** etapa 2 evaluación 1 y 2 + sabotaje 1; etapa 3 evaluación 1; etapa 4 revisión de preguntas + evaluación 1; etapa 5 revisión de preguntas + sabotaje 1. Arreglos en FALLAS 26–51.
+**Rondas hechas:** etapa 2 evaluación 1 y 2 + sabotaje 1; etapa 3 evaluación 1; etapa 4 revisión de preguntas + evaluación 1; etapa 5 revisión de preguntas + sabotaje 1 + evaluación 1 (grupo A 3,35 antes de los arreglos 53); etapa 6 revisión de preguntas. Arreglos en FALLAS 26–53 (último commit 196348f).
 
 **Etapa 2 · pendientes** (`docs/evaluacion/ETAPA-2-RONDA-2.md`): P8 cambio de tarifa durante el día; P10 objetos propios del escritorio de ventas; P16–P17 opciones de tono y razón de usar FCA; dificultad progresiva. Luego sabotaje 2 y evaluación 3.
 **Etapa 3 · pendientes** (`docs/evaluacion/ETAPA-3-RONDA-1.md`): lote de menos de 16 unidades (DECISIONES); dificultad progresiva; ronda 2 y sabotaje.
 **Etapa 4 · pendientes** (`docs/evaluacion/ETAPA-4-RONDA-1.md`, grupo A 3,00 antes de los arreglos 42–44): tabla de mercancía en la factura (P12), subpartida de 10 dígitos (P7, pendiente de fuente), que el estudiante escriba la corrección en inglés (P18), lenguaje del oficio con interfaz en español (P16: revisar que los correos y borradores queden en el idioma del documento). Luego sabotaje y evaluación 2.
 **Etapa 5 · pendientes** (`docs/sabotaje/ETAPA-5-RONDA-1.md`, hallazgos 15–25 bajos): avisar antes de borrar la revisión al cambiar de salida; Escape dentro de un campo; enviar la VGM antes del cierre documental (no se modela la hora de envío); línea de tiempo del camión; tarjetas del tablero en celular sin el equipo. Luego evaluación ronda 1 (agente).
-**Etapa 6:** ficha borrador con fuentes (`docs/cadena/ETAPA-6-ADUANA.md`) y preguntas escritas; falta revisión de preguntas por agente y construir.
+**Etapa 6:** ficha con fuentes y preguntas revisadas por agente (16 + G1–G8). Antes de programar: confirmar el artículo vigente que convierte la SAE en DEX y el papel de la reserva como soporte. Diseño: lista de soportes y vistos buenos por producto–destino (ICA, FNC; INVIMA como trampa), SAE con aduana según la reserva y FOB, plan contra el cierre, inspección simultánea SIIS (DIAN, Policía Antinarcóticos, ICA) con diferencias para corregir o aceptar retención.
 **Etapas 7–9:** sin empezar.
 
 Agentes: nunca usar WebFetch; informes en archivos nuevos; no correr Playwright mientras un agente lo corre (comparten el puerto 4173).
