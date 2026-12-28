@@ -1,6 +1,8 @@
 # Etapa 7 · Embarque y documento de transporte — ficha del cargo
 
-**Estado:** borrador escrito antes de programar (28 dic. 2026). Pendiente de validación por expertos.
+**Estado:** borrador escrito antes de programar (28 dic. 2026), revisado por un agente aparte (`docs/evaluacion/ETAPA-7-REVISION-PREGUNTAS.md`). Pendiente de validación por expertos.
+
+**Cambios de la revisión (28 dic.):** la guía aérea va consignada a una persona con nombre (comprador, o el banco que indique la carta de crédito, con el comprador como parte a notificar), nunca «a la orden»; en FCA el documento lo emite el agente designado del comprador y el estudiante entrega la carga y revisa su borrador; en CPT y CIP Carga Andina emite la hija bajo la master del transportador (consignatario de la master: su agente en destino); si la carga perdió la salida, el documento lleva la salida y la fecha reales; el extracto de la carta de crédito o de la instrucción de cobranza lo genera esta etapa y pasa a la 8; las consecuencias «la DEX se retrasa (etapa 8)» y «la carga se devuelve» quedan como estimado del juego; tolerancia de peso 1 % (la del acta de la etapa 6, estimado del juego); precinto nuevo tras inspección física: estimado del juego, a verificar.
 
 ## Cargo
 **Operador de carga** del agente de carga ficticio Carga Andina Logística (el mismo de la etapa 5), en la terminal de carga del aeropuerto o del puerto. Recibe la carga autorizada por la aduana, confirma que es la que se reservó, la embarca, emite el documento de transporte, transmite el manifiesto que certifica el embarque y avisa a la agencia para que presente la declaración de exportación (DEX).
