@@ -52,9 +52,10 @@ export function genCase2(seed,idx,base,opt={}){const r=rng(seed*7919+idx*31+17),
  const askTerm=opt.askTerm||(r()<.75?(want==='origin'?'FOB':want==='freight'?'CFR':'CIF'):(want==='origin'?'FCA':want==='freight'?'CPT':'CIP'));
  const askPay=pick(['oa60','oa90','oa30']);
  const seaPort=pick(ORIGIN_PLACES.sea);
- const c={ref:`RFQ-2027-${String(301+idx*7+Math.floor(r()*6)).padStart(3,'0')}`,base,product,buyer:buyer.id,dest,mode,want,profile,qty,costBox,inland,export:exp,rate,minCharge:mode==='air'?pick([85,95,110]):0,containers:mode==='sea'?1:0,ctr,thc,
+ const c={ref:`RFQ-2027-${String(301+idx*7+Math.floor(r()*6)).padStart(3,'0')}`,base,product,buyer:buyer.id,dest,mode,want,profile,qty,costBox,inland,export:exp,rate,/* the minimum charge never applied to any order of this game: drawn (to keep the cases) and set to zero */
+  minCharge:mode==='air'?(pick([85,95,110]),0):0,containers:mode==='sea'?1:0,ctr,thc,
   insA:Math.round(between(.32,.48)*100)/100,insC:Math.round(between(.16,.24)*100)/100,askTerm,askPay,port:mode==='sea'?seaPort.id:'bog',portName:mode==='sea'?seaPort.name:ORIGIN_PLACES.air.name,
-  destPlace:mode==='air'?DESTS2[dest].air:DESTS2[dest].sea,ship:from&&from.ship?from.ship:addDays(base,mode==='air'?pick([10,12,14]):pick([21,25,28])),fromStage1:!!from,po:from&&from.ref?from.ref:null,hs:from&&String(from.hs||'').replace(/\D/g,'').length>=6?String(from.hs).trim():PRODUCTS2[product].hs};
+  destPlace:mode==='air'?DESTS2[dest].air:DESTS2[dest].sea,market0:from&&from.market0?from.market0:null,ship:from&&from.ship?from.ship:addDays(base,mode==='air'?pick([10,12,14]):pick([21,25,28])),fromStage1:!!from,po:from&&from.ref?from.ref:null,hs:from&&String(from.hs||'').replace(/\D/g,'').length>=6?String(from.hs).trim():PRODUCTS2[product].hs};
  /* a shortfall in weekly capacity (stage 0) moves the shipment a week (game estimate) */
  if(inh.includes('cap'))c.ship=addDays(c.ship,7);
  c.lead=daysBetween(c.base,c.ship);

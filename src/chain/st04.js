@@ -85,6 +85,7 @@ function viewPi(S){const c=S.c,b=B(c),p=PR(c);
   <tr><td>Incoterm® 2020</td><td><b>${esc(c.pi.term)}</b> ${esc(c.pi.place||'—')}</td></tr>
   ${c.pi.term!=='FCA'?`<tr><td>${L('Included in the price','Incluido en el precio')}</td><td>${L('freight','flete')} ${usd(c.pi.freight)}${c.pi.term==='CIP'?` · ${L('insurance','seguro')} ${usd(c.pi.premium)}`:''}</td></tr>`:''}
   <tr><td>${L('Payment terms','Forma de pago')}</td><td>${esc(T(PAYMENTS2[c.pi.pay]||P2('—','—')))}</td></tr><tr><td>${L('Order','Pedido')}</td><td>${esc(c.po)}</td></tr></table>
+  ${c.pi.unitFixed?`<p class="kNote">${L('The unit price of the pro forma did not give its total. The total the buyer accepted governs: the unit price is total ÷ quantity.','El precio unitario de la proforma no daba el total. Manda el total que aceptó el comprador: el unitario es total ÷ cantidad.')}</p>`:''}
   ${c.patched?`<p class="kNote">${L('Some values were blank in the earlier stages; a colleague completed them.','Algunos valores quedaron en blanco en las etapas anteriores; un colega los completó.')}</p>`:''}</div></div>`}
 function viewPl(S){const c=S.c,p=PR(c);
  return `<div class="dkPaper"><h3>${L('Packing list','Lista de empaque')}<span class="auth">${L('from stage 3','de la etapa 3')}</span></h3>

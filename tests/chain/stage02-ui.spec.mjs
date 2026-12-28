@@ -29,7 +29,7 @@ test('primer día de la etapa 2: la inducción explica el puesto, el estudiante 
  await stepIs(page,13);await go('[data-app="nego"]');await go('input[name=cls][value=counter]');
  await stepIs(page,14);await fill(page,'#in_maxD',p.maxD);
  await stepIs(page,15);await go('input[name=dec][value=grant]');
- await stepIs(page,16);await fill(page,'#in_lead',p.mail.lead);await fill(page,'#in_tMode','air');await fill(page,'#in_tRule','FCA');await fill(page,'#in_tAsk','FOB');for(const k of ['reason:right','tone:polite','pos:grant','cond:vol','valid:30'])await go(`[data-km="${k}"]`);
+ await stepIs(page,16);await fill(page,'#in_lead',p.mail.lead);await fill(page,'#in_tMode','air');await fill(page,'#in_tRule','FCA');await fill(page,'#in_tAsk','FOB');await fill(page,'#in_own',p.mail.own);for(const k of ['reason:right','tone:polite','pos:grant','cond:vol','valid:30'])await go(`[data-km="${k}"]`);
  await stepIs(page,17);await go('[data-app="pi"]');await fill(page,'#in_piLead',p.piLead);await fill(page,'#in_piQty',p.piQty);await fill(page,'#in_piUnit',p.piUnit);await fill(page,'#in_piTotal',p.piTotal);
  await page.locator('#selPiPay').selectOption('oa');await page.locator('#selPiValid').selectOption(p.piValid);
  await stepIs(page,18);await go('#tSeal');
@@ -52,7 +52,7 @@ test('práctica de la etapa 2: caso completo con errores; cada error trae su reg
  await go('[data-app="credit"]');await go(`input[name=pay][value=${p.pay}]`);
  await go('[data-app="mail"]');await go('[data-mail="counter"]');await go('[data-app="nego"]');await go('input[name=cls][value=counter]');await fill(page,'#in_maxD',p.maxD);await go(`input[name=dec][value=${p.dec}]`);
  if(p.dec==='partial')await fill(page,'#in_offerD',p.offerD);
- for(const k of ['tMode','tRule','tAsk','lead'])if(await page.locator('#in_'+k).count())await fill(page,'#in_'+k,p.mail[k]);
+ for(const k of ['tMode','tRule','tAsk','lead','own'])if(await page.locator('#in_'+k).count())await fill(page,'#in_'+k,p.mail[k]);
  for(const [k,v] of Object.entries(p.mail))if(await page.locator(`[data-km="${k}:${v}"]`).count())await go(`[data-km="${k}:${v}"]`);
  await go('[data-app="pi"]');await fill(page,'#in_piQty',p.piQty);await fill(page,'#in_piUnit',p.piUnit);await fill(page,'#in_piTotal',p.piTotal);await fill(page,'#in_piLead',p.piLead);await page.locator('#selPiPay').selectOption(p.piPay);await page.locator('#selPiValid').selectOption(p.piValid);
  await expect(page.locator('#seal')).toBeEnabled();await go('#seal');
@@ -161,3 +161,19 @@ test('cadena: conceder bajo el margen muestra la utilidad y la etapa 3 arranca c
  await page.evaluate(()=>{const S=window.__td.chainState();Object.assign(S.ans,window.__td.s02.perfect(S.c,'en'),{dec:'accept'});S.ui.seen.counter=S.ui.seen.rfq=true});await P('pc');await go('[data-app="pi"]');await go('#seal');
  await expect(page.locator('#outProfit')).toBeVisible({timeout:6000});await expect(page.locator('.z-later').first()).toContainText(/Et\. 8/);
  await go('#czNextSt');await expect(page.locator('.dkRoom[data-stage="3"]')).toBeVisible({timeout:8000});expect(e).toEqual([])});
+
+test('notas sin ligaduras, hoja viva por renglón, calculadora con miles y mercado de la etapa 0',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob),P=pane(page,mob);
+ const e=await openGame(page,{storage:store({idx:1})});await openStage2(page,go);await go('#mPractice');
+ await go('[data-obj="notes"]');expect(await page.locator('.notes').evaluate(n=>getComputedStyle(n).fontVariantLigatures)).toBe('none');await expect(page.locator('.notes')).not.toContainText(/cargo mínimo|minimum charge/);
+ await P('desk');await go('[data-obj="calc"]');await fill(page,'#calcIn','3.320,00÷0,75');await go('[data-cal="="]');await expect(page.locator('#calcIn')).toHaveValue(/^4426\.66/);
+ await P('pc');await go('[data-app="sheet"]');await fill(page,'#in_exw','1000');await fill(page,'#in_fca','1500');await fill(page,'#in_frt','500');await fill(page,'#in_cpt','2000');
+ await expect(page.locator('#own_cpt')).toContainText(/2[.,]000[.,]00/);await fill(page,'#in_frt','900');await expect(page.locator('#own_cpt')).toContainText(/2[.,]400[.,]00/);await expect(page.locator('#in_cpt')).toHaveValue('2000');
+ expect(e).toEqual([])});
+
+test('respuesta grosera y razón equivocada: el resultado cita la frase, da la correcta y no dice «excelente»',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob),P=pane(page,mob);
+ const e=await openGame(page,{storage:store({idx:3})});await openStage2(page,go);await go('#mPractice');await expect(page.locator('.dkScene canvas')).toBeVisible();
+ await page.evaluate(()=>{const S=window.__td.chainState(),p=window.__td.s02.perfect(S.c,'en');p.mail.tone='blunt';p.mail.reason='price';S.ans={...S.ans,...p,placeTxt:null,upd:true};S.ui.seen.rfq=S.ui.seen.counter=true});
+ await P('pc');await go('[data-app="mail"]');await go('[data-app="pi"]');await expect(page.locator('#seal')).toBeEnabled();await go('#seal');
+ await expect(page.locator('.z-score h2')).toContainText(/error grave/);await expect(page.locator('#outRes')).toContainText(/grosera/);
+ const it=page.locator('.z-item',{hasText:'No tenemos'}).or(page.locator('.z-item',{hasText:'We have no time'}));await expect(it.first()).toContainText(/Correcta:/);await expect(it.first()).toContainText(/Thank you for your reply/);
+ expect(e).toEqual([])});

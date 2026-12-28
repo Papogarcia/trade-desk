@@ -62,7 +62,7 @@ export function makeStage(def){
 
  function award(D,S,g){const got=[],give=k=>{if(!D.badges[k]){D.badges[k]=today();got.push(k)}};
   for(const [k,test] of Object.entries(def.badgeTests))if(test(g,S))give(k);
-  if(g.score===100)give('perfect');if(g.score>90&&!(S.ui.hints|0))give('solo');return got}
+  if(g.score===100)give('perfect');if(g.score>90&&!g.serious&&!(S.ui.hints|0))give('solo');return got}
  const BADGES={...def.BADGES,perfect:[`Flawless ${def.badgeNoun[0]}`,`${def.badgeNoun[1]} impecable`,'100 points in one case','100 puntos en un caso'],solo:['On my own','Por mi cuenta','A case above 90 without calling Juan','Un caso de más de 90 sin llamar a Juan']};
 
  function seal(){const S=st();if(S.stamping||!S.c||S.stg!==def.n)return;S.stamping=true;{const D0=data();if(D0.wip&&D0.wip.c===S.c||D0.wip&&D0.wip.c&&D0.wip.c.ref===S.c.ref)delete D0.wip}try{A.stamp()}catch(e){A.good()}
@@ -77,9 +77,9 @@ export function makeStage(def){
 
  /* ---------- result ---------- */
  function itemHTML(i,S){const ex=def.itemText?def.itemText(i,S):{};const title=ex.title||esc(T(def.RULE[i.rule]));
-  return `<div class="z-item z-no"><h4>${title}</h4>${ex.what?`<p>${ex.what}</p>`:''}${ex.right?`<p>${ex.right}</p>`:''}<p>${esc(T(def.WHY[i.rule]))}</p><p class="z-src">${L('Source','Fuente')}: ${esc(T(def.SRC[(i.src&&def.SRC[i.src])?i.src:def.RULE_SRC[i.rule]]))}</p></div>`}
+  return `<div class="z-item z-no"><h4>${title}</h4>${ex.what?`<p>${ex.what}</p>`:''}${ex.right?`<p>${ex.right}</p>`:''}<p>${esc(T(def.WHY[i.why&&def.WHY[i.why]?i.why:i.rule]))}</p><p class="z-src">${L('Source','Fuente')}: ${esc(T(def.SRC[(i.src&&def.SRC[i.src])?i.src:def.RULE_SRC[i.rule]]))}</p></div>`}
  function vResult(){const S=st(),c=S.c,g=S.g,C=chainData(),D=data();
-  const lab=g.score>=90?L('Excellent work','Excelente trabajo'):g.score>=70?L('Good, with details to fix','Bien, con detalles por corregir'):L('Needs practice','Hay que practicar más');
+  const lab=g.score>=90&&g.serious?L('Good score, but with a serious error','Buen puntaje, pero con un error grave'):g.score>=90?L('Excellent work','Excelente trabajo'):g.score>=70?L('Good, with details to fix','Bien, con detalles por corregir'):L('Needs practice','Hay que practicar más');
   const bad=g.items.filter(i=>!i.ok),code=resultCode('d'+def.n,C.name,c,g,today(),S.secs,def.prOf?def.prOf(c):'',S.guided?'tour':undefined);const js=def.juanSays(g,S),nx=CHAIN_STAGES[def.n+1];
   app.innerHTML=CSS+(def.css||'')+`<main class="cz">
   <div class="czTop"><button class="btn2 czBack" id="czHub">‹ ${L('Export chain','Cadena exportadora')}</button><span class="z-sp"></span><span class="chip">${esc(c.ref)}</span></div>

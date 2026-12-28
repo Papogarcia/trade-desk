@@ -4,7 +4,11 @@ import {test,expect} from '@playwright/test';
 import {genCase2,tourCase2,demoCase2,prices,chargeable} from '../../src/chain/stage02/cases.js';
 import {grade2,perfect2,emptyAns2,expected2,agreed,lines,MAX2} from '../../src/chain/stage02/grade.js';
 import {PRODUCTS2,termsOk,payOk,SEA_ONLY,SRC2,RULE_SRC2,LATER2,WHY2,RULE2,POLICY2} from '../../src/chain/stage02/data.js';
-import {outcome,pct,condOk} from '../../src/chain/stage02/grade.js';
+import {outcome,pct,condOk,days,fixOk,ownOk,ownSentence} from '../../src/chain/stage02/grade.js';
+import {genCase3} from '../../src/chain/stage03/cases.js';
+import {grade3,perfect3} from '../../src/chain/stage03/grade.js';
+import {genCase4} from '../../src/chain/stage04/cases.js';
+import {grade4,perfect4} from '../../src/chain/stage04/grade.js';
 import {mailText2,inheritText2} from '../../src/chain/stage02/lessons.js';
 import {genCase0} from '../../src/chain/stage0/cases.js';
 import {gradeStage0,perfectAnswers,consequences} from '../../src/chain/stage0/grade.js';
@@ -76,7 +80,7 @@ test('cada error se detecta, se explica con su regla y deja su consecuencia en l
 
 test('una concesión dentro del espacio se acepta si pide algo a cambio; ofrecer más del máximo se rechaza',()=>{
  const c=genCase2(41,2,B,{product:'gulupa',counter:'inside'}),X=expected2(c),a=perfect2(c,'en');
- a.dec='partial';a.offerD=String(Math.max(.5,c.counter.d-1));a.mail.pos='partial';const t=agreed(c,'partial',a.offerD);a.piTotal=f(t);a.piUnit=f(Math.round(t/c.qty*100)/100);
+ a.dec='partial';a.offerD=String(Math.max(.5,c.counter.d-1));a.mail.pos='partial';a.mail.own=ownSentence(c,a,a.mail);const t=agreed(c,'partial',a.offerD);a.piTotal=f(t);a.piUnit=f(Math.round(t/c.qty*100)/100);
  expect(grade2(c,a).score).toBe(100);
  a.offerD=String(X.maxD+1);expect(grade2(c,a).miss).toEqual(expect.arrayContaining(['counter','floor']))});
 
@@ -192,3 +196,40 @@ test('errores heredados de las etapas 0 y 1 (relevos reales): cambian el caso o 
  expect(c.counter.kind).toBe('above');expect(c.lead).toBe(clean.lead+7);
  for(const x of inh){const t=inheritText2(x,c);expect(t.length).toBe(2);expect(t[1].length).toBeGreaterThan(30)}
  expect(grade2(c,perfect2(c,'en')).score).toBe(100)});
+
+/* fallas de la ronda 3 (docs/evaluacion/ETAPA-2-RONDA-3.md), una prueba por «Comprobar» */
+const rec=c=>{const X=expected2(c),a=perfect2(c,'en'),exw=Math.round(X.cost*1.25*100)/100,fca=exw+c.inland+c.export;a.exw=f(exw);a.fca=f(fca);
+ if(lines(c).some(x=>x[0]==='frt')){const cpt=fca+X.thc+X.freight;a.cpt=f(cpt);if(c.want==='insured')a.cip=f(cpt/(1-1.1*c.insA/100))}return a};
+test('un recargo coherente en los escalones solo falla el precio del producto y no inventa que falta seguro',()=>{
+ let n=0;for(let i=0;i<600;i++){const c=genCase2(1500+i,i%9+1,B),g=grade2(c,rec(c)),bad=g.items.filter(x=>lines(c).some(l=>l[0]===x.id)&&!x.ok).map(x=>x.id);
+  expect(bad).toEqual(['exw']);expect(g.later).not.toContain('noIns');expect(g.serious).toBe(true);n++}expect(n).toBe(600)});
+test('correo con 30 días y proforma con otra fecha no da 100 y queda como diferencia',()=>{
+ const c=tourCase2(),a=perfect2(c,'en');a.piValid='2027-01-26';const g=grade2(c,a);expect(g.score).toBeLessThan(100);expect(g.later).toContain('piDiff');expect(g.items.find(x=>x.id==='piValid').clash).toBe(true)});
+test('respuestas equivalentes: airplane, aeroplane, maritime, marítima, buque, vía marítima y «14 days»',()=>{
+ for(const [mode,words] of [['air',['airplane','aeroplane','avión','air']],['sea',['maritime','marítima','buque','vía marítima','barco']]]){const c=findCase(c=>c.mode===mode),m=perfect2(c,'en').mail;
+  for(const w of words)expect([w,fixOk(c,{...m,tMode:w},m.tRule)]).toEqual([w,true])}
+ for(const t of ['14','14 days','14 días','14 dias'])expect(days(t)).toBe(14);expect(days('14 weeks')).toBeNaN();
+ const c=tourCase2(),a=perfect2(c,'en');a.mail.lead=c.lead+' days';a.piLead=c.lead+' días';expect(grade2(c,a).score).toBe(100);expect(mailText2(c,a.mail,a,'en')).not.toContain('days days')});
+test('lugar: London City y los puertos no sirven en carga aérea',()=>{
+ const l={mode:'air',destPlace:'London Heathrow (LHR)'},m={mode:'air',destPlace:'Miami (MIA)'};
+ for(const [c,t] of [[l,'London City Airport'],[l,'LCY'],[m,'PortMiami'],[m,'Puerto de Miami'],[m,'Port of Miami']])expect([t,placeParse(c,t)]).toEqual([t,'other']);
+ expect(placeParse(m,'Miami International Airport')).toBe('dest');expect(placeParse(m,'Aeropuerto de Miami')).toBe('dest')});
+test('la frase propia se revisa por cifra y condición',()=>{
+ const c=tourCase2(),a=perfect2(c,'en'),m=a.mail,d=c.counter.d;expect(ownOk(c,a,m)).toBe(true);expect(ownOk(c,a,{...m,own:`Damos ${d} % si confirman un segundo pedido.`})).toBe(true);
+ for(const own of ['',`We give ${d+1}% off if you confirm a second order.`,`We give ${d}% off to you.`,'ok'])expect([own,ownOk(c,a,{...m,own})]).toEqual([own,false])});
+test('el tono grosero anula la respuesta, reduce el pedido y es un error grave; FOB aéreo tampoco es «excelente»',()=>{
+ const c=tourCase2(),a=perfect2(c,'en');a.mail.tone='blunt';const g=grade2(c,a);expect(g.score).toBe(91);expect(g.serious).toBe(true);expect(outcome(c,a).qty).toBeLessThan(c.qty);
+ const b=perfect2(c,'en');b.term='FOB';expect(grade2(c,b).serious).toBe(true);expect(grade2(c,perfect2(c,'en')).serious).toBe(false)});
+test('pedir anticipo a un buen comprador que pidió crédito cuesta puntos y pedido',()=>{
+ const c=tourCase2(),a=perfect2(c,'en');a.pay=a.piPay='cia';a.mail.cond='adv';a.mail.own=ownSentence(c,a,a.mail);const g=grade2(c,a);
+ expect(g.score).toBe(92);expect(g.later).not.toContain('riskyPay');expect(outcome(c,a).qty).toBeLessThan(c.qty);
+ let all=0,hit=0;for(let i=0;i<500;i++){const k=genCase2(400+i,i%9+1,B),x=perfect2(k,'en');x.pay=x.piPay='cia';if(k.profile==='good'){all++;if(grade2(k,x).score<100)hit++}}expect(hit).toBe(all);expect(all).toBeGreaterThan(50)});
+test('el cargo mínimo ya no se anuncia y los jabones no llevan cremas en la subpartida 3401.11',()=>{
+ expect(genCase2(7,2,B,{product:'rose'}).minCharge).toBe(0);expect(PRODUCTS2.cosmetic.name.join(' ')).not.toMatch(/cream|crema/i)});
+test('cadena 0 → 1 → 2 con mercado de la etapa 0, 100 cajas en una proforma y total que no cuadra (etapas 3 y 4)',()=>{
+ const g00=grade00(genCase00(3,1,B),{...emptyAns00('en'),market:'nl'}),c1=genCase0(7,1,B),h1={...gradeStage0(c1,perfectAnswers(c1,'en')).handoff,market0:g00.handoff.market};
+ const c=genCase2(20270101,1,B,{from:h1});expect(c.market0).toBe('nl');expect(c.dest).toBe('us');expect(grade2(c,perfect2(c,'en')).score).toBe(100);
+ const a=perfect2(c,'en');a.piQty=String(c.qty+40);a.piTotal='9999';const g=grade2(c,a);expect(g.handoff.piQty).toBe(c.qty+40);expect(g.later).toContain('piBox');
+ const c3=genCase3(20270101,2,B,{from:g.handoff,inherit:['piBox']});expect(c3.piQty).toBe(c.qty+40);
+ const h3=grade3(c3,perfect3(c3)).handoff,c4=genCase4(20270101,2,B,{from:h3});
+ expect(c4.pi.unitFixed).toBe(true);expect(Math.abs(c4.pi.unitPrice*c4.qty-9999)).toBeLessThan(c4.qty*.006);expect(grade4(c4,perfect4(c4)).score).toBe(100)});

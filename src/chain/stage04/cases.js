@@ -45,7 +45,9 @@ export function genCase4(seed,idx,base,opt={}){const r=rng(seed*7907+idx*65537+1
   const c3=genCase3(seed,idx,base,{product:c.product,qty:c.qty,buyer:c.buyer}),pp=plan({...c3,pallet:c.pl.type||bestOffer(c3).type});let gap=!from.buyer||!from.dest||c.qty==null;if(c.qty==null)c.qty=c3.qty;
   if(c.pl.pallets==null){c.pl.pallets=pp.pallets;gap=true}if(c.pl.net==null){c.pl.net=pp.totNet;gap=true}if(c.pl.gross==null){c.pl.gross=pp.totGross;gap=true}
   if(!Number.isFinite(c.pi.total)){gap=true;const u=r2((PRODUCTS2[c.product].cost[0]+PRODUCTS2[c.product].cost[1])/2/0.72);c.pi.unitPrice=u;c.pi.total=r2(u*c.qty)}
-  if(!Number.isFinite(c.pi.unitPrice))c.pi.unitPrice=r2(c.pi.total/c.qty);c.patched=gap}
+  if(!Number.isFinite(c.pi.unitPrice))c.pi.unitPrice=r2(c.pi.total/c.qty);
+  /* a pro forma whose unit price times quantity does not give its total: the total the buyer accepted governs */
+  else if(Math.abs(r2(c.pi.unitPrice*c.qty)-c.pi.total)>1){c.pi.unitPrice=r2(c.pi.total/c.qty);c.pi.unitFixed=true}c.patched=gap}
  else{const c3=genCase3(seed,idx,base,{product:opt.product,buyer:opt.buyer,qty:opt.qty}),off=bestOffer(c3),pp=plan({...c3,pallet:off.type}),p=PRODUCTS2[c3.product];
   const term=opt.term||pick(['FCA','FCA','CPT','CIP']),unit0=r2((p.cost[0]+p.cost[1])/2/0.72*(0.95+r()*0.1));
   let unit=unit0;if(term!=='FCA')unit=r2(unit0*1.14);
