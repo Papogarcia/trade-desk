@@ -9,6 +9,7 @@ import {B,BG,LG,cone,dk,fbox,glow,hq,lt,shd,wkr} from './hd.js';
 import {drawTerminal} from './level1.js';
 import {drawBooth,drawControlRoom,drawOpsDesk} from './level2.js';
 import {drawChainHub,hubWx} from './chainHub.js';
+import {relight,relightOn,lampsStart} from '../cinematics/art/relight.js';
 /* ================= scene (pixel canvas) ================= */
 stage.innerHTML='<canvas id="scv"></canvas>';
 export const cv=$('#scv');store.cx=cv.getContext('2d');
@@ -85,10 +86,18 @@ for(let x=0;x<=W;x++){const r=x/W,peak=Math.exp(-(((r-.68)/.13)**2))*12+Math.exp
  return store.MT={w:W,a,b,bl}}
 
 /* the frame */
-export function drawScene(tt){if(!sizeStage())return;store.RS=1;store.HDO=false;
- if(stage.classList.contains('shift')&&stage.classList.contains('ops')){drawControlRoom(store.SW,store.SH,tt);return}
- if(stage.classList.contains('shift')){drawTerminal(store.SW,store.SH,tt);drawBooth(store.SW,store.SH,tt);return}
- store.RS=store.RSo;store.HU=store.RS;store.HDO=true;try{if(stage.classList.contains('chainhub')&&store.view==='chain'){store.WXFN=hubWx;drawChainHub(tt)}else{store.WXFN=null;drawOutdoor(tt)}}finally{store.RS=1;store.HDO=false}}
+/* the light of each place, over the finished picture (cinematics/art/relight.js) */
+function lightStage(tt,where){if(!relightOn())return;const C=skyCol(),n=C.n,h=cv.height,w=wx(tt),gold=Math.max(0,1-Math.abs(store.skyT-.9)/.25,1-Math.abs(store.skyT)/.2),wet=w.wet||0,u=h/150;
+ const sunCol=lerp(lerp('#fff3dc','#ffb870',gold),'#8fa6e0',n),out={px:Math.max(1,u*.5),t:tt,day:1-n,sun:[store.skyT<.5?-.6:.6,-.7,.75],sunCol,sunK:lerpN(1.15,.55,n),fogCol:lerp(C.b,'#56648c',n*.7),lampK:lerpN(.4,1.7,n),bump:2.1,clouds:(1-n)*(.55+.4*(w.r||0)),contrast:.42};
+ if(where==='hub')relight(cv,{...out,wetGround:.83,horizon:h-84*u,floor:h-62*u,reflect:.08+wet*.75,fog:.13+wet*.14+n*.2,rays:(1-n)*(1-(w.r||0))*.5,bloom:lerpN(.35,1.1,n)});
+ else if(where==='out')relight(cv,{...out,wetGround:.79,horizon:h-62*u,floor:h-44*u,reflect:.14+wet*.75,fog:.12+wet*.14+n*.18,rays:(1-n)*(1-(w.r||0))*.5,bloom:lerpN(.35,1.1,n)});
+ else if(where==='ops')relight(cv,{...out,sun:[0,-.8,.7],sunK:.7,lampK:1.1,clouds:0,floor:h*.86,reflect:.35,fog:.12,horizon:h*.6,ground:.5,bloom:1,fogCol:'#5f86a8'});
+ else relight(cv,{...out,sunK:.8,lampK:lerpN(.8,1.5,n),clouds:0,floor:h*118/150,reflect:.4+wet*.2,fog:.13,horizon:h*.55,ground:.35,bloom:.8})}
+const lerpN=(a,b,k)=>a+(b-a)*k;
+export function drawScene(tt){if(!sizeStage())return;lampsStart();store.RS=1;store.HDO=false;
+ if(stage.classList.contains('shift')&&stage.classList.contains('ops')){drawControlRoom(store.SW,store.SH,tt);lightStage(tt,'ops');return}
+ if(stage.classList.contains('shift')){drawTerminal(store.SW,store.SH,tt);drawBooth(store.SW,store.SH,tt);lightStage(tt,'shift');return}
+ store.RS=store.RSo;store.HU=store.RS;store.HDO=true;let where='out';try{if(stage.classList.contains('chainhub')&&store.view==='chain'){store.WXFN=hubWx;drawChainHub(tt);where='hub'}else{store.WXFN=null;drawOutdoor(tt)}}finally{store.RS=1;store.HDO=false}lightStage(tt,where)}
 store.HDO=false;store.OH=150;store.SKYCYC=false;
 /* outside the shifts the airport runs its own 5-minute day: short dawn and day, long night (flower flights leave mostly at night) */
 store.SKYP=0;export function skyCycle(tt){const p=tt%300;store.SKYP=p;return p<140?1:p<175?-.2+.2*(p-140)/35:p<205?.2*(p-175)/30:p<255?.2+.55*(p-205)/50:.75+.25*(p-255)/45}

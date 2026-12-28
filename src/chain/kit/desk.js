@@ -14,7 +14,7 @@ import {sayBtn} from '../../voice/speech.js';
 import {dismissVoice} from '../../voice/voices.js';
 import {svgIcon} from '../../ui/icons.js';
 import {sp} from '../../scene/sprites.js';
-import {DCSS,SIM,EL,narrate,nsp,nspOne,narrBtn,sayEn,wireNarrBtn,spotOn,clearSpot} from '../desk0.js';
+import {DCSS,SIM,EL,narrate,nsp,nspOne,narrBtn,sayEn,wireNarrBtn,spotOn,clearSpot,juanSay} from '../desk0.js';
 import {tourShow,tourCheck,quitTour,endTour} from '../tour0.js';
 import {mountLive} from '../art/live.js';
 import {st,T,CSS,chainData} from '../view.js';
@@ -76,7 +76,7 @@ export function makeDesk(def){
     <span class="role"><b>${esc(T(def.role))}</b><small>${esc(def.company(c))} · <span class="chip">${chip(S)}</span></small></span><span class="sp"></span>
     <span class="dkClock" title="${L('Office time','Hora en la oficina')}">${clock(u.min,def.startMin)}</span>${cnt?`<span class="dkShip">${esc(T(cnt[0]))}<b style="color:#bfe3c9">${esc(cnt[1])}</b></span>`:''}
     <button class="dkIco" id="czGuide" title="${L('Rules','Reglas')}" aria-label="${L('Rules','Reglas')}">${svgIcon('guide')}</button><button class="dkIco" id="czHelp" title="${L('How to play','Cómo se juega')}" aria-label="${L('How to play','Cómo se juega')}">?</button></div>
-   <div class="dkJuan czJuan" role="status" aria-live="polite" ${dm||S.tour?'hidden':''}><span class="dkJsp" aria-hidden="true">${sp('boss',4)}</span><p><b>Juan</b> ${T(tip)} ${dm?'':sayBtn(strip(T(tip)))}${dm?'':sayEn(strip(tip[0]))}</p></div>
+   ${juanSay(tip,dm,dm||S.tour)}
   </div>
   ${!dm&&(c.inherit||[]).length?`<details class="kInh" id="kInh" ${u.inhShut?'':'open'}><summary>⚠ ${c.inherit.length===1?L('This shipment brings 1 mistake from an earlier stage','Este envío trae 1 error de una etapa anterior'):L(`This shipment brings ${c.inherit.length} mistakes from earlier stages`,`Este envío trae ${c.inherit.length} errores de etapas anteriores`)}</summary><div class="z-later">${inheritedHTML(c.inherit,def.inheritText&&(x=>def.inheritText(x,c)))}</div></details>`:''}
   <div class="dkSwitch" role="tablist"><button class="${u.pane==='desk'?'btn':'btn2'}" data-pane="desk">🗂 ${L('Desk','Escritorio')}</button><button class="${u.pane==='pc'?'btn':'btn2'}" data-pane="pc">🖥 ${L('Computer','Computador')}${unread?` (${unread})`:''}</button></div>

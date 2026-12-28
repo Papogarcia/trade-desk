@@ -53,6 +53,7 @@ import './ui/volume.js';
 import './core/mood.js';
 import './scene/portraits.js';
 import './ui/desk.js';
+import './ui/seeScene.js';
 import './scene/items.js';
 import './scene/booth.js';
 import './ui/corkboard.js';

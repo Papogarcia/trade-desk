@@ -1,14 +1,18 @@
 /* scene/hd.js — separado de index.html V5.1 en la fase 1 (tools/migration/split.mjs). */
 import {store} from '../core/store.js';
 import {lerp,ptext} from './scene.js';
+import {lamp,relightOn} from '../cinematics/art/relight.js';
 /* ===== V5.1 HD scenes: shared helpers (base units: the stage is 150 units tall) ===== */
 store.HU=1;export const hq=v=>Math.round(v*store.HU);
 export function B(c,x,y,w,h){store.cx.fillStyle=c;const X=hq(x),Y=hq(y);store.cx.fillRect(X,Y,Math.max(1,hq(x+w)-X),Math.max(1,hq(y+h)-Y))}
 export function Bp(c,x,y,w,h){store.cx.fillStyle=c;store.cx.fillRect(hq(x),hq(y),w,h)} /* exact pixel size */
 export function LG(x0,y0,x1,y1,st){const g=store.cx.createLinearGradient(hq(x0),hq(y0),hq(x1),hq(y1));st.forEach(s=>g.addColorStop(s[0],s[1]));return g}
 export function BG(st,x,y,w,h,vert){store.cx.fillStyle=vert===false?LG(x,y,x+w,y,st):LG(x,y,x,y+h,st);store.cx.fillRect(hq(x),hq(y),hq(x+w)-hq(x),hq(y+h)-hq(y))}
-export function glow(x,y,r,col,a){store.cx.save();store.cx.globalCompositeOperation='lighter';store.cx.globalAlpha=a;const X=hq(x),Y=hq(y),Rr=Math.max(1,hq(r));const g=store.cx.createRadialGradient(X,Y,0,X,Y,Rr);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');store.cx.fillStyle=g;store.cx.fillRect(X-Rr,Y-Rr,2*Rr,2*Rr);store.cx.restore()}
-export function shd(x,y,rx,ry,a){store.cx.save();store.cx.globalAlpha=a;store.cx.translate(hq(x),hq(y));store.cx.scale(1,Math.max(.05,ry/rx));const Rr=Math.max(1,hq(rx));const g=store.cx.createRadialGradient(0,0,0,0,0,Rr);g.addColorStop(0,'#000');g.addColorStop(.6,'rgba(0,0,0,.5)');g.addColorStop(1,'rgba(0,0,0,0)');store.cx.fillStyle=g;store.cx.fillRect(-Rr,-Rr,2*Rr,2*Rr);store.cx.restore()}
+export function glow(x,y,r,col,a){store.cx.save();store.cx.globalCompositeOperation='lighter';store.cx.globalAlpha=a;const X=hq(x),Y=hq(y),Rr=Math.max(1,hq(r));lamp(X,Y,Rr,col,a);const g=store.cx.createRadialGradient(X,Y,0,X,Y,Rr);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');store.cx.fillStyle=g;store.cx.fillRect(X-Rr,Y-Rr,2*Rr,2*Rr);store.cx.restore()}
+export function shd(x,y,rx,ry,a){/* by day the sun throws a long soft shadow to the other side */
+ if(store.HDO&&store.skyT>.02&&rx>.6&&relightOn()){const t=store.skyT,dir=t<.5?1:-1,k=.35+Math.abs(t-.5)*1.7,c=store.cx,X=hq(x),Y=hq(y+ry*.35),R0=Math.max(2,hq(rx)),g=c.createLinearGradient(X,0,X+dir*R0*(1+k*1.4),0);g.addColorStop(0,`rgba(16,20,48,${(a*.62).toFixed(3)})`);g.addColorStop(1,'rgba(16,20,48,0)');
+  c.save();c.fillStyle=g;c.beginPath();const h=Math.max(1,hq(ry));c.moveTo(X-dir*R0*.75,Y-h*.6);c.lineTo(X+dir*R0*(1+k*1.4),Y+h*.4);c.lineTo(X+dir*R0*(1+k*1.4),Y+h*2.1);c.lineTo(X-dir*R0*.75,Y+h*.9);c.closePath();c.fill();c.restore()}
+ store.cx.save();store.cx.globalAlpha=a;store.cx.translate(hq(x),hq(y));store.cx.scale(1,Math.max(.05,ry/rx));const Rr=Math.max(1,hq(rx));const g=store.cx.createRadialGradient(0,0,0,0,0,Rr);g.addColorStop(0,'#000');g.addColorStop(.6,'rgba(0,0,0,.5)');g.addColorStop(1,'rgba(0,0,0,0)');store.cx.fillStyle=g;store.cx.fillRect(-Rr,-Rr,2*Rr,2*Rr);store.cx.restore()}
 export function cone(x,y,w0,w1,h,col,a){store.cx.save();store.cx.globalCompositeOperation='lighter';store.cx.globalAlpha=a;store.cx.fillStyle=LG(x,y,x,y+h,[[0,col],[1,'rgba(0,0,0,0)']]);store.cx.beginPath();store.cx.moveTo(hq(x-w0/2),hq(y));store.cx.lineTo(hq(x+w0/2),hq(y));store.cx.lineTo(hq(x+w1/2),hq(y+h));store.cx.lineTo(hq(x-w1/2),hq(y+h));store.cx.fill();store.cx.restore()}
 export function T(str,x,y,col){ptext(str,hq(x),hq(y),col,1)}
 export const dk=(c,k)=>lerp(c,'#000000',k),lt=(c,k)=>lerp(c,'#ffffff',k);

@@ -17,6 +17,7 @@ import {audioCue} from '../audio/cues.js';
 import {setRain} from '../audio/sfx.js';
 import {Pen} from './art/pen.js';
 import {drawCharacter,charHeight} from './art/characters.js';
+import {relight,lampsStart} from './art/relight.js';
 import {ROOMS,drawSet,drawSetFront,drawPlane,SET_TOP,SET_BOTTOM} from './art/sets.js';
 import {fk} from '../data/trade.js';
 
@@ -66,6 +67,7 @@ html.calm .cin .prop,html.calm .cin .card{animation:none}
 .cin .card .nm{font:700 clamp(26px,4vw,38px) 'Pixelify Sans';color:var(--gold);line-height:1}.cin .card .rl{color:var(--soft);font-size:14px;margin:4px 0 10px}
 .cin .card li{list-style:none;margin:5px 0;font-size:15px;display:flex;gap:8px}.cin .card ul{margin:0;padding:0}.cin .card li b{min-width:1.3em}
 .cin .box{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(820px,calc(100% - 24px));background:var(--panelA);border:4px solid #0d0c11;border-radius:10px;box-shadow:0 8px 0 #0d0c11;padding:14px 16px 12px;cursor:pointer}
+.cin .box.min{padding:8px 14px}.cin .box.min .who,.cin .box.min .txt,.cin .box.min .sub,.cin .box.min .mini,.cin .box.min .hint{display:none}.cin .box.min .bar{margin-top:0}
 .cin .who{display:flex;align-items:center;gap:10px;margin-bottom:6px}
 .cin .who b{font-family:'Pixelify Sans';color:var(--gold);font-size:19px}
 .cin .face{width:44px;height:44px;border-radius:6px;background:#4f7fae;display:grid;place-items:center;overflow:hidden;line-height:0}
@@ -80,10 +82,10 @@ html.calm .cin .prop,html.calm .cin .card{animation:none}
  <canvas id="cinCv" aria-hidden="true"></canvas><div class="props" id="cinProps"></div><div class="veil ${store.RM?'':'on'}" id="cinV"></div>
  <div class="top"><button class="btn2" id="cinPace"></button><button class="btn2" id="cinAuto" aria-pressed="${C.auto}">${C.auto?L('Auto: on','Auto: sí'):L('Auto: off','Auto: no')}</button><button class="btn2" id="cinSkip">${L('Skip','Saltar')} &rsaquo;&rsaquo;</button></div>
  <div class="box" id="cinBox" aria-live="polite"><div class="mini" id="cinMini" hidden></div><div class="who" id="cinWho"></div><div class="txt" id="cinTxt"></div><div class="sub" id="cinSub"></div>
-  <div class="bar"><div class="dots" id="cinDots"></div><span class="hint">${L('Tap, Enter or → to continue · Esc to skip','Toca, Enter o → para seguir · Esc para saltar')}</span><button class="btn2" id="cinBack" aria-label="${L('Previous sentence','Frase anterior')}">&lsaquo; ${L('Back','Atrás')}</button><button class="btn" id="cinNext">${L('Next','Siguiente')} &rsaquo;</button></div></div>
+  <div class="bar"><div class="dots" id="cinDots"></div><span class="hint">${L('Tap, Enter or → to continue · Esc to skip','Toca, Enter o → para seguir · Esc para saltar')}</span><button class="btn2" id="cinMin" aria-label="${L('Hide or show the text','Minimizar o mostrar el texto')}" title="${L('Hide or show the text','Minimizar o mostrar el texto')}">▾</button><button class="btn2" id="cinBack" aria-label="${L('Previous sentence','Frase anterior')}">&lsaquo; ${L('Back','Atrás')}</button><button class="btn" id="cinNext">${L('Next','Siguiente')} &rsaquo;</button></div></div>
 </div>`;
  const $=id=>document.getElementById(id);
- $('cinSkip').onclick=()=>finish(true);$('cinBack').onclick=e=>{e.stopPropagation();prev()};
+ $('cinSkip').onclick=()=>finish(true);$('cinMin').onclick=e=>{e.stopPropagation();const b=$('cinBox').classList.toggle('min');e.currentTarget.textContent=b?'▴':'▾'};$('cinBack').onclick=e=>{e.stopPropagation();prev()};
  {const b=$('cinPace'),lab=()=>{b.textContent=store.G.cinePace==='normal'?L('Pace: normal','Ritmo: normal'):L('Pace: calm','Ritmo: pausado')};lab();b.onclick=e=>{e.stopPropagation();store.G.cinePace=store.G.cinePace==='normal'?'calm':'normal';lab();if(C&&C.auto&&!C.typing)armAuto()}}
  $('cinAuto').onclick=e=>{e.stopPropagation();C.auto=!C.auto;store.G.cineAuto=C.auto;e.target.setAttribute('aria-pressed',C.auto);e.target.textContent=C.auto?L('Auto: on','Auto: sí'):L('Auto: off','Auto: no');if(C.auto&&!C.typing)armAuto()};
  $('cinBox').onclick=e=>{if(!e.target.closest('button'))next()};$('cinNext').onclick=e=>{e.stopPropagation();next()};
@@ -109,10 +111,12 @@ function loop(){if(!C)return;C.raf=requestAnimationFrame(loop);try{draw()}catch(
    The set always has the same width (SW), so nothing in it shifts while the camera moves. */
 const FL=170,WX=200,SW=1000;
 /* colour grade per set, applied over the whole picture (characters included), so everyone is lit by the room */
+/* the light of each story set: how much the floor shines, the fog and the direction of the light */
+const LOOK={street:{reflect:.6,fog:.4,sun:[.4,-.8,.6],sunCol:'#9fb4e8',bloom:1.2,lampK:1.2},ops:{reflect:.35,sunCol:'#bfe8ff',bloom:1.1},candle:{sunK:.35,sunCol:'#ff9a4a',lampK:1.3,fog:.12,bloom:1.2},dream:{fog:.5,ground:.8,bloom:1.3,sunCol:'#c9d0ff'},home:{reflect:.18,sunCol:'#ffd9a8'},exam:{sunCol:'#ffffff'}};
 const GRADE={home:['#ffb35a',.10],office:['#ff9a5a',.07],booth:['#ffe0b0',.04],dream:['#5866c8',.12],street:['#3050a0',.14],ops:['#20a090',.07],candle:['#ff9a3a',.14],exam:['#ffffff',.04]};
 function draw(){const Lo=layout();if(!Lo||!C)return;const {cv,W,H,K,fl}=Lo,ctx=cv.getContext('2d'),shot=C.scene.shots[C.shot],rm=store.RM;
  const now=performance.now(),el=(now-C.shotT0)/1000,t=rm?2:(now-C.t0)/1000;
- ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,W,H);
+ lampsStart();ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,W,H);
  if(shot.bg==='airport'){if(shot.plane){const p=new Pen(ctx),pl=shot.plane,q=rm?1:clamp(el/(pl.dur||6)),e=q*q*(3-2*q);
    const X=W*(pl.from[0]+(pl.to[0]-pl.from[0])*e),Y=H*(pl.from[1]+(pl.to[1]-pl.from[1])*e),sc=(pl.s||1)*K*.9;
    /* the plane flies nose first, pitched up while it climbs */
@@ -141,6 +145,7 @@ function draw(){const Lo=layout();if(!Lo||!C)return;const {cv,W,H,K,fl}=Lo,ctx=c
  /* light and depth over the whole frame: the room's colour, then a soft vignette */
  ctx.setTransform(1,0,0,1,0,0);const g=GRADE[shot.bg];
  if(g){ctx.save();ctx.globalCompositeOperation='soft-light';ctx.globalAlpha=g[1]*3;ctx.fillStyle=g[0];ctx.fillRect(0,0,W,H);ctx.restore()}
+ {const r=ROOMS.has(shot.bg),q=LOOK[shot.bg]||{};relight(cv,{px:z*.5,t,sun:[-.6,-.7,.8],sunK:.9,floor:fl+(room?999:0),reflect:.25,fog:.16,horizon:fl*.8,ground:.35,fogCol:(GRADE[shot.bg]||['#cdbfae'])[0],lampK:1,bloom:.8,...q,...(r?{bump:.25,sunK:.4,reflect:0,fog:.05,lampK:.3,bloom:.2}:{})})}
  const vg=ctx.createRadialGradient(W/2,H*.45,Math.min(W,H)*.3,W/2,H*.45,Math.hypot(W,H)*.62);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.42)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
  ctx.setTransform(z,0,0,z,ox,oy);
  /* name tags appear one after another */

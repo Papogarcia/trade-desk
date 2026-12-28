@@ -21,7 +21,7 @@ import {MARKETS00,INTERNAL00,EXTERNAL00,GOALS00,SRC00,QUADS,QNAME,QINIT,CROSS,DO
 import {freeCap,demoCase00,tourCase00} from './stage00/cases.js';
 import {emptyAns00,quadOf,num,fmtN,fmtPct,wc00,expected00,KIT00,kit00,kitText00,perfect00} from './stage00/grade.js';
 import {TIPS00,CALL00,briefMail} from './stage00/lessons.js';
-import {DCSS,SIM,EL,narrate,nsp,nspOne,narrBtn,sayEn,wireNarrBtn,spotOn,clearSpot} from './desk0.js';
+import {DCSS,SIM,EL,narrate,nsp,nspOne,narrBtn,sayEn,wireNarrBtn,spotOn,clearSpot,juanSay} from './desk0.js';
 import {tourShow,tourCheck,quitTour,endTour} from './tour0.js';
 import {mountFarmLive} from './art/farmLive.js';
 import {st,T,CSS,chainData} from './view.js';
@@ -196,7 +196,7 @@ export function vDesk00(){const S=st(),c=S.c,u=S.ui,dm=!!S.demo,unread=mails(S).
    <span class="role"><b>${L('Market Intelligence Analyst','Analista de inteligencia de mercados')}</b><small>${esc(COMPANY0.name)} · <span class="chip">${chip}</span></small></span><span class="sp"></span>
    <span class="dkClock" title="${L('Office time','Hora en la oficina')}">${clock(u.min)}</span><span class="dkShip">${L('SWOT','DOFA')}<b style="color:#bfe3c9">${placed}/${all.length}</b></span>
    <button class="dkIco" id="czGuide" title="${L('Rules','Reglas')}" aria-label="${L('Rules','Reglas')}">${svgIcon('guide')}</button><button class="dkIco" id="czHelp" title="${L('How to play','Cómo se juega')}" aria-label="${L('How to play','Cómo se juega')}">?</button></div>
-  <div class="dkJuan czJuan" role="status" aria-live="polite" ${dm||S.tour?'hidden':''}><span class="dkJsp" aria-hidden="true">${sp('boss',4)}</span><p><b>Juan</b> ${T(tip)} ${dm?'':sayBtn(String(T(tip)).replace(/<[^>]+>/g,''))}${dm?'':sayEn(String(tip[0]).replace(/<[^>]+>/g,''))}</p></div>
+  ${juanSay(tip,dm,dm||S.tour)}
  </div>
  <div class="dkSwitch" role="tablist"><button class="${u.pane==='desk'?'btn':'btn2'}" data-pane="desk">🗂 ${L('Desk','Escritorio')}</button><button class="${u.pane==='pc'?'btn':'btn2'}" data-pane="pc">🖥 ${L('Computer','Computador')}${unread?` (${unread})`:''}</button></div>
  <div class="dkWs" data-pane="${u.pane}">

@@ -92,7 +92,7 @@ export const DCSS=`<style>
 .dkJuan.czJuan{position:absolute;left:10px;bottom:10px;max-width:min(640px,calc(100% - 20px));display:flex;align-items:flex-end;gap:6px;padding:0;background:none;border:0}
 .dkJsp{flex:none;width:58px;height:72px;display:grid;place-items:end center;overflow:hidden;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}.dkJsp svg{width:58px;height:auto;image-rendering:pixelated}
 .dkJuan p{position:relative;margin:0 0 18px;background:var(--paper);color:#2a241c;border:3px solid #0d0c11;box-shadow:0 3px 0 #0d0c11;border-radius:10px;padding:8px 12px;font:500 14.5px/1.4 Inter}
-.dkJuan p b:first-child{font:500 15px 'Pixelify Sans';color:#8f2c45;margin-right:4px}
+.dkJuan p b:first-of-type{font:500 15px 'Pixelify Sans';color:#8f2c45;margin-right:4px}
 .dkJuan p:before{content:'';position:absolute;left:-11px;bottom:10px;border:6px solid transparent;border-right-color:#0d0c11}
 .dkArrive{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:#0d0c11;cursor:pointer;transition:opacity .38s}
 .dkArrive.out{opacity:0}.dkArrIn{position:relative;width:min(1100px,100%);}
@@ -193,7 +193,7 @@ html:not(.calm) .dkArrCap{animation:arrUp .6s ease-out both}@keyframes arrUp{fro
 .dkSeal{font:400 22px/1 'Jersey 20','Pixelify Sans';letter-spacing:.5px;padding:10px 16px;border-radius:10px;color:#fff;background:#8a2b23;box-shadow:0 4px 0 #561a15;border:0}
 .dkSeal:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:900px){.dkObjs{gap:6px;flex-wrap:nowrap}.dkObj{flex:1;width:auto;min-height:76px!important;font-size:11px;padding:6px 2px!important}.dkObj svg{width:42px;height:33px}.dkSteps{display:none}.dkSeal{font-size:17px;padding:8px 10px}.dkNow{min-width:0;font-size:13px}.dkDesk{padding:8px;min-height:0}.dkPc{padding:6px}.dkMon{padding:5px}.dkWin{max-height:none}}
-.dkJuan p b:not(:first-child){color:#8f2c45}
+.dkJuan p b:not(:first-of-type){color:#8f2c45}.dkJuan .jMin{float:right;width:26px;height:26px;margin:-3px -6px 0 8px;border:2px solid #0d0c11;border-radius:7px;background:#e8dcc2;color:#2a241c;font:700 17px/1 Inter;cursor:pointer}.dkJuan button.dkJsp{background:none;border:0;padding:0;cursor:pointer;position:relative}.dkJuan .jNew{position:absolute;right:0;top:14px;width:20px;height:20px;border-radius:50%;background:#f2b84b;border:2px solid #0d0c11;color:#1d1a25;font:700 13px/16px Inter;text-align:center}.dkJuan.min{width:max-content}.dkJuan p[hidden]{display:none}@media(max-width:700px){.dkJuan.czJuan.min{position:absolute;left:6px;bottom:4px;background:none;padding:0}.dkJuan .jMin{width:32px;height:32px}}
 .dkTray[hidden],.dkJuan[hidden],.dkTray[data-tour]{display:none!important}
 .dkHl{outline:3px solid var(--gold);outline-offset:3px;animation:czPulse 1.6s ease-in-out infinite}html.calm .dkHl{animation:none}
 .dkCall{display:flex;gap:14px;align-items:center;text-align:left}.dkCall .czAv{width:64px;height:64px}
@@ -335,7 +335,7 @@ export function vDesk0(){const S=st(),c=S.c,u=S.ui,dm=!!S.demo,unread=mails(S).f
    <span class="role"><b>${L('Foreign Trade Assistant','Asistente de comercio exterior')}</b><small>${esc(COMPANY0.name)} · <span class="chip">${chip}</span></small></span><span class="sp"></span>
    <span class="dkClock" title="${L('Office time','Hora en la oficina')}">${clock(u.min)}</span><span class="dkShip">${L('Ships','Despacho')}<b>${fd(c.order.ship)}</b></span>
    <button class="dkIco" id="czGuide" title="${L('Rules','Reglas')}" aria-label="${L('Rules','Reglas')}">${svgIcon('guide')}</button><button class="dkIco" id="czHelp" title="${L('How to play','Cómo se juega')}" aria-label="${L('How to play','Cómo se juega')}">?</button></div>
-  <div class="dkJuan czJuan" role="status" aria-live="polite" ${dm||S.tour?'hidden':''}><span class="dkJsp" aria-hidden="true">${sp('boss',4)}</span><p><b>Juan</b> ${T(tip)} ${dm?'':sayBtn(String(T(tip)).replace(/<[^>]+>/g,''))}${dm?'':sayEn(String(tip[0]).replace(/<[^>]+>/g,''))}</p></div>
+  ${juanSay(tip,dm,dm||S.tour)}
  </div>
  <div class="dkSwitch" role="tablist"><button class="${u.pane==='desk'?'btn':'btn2'}" data-pane="desk">🗂 ${L('Desk','Escritorio')}</button><button class="${u.pane==='pc'?'btn':'btn2'}" data-pane="pc">🖥 ${L('Computer','Computador')}${unread?` (${unread})`:''}</button></div>
  <div class="dkWs" data-pane="${u.pane}">
@@ -522,6 +522,12 @@ function pointAt(S,box){if(!S.tour||!box)return box;const free=innerHeight*.45;i
  if(act&&act!==box&&box.contains(act)&&act.matches(FIELD)&&!act.disabled&&!act.readOnly)return wrap(act);
  const next=[...box.querySelectorAll(FIELD)].find(f=>!f.disabled&&!f.readOnly&&!String(f.value||'').trim()&&!f.dataset.opt&&!/vac[ií]o|empty|opcional|optional/i.test(f.placeholder||'')&&shown(f));if(next)return wrap(next);
  const btn=[...box.querySelectorAll('button[id^=send]')].find(b=>!b.disabled&&!b.classList.contains('on')&&shown(b));return btn||box}
+/* Juan's message over the scene. It can be folded, and stays that way: only his face is left, with a mark when he says something new */
+export function juanSay(tip,dm,hide){const G=store.G,txt=String(T(tip)).replace(/<[^>]+>/g,''),min=!!G.juanMin&&!dm,fresh=min&&store.juanRead!==txt;if(!min)store.juanRead=txt;
+ return `<div class="dkJuan czJuan ${min?'min':''}" ${hide?'hidden':''}><button type="button" class="dkJsp" data-juan="1" aria-expanded="${!min}" aria-label="${min?L('Show what Juan says','Mostrar lo que dice Juan'):L('Hide what Juan says','Minimizar lo que dice Juan')}">${sp('boss',4)}${fresh?'<i class="jNew" aria-hidden="true">!</i>':''}</button><p role="status" aria-live="polite" ${min?'hidden':''}><button type="button" class="jMin" data-juan="1" title="${L('Minimise','Minimizar')}" aria-label="${L('Hide what Juan says','Minimizar lo que dice Juan')}">–</button><b>Juan</b> ${T(tip)} ${dm?'':sayBtn(txt)}${dm?'':sayEn(String(tip[0]).replace(/<[^>]+>/g,''))}</p></div>`}
+if(typeof document!=='undefined'&&!window.__juanMin){window.__juanMin=1;document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-juan]');if(!b)return;e.stopPropagation();const box=b.closest('.dkJuan'),min=!box.classList.contains('min');store.G.juanMin=min;saveG();
+ box.classList.toggle('min',min);const p=box.querySelector('p'),f=box.querySelector('.dkJsp'),n=box.querySelector('.jNew');if(n)n.remove();p.hidden=min;f.setAttribute('aria-expanded',!min);f.setAttribute('aria-label',min?L('Show what Juan says','Mostrar lo que dice Juan'):L('Hide what Juan says','Minimizar lo que dice Juan'));
+ if(min)f.focus({preventScroll:true})})}
 /* the thing to look at is not on screen (another tab, another panel): the light shows the way back to it */
 function wayTo(S){const st=(S.tour.steps||S.tour.base||[])[S.tour.i],at=S.tour.at||{},w=at[S.tour.i]||at[S.tour.i-1]||null,one=q=>[...document.querySelectorAll(q)].filter(shown).slice(0,1);
  if(st&&st.pane&&S.ui.pane!==st.pane){const b=one(`.dkSwitch [data-pane="${st.pane}"]`);if(b.length)return b}if(!w)return [];

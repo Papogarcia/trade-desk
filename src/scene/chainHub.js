@@ -9,6 +9,7 @@
    plataformas, nunca encima de un vehículo. Lo que se mueve se ordena por profundidad antes de dibujarlo.
    El clima es al azar: largos ratos secos, a veces llovizna o aguacero; después el suelo queda mojado y
    aparecen charcos en lugares distintos cada vez, que se van secando. */
+import {LAMPS} from '../cinematics/art/relight.js';
 import {store} from '../core/store.js';
 import {B,BG,LG,dk,glow,hq,lt,shd,cone,wkr} from './hd.js';
 import {R,lerp,skyCol,setSky,skyCycle,mountains,cloud,weather,upmAt,hdPlane,WP} from './scene.js';
@@ -364,8 +365,9 @@ function puddles(W,H,HZ,C,n,tt){const w=hubWx(tt);if(w.wet<=0||!w.seg)return;con
 const CACHE={};
 function cached(id,draw){const key=[store.SW,store.SH,store.RS,Math.round(store.skyT*120)].join('|');let c=CACHE[id];
  if(!c||c.key!==key){if(!c||c.cv.width!==store.SW||c.cv.height!==store.SH){c=CACHE[id]={cv:document.createElement('canvas')};c.cv.width=store.SW;c.cv.height=store.SH}
-  const g=c.cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.cv.width,c.cv.height);g.imageSmoothingEnabled=false;const keep=store.cx;store.cx=g;c.key='';
-  try{draw();c.key=key}finally{store.cx=keep}}
+  const g=c.cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.cv.width,c.cv.height);g.imageSmoothingEnabled=false;const keep=store.cx,n0=LAMPS.length;store.cx=g;c.key='';
+  try{draw();c.key=key;c.lamps=LAMPS.slice(n0);LAMPS.length=n0}finally{store.cx=keep}}
+ (c.lamps||[]).forEach(l=>LAMPS.push(l));
  cx().drawImage(c.cv,0,0)}
 export function drawChainHub(tt){if(store.CINE_SKY!=null)setSky(store.CINE_SKY);else if(store.SKYCYC)setSky(skyCycle(tt));const W=store.SW/store.RS,H=store.SH/store.RS,C=skyCol(),n=C.n;NN=n;store.OH=H;const HZ=H-84;
  /* everything that moves, sorted by depth so nothing walks through anything */

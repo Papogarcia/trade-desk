@@ -1,6 +1,7 @@
 /* Kit de dibujo de pixel art para las cinemáticas. El canvas trabaja a la resolución real de la
    pantalla; cada rectángulo se ajusta a los pixeles del dispositivo, así el pixel art queda nítido,
    sin bordes borrosos ni costuras, aunque la cámara haga zoom. */
+import {lamp} from './relight.js';
 export const hex2=h=>{h=h.replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');return [0,2,4].map(i=>parseInt(h.slice(i,i+2),16))};
 export const mix=(a,b,t)=>{const x=hex2(a),y=hex2(b);return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('')};
 export const dk=(c,t=.25)=>mix(c,'#000000',t),lt=(c,t=.25)=>mix(c,'#ffffff',t);
@@ -25,7 +26,7 @@ export class Pen{
  /* rectangle with rounded corners */
  rr(x,y,w,h,col){this.r(x+1,y,w-2,h,col);this.r(x,y+1,w,h-2,col)}
  grad(x,y,w,h,stops,horiz){const g=horiz?this.c.createLinearGradient(x,0,x+w,0):this.c.createLinearGradient(0,y,0,y+h);stops.forEach(([o,c])=>g.addColorStop(o,c));this.c.fillStyle=g;this.c.fillRect(x,y,w,h)}
- glow(x,y,rad,col,a=.6){const c=this.c,g=c.createRadialGradient(x,y,0,x,y,rad);const [R,G,B]=hex2(col);g.addColorStop(0,`rgba(${R},${G},${B},${a})`);g.addColorStop(1,`rgba(${R},${G},${B},0)`);c.save();c.globalCompositeOperation='lighter';c.fillStyle=g;c.fillRect(x-rad,y-rad,rad*2,rad*2);c.restore()}
+ glow(x,y,rad,col,a=.6){{const m=this.c.getTransform();lamp(m.a*x+m.e,m.d*y+m.f,rad*Math.abs(m.a),col,a)}const c=this.c,g=c.createRadialGradient(x,y,0,x,y,rad);const [R,G,B]=hex2(col);g.addColorStop(0,`rgba(${R},${G},${B},${a})`);g.addColorStop(1,`rgba(${R},${G},${B},0)`);c.save();c.globalCompositeOperation='lighter';c.fillStyle=g;c.fillRect(x-rad,y-rad,rad*2,rad*2);c.restore()}
  shade(x,y,w,h,a=.25,col='#000000'){const c=this.c;c.save();c.globalAlpha=a;this.r(x,y,w,h,col);c.restore()}
  poly(pts,col){const c=this.c;c.fillStyle=col;c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill()}
  /* checkerboard dither, for soft pixel-art shadows and textures */
