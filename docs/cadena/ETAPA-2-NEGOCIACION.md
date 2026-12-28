@@ -56,6 +56,7 @@ Escritorio de ventas con computador: correo (RFQ y contraofertas), hoja de costo
 | I2 | DHL Global Forwarding, «Incoterms® 2020» (resumen de cambios): CIP exige por defecto Cláusulas A; CIF mantiene la cobertura anterior. https://www.dhl.com/global-en/home/our-divisions/global-forwarding/help-and-support/incoterms-2020.html | Seguro en CIP y CIF |
 | I3 | ICC Academy / Incoterms® 2020 A5: suma asegurada mínima 110 % del precio del contrato, en la moneda del contrato. | Suma asegurada |
 | P1 | U.S. International Trade Administration, *Trade Finance Guide*, cap. «Methods of Payment». https://www.trade.gov/methods-payment | Escalera de riesgo de las formas de pago |
+| A1 | ASEAN, *Air Freight C5: Calculation of Air Freight* (material de formación con reglas IATA): peso volumétrico 6.000 cm³/kg; redondeo de fracciones al siguiente 0,5 kg o kilo. https://asean.org/wp-content/uploads/2023/02/Air-Freight-C5.-Calculation-of-Air-Freight-PPT-Trainer-V2.pdf | Peso cobrable |
 | F1 | U.S. ITA, «Pro Forma Invoice». https://www.trade.gov/pro-forma-invoice | Contenido y uso de la proforma |
 | F2 | U.S. ITA, «Common Export Documents». https://www.trade.gov/common-export-documents | Proforma → factura comercial |
 | L1 | Ley 518 de 1999 (aprueba la CISG), Cancillería. https://cancilleria.gov.co/normograma/compilacion/docs/ley_0518_1999.htm | Vigencia en Colombia |
@@ -64,3 +65,10 @@ Escritorio de ventas con computador: correo (RFQ y contraofertas), hoja de costo
 | E1–E3 | Ofertas en elempleo.com (24 nov. y 2 dic. 2026) y magneto365.com: «Ejecutivo comercial internacional», «Ejecutivo(a) comercial B2B… comercio exterior inglés», «Ejecutivo(a) de cuenta internacional». | Funciones y perfil |
 
 **Estimados del juego** (no son norma): margen mínimo y objetivo, tarifas de flete, gastos de exportación, primas de seguro y perfiles de crédito de los compradores.
+
+## Revisión del 28 dic. 2026 (después de la evaluación ronda 1)
+- Por barco, FOB suma el cargue en el terminal de origen (THC, *estimado del juego*) que FCA deja al comprador (ICC, I1). CFR y CPT llevan ese cargue con el flete.
+- CIP usa la tasa de Cláusulas A y CIF la de Cláusulas C, según la regla que escoja el estudiante (I2).
+- El caramelo por barco va en contenedor de 40' (37–58 m³; un 20' tiene unos 33 m³ útiles, *estimado del juego*); el café en sacos, en 20'.
+- FCA admite como lugar convenido nuestra planta (el transportista del comprador recoge allí) además del aeropuerto o puerto (I1).
+- Fuente agregada para el peso cobrable (A1).

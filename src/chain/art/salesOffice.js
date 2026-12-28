@@ -30,8 +30,8 @@ function clock(p,x,y,r,hrs,label,col){p.ell(x,y,r,r,'#2a241c');p.ell(x,y,r-1,r-1
  c.lineWidth=.4;c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.sin(m)*(r-1.5),y-Math.cos(m)*(r-1.5));c.stroke();c.restore();p.text(label,x,y+r+1,col,3.4,"'Pixelify Sans',monospace",'center')}
 function board(p,x,y,w,h){p.r(x-1,y-1,w+2,h+2,'#6b5e48');p.r(x,y,w,h,'#f7f9fb');
  const st=[['EXW','#2f7d47'],['FCA','#1f6fd1'],['CPT','#6b3d8a'],['CIP','#b8372d']];
- st.forEach(([s,c],i)=>{const sx=x+3+i*(w-6)/4,sy=y+h-6-i*3;p.r(sx,sy,(w-6)/4-1,2,c);p.text(s,sx,sy-5,c,3.6)});
- p.text('+ margin',x+3,y+2,'#5b6676',3);p.r(x+w-8,y+h,5,2,'#2a241c')}
+ /* the price ladder: each rule one step higher, labels inside the board, no text in only one language */
+ st.forEach(([s,c],i)=>{const sx=x+3+i*(w-6)/4,sy=y+h-3-i*3.2;p.r(sx,sy,(w-6)/4-1,2,c);p.text(s,sx,sy-4.2,c,3.4)});p.r(x+w-8,y+h,5,2,'#2a241c')}
 function desk(p,x,y,w,h,t){p.r(x,y,w,h,'#7a5233');p.r(x,y,w,2,'#9a6a43');p.r(x,y+h-2,w,2,dk('#7a5233',.3));
  const lx=x+w*.42;p.r(lx,y-11,22,11,'#2d3440');p.r(lx+1,y-10,20,9,'#cfe3f5');p.r(lx+2,y-9,10,1,'#1f4e79');for(let i=0;i<4;i++)p.r(lx+2,y-7+i*1.6,8+(i%2)*6,.8,'#7d8a99');p.r(lx+14,y-7,6,5,'#eaf2fd');p.r(lx-2,y-1,26,1.5,'#9aa3ad');
  const blink=Math.floor(t*1.5)%2;p.px(lx+19,y-2.5,blink?'#2f7d47':'#1b2430');
@@ -47,7 +47,7 @@ export function drawSalesOffice(p,{W,H=90,t=0,now=null}){const narrow=W<190;
  /* map, clocks and board */
  if(!narrow){const mx=W*.5,mw=W*.24;worldMap(p,mx,10,mw,26,t);
   const d=now||new Date(),utc=d.getUTCHours()+d.getUTCMinutes()/60;[['BOG',-5],['MIA',-5],['LON',0],['TYO',9]].forEach(([l,o],i)=>clock(p,W*.79+i*W*.052,15,4.5,((utc+o+24)%24)%12,l,'#5b4f3c'));
-  board(p,W*.79,30,W*.2,16)}else{worldMap(p,W*.62,10,W*.34,22,t)}
+  board(p,W*.79,28,W*.2,20)}else{worldMap(p,W*.62,10,W*.34,22,t)}
  /* plant */const px2=narrow?W*.9:W*.47;p.r(px2-3,H*.62-8,6,8,'#b06a3b');for(let i=0;i<6;i++)p.ell(px2+(i-2.5)*1.6,H*.62-11-((i*7)%4),2,3,i%2?'#3f8a52':'#2f7d47');
  desk(p,narrow?W*.02:W*.08,H*.66,narrow?W*.96:W*.84,H*.22,t);
  /* floor */p.r(0,H*.88,W,H*.12,'#8a7a63');for(let x=0;x<W;x+=12)p.r(x,H*.88,1,H*.12,dk('#8a7a63',.15))}
