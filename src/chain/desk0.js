@@ -83,7 +83,7 @@ function juanTip(S){if(S.demo)return [S.demoText,S.demoText];const n=steps(S).fi
 export const DCSS=`<style>
 .dkRoom{max-width:1320px;padding-top:calc(8px + env(safe-area-inset-top))}
 .dkScene{position:relative;border:4px solid #0d0c11;border-bottom:0;border-radius:12px 12px 0 0;overflow:hidden;background:#3f4a43}
-.dkScene canvas{display:block;width:100%;height:290px;image-rendering:pixelated}
+.dkScene{padding-top:52px;background:#16141c}.dkScene canvas{display:block;width:100%;height:272px;image-rendering:pixelated}
 .dkPlaque{position:absolute;left:8px;right:8px;top:8px;display:flex;gap:8px;align-items:center;margin:0;padding:6px 8px;border-radius:10px;background:rgba(13,12,17,.82);color:#fff;backdrop-filter:blur(3px)}
 .dkPlaque .sp{flex:1}.dkPlaque .role{display:flex;flex-direction:column;line-height:1.15}.dkPlaque .role b{font:500 17px 'Pixelify Sans'}.dkPlaque .role small{font:500 12px Inter;opacity:.85}
 .dkPlaque .chip{background:none;border:0;padding:0;font-size:12px;color:var(--gold)}
@@ -101,7 +101,7 @@ export const DCSS=`<style>
 .dkArrCap .k{font:500 15px 'Pixelify Sans';color:var(--soft);letter-spacing:2px}.dkArrCap h1{margin:2px 0 6px;font:500 clamp(30px,5vw,44px)/1 'Pixelify Sans';color:var(--gold);text-shadow:3px 3px 0 #8f2c45,5px 5px 0 #0d0c11}
 .dkArrCap p{margin:2px 0;font:500 14px Inter}.dkArrCap .t{font:400 22px 'Jersey 20','Pixelify Sans';color:var(--gold)}.dkArrCap small{display:block;margin-top:6px;font:500 12px Inter;color:var(--soft)}
 html:not(.calm) .dkArrCap{animation:arrUp .6s ease-out both}@keyframes arrUp{from{opacity:0;transform:translate(-50%,70%)}}
-@media(max-width:700px){.dkScene canvas{height:172px}.dkPlaque .role small,.dkShip{display:none}.dkPlaque .role b{font-size:14px}.dkJuan.czJuan{position:static;max-width:none;padding:8px;background:#1f1c27}.dkJuan p{margin:0}.dkJsp{width:44px;height:54px}.dkJsp svg{width:44px}.dkArrIn canvas{height:42vh}
+@media(max-width:700px){.dkScene{padding-top:48px}.dkScene canvas{height:160px}.dkPlaque .role small,.dkShip{display:none}.dkPlaque .role b{font-size:14px}.dkJuan.czJuan{position:static;max-width:none;padding:8px;background:#1f1c27}.dkJuan p{margin:0}.dkJsp{width:44px;height:54px}.dkJsp svg{width:44px}.dkArrIn canvas{height:42vh}
  .dkPlaque{flex-wrap:nowrap;gap:6px;padding:4px 6px}.dkPlaque .role{min-width:0;flex:1 1 auto}.dkPlaque .role b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.dkPlaque .sp{display:none}.dkPlaque .dkIco{width:30px;height:30px;font-size:16px}.dkPlaque .dkIco svg{width:16px;height:16px}.dkPlaque .dkClock{font-size:16px;padding:2px 6px;flex:none}}
 .dkWs{background:repeating-linear-gradient(90deg,#6b4a30 0 3px,#71503a 3px 9px,#674630 9px 12px),#6b4a30!important}
 .dkPc{background:transparent!important;padding:12px 14px 34px!important;position:relative}
