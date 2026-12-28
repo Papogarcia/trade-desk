@@ -26,12 +26,13 @@ test('primer día de la etapa 2: la inducción explica el puesto, el estudiante 
  await stepIs(page,10);await fill(page,'#in_fca',p.fca.replace('.',','));
  await stepIs(page,11);await go('[data-app="credit"]');await go('input[name=pay][value=oa]');
  await stepIs(page,12);await go('[data-app="mail"]');await go('[data-mail="counter"]');
- await stepIs(page,13);await go('[data-app="nego"]');await fill(page,'#in_maxD',p.maxD);
- await stepIs(page,14);await go('input[name=dec][value=grant]');
- await stepIs(page,15);await fill(page,'#in_tMode','air');await fill(page,'#in_tRule','FCA');await fill(page,'#in_tAsk','FOB');for(const k of ['pos:grant','cond:adv','valid:30'])await go(`[data-km="${k}"]`);
- await stepIs(page,16);await go('[data-app="pi"]');await fill(page,'#in_piQty',p.piQty);await fill(page,'#in_piUnit',p.piUnit);await fill(page,'#in_piTotal',p.piTotal);
+ await stepIs(page,13);await go('[data-app="nego"]');await go('input[name=cls][value=counter]');
+ await stepIs(page,14);await fill(page,'#in_maxD',p.maxD);
+ await stepIs(page,15);await go('input[name=dec][value=grant]');
+ await stepIs(page,16);await fill(page,'#in_lead',p.mail.lead);await fill(page,'#in_tMode','air');await fill(page,'#in_tRule','FCA');await fill(page,'#in_tAsk','FOB');for(const k of ['reason:right','tone:polite','pos:grant','cond:vol','valid:30'])await go(`[data-km="${k}"]`);
+ await stepIs(page,17);await go('[data-app="pi"]');await fill(page,'#in_piLead',p.piLead);await fill(page,'#in_piQty',p.piQty);await fill(page,'#in_piUnit',p.piUnit);await fill(page,'#in_piTotal',p.piTotal);
  await page.locator('#selPiPay').selectOption('oa');await page.locator('#selPiValid').selectOption(p.piValid);
- await stepIs(page,17);await go('#tSeal');
+ await stepIs(page,18);await go('#tSeal');
  await expect(page.locator('.z-score .z-big')).toHaveText('100',{timeout:6000});await expect(page.locator('#dkNarrBox')).toHaveCount(0);
  const C=await page.evaluate(()=>JSON.parse(localStorage.getItem('tradeDesk.game')).chain);expect(C.s02.induct).toBeTruthy();expect(C.s02.runs.length).toBe(1);
  /* guided: no badges, no best score, and the teacher code says it was the induction */
@@ -49,17 +50,17 @@ test('práctica de la etapa 2: caso completo con errores; cada error trae su reg
  const wrong=c.mode==='air'?'FOB':'EXW';await page.locator('#selTerm').selectOption(wrong);await fill(page,'#selPlace',x.place==='dest'?c.destPlace:c.portName);
  for(const k of ['exw','fca','frt','cpt','cip'])if(await page.locator('#in_'+k).count())await fill(page,'#in_'+k,p[k]);
  await go('[data-app="credit"]');await go(`input[name=pay][value=${p.pay}]`);
- await go('[data-app="mail"]');await go('[data-mail="counter"]');await go('[data-app="nego"]');await fill(page,'#in_maxD',p.maxD);await go(`input[name=dec][value=${p.dec}]`);
+ await go('[data-app="mail"]');await go('[data-mail="counter"]');await go('[data-app="nego"]');await go('input[name=cls][value=counter]');await fill(page,'#in_maxD',p.maxD);await go(`input[name=dec][value=${p.dec}]`);
  if(p.dec==='partial')await fill(page,'#in_offerD',p.offerD);
- for(const k of ['tMode','tRule','tAsk'])if(await page.locator('#in_'+k).count())await fill(page,'#in_'+k,p.mail[k]);
+ for(const k of ['tMode','tRule','tAsk','lead'])if(await page.locator('#in_'+k).count())await fill(page,'#in_'+k,p.mail[k]);
  for(const [k,v] of Object.entries(p.mail))if(await page.locator(`[data-km="${k}:${v}"]`).count())await go(`[data-km="${k}:${v}"]`);
- await go('[data-app="pi"]');await fill(page,'#in_piQty',p.piQty);await fill(page,'#in_piUnit',p.piUnit);await fill(page,'#in_piTotal',p.piTotal);await page.locator('#selPiPay').selectOption(p.piPay);await page.locator('#selPiValid').selectOption(p.piValid);
+ await go('[data-app="pi"]');await fill(page,'#in_piQty',p.piQty);await fill(page,'#in_piUnit',p.piUnit);await fill(page,'#in_piTotal',p.piTotal);await fill(page,'#in_piLead',p.piLead);await page.locator('#selPiPay').selectOption(p.piPay);await page.locator('#selPiValid').selectOption(p.piValid);
  await expect(page.locator('#seal')).toBeEnabled();await go('#seal');
- await expect(page.locator('.z-score .z-big')).toHaveText('90',{timeout:6000});
+ await expect(page.locator('.z-score .z-big')).toHaveText('91',{timeout:6000});
  await expect(page.locator('.z-item').first()).toContainText(/Incoterm/);await expect(page.locator('.z-src').first()).toContainText('ICC');
  await expect(page.locator('.z-later')).toContainText(/Et\. 5/);
  await expect(page.locator('#rcode')).toContainText('TDC1-');
- await go('#czSol');await stepIs(page,1);await go('#dQuit');await expect(page.locator('.z-score .z-big')).toHaveText('90');
+ await go('#czSol');await stepIs(page,1);await go('#dQuit');await expect(page.locator('.z-score .z-big')).toHaveText('91');
  await go('#czHub');await go('#czProg');await expect(page.locator('#czReview')).toBeEnabled();await go('#czReview');await expect(page.locator('.z-opt')).toHaveCount(3);
  expect(e).toEqual([])});
 
@@ -130,3 +131,31 @@ test('teclado: Escape mientras se escribe solo sale de la casilla y conserva lo 
  await page.keyboard.press('Enter');await expect(page.locator('.modal')).toHaveCount(0);await expect(page.locator('.dkTray')).toBeVisible();
  await go('[data-app="credit"]');await page.locator('input[name=pay][value=lc]').focus();await page.keyboard.press('Space');
  await expect.poll(()=>page.evaluate(()=>document.activeElement&&document.activeElement.getAttribute('value'))).toBe('lc');expect(e).toEqual([])});
+
+test('hoja viva y tarifa nueva: los totales salen de lo escrito, llega el correo del agente de carga, nada se borra y los renglones quedan marcados',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob),P=pane(page,mob);
+ const e=await openGame(page,{storage:store({idx:1})});await openStage2(page,go);await go('#mPractice');await expect(page.locator('.dkScene canvas')).toBeVisible();
+ const {c}=await X(page);expect(c.upd.k).toBe('rate');await P('pc');await go('[data-app="sheet"]');
+ await fill(page,'#in_exw','1000');await fill(page,'#in_fca','1200');await expect(page.locator('#liveBox')).toContainText('200,00');await expect(page.locator('#updBox')).toHaveCount(0);
+ await fill(page,'#in_frt','500');await page.locator('#in_frt').blur();
+ await expect(page.locator('#updBox')).toBeVisible();await expect(page.locator('#in_exw')).toHaveValue('1000');await expect(page.locator('#in_frt')).toHaveValue('500');
+ await expect(page.locator('.qsRow.dep')).toHaveCount(2);await expect(page.locator('#liveBox')).toContainText((500/c.rate).toFixed(2).replace('.',','));
+ await go('[data-app="mail"]');await go('[data-mail="upd"]');await expect(page.locator('.dkRead')).toContainText(c.rate.toFixed(2));expect(e).toEqual([])});
+
+test('escritorio comercial con sus objetos; la calculadora calcula; las formas de pago no van ordenadas por riesgo; nada se sale de la pantalla',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob),P=pane(page,mob);
+ const e=await openGame(page,{storage:store()});await openStage2(page,go);await go('#mPractice');await expect(page.locator('.dkScene canvas')).toBeVisible();
+ for(const k of ['samples','calc','folder','cards']){await go(`[data-obj="${k}"]`);await expect(page.locator('.dkDesk .dkPaper h3')).toBeVisible()}
+ await go('[data-obj="calc"]');for(const k of ['8','÷','4','+','1','='])await go(`[data-cal="${k}"]`);await expect(page.locator('#calcIn')).toHaveValue('3');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(e).toEqual([])});
+
+test('modo mixto: la proforma en inglés no trae piezas en español fuera de las traducciones de apoyo, y muestra el plazo',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob),P=pane(page,mob);
+ const e=await openGame(page,{storage:store({idx:2},'en','es')});await openStage2(page,go);await go('#mPractice');await expect(page.locator('.dkScene canvas')).toBeVisible();
+ await page.evaluate(()=>{const S=window.__td.chainState();Object.assign(S.ans,window.__td.s02.perfect(S.c,'en'))});await P('pc');await go('[data-app="pi"]');
+ const t=await page.evaluate(()=>{const d=document.querySelector('.piDoc').cloneNode(true);d.querySelectorAll('.trS').forEach(x=>x.remove());return d.textContent});
+ expect(t).not.toMatch(/\b(días|desde|sujeta|cajas|cartones|de la Hoja|de tu respuesta|por avión|Comprador|Plazo)\b/);expect(t).toContain('days from order confirmation');expect(t).toContain('subject to final confirmation');expect(e).toEqual([])});
+
+test('cadena: conceder bajo el margen muestra la utilidad y la etapa 3 arranca con el error a cuestas',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob),P=pane(page,mob);
+ const e=await openGame(page,{storage:store({},'en','es',{lastHandoff:{stage:0,product:'rose',boxes:40,hs:'0603.11.00.00',tariffChecked:false},pendingLater:[{from:1,k:'tariff',st:2,t:['x','x']}],s03:{induct:'2026-12-01',cine:'2026-12-01'}})});await openStage2(page,go);
+ await go('#mChain');await expect(page.locator('#kInh')).toContainText(/arancel/);const {c}=await X(page);expect(c.counter.kind).toBe('above');
+ await page.evaluate(()=>{const S=window.__td.chainState();Object.assign(S.ans,window.__td.s02.perfect(S.c,'en'),{dec:'accept'});S.ui.seen.counter=S.ui.seen.rfq=true});await P('pc');await go('[data-app="pi"]');await go('#seal');
+ await expect(page.locator('#outProfit')).toBeVisible({timeout:6000});await expect(page.locator('.z-later').first()).toContainText(/Et\. 8/);
+ await go('#czNextSt');await expect(page.locator('.dkRoom[data-stage="3"]')).toBeVisible({timeout:8000});expect(e).toEqual([])});

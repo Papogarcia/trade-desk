@@ -4,6 +4,14 @@ import {test,expect} from '@playwright/test';
 import {genCase2,tourCase2,demoCase2,prices,chargeable} from '../../src/chain/stage02/cases.js';
 import {grade2,perfect2,emptyAns2,expected2,agreed,lines,MAX2} from '../../src/chain/stage02/grade.js';
 import {PRODUCTS2,termsOk,payOk,SEA_ONLY,SRC2,RULE_SRC2,LATER2,WHY2,RULE2,POLICY2} from '../../src/chain/stage02/data.js';
+import {outcome,pct,condOk} from '../../src/chain/stage02/grade.js';
+import {mailText2,inheritText2} from '../../src/chain/stage02/lessons.js';
+import {genCase0} from '../../src/chain/stage0/cases.js';
+import {gradeStage0,perfectAnswers,consequences} from '../../src/chain/stage0/grade.js';
+import {genCase00} from '../../src/chain/stage00/cases.js';
+import {grade00,perfect00,emptyAns00} from '../../src/chain/stage00/grade.js';
+import {LATER00} from '../../src/chain/stage00/data.js';
+import {carryLater,inheritedOf} from '../../src/chain/kit/inherit.js';
 import {num} from '../../src/chain/kit/num.js';
 import {placeParse} from '../../src/chain/stage02/place.js';
 import {resultCode} from '../../src/chain/kit/code.js';
@@ -143,3 +151,44 @@ test('cadena: conceder por encima del máximo rompe el margen mínimo y el relev
  expect(grade2(c,perfect2(c,'en')).handoff.floorOk).toBe(true)});
 test('compradores por rubro: el mayorista de flores solo compra flores',()=>{
  for(let i=0;i<400;i++){const c=genCase2(8000+i,i%5,'2027-01-10');if(c.buyer==='b6')expect(c.product==='rose'||c.product.startsWith('fl_')).toBe(true)}});
+
+test('práctica por niveles: 1 aéreo en origen con buen pagador, 2 flete, 3 seguro y volumétrico, 4 barco; el descuento sobre el límite llega después',()=>{
+ for(let i=0;i<300;i++){const [a,b,c,d]=[0,1,2,3].map(k=>genCase2(40+i,k,B));
+  expect([a.mode,a.want,a.profile,a.counter.kind,a.upd]).toEqual(['air','origin','good','inside',undefined]);
+  expect([b.mode,b.want,b.counter.kind]).toEqual(['air','freight','inside']);expect(c.want).toBe('insured');const ch=chargeable(PRODUCTS2[c.product],c.qty);expect(ch.vol).toBeGreaterThan(ch.gross);expect(d.mode).toBe('sea')}});
+test('tarifa nueva desde el caso 2 de práctica: cambia el camión (en origen) o el flete, sube y es la que se califica; ni inducción, ni solución, ni cadena',()=>{
+ expect(tourCase2().upd).toBeUndefined();expect(demoCase2().upd).toBeUndefined();expect(genCase2(5,3,B,{from:null}).upd).toBeUndefined();
+ for(let i=0;i<400;i++){const c=genCase2(60+i,1+i%8,B);expect(c.upd.k).toBe(c.want==='origin'?'inland':'rate');expect(c[c.upd.k]).toBeGreaterThan(c.upd.old);
+  const old=perfect2({...c,[c.upd.k]:c.upd.old},'en'),g=grade2(c,old),id=c.want==='origin'?'fca':'frt';
+  if(Math.abs(prices(c).fca-prices({...c,[c.upd.k]:c.upd.old}).fca)>1||id==='frt'&&Math.abs(prices(c).freight-prices({...c,rate:c.upd.old}).freight)>1)expect(g.items.find(x=>x.id===id).ok).toBe(false)}});
+test('tono, razón, clasificación, contrapartida y plazo se califican; cada uno por separado',()=>{
+ const c=findCase(c=>c.counter.kind==='inside'&&c.askTerm!==expected2(c).term),score=f=>{const a=perfect2(c,'en');f(a);return grade2(c,a)};
+ for(const f of [a=>{a.mail.tone='blunt'},a=>{a.mail.tone='servile'},a=>{a.mail.reason='price'},a=>{a.mail.reason='other'},a=>{a.mail.lead=String(c.lead-5)},a=>{a.cls='accept'},a=>{a.piLead=String(c.lead+3)}])expect(score(f).score).toBeLessThan(100);
+ expect(score(a=>{a.cls='accept'}).miss).toContain('class');expect(score(a=>{a.piLead='1'}).miss).toContain('lead');
+ expect(condOk('adv','cia')).toBe(true);expect(condOk('adv','oa')).toBe(false);expect(condOk('vol','oa')).toBe(true);
+ for(let i=0;i<500;i++){const k=genCase2(300+i,i%9,B),a=perfect2(k,'en');if(a.pay!=='cia')expect(mailText2(k,a.mail,a,'en')).not.toContain('advance')}
+ const t=mailText2(c,perfect2(c,'en').mail,perfect2(c,'en'),'en');expect(t).toContain('subject to final confirmation');expect(t).toContain(`Lead time: ${c.lead} days`)});
+test('la consecuencia del trato: pedido completo, reducido o perdido según la regla que se lee antes, y utilidad contra el costo',()=>{
+ const c=findCase(c=>c.counter.kind==='above'&&c.counter.d>=10),a=perfect2(c,'en'),full=outcome(c,a);
+ const no=outcome(c,{...a,dec:'reject',piTotal:''});expect(no.qty).toBe(0);expect(no.profit).toBe(0);
+ const low=outcome(c,{...a,dec:'partial',offerD:'0.5',piTotal:''});expect(low.qty).toBe(Math.round(c.qty*.75));
+ const all=outcome(c,{...a,dec:'partial',offerD:String(c.counter.d*.8),piTotal:''});expect(all.qty).toBe(c.qty);expect(all.profit).toBeCloseTo(all.sales-all.cost,1);
+ expect(grade2(c,a).handoff).toMatchObject({qty:c.qty,buyerQty:full.qty,profit:full.profit});
+ const poor=outcome(c,{...a,piTotal:String(Math.round(full.cost*.8))});expect(poor.profit).toBeLessThan(0)});
+test('respuestas parejas: 10.725 es un porcentaje; «sin fecha de validez» se puede escoger y deja su consecuencia; seguro pedido y no cotizado deja noIns',()=>{
+ expect(pct('10.725')).toBeCloseTo(10.725);expect(pct('7,5 %')).toBe(7.5);
+ const c=findCase(c=>c.want==='insured'),a=perfect2(c,'en');a.piValid='none';let g=grade2(c,a);expect(g.later).toContain('noValid');
+ a.term='CPT';g=grade2(c,a);expect(g.later).toContain('noIns')});
+
+/* the relay as the real stages produce it */
+const chainCase=C=>{const inh=inheritedOf(C.pendingLater,2);return {inh,c:genCase2(20270101,1,B,{from:C.lastHandoff,inherit:inh.map(x=>x.k)})}};
+test('errores heredados de las etapas 0 y 1 (relevos reales): cambian el caso o el texto dice que no cambian cifras',()=>{
+ const c1=genCase0(7,1,B),ans=perfectAnswers(c1,'en'),g1=gradeStage0(c1,ans),C={lastHandoff:{...g1.handoff,tariffChecked:false,needlessDelay:true}};
+ const d=genCase00(3,1,B),g0=grade00(d,emptyAns00('en'));
+ carryLater(C,0,g0.later.map(k=>({k,st:LATER00[k].st,t:LATER00[k].t})));
+ carryLater(C,1,consequences(C.lastHandoff).map(x=>({k:x.id,st:x.st,t:x.t})));
+ const {inh,c}=chainCase(C),keys=inh.map(x=>x.k);expect(keys).toEqual(expect.arrayContaining(['tariff','resched','cap','mkt']));
+ const clean=genCase2(20270101,1,B,{from:C.lastHandoff});
+ expect(c.counter.kind).toBe('above');expect(c.lead).toBe(clean.lead+7);
+ for(const x of inh){const t=inheritText2(x,c);expect(t.length).toBe(2);expect(t[1].length).toBeGreaterThan(30)}
+ expect(grade2(c,perfect2(c,'en')).score).toBe(100)});

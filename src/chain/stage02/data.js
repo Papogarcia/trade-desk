@@ -54,6 +54,10 @@ export const PROFILES2={
  good:{t:P2('Buys from us for 3 years, always pays on time','Nos compra hace 3 años, siempre paga a tiempo'),years:3,late:0},
  late:{t:P2('Buys from us for 2 years, paid 3 invoices 25–40 days late','Nos compra hace 2 años, pagó 3 facturas con 25–40 días de retraso'),years:2,late:3}};
 
+/* how much of the asked discount each profile needs to keep the whole order (game estimate, shown before deciding) */
+export const KEEP2={good:.5,late:.6,newb:.75};
+/* asked discount from which a buyer who gets nothing walks away (game estimate) */
+export const LEAVE2=10;
 /* company commercial policy (fictional: written in the manager's memo on the desk) */
 export const POLICY2={minM:15,targetM:25,validity:30,bigOrder:20000};
 export const PAYMENTS2={
@@ -87,7 +91,7 @@ export function termsOk(mode,want){
 export const RULE2={term:P2('Incoterm® 2020 for the transport mode','Incoterm® 2020 según el medio de transporte'),place:P2('Named place of the Incoterm','Lugar convenido del Incoterm'),exw:P2('Price with the target margin','Precio con el margen objetivo'),
  fca:P2('Costs up to the carrier','Costos hasta el transportista'),freight:P2('Main freight on chargeable weight','Flete principal sobre el peso cobrable'),ins:P2('Insurance in CIP and CIF','Seguro en CIP y CIF'),
  pay:P2('Payment term by buyer risk','Forma de pago según el riesgo del comprador'),counter:P2('Answer to the counter-offer','Respuesta a la contraoferta'),floor:P2('Minimum margin','Margen mínimo'),
- mail:P2('Negotiation email','Correo de negociación'),pi:P2('Pro forma invoice','Factura proforma'),valid:P2('Validity of the offer','Validez de la oferta')};
+ mail:P2('Negotiation email','Correo de negociación'),class:P2('Acceptance or counter-offer','Aceptación o contraoferta'),lead:P2('Lead time','Plazo de despacho'),pi:P2('Pro forma invoice','Factura proforma'),valid:P2('Validity of the offer','Validez de la oferta')};
 export const WHY2={
  term:P2('FAS, FOB, CFR and CIF are rules for sea and inland waterway transport only. Air cargo is quoted in FCA, CPT or CIP, which work for any mode.','FAS, FOB, CFR y CIF son reglas solo para transporte marítimo y fluvial. La carga aérea se cotiza en FCA, CPT o CIP, que sirven para cualquier medio.'),
  place:P2('Every Incoterm needs a named place: in F rules it is the place of delivery in Colombia; in C rules it is the destination the freight is paid to. Without it, nobody knows who pays which leg.','Todo Incoterm necesita un lugar convenido: en las reglas F es el lugar de entrega en Colombia; en las reglas C es el destino hasta donde se paga el flete. Sin él, nadie sabe quién paga cada tramo.'),
@@ -98,6 +102,8 @@ export const WHY2={
  pay:P2('Cash in advance protects the exporter most and open account least. The company policy assigns each buyer profile the terms that keep the risk acceptable.','El pago anticipado protege más al exportador y la cuenta abierta menos. La política de la empresa asigna a cada perfil de comprador las formas que mantienen el riesgo aceptable.'),
  counter:P2('A reply that “accepts” but changes the price or the terms is a rejection and a counter-offer (CISG art. 19). Our policy: no concession without something in return.','Una respuesta que «acepta» pero cambia el precio o las condiciones es un rechazo y una contraoferta (CISG art. 19). Nuestra política: ninguna concesión sin algo a cambio.'),
  floor:P2('The minimum margin is the line the executive cannot cross: below it the sale loses money once the real costs arrive.','El margen mínimo es la línea que el ejecutivo no puede cruzar: por debajo, la venta pierde plata cuando llegan los costos reales.'),
+ class:P2('An acceptance takes the offer as it is. A reply that says “we accept if…” and changes the price or the terms rejects the offer and makes a new one (CISG art. 19): there is no contract until we accept it.','Una aceptación toma la oferta tal como está. Una respuesta que dice «aceptamos si…» y cambia el precio o las condiciones rechaza la oferta y hace una nueva (CISG art. 19): no hay contrato hasta que la aceptemos.'),
+ lead:P2('The buyer plans the sale around the lead time: the days from order confirmation until the order ships. Quote the one operations gave you, in the reply and in the pro forma.','El comprador planea su venta con el plazo de despacho: los días entre la confirmación del pedido y el despacho. Cotiza el que te dio operaciones, en la respuesta y en la proforma.'),
  mail:P2('A negotiation email is short and polite: it thanks, states the position with figures, asks for something in return and sets a validity date.','Un correo de negociación es corto y cortés: agradece, da la posición con cifras, pide algo a cambio y fija una fecha de validez.'),
  pi:P2('The pro forma invoice is the quotation in invoice form; once accepted it becomes the commercial invoice, so it must carry exactly what was agreed.','La factura proforma es la cotización en forma de factura; cuando se acepta se convierte en la factura comercial, así que debe llevar exactamente lo acordado.'),
  valid:P2('An offer with a validity date protects the exporter when freight or exchange rates move. Company policy: 30 days at most.','Una oferta con fecha de validez protege al exportador cuando se mueven los fletes o la tasa de cambio. Política de la empresa: máximo 30 días.')};
@@ -112,7 +118,7 @@ export const SRC2={
  cost:P2('ProColombia, «How to calculate export costs — international physical distribution» (presentation) — consulted 28 Dec. 2026','ProColombia, «Cómo calcular los costos de exportación — distribución física internacional» (presentación) — consultado el 28 dic. 2026'),
  policy:P2('Ruta Andina Export commercial policy (fictional company: margins, concessions, payment matrix and validity are game estimates)','Política comercial de Ruta Andina Export (empresa ficticia: márgenes, concesiones, matriz de pago y validez son estimados del juego)'),
  job:P2('Job offers for international sales executives on elempleo.com and magneto365.com (Nov.–Dec. 2026)','Ofertas de empleo de ejecutivo de ventas internacionales en elempleo.com y magneto365.com (nov.–dic. 2026)')};
-export const RULE_SRC2={term:'icc',place:'icc',exw:'policy',fca:'cost',freight:'iata',ins:'ins',pay:'pay',counter:'cisg',floor:'policy',mail:'job',pi:'pi',valid:'policy'};
+export const RULE_SRC2={term:'icc',place:'icc',exw:'policy',fca:'cost',freight:'iata',ins:'ins',pay:'pay',counter:'cisg',floor:'policy',mail:'job',class:'cisg',lead:'job',pi:'pi',valid:'policy'};
 
 /* what each error causes later in the chain (st = stage where it shows up) */
 export const LATER2={
@@ -124,6 +130,6 @@ export const LATER2={
  lowPrice:{st:8,t:P2('The price does not cover the costs with the margin: the treasury analyst collects every dollar and the sale still loses money.','El precio no cubre los costos con el margen: el analista de tesorería cobra cada dólar y aun así la venta pierde plata.')},
  noIns:{st:9,t:P2('CIP or CIF without the required insurance: damaged cargo arrives and the claim has no policy to cover it.','CIP o CIF sin el seguro exigido: llega carga dañada y el reclamo no tiene póliza que lo cubra.')},
  riskyPay:{st:8,t:P2('A payment term too risky for this buyer: the invoice is not paid on time and there is no guarantee to call.','Una forma de pago demasiado riesgosa para este comprador: la factura no se paga a tiempo y no hay garantía que cobrar.')},
- floor:{st:8,t:P2('The concession broke the minimum margin: the treasury analyst records a sale below cost.','La concesión rompió el margen mínimo: el analista de tesorería registra una venta por debajo del costo.')},
+ floor:{st:8,t:P2('The concession broke the minimum margin: the treasury analyst records a sale below the minimum margin.','La concesión rompió el margen mínimo: el analista de tesorería registra una venta por debajo del margen mínimo.')},
  piDiff:{st:4,t:P2('The pro forma does not match the deal: the document analyst copies it into the commercial invoice and the buyer\'s bank rejects the documents.','La proforma no coincide con lo acordado: el analista documental la copia en la factura comercial y el banco del comprador rechaza los documentos.')},
  noValid:{st:4,t:P2('Offer without validity: the buyer accepts weeks later at an old price, after freight went up.','Oferta sin validez: el comprador acepta semanas después a un precio viejo, cuando el flete ya subió.')}};

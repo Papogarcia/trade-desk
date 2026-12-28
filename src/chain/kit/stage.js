@@ -35,7 +35,7 @@ export function makeStage(def){
  /* the arrival cinematic of the stage: plays once, the first time the student opens a case here */
  if(def.cine)CINE[def.cine.id]=def.cine.scene;
  function data(){const C=chainData();const D=C[key]&&typeof C[key]==='object'?C[key]:(C[key]={});
-  D.idx=D.idx|0;D.runs=Array.isArray(D.runs)?D.runs:[];D.nb=D.nb&&typeof D.nb==='object'?D.nb:{};D.best=D.best|0;D.induct=D.induct||'';D.lessons=!!D.lessons;D.badges=D.badges&&typeof D.badges==='object'?D.badges:{};return D}
+  D.idx=D.idx|0;D.runs=Array.isArray(D.runs)?D.runs:[];D.nb=D.nb&&typeof D.nb==='object'?D.nb:{};D.best=D.best|0;D.induct=D.induct||'';D.lessons=!!D.lessons;D.badges=D.badges&&typeof D.badges==='object'&&!Array.isArray(D.badges)?D.badges:{};return D}
 
  function start(mode){const D=data(),S=st(),flag='asked'+key;
   if((mode==='chain'||mode==='practice')&&!D.induct&&!S[flag]){S[flag]=true;A.select();

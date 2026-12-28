@@ -2,11 +2,17 @@
    producto variado, por avión o por barco, con un precio en origen, flete pagado o flete y seguro pagados; trae un
    perfil de crédito, pide una forma de pago y luego responde con una contraoferta de descuento.
    Tarifas, gastos y primas son estimados del juego, de orden realista. En modo cadena toma el envío de la etapa 1. */
-import {rng,addDays} from '../stage0/cases.js';
+import {rng,addDays,daysBetween} from '../stage0/cases.js';
 import {PRODUCTS2,PROD_ORDER2,BUYERS2,DESTS2,ORIGIN_PLACES,POLICY2,buyerFits} from './data.js';
 
 const r2=n=>Math.round(n*100)/100;
 export const chargeable=(p,n)=>{const vol=p.box?p.box[0]*p.box[1]*p.box[2]/6000:0,g=p.kg*n,v=vol*n;return {gross:r2(g),vol:r2(v),kg:Math.ceil(Math.max(g,v)*2)/2}};
+
+/* a fixed shuffled order per case, so no list of choices has a telling order */
+export function shuf(c,salt,arr){const r=rng([...String(c.ref)+salt+c.qty+c.costBox].reduce((x,ch)=>(x*31+ch.charCodeAt(0))>>>0,7)%2147483000),a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+/* practice goes up step by step: 1 air at origin with a good payer; 2 freight; 3 insurance with volumetric weight;
+   4 by sea; from then on anything, including a discount request above the limit */
+const LEVEL={0:['rose','gulupa','physalis'],1:['rose','gulupa','physalis','cosmetic'],2:['cosmetic','swim'],3:['coffee','candy']};
 
 /* everything the right answer needs, computed from the case. The rule chosen matters by sea: FOB adds the loading
    at the origin terminal (THC) that FCA leaves to the buyer, and CIP insures with clauses (A) while CIF needs (C). */
@@ -27,12 +33,13 @@ export function prices(c,term){const p=PRODUCTS2[c.product],m=POLICY2.targetM/10
 export function genCase2(seed,idx,base,opt={}){const r=rng(seed*7919+idx*31+17),pick=a=>a[Math.floor(r()*a.length)],between=(a,b)=>a+r()*(b-a);
  /* stage 1 («Antes de exportar») keeps its old internal code 0 in its handoff */
  const from=opt.from&&opt.from.stage===0&&opt.from.product?opt.from:null;
- let product=opt.product||(from?(PRODUCTS2[from.product]?from.product:PRODUCTS2['fl_'+from.product]?'fl_'+from.product:'rose'):pick(PROD_ORDER2));const p=PRODUCTS2[product];
+ const inh=Array.isArray(opt.inherit)?opt.inherit:[];
+ let product=opt.product||(from?(PRODUCTS2[from.product]?from.product:PRODUCTS2['fl_'+from.product]?'fl_'+from.product:'rose'):pick(LEVEL[idx]||PROD_ORDER2));const p=PRODUCTS2[product];
  let buyer=opt.buyer?BUYERS2.find(b=>b.id===opt.buyer):pick(BUYERS2.filter(b=>buyerFits(b,product)));
  /* the same buyer, boxes, date and order as stage 1 (all its buyers are in Miami) */
  if(from)buyer=BUYERS2.find(b=>b.co===from.buyerCo)||BUYERS2.find(b=>b.id==='b6');
  const dest=buyer.dest,mode=p.mode;
- const want=opt.want||(idx<1?'origin':pick(['origin','origin','freight','insured']));
+ const want=opt.want||(idx<1?'origin':idx===1?'freight':idx===2?'insured':pick(['origin','origin','freight','insured']));
  const profile=opt.profile||(idx<1?'good':pick(['newb','good','late','good']));
  const qty=opt.qty||(from&&from.boxes?from.boxes:null)||(mode==='sea'?(product==='coffee'?pick([250,275]):pick([700,900,1100])):pick(product==='rose'?[60,80,100,120]:product==='swim'||product==='cosmetic'?[30,40,50]:[200,250,300,400]));
  const costBox=opt.costBox||Math.round(between(p.cost[0],p.cost[1])*100)/100;
@@ -48,9 +55,18 @@ export function genCase2(seed,idx,base,opt={}){const r=rng(seed*7919+idx*31+17),
  const c={ref:`RFQ-2027-${String(301+idx*7+Math.floor(r()*6)).padStart(3,'0')}`,base,product,buyer:buyer.id,dest,mode,want,profile,qty,costBox,inland,export:exp,rate,minCharge:mode==='air'?pick([85,95,110]):0,containers:mode==='sea'?1:0,ctr,thc,
   insA:Math.round(between(.32,.48)*100)/100,insC:Math.round(between(.16,.24)*100)/100,askTerm,askPay,port:mode==='sea'?seaPort.id:'bog',portName:mode==='sea'?seaPort.name:ORIGIN_PLACES.air.name,
   destPlace:mode==='air'?DESTS2[dest].air:DESTS2[dest].sea,ship:from&&from.ship?from.ship:addDays(base,mode==='air'?pick([10,12,14]):pick([21,25,28])),fromStage1:!!from,po:from&&from.ref?from.ref:null,hs:from&&String(from.hs||'').replace(/\D/g,'').length>=6?String(from.hs).trim():PRODUCTS2[product].hs};
+ /* a shortfall in weekly capacity (stage 0) moves the shipment a week (game estimate) */
+ if(inh.includes('cap'))c.ship=addDays(c.ship,7);
+ c.lead=daysBetween(c.base,c.ship);
+ /* from the second practice case on, a new rate arrives halfway through the work (game estimate): the forwarder
+    changes the truck (price at origin) or the main freight (the rest). The case is graded with the rate in force. */
+ if(idx>=1&&!('from' in opt)&&opt.update!==false){const u=rng(seed*613+idx*29+5),k=want==='origin'?'inland':'rate',old=c[k],v=old*(1.08+u()*.1);
+  c[k]=k==='rate'&&mode==='air'?Math.round(v*100)/100:Math.round(v);c.upd={k,old}}
  const P=prices(c);
  /* the counter-offer: one of three kinds of discount request, sized against the maximum the policy allows */
- const kind=opt.counter||(idx<1?'inside':pick(['inside','above','inside','above']));
+ /* errors of earlier stages that move the buyer: they ask for more than the policy allows (game estimate) */
+ c.why=inh.filter(k=>['tariff','mkt','resched'].includes(k));
+ const kind=opt.counter||(c.why.length?'above':idx<3?'inside':pick(['inside','above','inside','above']));
  let d=kind==='inside'?Math.max(1,Math.floor(P.maxD*between(.35,.8))):Math.ceil(P.maxD+between(1.5,4));if(d<1)d=1;
  if(kind==='inside'&&d>P.maxD)d=Math.max(.5,Math.floor(P.maxD));
  c.counter={kind:d<=P.maxD?'inside':'above',d};
@@ -59,5 +75,5 @@ export function genCase2(seed,idx,base,opt={}){const r=rng(seed*7919+idx*31+17),
 
 /* fixed cases for the induction and for the class solution */
 export const FIX2='2027-01-11';
-export function tourCase2(){return genCase2(20270111,0,FIX2,{product:'gulupa',buyer:'b2',want:'origin',profile:'good',qty:250,costBox:10.4,counter:'inside',askTerm:'FOB'})}
-export function demoCase2(){return genCase2(20270112,3,FIX2,{product:'rose',buyer:'b3',want:'insured',profile:'newb',qty:80,costBox:41.5,counter:'above'})}
+export function tourCase2(){return genCase2(20270111,0,FIX2,{product:'gulupa',buyer:'b2',want:'origin',profile:'good',qty:250,costBox:10.4,counter:'inside',askTerm:'FOB',update:false})}
+export function demoCase2(){return genCase2(20270112,3,FIX2,{product:'rose',buyer:'b3',want:'insured',profile:'newb',qty:80,costBox:41.5,counter:'above',update:false})}

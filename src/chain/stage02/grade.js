@@ -1,13 +1,17 @@
 /* Cadena exportadora · Etapa 2 — calificación: Incoterm y lugar (15), hoja de costos (30), forma de pago (15),
    contraoferta (20: descuento máximo, decisión y correo) y proforma (20). Cada ítem nombra su regla; los errores
    dejan consecuencias en las etapas donde explotan. La proforma aceptada es el relevo a las etapas 3, 4 y 8. */
-import {PRODUCTS2,DESTS2,BUYERS2,POLICY2,PAYMENTS2,termsOk,payOk,SEA_ONLY} from './data.js';
+import {PRODUCTS2,DESTS2,BUYERS2,POLICY2,KEEP2,LEAVE2,PAYMENTS2,termsOk,payOk,SEA_ONLY} from './data.js';
 import {prices} from './cases.js';
 import {num,near} from '../kit/num.js';
 import {addDays,daysBetween} from '../stage0/cases.js';
 
-export const MAX2={term:15,price:30,pay:15,counter:20,pi:20};
-export const emptyAns2=elang=>({term:'',place:'',exw:'',fca:'',frt:'',cpt:'',cip:'',pay:'',maxD:'',dec:'',offerD:'',mail:{},piQty:'',piUnit:'',piTotal:'',piValid:'',piPay:'',elang});
+export const MAX2={term:14,price:28,pay:13,counter:27,pi:18};
+/* a percentage typed with one separator is a decimal, even with three figures after it (10.725 is not ten thousand) */
+export const pct=v=>{const s=String(v==null?'':v).replace(/[\s%]/g,'');return /^\d+([.,]\d+)?$/.test(s)?Number(s.replace(',','.')):num(s)};
+/* a condition only fits its payment term: there is an advance to raise only in cash in advance */
+export const condOk=(cond,pay)=>cond==='vol'||(cond==='adv'&&pay==='cia');
+export const emptyAns2=elang=>({term:'',place:'',exw:'',fca:'',frt:'',cpt:'',cip:'',pay:'',maxD:'',dec:'',offerD:'',mail:{},cls:'',piQty:'',piUnit:'',piTotal:'',piValid:'',piPay:'',piLead:'',elang});
 const r2=n=>Math.round(n*100)/100;
 /* the named place: F rules hand over in Colombia (FOB and FAS at the port; FCA at the airport or port, or at our plant
    where the buyer's carrier collects), EXW at our plant, C rules at destination. Returns the list of valid places. */
@@ -20,58 +24,79 @@ export const fixOk=(c,m,term)=>{if(!m||m.term!=='fix')return false;const w=Strin
 export const ownQuote=(c,a)=>{const k=lines(c).slice(-1)[0][0];return num(a[k])};
 /* the agreed total after the negotiation */
 export function agreed(c,dec,offerD,q0){const q=q0||prices(c).quote;
- if(dec==='grant'||dec==='accept')return r2(q*(1-c.counter.d/100));if(dec==='partial')return r2(q*(1-(num(offerD)||0)/100));return q}
+ if(dec==='grant'||dec==='accept')return r2(q*(1-c.counter.d/100));if(dec==='partial')return r2(q*(1-(pct(offerD)||0)/100));return q}
 export function expected2(c,term){const P=prices(c,term&&termsOk(c.mode,c.want).includes(term)?term:undefined),T=termsOk(c.mode,c.want),pays=payOk(c.profile,P.quote),decs=c.counter.kind==='inside'?['grant','partial']:['partial','reject'];
  const dec=decs[0],total=agreed(c,dec,c.counter.kind==='inside'?'':String(P.maxD),P.quote);
  return {...P,terms:T,term:T[0],place:placeOk(c,T[0]),pays,pay:pays[0],decs,dec,total,unit:r2(total/c.qty)}}
 
 /* price lines the case needs */
-export function lines(c){return c.want==='origin'?[['exw',15],['fca',15]]:c.want==='freight'?[['exw',10],['fca',10],['frt',5],['cpt',5]]:[['exw',8],['fca',7],['frt',5],['cpt',4],['cip',6]]}
+export function lines(c){return c.want==='origin'?[['exw',14],['fca',14]]:c.want==='freight'?[['exw',8],['fca',8],['frt',6],['cpt',6]]:[['exw',7],['fca',6],['frt',5],['cpt',4],['cip',6]]}
 
 export function grade2(c,a){const X=expected2(c,a.term),items=[],miss=new Set(),later=new Set(),parts={term:0,price:0,pay:0,counter:0,pi:0};
  const add=(part,id,rule,pts,max,ok,more={})=>{parts[part]+=pts;items.push({id,rule,ok,pts,max,...more});if(!ok)miss.add(rule)};
  /* 1 · Incoterm and place */
- const tOk=X.terms.includes(a.term);add('term','term','term',tOk?10:0,10,tOk,{got:a.term,want:X.terms,src:c.mode==='sea'?'ctr':undefined});
+ const tOk=X.terms.includes(a.term);add('term','term','term',tOk?9:0,9,tOk,{got:a.term,want:X.terms,src:c.mode==='sea'?'ctr':undefined});
  if(!tOk){if(SEA_ONLY.includes(a.term))later.add(c.mode==='sea'?'ctrTerm':'seaTerm');else later.add('wrongTerm')}
  const pList=placesOk(c,tOk?a.term:X.term),pWant=pList[0],pOk=!!a.place&&pList.includes(a.place);add('term','place','place',pOk?5:0,5,pOk,{got:a.place,want:pWant});if(!pOk)later.add('noPlace');
  /* 2 · cost sheet */
  /* FCA at our plant: the buyer's carrier collects there, so the price has no truck to the port */
  const atPlant=a.term==='FCA'&&a.place==='farm'&&c.want==='origin',fcaWant=atPlant?r2(X.exw+c.export):X.first;
+ /* at our plant the quote at origin is smaller too: the discount room and the totals follow it */
+ if(atPlant){X.quote=fcaWant;X.maxDraw=Math.max(0,(X.exw-X.floorPrice)/fcaWant*100);X.maxD=Math.floor(X.maxDraw*10)/10}
  const want={exw:X.exw,fca:fcaWant,frt:X.freight,cpt:X.cpt,cip:X.cip};let low=false;
  for(const [k,pts] of lines(c)){const g=num(a[k]),ok=near(g,want[k],1);add('price',k,k==='exw'?'exw':k==='fca'?'fca':k==='frt'||k==='cpt'?'freight':'ins',ok?pts:0,pts,ok,{got:a[k],want:want[k]});
   if(!ok&&Number.isFinite(g)&&g<want[k]-1)low=true;if(!ok&&k==='cip')later.add('noIns')}
  if(low)later.add('lowPrice');
+ if(c.want==='insured'&&!/^CI[PF]$/.test(a.term||''))later.add('noIns');
  /* 3 · payment */
- const payOK=X.pays.includes(a.pay);add('pay','pay','pay',payOK?15:0,15,payOK,{got:a.pay,want:X.pays});if(!payOK)later.add('riskyPay');
+ const payOK=X.pays.includes(a.pay);add('pay','pay','pay',payOK?13:0,13,payOK,{got:a.pay,want:X.pays});if(!payOK)later.add('riskyPay');
  /* 4 · counter-offer */
  /* the maximum discount: rounded down (offering it must never break the floor); computed on the right quote or,
     without a second penalty, on the student's own quote and product price */
- const md=num(a.maxD),oq=ownQuote(c,a),oe=num(a.exw),rawOwn=Number.isFinite(oq)&&oq>0&&Number.isFinite(oe)?Math.max(0,(oe-X.floorPrice)/oq*100):NaN;
+ add('counter','cls','class',a.cls==='counter'?3:0,3,a.cls==='counter',{got:a.cls});
+ const md=pct(a.maxD),oq=ownQuote(c,a),oe=num(a.exw),rawOwn=Number.isFinite(oq)&&oq>0&&Number.isFinite(oe)?Math.max(0,(oe-X.floorPrice)/oq*100):NaN;
  const mdOk=Number.isFinite(md)&&((md>=X.maxD-.15&&md<=X.maxDraw+1e-6)||(Number.isFinite(rawOwn)&&md>=Math.floor(rawOwn*10)/10-.15&&md<=rawOwn+1e-6));add('counter','maxD','floor',mdOk?8:0,8,mdOk,{got:a.maxD,want:X.maxD});
- const m0=a.mail||{};let decOk=X.decs.includes(a.dec)&&(a.dec==='reject'||!!m0.cond&&m0.cond!=='none');const od=num(a.offerD);
+ const m0=a.mail||{};let decOk=X.decs.includes(a.dec)&&(a.dec==='reject'||!!m0.cond&&m0.cond!=='none');const od=pct(a.offerD);
  if(a.dec==='partial')decOk=decOk&&Number.isFinite(od)&&od>0&&od<=X.maxDraw+1e-6&&(c.counter.kind==='above'||od<c.counter.d);
  add('counter','dec','counter',decOk?7:0,7,decOk,{got:a.dec,want:X.decs,od:a.offerD});
  const floorBroken=(a.dec==='grant'||a.dec==='accept')&&c.counter.kind==='above'||(a.dec==='partial'&&Number.isFinite(od)&&od>X.maxDraw+1e-6);if(floorBroken){miss.add('floor');later.add('floor')}
- const m=a.mail||{},need=!X.terms.includes(c.askTerm),mailPts=!m.pos?0:(m.pos&&m.pos===(a.dec==='accept'?'grant':a.dec)?2:0)+((a.dec==='reject'||m.cond&&m.cond!=='none')?1:0)+(m.valid==='30'?1:0)+(!need||fixOk(c,m,a.term)?1:0);
- add('counter','mail','mail',mailPts,5,mailPts===5,{need,m});
+ /* the reply: position 2, a condition that fits the payment term 1, validity 1, tone 2, lead time 1, Incoterm explained 2 */
+ const m=a.mail||{},need=!X.terms.includes(c.askTerm),bits=!m.pos?{}:{pos:m.pos===(a.dec==='accept'?'grant':a.dec),cond:a.dec==='reject'?!m.cond||m.cond==='none':condOk(m.cond,a.pay),valid:m.valid==='30',
+  tone:m.tone==='polite',lead:num(m.lead)===c.lead,fix:!need||fixOk(c,m,a.term),reason:!need||m.reason==='right'};
+ const W={pos:2,cond:1,valid:1,tone:2,lead:1,fix:1,reason:1},mailPts=Object.entries(bits).reduce((x,[k,ok])=>x+(ok?W[k]:0),0);
+ add('counter','mail','mail',mailPts,9,mailPts===9,{need,m,bits});
  /* 5 · pro forma */
  const total=agreed(c,a.dec,a.offerD,X.quote),tot=num(a.piTotal),own=Number.isFinite(oq)&&oq>0?agreed(c,a.dec,a.offerD,oq):NaN;
  /* the pro forma is right with the right quote, or consistent with the student's own quote (no second penalty) */
  const base=near(tot,total,1)||near(tot,c.qty*r2(total/c.qty),.011)?total:Number.isFinite(own)&&(near(tot,own,1)||near(tot,c.qty*r2(own/c.qty),.011))?own:total,qOk=num(a.piQty)===c.qty,un=num(a.piUnit),unOk=near(un,r2(base/c.qty),.011);
  /* a real pro forma: total = quantity × unit price (rounded to cents), or the agreed total within USD 1 */
  const toOk=near(tot,base,1)||(unOk&&near(tot,r2(c.qty*un),.011));
- const pvOk=qOk&&toOk&&unOk;add('pi','piVals','pi',(qOk?3:0)+(toOk?6:0)+(unOk?3:0),12,pvOk,{qOk,toOk,unOk,total});if(!pvOk)later.add('piDiff');
- const days=a.piValid?daysBetween(c.base,a.piValid):NaN,vOk=Number.isFinite(days)&&days>0&&days<=POLICY2.validity;add('pi','piValid','valid',vOk?4:0,4,vOk,{days});if(!vOk)later.add(Number.isFinite(days)&&days>POLICY2.validity?'longValid':'noValid');
- const ppOk=!!a.piPay&&a.piPay===a.pay;add('pi','piPay','pi',ppOk?4:0,4,ppOk);if(!ppOk)later.add('piDiff');
+ const pvOk=qOk&&toOk&&unOk;add('pi','piVals','pi',(qOk?3:0)+(toOk?4:0)+(unOk?3:0),10,pvOk,{qOk,toOk,unOk,total});if(!pvOk)later.add('piDiff');
+ const days=a.piValid?daysBetween(c.base,a.piValid):NaN,vOk=Number.isFinite(days)&&days>0&&days<=POLICY2.validity;add('pi','piValid','valid',vOk?3:0,3,vOk,{days});if(!vOk)later.add(Number.isFinite(days)&&days>POLICY2.validity?'longValid':'noValid');
+ const ppOk=!!a.piPay&&a.piPay===a.pay;add('pi','piPay','pi',ppOk?3:0,3,ppOk);if(!ppOk)later.add('piDiff');
+ const ldOk=num(a.piLead)===c.lead;add('pi','piLead','lead',ldOk?2:0,2,ldOk,{got:a.piLead,want:c.lead});if(!ldOk)later.add('piDiff');
  const score=Math.round(Object.values(parts).reduce((x,y)=>x+y,0));
- const handoff={stage:2,floorOk:!floorBroken,po:c.po||null,unitPrice:Number.isFinite(un)?un:null,freight:X.freight,premium:/CIP|CIF/.test(a.term||'')?X.premium:0,placeTxt:a.placeTxt||'',cond:(a.mail||{}).cond||null,hs:c.hs||PRODUCTS2[c.product].hs,currency:'USD',origin:'Colombia',market:c.dest,product:c.product,qty:c.qty,unit:PRODUCTS2[c.product].unit,mode:c.mode,term:a.term,place:a.place,destPlace:c.destPlace,dest:c.dest,buyer:c.buyer,total:Number.isFinite(tot)?tot:total,pay:a.pay,ship:c.ship,valid:a.piValid,termOk:tOk,insOk:c.want!=='insured'||items.find(i=>i.id==='cip').ok,payOk:payOK,priceOk:!low,piOk:pvOk&&ppOk};
+ const res=outcome(c,a);
+ const handoff={stage:2,profit:res.profit,buyerQty:res.qty,lead:c.lead,floorOk:!floorBroken,po:c.po||null,unitPrice:Number.isFinite(un)?un:null,freight:X.freight,premium:/CIP|CIF/.test(a.term||'')?X.premium:0,placeTxt:a.placeTxt||'',cond:(a.mail||{}).cond||null,hs:c.hs||PRODUCTS2[c.product].hs,currency:'USD',origin:'Colombia',market:c.dest,product:c.product,qty:c.qty,unit:PRODUCTS2[c.product].unit,mode:c.mode,term:a.term,place:a.place,destPlace:c.destPlace,dest:c.dest,buyer:c.buyer,total:Number.isFinite(tot)?tot:total,pay:a.pay,ship:c.ship,valid:a.piValid,termOk:tOk,insOk:c.want!=='insured'||items.find(i=>i.id==='cip').ok,payOk:payOK,priceOk:!low,piOk:pvOk&&ppOk};
  return {score,max:100,parts,items,miss:[...miss],later:[...later],exp:X,handoff}}
+
+/* what the buyer does with the final offer and what the sale earns (game estimate, the rule is shown before deciding):
+   the whole order if the discount given reaches the share this profile needs; three quarters if it is less; with no
+   discount, half, or nothing when they asked for LEAVE2 % or more */
+export function outcome(c,a){const asked=c.counter.d,need=r2(asked*KEEP2[c.profile]),off=a.dec==='grant'||a.dec==='accept'?asked:a.dec==='partial'?Math.max(0,pct(a.offerD)||0):0;
+ const share=off>=need-1e-9?1:off>0?.75:asked>=LEAVE2?0:.5,qty=Math.round(c.qty*share),X=prices(c,a.term);
+ const atPlant=a.term==='FCA'&&a.place==='farm'&&c.want==='origin',own=ownQuote(c,a),q=Number.isFinite(own)&&own>0?own:atPlant?r2(X.exw+c.export):X.quote;
+ const typed=num(a.piTotal),total=Number.isFinite(typed)&&typed>0?typed:agreed(c,a.dec,a.offerD,q),sales=r2(total/c.qty*qty);
+ let cost=0;if(qty){const P=prices({...c,qty},a.term),ins=c.want==='insured'?r2(sales*1.1*X.insRate/100):0;
+  cost=r2(P.cost+(atPlant?0:c.inland)+c.export+(c.want==='origin'?0:P.thc+P.freight)+ins)}
+ return {asked,off,need,share,qty,sales,cost,profit:r2(sales-cost)}}
 
 /* everything right, for tests and the class solution */
 export function perfect2(c,elang){const X=expected2(c),a=emptyAns2(elang),f=n=>n.toFixed(2);
  Object.assign(a,{term:X.term,place:X.place,exw:f(X.exw),fca:f(X.first),frt:f(X.freight),cpt:f(X.cpt),cip:f(X.cip),pay:X.pay,maxD:X.maxD.toFixed(1),dec:X.dec,offerD:X.dec==='partial'?X.maxD.toFixed(1):''});
- a.mail={greet:0,term:'fix',tMode:c.mode==='air'?'air':'sea',tRule:X.term,tAsk:c.askTerm,pos:X.dec,cond:X.dec==='reject'?'none':'adv',valid:'30'};
- const tot=agreed(c,a.dec,a.offerD,X.quote),unit=r2(tot/c.qty);Object.assign(a,{piQty:String(c.qty),piTotal:f(r2(unit*c.qty)),piUnit:f(unit),piValid:c.valid,piPay:X.pay});return a}
+ a.cls='counter';
+ a.mail={greet:0,term:'fix',reason:'right',tone:'polite',lead:String(c.lead),tMode:c.mode==='air'?'air':'sea',tRule:X.term,tAsk:c.askTerm,pos:X.dec,cond:X.dec==='reject'?'none':X.pay==='cia'?'adv':'vol',valid:'30'};
+ const tot=agreed(c,a.dec,a.offerD,X.quote),unit=r2(tot/c.qty);Object.assign(a,{piQty:String(c.qty),piTotal:f(r2(unit*c.qty)),piUnit:f(unit),piValid:c.valid,piPay:X.pay,piLead:String(c.lead)});return a}
 
 /* result code product tag */
 export const prOf2=c=>c.product;

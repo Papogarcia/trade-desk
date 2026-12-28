@@ -31,7 +31,7 @@ function clock(p,x,y,r,hrs,label,col){p.ell(x,y,r,r,'#2a241c');p.ell(x,y,r-1,r-1
 function board(p,x,y,w,h){p.r(x-1,y-1,w+2,h+2,'#6b5e48');p.r(x,y,w,h,'#f7f9fb');
  const st=[['EXW','#2f7d47'],['FCA','#1f6fd1'],['CPT','#6b3d8a'],['CIP','#b8372d']];
  /* the price ladder: each rule one step higher, labels inside the board, no text in only one language */
- st.forEach(([s,c],i)=>{const sx=x+3+i*(w-6)/4,sy=y+h-3-i*3.2;p.r(sx,sy,(w-6)/4-1,2,c);p.text(s,sx,sy-4.2,c,3.4)});p.r(x+w-8,y+h,5,2,'#2a241c')}
+ st.forEach(([s,c],i)=>{const sx=x+3+i*(w-6)/4,sy=y+h-3-i*3.2;p.r(sx,sy,(w-6)/4-1,2,c);p.text(s,sx,sy-4.2,c,3.4,'monospace')});p.r(x+w-8,y+h,5,2,'#2a241c')}
 function desk(p,x,y,w,h,t){p.r(x,y,w,h,'#7a5233');p.r(x,y,w,2,'#9a6a43');p.r(x,y+h-2,w,2,dk('#7a5233',.3));
  const lx=x+w*.42;p.r(lx,y-11,22,11,'#2d3440');p.r(lx+1,y-10,20,9,'#cfe3f5');p.r(lx+2,y-9,10,1,'#1f4e79');for(let i=0;i<4;i++)p.r(lx+2,y-7+i*1.6,8+(i%2)*6,.8,'#7d8a99');p.r(lx+14,y-7,6,5,'#eaf2fd');p.r(lx-2,y-1,26,1.5,'#9aa3ad');
  const blink=Math.floor(t*1.5)%2;p.px(lx+19,y-2.5,blink?'#2f7d47':'#1b2430');
