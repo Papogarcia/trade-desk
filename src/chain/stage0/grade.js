@@ -96,7 +96,7 @@ export function gradeStage0(c,ans){const P=productOf(c),items=[],miss=new Set(),
  const parts={hs:hsPts,file:filePts,q:qPts,email:ePts,dec:dPts},score=Object.values(parts).reduce((a,b)=>a+b,0);
  /* what goes on in the chain */
  const gaps=c.defects.filter(([k])=>!items.find(x=>x.id==='card:'+k).ok).map(d=>d[0]);
- const handoff={stage:0,product:c.product.id,variety:c.product.variety,hs:ans.hs||'',hsOk:hsPts===MAX0.hs,gaps,filed:filed.slice(),
+ const handoff={stage:0,product:c.product.id,variety:c.product.variety,boxes:c.order.boxes,buyerCo:c.buyer.co,hs:ans.hs||'',hsOk:hsPts===MAX0.hs,gaps,filed:filed.slice(),
   ship:ans.dec==='reschedule'&&ans.newShip?ans.newShip:c.order.ship,readyOn:E.ready,shipsUnready:ans.dec==='ontime'&&E.resched,needlessDelay:ans.dec==='reschedule'&&!E.resched,
   originCert:(ans.q||{}).origin===Q0.origin.a&&M.origin,inspectPlanned:(ans.q||{}).inspect===Q0.inspect.a,tariffChecked:c.qs.includes('brief')?(ans.q||{}).brief===Q0.brief.a:null,ref:c.ref};
  return {score,max:100,parts,items,miss:[...miss],handoff,expected:E,later:consequences(handoff)}}

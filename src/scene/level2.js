@@ -109,7 +109,8 @@ export function drawOpsDesk(W,H,tt){const t=store.SE?tt-store.SE.t0:99;
  R('#1b1b1b',W*.62,H-10,10,4);R('#333',W*.62+1,H-12,8,2);R('#e0577a',W*.75,H-11,4,4);R('#cfcfcf',W*.75+1,H-13,1,2)}
 store.lastFrame=0;
 export function loop(now){requestAnimationFrame(loop);if(store.RENDERER==='phaser'||store.RM||stage.classList.contains('off')||document.hidden)return;if(now-store.lastFrame<(/\b(title|chainhub)\b/.test(stage.className)?50:33))return;store.lastFrame=now;try{drawScene(now/1000)}catch(e){if(!store.drawWarned){store.drawWarned=1;console.warn('scene draw failed:',e)}}}
-store.RM=store.G.motion===false;document.documentElement.classList.toggle('calm',store.RM);
+/* the game's own setting wins; when the player never chose, follow the system's «reduce motion» */
+store.RM=store.G.motion===false||(store.G.motion==null&&typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches);document.documentElement.classList.toggle('calm',store.RM);
 requestAnimationFrame(loop);
 export function stageMode(m){stage.className=m;emit('stage:mode',{mode:m});if(m==='off')return;sizeStage();
  store.SKYCYC=m==='home'||m==='title'||m==='chainhub';

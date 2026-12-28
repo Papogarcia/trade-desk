@@ -18,6 +18,9 @@ export const PACK3={
  coffee:{net:70,iu:P2('bag','saco'),iuPl:P2('bags','sacos'),per:1,cold:null,sym:['dry','hooks'],defects:'bag',box:[90,60,22]},
  candy:{net:10,iu:P2('carton of 10 kg','cartón de 10 kg'),iuPl:P2('cartons','cartones'),per:1,cold:null,sym:['dry','heat'],defects:'candy'},
  swim:{net:6.8,iu:P2('piece','pieza'),iuPl:P2('pieces','piezas'),per:40,cold:null,sym:['dry'],defects:'swim'}};
+/* the other flowers that can arrive from stage 1: same packing family as the rose; per = bunches, stems or trays per box */
+for(const k of Object.keys(PRODUCTS2).filter(k=>k.startsWith('fl_'))){const P=PRODUCTS2[k],fresh=!['fl_preserved','fl_roseplant'].includes(k),unitE=P.unit[0].match(/\d+ (\w+)/)[1],unitS=P.unit[1].match(/\d+ (\w+)/)[1];
+ PACK3[k]={net:Math.round(P.kg*.86*10)/10,iu:P2(unitE.replace(/s$/,''),unitS.replace(/s$/,'')),iuPl:P2(unitE,unitS),per:P.per,cold:fresh?'rose':k==='fl_roseplant'?'fruit':null,sym:fresh||k==='fl_roseplant'?['temp','up']:['dry','up'],defects:'flower'}}
 export const boxOf=p=>PRODUCTS2[p].box||PACK3[p].box;
 
 /* cold rooms of the packing house: the fruit room and the flower room (fictional plant) */
@@ -27,7 +30,8 @@ export const ROOMS3={
  dry:{t:P2('Dry warehouse (ambient)','Bodega seca (ambiente)')}};
 /* acceptable set-points (°C) from the sources; null = ambient, no set-point */
 export const TEMP3={rose:[0,1],fruitG:[7,10],fruitP:[2,10]};
-export const tempRange=p=>p==='rose'?TEMP3.rose:p==='gulupa'?TEMP3.fruitG:p==='physalis'?TEMP3.fruitP:null;
+/* other fresh temperate cut flowers: 0–1 °C like most temperate cut flowers (UC Davis); rose plants 2–8 °C (game estimate) */
+export const tempRange=p=>p==='rose'?TEMP3.rose:p==='gulupa'?TEMP3.fruitG:p==='physalis'?TEMP3.fruitP:p==='fl_roseplant'?[2,8]:p.startsWith('fl_')&&p!=='fl_preserved'?[0,1]:null;
 export const roomOf=p=>PACK3[p].cold||'dry';
 
 /* ISO 780 handling symbols used in the game. The mapping "which apply to which product" is a criterion of the game
@@ -62,6 +66,8 @@ export const MARK_FAULTS={
 /* the sampling plan the game uses: MIL-STD-105E tables I and II-A, general level II, normal, single.
    [lot from, lot to, letter, sample, {AQL: [Ac, Re]}] */
 export const PLAN3=[
+ [51,90,'E',13,{'1.0':[0,1],'1.5':null,'2.5':null,'4.0':[1,2]}],
+ [91,150,'F',20,{'1.0':null,'1.5':null,'2.5':[1,2],'4.0':[2,3]}],
  [151,280,'G',32,{'1.0':null,'1.5':[1,2],'2.5':[2,3],'4.0':[3,4]}],
  [281,500,'H',50,{'1.0':[1,2],'1.5':[2,3],'2.5':[3,4],'4.0':[5,6]}],
  [501,1200,'J',80,{'1.0':[2,3],'1.5':[3,4],'2.5':[5,6],'4.0':[7,8]}],
@@ -122,6 +128,7 @@ export const SRC3={
  rose:P2('UC Davis Postharvest Center, «Rose»: store dry at 0–1 °C; some cultivars are ethylene sensitive. postharvest.ucdavis.edu — consulted 28 Dec. 2026','UC Davis Postharvest Center, «Rose»: guardar en seco a 0–1 °C; algunos cultivares son sensibles al etileno. postharvest.ucdavis.edu — consultado el 28 dic. 2026'),
  passion:P2('UC Davis Postharvest Center, «Passion Fruit» (A. Kader): 7–10 °C partially ripe, 90–95% RH; highest ethylene producer. postharvest.ucdavis.edu — consulted 28 Dec. 2026','UC Davis Postharvest Center, «Passion Fruit» (A. Kader): 7–10 °C parcialmente madura, 90–95 % HR; el mayor productor de etileno. postharvest.ucdavis.edu — consultado el 28 dic. 2026'),
  physalis:P2('Balaguera-López et al. (2015), Agronomía Colombiana 33(3) (2 and 6 °C); García-Muñoz and Tarazona (2024), AIMS Agriculture and Food 9(3) (10 °C). Game range 2–10 °C based on these studies — consulted 28 Dec. 2026','Balaguera-López et al. (2015), Agronomía Colombiana 33(3) (2 y 6 °C); García-Muñoz y Tarazona (2024), AIMS Agriculture and Food 9(3) (10 °C). Rango del juego 2–10 °C basado en esos estudios — consultado el 28 dic. 2026'),
+ temperate:P2('UC Davis Postharvest Center: most temperate cut flowers are stored at 0–1 °C (note in «Bouvardia»). postharvest.ucdavis.edu — consulted 28 Dec. 2026','UC Davis Postharvest Center: la mayoría de las flores de corte de clima templado se guardan a 0–1 °C (nota en «Bouvardia»). postharvest.ucdavis.edu — consultado el 28 dic. 2026'),
  compat:P2('UC Davis Postharvest Center, Compatibility chart for short-term transport or storage (ethylene below 1 ppm; keep producers and sensitive products apart) — consulted 28 Dec. 2026','UC Davis Postharvest Center, tabla de compatibilidad para transporte o almacenamiento corto (etileno bajo 1 ppm; separar productores y sensibles) — consultado el 28 dic. 2026'),
  aql:P2('U.S. DoD, MIL-STD-105E (1989): 3.1, 4.9.1, 4.10.1.1, tables I and II-A (numbers kept in ANSI/ASQ Z1.4 and ISO 2859-1). Values pending validation by a quality expert — consulted 28 Dec. 2026','U.S. DoD, MIL-STD-105E (1989): 3.1, 4.9.1, 4.10.1.1, tablas I y II-A (números conservados en ANSI/ASQ Z1.4 e ISO 2859-1). Valores pendientes de validación por un experto en calidad — consultado el 28 dic. 2026'),
  policy:P2('Ruta Andina Export packing purchase policy (fictional company; game estimate)','Política de compras de empaque de Ruta Andina Export (empresa ficticia; estimado del juego)'),
@@ -129,7 +136,7 @@ export const SRC3={
  job:P2('Real job offers in Colombia (elempleo, computrabajo, magneto365) — consulted 28 Dec. 2026','Ofertas de empleo reales en Colombia (elempleo, computrabajo, magneto365) — consultado el 28 dic. 2026')};
 export const RULE_SRC3={layer:'plan',layers:'plan',pallets:'plan',ispm:'ispm',cheap:'policy',origin:'cfr',marks:'marks',syms:'iso780',temp:'rose',eth:'compat',logger:'compat',aql:'aql'};
 /* temperature source depends on the product */
-export const tempSrc=p=>p==='rose'?'rose':p==='gulupa'?'passion':p==='physalis'?'physalis':'plan';
+export const tempSrc=p=>p==='rose'?'rose':p==='gulupa'?'passion':p==='physalis'?'physalis':p.startsWith('fl_')&&p!=='fl_preserved'&&p!=='fl_roseplant'?'temperate':'plan';
 
 /* what each mistake causes later in the chain (stage number) */
 export const LATER3={

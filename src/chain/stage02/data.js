@@ -15,6 +15,15 @@ export const PRODUCTS2={
  candy:{name:P2('Hard candies and lollipops','Caramelos duros y chupetines'),hs:'1704.90',unit:P2('cartons of 10 kg','cartones de 10 kg'),box:[50,35,30],kg:10.8,cost:[24,29],mode:'sea',origin:P2('Cali, Valle del Cauca','Cali, Valle del Cauca')},
  swim:{name:P2('Women\'s swimwear of synthetic fibres','Vestidos de baño de fibras sintéticas para mujer'),hs:'6112.41',unit:P2('cartons of 40 pieces','cartones de 40 piezas'),box:[60,40,35],kg:7.5,cost:[300,360],mode:'air',origin:P2('Medellín, Antioquia','Medellín, Antioquia')}};
 export const PROD_ORDER2=['rose','gulupa','physalis','cosmetic','coffee','candy','swim'];
+/* the other flowers of stage 1, so a chain shipment keeps its product. Box sizes, weights and costs per box are game
+   estimates (QB, HB and FB are the usual flower box names). */
+const FLBOX={QB:{box:[105,26,13],kg:9.5,cost:[30,46]},HB:{box:[105,52,26],kg:16,cost:[55,80]},FB:{box:[105,52,52],kg:22,cost:[60,90]}};
+const FLOWERS=[['carnMini','0603.12','Fresh miniature carnations','Clavel miniatura fresco','bunches','ramos','QB'],['carn','0603.12','Fresh standard carnations','Clavel estándar fresco','bunches','ramos','QB'],
+ ['pompon','0603.14','Fresh pompon chrysanthemums','Crisantemo pompón fresco','bunches','ramos','QB'],['disbud','0603.14','Fresh disbud chrysanthemums','Crisantemo disbud fresco','bunches','ramos','QB'],
+ ['alstro','0603.19','Fresh alstroemeria','Alstroemeria fresca','bunches','ramos','QB'],['gyp','0603.19','Fresh gypsophila','Gypsophila fresca','bunches','ramos','QB'],
+ ['hydr','0603.19','Fresh hydrangeas','Hortensias frescas','stems','tallos','HB'],['preserved','0603.90','Preserved roses','Rosas preservadas','boxes','cajas','QB'],['roseplant','0602.40','Young rose plants','Plantas de rosa (esquejes enraizados)','trays','bandejas','FB']];
+for(const [id,hs,en,es,uE,uS,bx] of FLOWERS){const b=FLBOX[bx],per=bx==='QB'?(uE==='bunches'?10:8):bx==='HB'?(uE==='bunches'?16:12):20;
+ PRODUCTS2['fl_'+id]={name:P2(en,es),hs,unit:P2(`boxes (${bx}, ${per} ${uE})`,`cajas (${bx}, ${per} ${uS})`),box:b.box,kg:b.kg,cost:b.cost,mode:'air',origin:P2('Sabana de Bogotá, Cundinamarca','Sabana de Bogotá, Cundinamarca'),flower:id,per,box0:bx}}
 
 /* ports and airports */
 export const ORIGIN_PLACES={air:{id:'bog',name:'Bogotá, El Dorado Airport (BOG)'},sea:[{id:'ctg',name:'Cartagena (Colombia)'},{id:'bun',name:'Buenaventura (Colombia)'}]};
@@ -27,12 +36,16 @@ export const DESTS2={
 
 /* fictional buyers with fictional credit files */
 export const BUYERS2=[
- {id:'b1',co:'Harbor Lane Produce LLC',name:'Megan Torres',dest:'us',style:'brief'},
+ {id:'b1',co:'Harbor Lane Produce LLC',name:'Laura Bennett',dest:'us',style:'brief'},
  {id:'b2',co:'Maple Market Foods Inc.',name:'Olivia Martin',dest:'ca',style:'warm'},
  {id:'b3',co:'Thistle & Co. Imports Ltd',name:'James Whitaker',dest:'uk',style:'formal'},
  {id:'b4',co:'Tulip Gate Trading B.V.',name:'Sanne de Vries',dest:'nl',style:'direct'},
  {id:'b5',co:'Sakura Select K.K.',name:'Kenji Watanabe',dest:'jp',style:'formal'},
- {id:'b6',co:'Sunrise Blooms Wholesale LLC',name:'Carlos Rivera',dest:'us',style:'tough'}];
+ {id:'b6',co:'Sunrise Blooms Wholesale LLC',name:'Megan Torres',dest:'us',style:'tough'},
+ /* the other Miami buyers of stage 1, so the chain keeps the same buyer */
+ {id:'b7',co:'Coral Gables Floral Supply Inc.',name:'David Chen',dest:'us',style:'warm',chain:true},
+ {id:'b8',co:'Bayfront Flower Imports LLC',name:'Ashley Brooks',dest:'us',style:'brief',chain:true},
+ {id:'b9',co:'Petal Point Distributors Inc.',name:'Carlos Rivera',dest:'us',style:'direct',chain:true}];
 /* credit profiles: how the buyer has paid us; the company policy decides the payment term from this (estimado del juego) */
 export const PROFILES2={
  newb:{t:P2('New buyer, no history with us','Comprador nuevo, sin historial con nosotros'),years:0,late:0},

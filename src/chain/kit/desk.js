@@ -17,7 +17,8 @@ import {sp} from '../../scene/sprites.js';
 import {DCSS,SIM,EL,narrate,nsp,nspOne,narrBtn,sayEn,wireNarrBtn,spotOn,clearSpot} from '../desk0.js';
 import {tourShow,tourCheck,quitTour,endTour} from '../tour0.js';
 import {mountLive} from '../art/live.js';
-import {st,T,CSS} from '../view.js';
+import {st,T,CSS,chainData} from '../view.js';
+import {saveG} from '../../core/state.js';
 
 const P2=(en,es)=>[en,es];
 export const DT=(en,es)=>SIM()==='es'?es:en;
@@ -81,19 +82,23 @@ export function makeDesk(def){
    <button class="dkSeal" id="seal" ${ready(S)&&!dm?'':'disabled'}>${esc(T(def.sealLabel))}</button></div>
   </main>${arrive?`<div class="dkArrive" id="dkArr" role="dialog" aria-label="${L('Stage','Etapa')} ${def.n}"><div class="dkArrIn"><canvas class="stlive" data-scene="${def.scene}" aria-hidden="true"></canvas>
    <div class="dkArrCap"><span class="k">${L('STAGE','ETAPA')} ${def.n}</span><h1>${esc(T(def.title))}</h1><p>${esc(def.company(c))} · ${esc(T(def.role))}</p><p class="t">${esc(def.dateLine(c))} · ${clock(0,def.startMin)}</p><small>${L('Tap to start','Toca para empezar')}</small></div></div></div>`:''}`;
-  if(arrive)arrival(S);setTimeout(mountLive,0);wire(S)}
+  if(arrive)arrival(S);setTimeout(mountLive,0);wire(S);saveWip(S)}
 
  function arrival(S){const el=document.getElementById('dkArr');if(!el)return;let done=false;
   const go=()=>{if(done)return;done=true;S.ui.arrived=true;el.classList.add('out');setTimeout(()=>{el.remove();if(def.onArrive)def.onArrive(S)},store.RM?50:380)};
   narrate([`Stage ${def.n}. ${def.title[0]}.`,`Etapa ${def.n}. ${def.title[1]}.`]);el.onclick=go;el.tabIndex=-1;el.focus({preventScroll:true});
   el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();e.stopPropagation();go()}};setTimeout(go,store.RM?700:2600)}
 
- function refresh(S){if(S.tour)tourCheck(S);const b=document.getElementById('seal');if(b)b.disabled=!ready(S)||!!S.demo;
+ /* the case in progress is saved as the student works, so a reload or a closed tab loses nothing (practice and chain) */
+ const wkey='s'+String(def.n).padStart(2,'0');let wipT=0;
+ function saveWip(S){if(!S||S.stg!==def.n||S.demo||S.tour||S.screen!=='desk'||!['practice','chain'].includes(S.mode)||!S.c)return;clearTimeout(wipT);
+  wipT=setTimeout(()=>{if(S.screen!=='desk'||S.stg!==def.n||S.stamping)return;try{const C=chainData(),D=C[wkey]||(C[wkey]={});const u=S.ui;D.wip={mode:S.mode,c:S.c,ans:S.ans,ui:{seen:u.seen,app:u.app,doc:u.doc,pane:u.pane,mail:u.mail,min:u.min,hints:u.hints,arrived:true},t0:S.t0,saved:Date.now()};saveG()}catch(e){}},300)}
+ function refresh(S){saveWip(S);if(S.tour)tourCheck(S);const b=document.getElementById('seal');if(b)b.disabled=!ready(S)||!!S.demo;
   const s2=document.querySelector('.dkSteps');if(s2)s2.innerHTML=steps(S).map(([k,n,y])=>`<span class="${y?'y':''}">${esc(T(n))}</span>`).join('');
   const n=document.querySelector('.dkNow');if(n)n.innerHTML=nowLine(S);if(def.onRefresh)def.onRefresh(S)}
 
  function wire(S){const u=S.ui,on=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};
-  on('czBk',()=>{if(S.tour){quitTour(S);return}if(S.demo){exitDemo(S);return}A.select();modal(`<h2>${L('Leave this case?','¿Salir de este caso?')}</h2><p>${L('The case is not saved. You can start a new one any time.','El caso no se guarda. Puedes empezar otro cuando quieras.')}</p>`,L('Leave','Salir'),()=>{endTour(S);S.screen='hub';render()},L('Stay','Quedarme'))});
+  on('czBk',()=>{if(S.tour){quitTour(S);return}if(S.demo){exitDemo(S);return}A.select();modal(`<h2>${L('Leave this case?','¿Salir de este caso?')}</h2><p>${['practice','chain'].includes(S.mode)?L('Your work is saved: you can continue this case later from the stage menu.','Tu trabajo queda guardado: puedes seguir este caso después desde el menú de la etapa.'):L('The case is not saved. You can start a new one any time.','El caso no se guarda. Puedes empezar otro cuando quieras.')}</p>`,L('Leave','Salir'),()=>{endTour(S);S.screen='hub';render()},L('Stay','Quedarme'))});
   document.querySelectorAll('[data-pane]').forEach(b=>{if(b.tagName==='BUTTON')b.onclick=()=>{u.pane=b.dataset.pane;A.select();render()}});
   document.querySelectorAll('[data-obj]').forEach(b=>b.onclick=()=>{const k=b.dataset.obj;if(k==='phone'){callJuan(S);return}u.doc=u.doc===k?null:k;if(u.doc)u.seen[k]=true;spend(S,1);A.paper();render()});
   document.querySelectorAll('[data-app]').forEach(b=>b.onclick=()=>{u.app=b.dataset.app;if(u.app==='mail'){u.mail=null;u.reply=false}u.seen['app:'+u.app]=true;A.tick();render()});

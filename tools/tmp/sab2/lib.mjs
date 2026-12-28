@@ -31,14 +31,17 @@ export async function play(page,A,{sealIt=true}={}){
  await pane(page,'pc');await app(page,'mail');await page.click('.dkMail[data-mail=rfq]');await page.waitForTimeout(200);
  await app(page,'sheet');
  if(A.term!=null)await page.selectOption('#selTerm',A.term);
- if(A.place!=null)await page.selectOption('#selPlace',A.place);
+ if(A.place!=null){const tag=await page.$eval('#selPlace',e=>e.tagName);
+  if(tag==='SELECT')await page.selectOption('#selPlace',A.place);
+  else{const lab=A.placeTxt||await page.evaluate(p=>{const c=window.__td.chainState().c;return p==='bog'?'Bogotá, El Dorado Airport':p==='dest'?c.destPlace:p==='farm'?'Our plant':p===c.port?c.portName:p==='ctg'?'Cartagena':p==='bun'?'Buenaventura':p},A.place);await page.fill('#selPlace',lab)}}
  for(const k of ['exw','fca','frt','cpt','cip'])if(A[k]!=null&&await page.$('#in_'+k))await page.fill('#in_'+k,String(A[k]));
  await app(page,'credit');if(A.pay)await page.check(`input[name=pay][value=${A.pay}]`);await page.waitForTimeout(300);
  await app(page,'mail');const cm=await page.$('.dkMail[data-mail=counter]');if(cm){await cm.click();await page.waitForTimeout(200)}
  await app(page,'nego');if(A.maxD!=null)await page.fill('#in_maxD',String(A.maxD));
  if(A.dec){await page.check(`input[name=dec][value=${A.dec}]`);await page.waitForTimeout(200)}
  if(A.dec==='partial'&&A.offerD!=null)await page.fill('#in_offerD',String(A.offerD));
- for(const [p,v] of Object.entries(A.mail||{})){if(p==='greet')continue;const b=await page.$(`[data-km="${p}:${v}"]`);if(b){await b.click();await page.waitForTimeout(150)}}
+ for(const k of ['tMode','tRule','tAsk'])if(A.mail&&A.mail[k]!=null&&await page.$('#in_'+k)){await page.fill('#in_'+k,String(A.mail[k]));await page.waitForTimeout(100)}
+ for(const [p,v] of Object.entries(A.mail||{})){if(['greet','tMode','tRule','tAsk','term'].includes(p)&&await page.$('#in_tMode'))continue;if(p==='greet')continue;const b=await page.$(`[data-km="${p}:${v}"]`);if(b){await b.click();await page.waitForTimeout(150)}}
  await app(page,'pi');
  for(const k of ['piQty','piUnit','piTotal'])if(A[k]!=null)await page.fill('#in_'+k,String(A[k]));
  if(A.piPay!=null)await page.selectOption('#selPiPay',A.piPay);

@@ -38,6 +38,12 @@ export function makeStage(def){
    modal(`<h2>${L('Your first day?','¿Es tu primer día?')}</h2><p style="text-align:left">${T(def.inductPitch)}</p>`,L('Start the induction','Hacer la inducción'),()=>start('tour'),L('I know the job','Ya conozco el puesto'));
    const no=document.getElementById('mNo');if(no)no.onclick=()=>{document.getElementById('layer').innerHTML='';start(mode)};return}
   if(def.cine&&mode!=='demo'&&!D.cine&&!store.G.noCine){D.cine=today();saveG();playCinematic(def.cine.id,{onEnd:()=>{S.screen='hub';go('chain');start(mode)},back:'chain'});return}
+  /* a case left half done: continue it or start a new one */
+  if((mode==='practice'||mode==='chain')&&D.wip&&D.wip.mode===mode&&D.wip.c&&!S['wipAsked'+key]){S['wipAsked'+key]=true;A.select();
+   modal(`<h2>${L('Continue where you left off?','¿Sigues donde ibas?')}</h2><p>${L('You have a case of this stage half done. Your answers are saved.','Tienes un caso de esta etapa a medio hacer. Tus respuestas están guardadas.')}</p>`,L('Continue the case','Seguir el caso'),()=>{const w=D.wip;
+    Object.assign(S,{stg:def.n,screen:'desk',mode:w.mode,c:w.c,ans:{...def.emptyAns(EL()),...w.ans},ui:{...def.desk.newUi(),...w.ui},g:null,demo:null,keep:null,t0:Date.now()-Math.max(0,(w.saved||Date.now())-(w.t0||Date.now())),calls:w.calls||0,spent:w.spent||0});S['wipAsked'+key]=false;render()},L('Start a new one','Empezar uno nuevo'));
+   const no=document.getElementById('mNo');if(no)no.onclick=()=>{document.getElementById('layer').innerHTML='';delete D.wip;saveG();S['wipAsked'+key]=false;start(mode)};return}
+  S['wipAsked'+key]=false;
  const base=today(),prev=chainData().lastHandoff||null;let c;
   if(mode==='chain')c=def.genCase(20270101+D.runs.length,Math.max(1,D.runs.filter(r=>r.mode==='chain').length+1),base,{from:prev});
   else if(mode==='demo')c=def.demoCase();
@@ -53,7 +59,7 @@ export function makeStage(def){
   if(g.score===100)give('perfect');if(g.score>90&&!(S.ui.hints|0))give('solo');return got}
  const BADGES={...def.BADGES,perfect:[`Flawless ${def.badgeNoun[0]}`,`${def.badgeNoun[1]} impecable`,'100 points in one case','100 puntos en un caso'],solo:['On my own','Por mi cuenta','A case above 90 without calling Juan','Un caso de más de 90 sin llamar a Juan']};
 
- function seal(){const S=st();if(S.stamping||!S.c||S.stg!==def.n)return;S.stamping=true;try{A.stamp()}catch(e){A.good()}
+ function seal(){const S=st();if(S.stamping||!S.c||S.stg!==def.n)return;S.stamping=true;{const D0=data();if(D0.wip&&D0.wip.c===S.c||D0.wip&&D0.wip.c&&D0.wip.c.ref===S.c.ref)delete D0.wip}try{A.stamp()}catch(e){A.good()}
   const g=def.grade(S.c,S.ans);S.g=g;S.secs=Math.round((Date.now()-S.t0)/1000);
   const o=document.createElement('div');o.className='czSlam';o.setAttribute('aria-hidden','true');o.innerHTML=`<b style="color:#8a2b23">${esc(T(def.slam))}</b>`;document.body.appendChild(o);
   const D=data();if(S.mode==='practice')D.idx++;for(const r of g.miss)D.nb[r]=(D.nb[r]||0)+1;

@@ -28,7 +28,7 @@ export function homeLife(){clearInterval(store.lifeIv);
  store.lifeIv=setInterval(()=>{tick();if(++n%5)return;const rows=[...document.querySelectorAll('.board tr.other')];if(!rows.length)return;const r=rows[Math.floor(Math.random()*rows.length)],s=r.querySelector('.st');if(!s)return;
   const v=ST[Math.floor(Math.random()*ST.length)];s.classList.add('flip');setTimeout(()=>{s.textContent=v;s.className='st flip2 '+(v==='DELAYED'?'held':v==='BOARDING'||v==='FINAL CALL'?'boarding':v==='DEPARTED'?'cleared':'scheduled');setTimeout(()=>s.classList.remove('flip2'),300)},180)},1000);tick();
  // Juan types his message (once per day and message)
- const m=$('#hMsg');if(!m)return;const full=m.dataset.full,key=store.S.day+'|'+full;if(store.typedKey===key||store.G.motion===false)return;store.typedKey=key;
+ const m=$('#hMsg');if(!m)return;const full=m.dataset.full,key=store.S.day+'|'+full;if(store.typedKey===key||store.RM)return;store.typedKey=key;
  const face=$('#hFace'),k=moodKey(),talk=k==='boss'?'bossTalk':k;let i=0;m.textContent='';m.classList.add('typing');
  const iv=setInterval(()=>{if(!document.body.contains(m)){clearInterval(iv);return}i+=2;m.textContent=full.slice(0,i);if(i%6===0)A.voice();
   if(face&&talk!==k)face.innerHTML=sp((i/2)%2?talk:k,4);if(i>=full.length){clearInterval(iv);m.textContent=full;m.classList.remove('typing');if(face)face.innerHTML=sp(k,4)}},28);

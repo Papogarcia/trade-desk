@@ -83,5 +83,43 @@ test('el relevo lleva la proforma a las etapas 3, 4 y 8 y el código del profeso
  const code=resultCode('d2','Ana',c,g,'2027-01-11',600,c.product),r=readResultCode(code);expect(r.st).toBe('d2');expect(r.sc).toBe(100);expect(r.n).toBe('Ana');
  const d=demoCase2(),X=expected2(d);expect(d.want).toBe('insured');expect(d.counter.kind).toBe('above');expect(X.pays).toEqual(['cia'])});
 
-test('modo cadena: toma el producto y el comprador del envío de la etapa 1',()=>{
- const c=genCase2(20270101,1,B,{from:{stage:0,product:'carn'}});expect(c.product).toBe('rose');expect(c.buyer).toBe('b6');expect(c.fromStage1).toBe(true)});
+test('modo cadena: el mismo envío de la etapa 1 (producto, cajas, comprador, fecha y pedido), no una rosa cualquiera',()=>{
+ const from={stage:0,product:'carn',boxes:24,buyerCo:'Petal Point Distributors Inc.',ship:'2027-01-20',ref:'PO-25555'};
+ const c=genCase2(20270101,1,B,{from});expect(c.product).toBe('fl_carn');expect(PRODUCTS2[c.product].name[0]).toMatch(/carnation/i);expect(c.qty).toBe(24);
+ expect(c.buyer).toBe('b9');expect(c.ship).toBe('2027-01-20');expect(c.po).toBe('PO-25555');expect(c.fromStage1).toBe(true);
+ const g=grade2(c,perfect2(c,'en'));expect(g.score).toBe(100);expect(g.handoff.po).toBe('PO-25555');
+ /* the rose stays a rose, and a random practice case never gets a chain-only buyer */
+ expect(genCase2(20270101,1,B,{from:{stage:0,product:'rose',boxes:10}}).product).toBe('rose');
+ for(let i=0;i<300;i++)expect(['b7','b8','b9']).not.toContain(genCase2(500+i,i%7+1,B).buyer)});
+
+/* fallas encontradas por el evaluador aparte (docs/evaluacion/ETAPA-2-RONDA-1.md), una prueba por falla */
+const findCase=(fn,n=4000)=>{for(let i=0;i<n;i++){const c=genCase2(9000+i,i%9+1,B);if(fn(c))return c}throw new Error('no case')};
+test('seguro CIP: asegurar el 100 % en vez del 110 % se rechaza siempre',()=>{
+ let n=0;for(let i=0;i<1500;i++){const c=genCase2(7000+i,i%9+1,B);if(c.want!=='insured')continue;const a=perfect2(c,'en'),P=prices(c,a.term),wrong=P.cpt/(1-P.insRate/100);
+  if(Math.abs(wrong-P.cip)<=1)continue;a.cip=f(wrong);const g=grade2(c,a);expect(g.items.find(x=>x.id==='cip').ok).toBe(false);n++}
+ expect(n).toBeGreaterThan(50)});
+test('por barco: CIP se calcula con Cláusulas A y CIF con Cláusulas C; las dos reglas son correctas',()=>{
+ const c=findCase(c=>c.mode==='sea'&&c.want==='insured');
+ const pA=prices(c,'CIP'),pC=prices(c,'CIF');expect(pA.insRate).toBe(c.insA);expect(pC.insRate).toBe(c.insC);
+ for(const t of ['CIP','CIF']){const a=perfect2(c,'en');a.term=t;a.place='dest';const P=prices(c,t);a.cip=f(P.cip);
+  const X=expected2(c,t);a.maxD=X.maxD.toFixed(1);a.offerD=X.dec==='partial'?X.maxD.toFixed(1):'';const tot=agreed(c,a.dec,a.offerD,X.quote);a.piTotal=f(tot);a.piUnit=f(Math.round(tot/c.qty*100)/100);
+  expect(grade2(c,a).items.find(x=>x.id==='cip').ok).toBe(true)}
+ const a=perfect2(c,'en');a.term='CIP';a.place='dest';a.cip=f(pC.cip);expect(grade2(c,a).items.find(x=>x.id==='cip').ok).toBe(false)});
+test('por barco: FOB suma el cargue en el terminal (THC) y FCA no',()=>{
+ const c=findCase(c=>c.mode==='sea'&&c.want==='origin');expect(c.thc).toBeGreaterThan(0);
+ const fob=prices(c,'FOB'),fca=prices(c,'FCA');expect(fob.first).toBeCloseTo(fca.first+c.thc,2);
+ const a=perfect2(c,'en');a.term='FCA';a.place=c.port;a.fca=f(fob.first);expect(grade2(c,a).items.find(x=>x.id==='fca').ok).toBe(false);a.fca=f(fca.first);expect(grade2(c,a).items.find(x=>x.id==='fca').ok).toBe(true)});
+test('descuento máximo: redondear hacia arriba y luego ofrecerlo no premia el valor y castiga después (trampa de redondeo)',()=>{
+ let n=0;for(let i=0;i<4000&&n<40;i++){const c=genCase2(3000+i,i%9+1,B),X=expected2(c),up=Math.round(X.maxDraw*10)/10;if(up<=X.maxDraw)continue;
+  const a=perfect2(c,'en');a.maxD=up.toFixed(1);const g=grade2(c,a);expect(g.items.find(x=>x.id==='maxD').ok).toBe(false);n++}
+ expect(n).toBeGreaterThan(10)});
+test('FCA en nuestra planta es un lugar válido; FOB en la planta no',()=>{
+ const c=findCase(c=>c.want==='origin'&&c.mode==='air'),a=perfect2(c,'en');a.term='FCA';a.place='farm';expect(grade2(c,a).items.find(x=>x.id==='place').ok).toBe(true);
+ const s=findCase(c=>c.want==='origin'&&c.mode==='sea'),b=perfect2(s,'en');b.term='FOB';b.place='farm';expect(grade2(s,b).items.find(x=>x.id==='place').ok).toBe(false)});
+test('una proforma coherente con la cotización propia del estudiante no se castiga dos veces',()=>{
+ const c=findCase(c=>c.counter.kind==='inside'),a=perfect2(c,'en'),k=lines(c).slice(-1)[0][0];a[k]=f(num(a[k])+40);
+ const tot=agreed(c,a.dec,a.offerD,num(a[k]));a.piTotal=f(tot);a.piUnit=f(Math.round(tot/c.qty*100)/100);const g=grade2(c,a);
+ expect(g.items.find(x=>x.id===k).ok).toBe(false);expect(g.items.find(x=>x.id==='piVals').ok).toBe(true)});
+test('contenedor: el café va en 20 pies y los caramelos en 40 pies, y no se pide más volumen del que cabe',()=>{
+ for(let i=0;i<400;i++){const c=genCase2(1200+i,i%9+1,B);if(c.mode!=='sea')continue;const p=PRODUCTS2[c.product];
+  if(c.product==='coffee')expect(c.ctr).toBe('20');else{expect(c.ctr).toBe('40');expect(p.box[0]*p.box[1]*p.box[2]/1e6*c.qty).toBeLessThanOrEqual(62)}}});

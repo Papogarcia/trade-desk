@@ -46,15 +46,17 @@ const ORDER=['rose','gulupa','physalis','cosmetic','coffee','candy','swim'];
 export function genCase3(seed,idx,base,opt={}){const r=rng(seed*7919+idx*104729+3),pick=a=>a[Math.floor(r()*a.length)];
  const from=opt.from&&opt.from.stage===2&&PRODUCTS2[opt.from.product]?opt.from:null;
  const product=opt.product||(from?from.product:pick(ORDER)),p=PRODUCTS2[product],k=PACK3[product];
- const bId=opt.buyer||(from?from.buyer:pick(BUYERS2).id),buyer=BUYERS2.find(b=>b.id===bId)||BUYERS2[0],dest=from?from.dest:buyer.dest;
+ const bId=opt.buyer||(from?from.buyer:pick(BUYERS2.filter(b=>!b.chain)).id),buyer=BUYERS2.find(b=>b.id===bId)||BUYERS2[0],dest=from?from.dest:buyer.dest;
  const mode=p.mode;
- let qty=opt.qty||(from?from.qty:product==='coffee'?pick([250,275,300]):product==='candy'?pick([900,1100,1300]):product==='rose'?pick([60,80,100,120]):product==='swim'||product==='cosmetic'?pick([30,40,50]):pick([200,250,300,400]));
+ let qty=opt.qty||(from?from.qty:product==='coffee'?pick([250,275,300]):product==='candy'?pick([700,900,1100]):product==='rose'?pick([60,80,100,120]):product==='swim'||product==='cosmetic'?pick([30,40,50]):pick([200,250,300,400]));
  /* the inspection lot must fall in the plan table: the lot is the shipment, in inspection units */
- let lot=qty*k.per;if(lot<151){qty=Math.ceil(151/k.per);lot=qty*k.per}if(lot>10000){qty=Math.floor(10000/k.per);lot=qty*k.per}
+ /* the inspection lot is the shipment in inspection units; the plan table covers 51 to 10,000 (a tiny chain order is inspected in boxes) */
+ let lot=qty*k.per;if(lot>10000&&!from){qty=Math.floor(10000/k.per);lot=qty*k.per}
+ const iuBox=lot>10000||lot<51;if(iuBox)lot=Math.min(10000,Math.max(51,qty));
  const [h0,h1]=MAXH3[mode],maxH=opt.maxH||(h0+Math.round(r()*(h1-h0)/10)*10);
  const aqls=AQLS3.filter(a=>planFor(lot,a)),aql=opt.aql&&planFor(lot,opt.aql)?opt.aql:pick(aqls.includes('2.5')?['2.5','2.5','1.5','4.0'].filter(a=>aqls.includes(a)):aqls);
  const pl=planFor(lot,aql),lotKind=opt.lotKind||pick(['accept','accept','edge','reject']);
- const c={ref:`PO-2027-${String(410+idx*5+Math.floor(r()*4)).padStart(3,'0')}`,base,product,buyer:buyer.id,dest,mode,qty,lot,maxH,aql,lotKind,
+ const c={iuBox,ref:from&&from.po?from.po:`PO-2027-${String(410+idx*5+Math.floor(r()*4)).padStart(3,'0')}`,base,product,buyer:buyer.id,dest,mode,qty,lot,maxH,aql,lotKind,
   destPlace:from&&from.destPlace?from.destPlace:(mode==='air'?DESTS2[dest].air:DESTS2[dest].sea),term:from?from.term:null,ship:from&&from.ship?from.ship:addDays(base,mode==='air'?5:14),
   mark:buyer.co.split(/\s+/)[0].toUpperCase().replace(/[^A-Z]/g,'').slice(0,6)+'/'+(dest.toUpperCase()),fromChain:!!from};
  c.offers=offers(r,opt.offers);

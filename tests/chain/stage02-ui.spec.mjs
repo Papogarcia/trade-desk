@@ -20,7 +20,7 @@ test('primer día de la etapa 2: la inducción explica el puesto, el estudiante 
  await stepIs(page,5);await go('[data-obj="book"]');
  /* a wrong rule shows the warning and keeps the step */
  await stepIs(page,6);await go('[data-app="sheet"]');await page.locator('#selTerm').selectOption('FOB');await expect(page.locator('.tWarn')).toBeVisible();await page.locator('#selTerm').selectOption('FCA');
- await stepIs(page,7);await page.locator('#selPlace').selectOption('bog');
+ await stepIs(page,7);await fill(page,'#selPlace','Bogotá, El Dorado Airport');
  await stepIs(page,8);await go('[data-obj="notes"]');
  await stepIs(page,9);await go('[data-app="sheet"]');await fill(page,'#in_exw',p.exw);
  await stepIs(page,10);await fill(page,'#in_fca',p.fca.replace('.',','));
@@ -28,7 +28,7 @@ test('primer día de la etapa 2: la inducción explica el puesto, el estudiante 
  await stepIs(page,12);await go('[data-app="mail"]');await go('[data-mail="counter"]');
  await stepIs(page,13);await go('[data-app="nego"]');await fill(page,'#in_maxD',p.maxD);
  await stepIs(page,14);await go('input[name=dec][value=grant]');
- await stepIs(page,15);for(const k of ['term:fix','pos:grant','cond:adv','valid:30'])await go(`[data-km="${k}"]`);
+ await stepIs(page,15);await fill(page,'#in_tMode','air');await fill(page,'#in_tRule','FCA');await fill(page,'#in_tAsk','FOB');for(const k of ['pos:grant','cond:adv','valid:30'])await go(`[data-km="${k}"]`);
  await stepIs(page,16);await go('[data-app="pi"]');await fill(page,'#in_piQty',p.piQty);await fill(page,'#in_piUnit',p.piUnit);await fill(page,'#in_piTotal',p.piTotal);
  await page.locator('#selPiPay').selectOption('oa');await page.locator('#selPiValid').selectOption(p.piValid);
  await stepIs(page,17);await go('#tSeal');
@@ -43,11 +43,12 @@ test('práctica de la etapa 2: caso completo con errores; cada error trae su reg
  await P('pc');await go('[data-app="mail"]');await go('[data-mail="rfq"]');await expect(page.locator('#seal')).toBeDisabled();
  await go('[data-app="sheet"]');
  /* the wrong rule on purpose: a sea rule (or EXW) */
- const wrong=c.mode==='air'?'FOB':'EXW';await page.locator('#selTerm').selectOption(wrong);await page.locator('#selPlace').selectOption(x.place==='dest'?'dest':(c.mode==='air'?'bog':c.port));
+ const wrong=c.mode==='air'?'FOB':'EXW';await page.locator('#selTerm').selectOption(wrong);await fill(page,'#selPlace',x.place==='dest'?c.destPlace:c.portName);
  for(const k of ['exw','fca','frt','cpt','cip'])if(await page.locator('#in_'+k).count())await fill(page,'#in_'+k,p[k]);
  await go('[data-app="credit"]');await go(`input[name=pay][value=${p.pay}]`);
  await go('[data-app="mail"]');await go('[data-mail="counter"]');await go('[data-app="nego"]');await fill(page,'#in_maxD',p.maxD);await go(`input[name=dec][value=${p.dec}]`);
  if(p.dec==='partial')await fill(page,'#in_offerD',p.offerD);
+ for(const k of ['tMode','tRule','tAsk'])if(await page.locator('#in_'+k).count())await fill(page,'#in_'+k,p.mail[k]);
  for(const [k,v] of Object.entries(p.mail))if(await page.locator(`[data-km="${k}:${v}"]`).count())await go(`[data-km="${k}:${v}"]`);
  await go('[data-app="pi"]');await fill(page,'#in_piQty',p.piQty);await fill(page,'#in_piUnit',p.piUnit);await fill(page,'#in_piTotal',p.piTotal);await page.locator('#selPiPay').selectOption(p.piPay);await page.locator('#selPiValid').selectOption(p.piValid);
  await expect(page.locator('#seal')).toBeEnabled();await go('#seal');
@@ -99,3 +100,15 @@ test('la etapa 2 abre con su cinemática una sola vez (oficina de ventas, Juan e
  /* the second case goes straight to the desk */
  await page.reload();await page.waitForFunction(()=>!!window.__td);await openStage2(page,go);await go('#mPractice');
  await expect(page.locator('.dkTray').first()).toBeVisible({timeout:8000});await expect(page.locator('#cinTxt')).toHaveCount(0);expect(e).toEqual([])});
+
+test('guardado a mitad del caso: al recargar la página se sigue donde iba, con lo escrito; al sellar el guardado se borra',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob),P=pane(page,mob);
+ const e=await openGame(page,{storage:store()});await openStage2(page,go);await go('#mPractice');await expect(page.locator('.dkScene canvas')).toBeVisible();
+ const {c,p}=await X(page);await P('pc');await go('[data-app="mail"]');await go('[data-mail="rfq"]');await go('[data-app="sheet"]');
+ await page.locator('#selTerm').selectOption(p.term);await fill(page,'#in_exw',p.exw);await page.waitForTimeout(700);
+ await page.reload();await page.waitForFunction(()=>!!window.__td);await openStage2(page,go);await go('#mPractice');
+ await expect(page.locator('#mOk')).toBeVisible();await go('#mOk');
+ const S=await page.evaluate(()=>{const S=window.__td.chainState();return {ref:S.c.ref,exw:S.ans.exw,term:S.ans.term,rfq:!!S.ui.seen.rfq}});
+ expect(S.ref).toBe(c.ref);expect(S.exw).toBe(p.exw);expect(S.term).toBe(p.term);expect(S.rfq).toBe(true);
+ await page.evaluate(()=>{const S=window.__td.chainState();Object.assign(S.ans,window.__td.s02.perfect(S.c,'en'));S.ui.seen.counter=true});
+ await P('pc');await go('[data-app="pi"]');await go('#seal');await expect(page.locator('.z-score .z-big')).toBeVisible({timeout:6000});
+ const w=await page.evaluate(()=>JSON.parse(localStorage.getItem('tradeDesk.game')).chain.s02.wip);expect(w).toBeFalsy();expect(e).toEqual([])});

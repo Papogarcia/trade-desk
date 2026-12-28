@@ -1,0 +1,10 @@
+import {launch,newPage,toStage,st,app,play,perfect,SHOTS} from './lib.mjs';
+const b=await launch();const {page}=await newPage(b);await toStage(page);const P=await perfect(page);
+await play(page,{...P,mail:{}},{sealIt:false});await app(page,'nego');
+await page.focus('[data-km="pos:grant"]');await page.keyboard.press('Enter');await page.waitForTimeout(400);
+const a1=await page.evaluate(()=>{const e=document.activeElement;return e.tagName+' '+(e.id||e.dataset.km||'')});
+await page.keyboard.press('Tab');await page.waitForTimeout(200);
+const a2=await page.evaluate(()=>{const e=document.activeElement;return e.tagName+' '+(e.id||e.dataset.km||e.className)});
+const y=await page.evaluate(()=>scrollY);
+console.log('after Enter on a reply option focus =',a1,'| next Tab goes to',a2,'| scrollY',y);
+await b.close();

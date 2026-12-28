@@ -6,6 +6,7 @@ export function num(v){if(v==null)return NaN;let s=String(v).trim().replace(/[\s
  else if(lc>-1){const parts=s.split(',');s=parts.length===2&&parts[1].length!==3?parts.join('.'):s.replace(/,/g,'')}
  else if(ld>-1){const parts=s.split('.');if(!(parts.length===2&&parts[1].length!==3))s=s.replace(/\./g,'')}
  const n=Number(s);return Number.isFinite(n)?n:NaN}
-export const near=(got,want,tol)=>Number.isFinite(got)&&Math.abs(got-want)<=Math.max(tol==null?0.01:tol,Math.abs(want)*0.0005);
+/* with an explicit tolerance the tolerance is exact (a premium of a few dollars must not hide inside a percentage) */
+export const near=(got,want,tol)=>Number.isFinite(got)&&Math.abs(got-want)<=(tol==null?Math.max(0.01,Math.abs(want)*0.0005):tol+1e-9);
 export const money=(n,lg)=>Number.isFinite(n)?n.toLocaleString(lg==='es'?'es-CO':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
 export const int=(n,lg)=>Number.isFinite(n)?Math.round(n).toLocaleString(lg==='es'?'es-CO':'en-US'):'—';
