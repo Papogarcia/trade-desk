@@ -82,7 +82,7 @@ export function makeDesk(def){
    <button class="dkSeal" id="seal" ${ready(S)&&!dm?'':'disabled'}>${esc(T(def.sealLabel))}</button></div>
   </main>${arrive?`<div class="dkArrive" id="dkArr" role="dialog" aria-label="${L('Stage','Etapa')} ${def.n}"><div class="dkArrIn"><canvas class="stlive" data-scene="${def.scene}" aria-hidden="true"></canvas>
    <div class="dkArrCap"><span class="k">${L('STAGE','ETAPA')} ${def.n}</span><h1>${esc(T(def.title))}</h1><p>${esc(def.company(c))} · ${esc(T(def.role))}</p><p class="t">${esc(def.dateLine(c))} · ${clock(0,def.startMin)}</p><small>${L('Tap to start','Toca para empezar')}</small></div></div></div>`:''}`;
-  if(arrive)arrival(S);setTimeout(mountLive,0);wire(S);saveWip(S)}
+  if(arrive)arrival(S);setTimeout(mountLive,0);wire(S);saveWip(S);if(!arrive)restoreFocus(S)}
 
  function arrival(S){const el=document.getElementById('dkArr');if(!el)return;let done=false;
   const go=()=>{if(done)return;done=true;S.ui.arrived=true;el.classList.add('out');setTimeout(()=>{el.remove();if(def.onArrive)def.onArrive(S)},store.RM?50:380)};
@@ -93,12 +93,19 @@ export function makeDesk(def){
  const wkey='s'+String(def.n).padStart(2,'0');let wipT=0;
  function saveWip(S){if(!S||S.stg!==def.n||S.demo||S.tour||S.screen!=='desk'||!['practice','chain'].includes(S.mode)||!S.c)return;clearTimeout(wipT);
   wipT=setTimeout(()=>{if(S.screen!=='desk'||S.stg!==def.n||S.stamping)return;try{const C=chainData(),D=C[wkey]||(C[wkey]={});const u=S.ui;D.wip={mode:S.mode,c:S.c,ans:S.ans,ui:{seen:u.seen,app:u.app,doc:u.doc,pane:u.pane,mail:u.mail,min:u.min,hints:u.hints,arrived:true},t0:S.t0,saved:Date.now()};saveG()}catch(e){}},300)}
+ /* keyboard users keep their place: after each re-render the focus goes back to the control they were on */
+ let focusKey=null;
+ const ce=v=>(window.CSS&&window.CSS.escape?window.CSS.escape(v):String(v).replace(/["\\]/g,'\\$&'));
+ const keyOf=el=>{if(!el||el===document.body)return null;if(el.id)return '#'+ce(el.id);for(const k of ['offer','sym','room','km','app','obj','mail','les','pane'])if(el.dataset&&el.dataset[k]!=null)return `[data-${k}="${ce(el.dataset[k])}"]`;
+  if(el.name&&el.value!=null&&el.tagName==='INPUT')return `input[name="${ce(el.name)}"][value="${ce(el.value)}"]`;return null};
+ if(typeof document!=='undefined')document.addEventListener('focusin',e=>{const S=st();if(S&&S.stg===def.n&&S.screen==='desk'&&e.target.closest&&e.target.closest('.cz'))focusKey=keyOf(e.target)});
+ function restoreFocus(S){if(!focusKey||S.screen!=='desk')return;const a=document.activeElement;if(a&&a!==document.body&&a.isConnected)return;const el=document.querySelector(focusKey);if(el&&!el.disabled)try{el.focus({preventScroll:true})}catch(_){}}
  function refresh(S){saveWip(S);if(S.tour)tourCheck(S);const b=document.getElementById('seal');if(b)b.disabled=!ready(S)||!!S.demo;
   const s2=document.querySelector('.dkSteps');if(s2)s2.innerHTML=steps(S).map(([k,n,y])=>`<span class="${y?'y':''}">${esc(T(n))}</span>`).join('');
   const n=document.querySelector('.dkNow');if(n)n.innerHTML=nowLine(S);if(def.onRefresh)def.onRefresh(S)}
 
  function wire(S){const u=S.ui,on=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};
-  on('czBk',()=>{if(S.tour){quitTour(S);return}if(S.demo){exitDemo(S);return}A.select();modal(`<h2>${L('Leave this case?','¿Salir de este caso?')}</h2><p>${['practice','chain'].includes(S.mode)?L('Your work is saved: you can continue this case later from the stage menu.','Tu trabajo queda guardado: puedes seguir este caso después desde el menú de la etapa.'):L('The case is not saved. You can start a new one any time.','El caso no se guarda. Puedes empezar otro cuando quieras.')}</p>`,L('Leave','Salir'),()=>{endTour(S);S.screen='hub';render()},L('Stay','Quedarme'))});
+  on('czBk',()=>{if(S.tour){quitTour(S);return}if(S.demo){exitDemo(S);return}A.select();modal(`<h2>${L('Leave this case?','¿Salir de este caso?')}</h2><p>${['practice','chain'].includes(S.mode)?L('Your work is saved: you can continue this case later from the stage menu.','Tu trabajo queda guardado: puedes seguir este caso después desde el menú de la etapa.'):L('The case is not saved. You can start a new one any time.','El caso no se guarda. Puedes empezar otro cuando quieras.')}</p>`,L('Leave','Salir'),()=>{endTour(S);S.screen='hub';render()},L('Stay','Quedarme'),{safe:true})});
   document.querySelectorAll('[data-pane]').forEach(b=>{if(b.tagName==='BUTTON')b.onclick=()=>{u.pane=b.dataset.pane;A.select();render()}});
   document.querySelectorAll('[data-obj]').forEach(b=>b.onclick=()=>{const k=b.dataset.obj;if(k==='phone'){callJuan(S);return}u.doc=u.doc===k?null:k;if(u.doc)u.seen[k]=true;spend(S,1);A.paper();render()});
   document.querySelectorAll('[data-app]').forEach(b=>b.onclick=()=>{u.app=b.dataset.app;if(u.app==='mail'){u.mail=null;u.reply=false}u.seen['app:'+u.app]=true;A.tick();render()});

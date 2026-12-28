@@ -16,7 +16,7 @@ export function prices(c,term){const p=PRODUCTS2[c.product],m=POLICY2.targetM/10
  const ch=p.mode==='air'?chargeable(p,c.qty):null,freight=p.mode==='air'?r2(Math.max(c.minCharge,ch.kg*c.rate)):r2(c.containers*c.rate);
  /* by sea the carrier's freight is paid from the ship's rail: CPT and CFR both carry the terminal loading */
  const cpt=r2((c.mode==='sea'?fob:fca)+freight);
- const t=term||(c.mode==='sea'?(c.want==='insured'?'CIF':c.want==='freight'?'CFR':'FOB'):(c.want==='insured'?'CIP':c.want==='freight'?'CPT':'FCA'));
+ const t=term||(c.want==='insured'?'CIP':c.want==='freight'?'CPT':'FCA');
  const insRate=t==='CIF'?c.insC:c.insA,cip=r2(cpt/(1-1.1*insRate/100)),premium=r2(cip-cpt);
  const first=c.mode==='sea'&&t==='FOB'?fob:fca;
  const quote=c.want==='origin'?first:c.want==='freight'?cpt:cip;
@@ -41,7 +41,8 @@ export function genCase2(seed,idx,base,opt={}){const r=rng(seed*7919+idx*31+17),
  const rate=mode==='air'?Math.round(between(dest==='us'?1.55:dest==='jp'?4.2:2.6,dest==='us'?2.1:dest==='jp'?5.1:3.4)*100)/100:Math.round(between(product==='coffee'?1800:2900,product==='coffee'?3400:5200)/10)*10;
  /* container: coffee in a 20' (bags), candy cartons need a 40' (about 37–58 m³) — game estimate */
  const ctr=mode==='sea'?(product==='coffee'?'20':'40'):null,thc=mode==='sea'?Math.round(between(ctr==='20'?160:220,ctr==='20'?240:330)):0;
- const askTerm=opt.askTerm||(mode==='air'&&want==='origin'&&r()<.75?'FOB':want==='origin'?(mode==='air'?'FCA':'FOB'):want==='freight'?(mode==='air'?'CFR':'CFR'):(mode==='air'?'CIF':'CIF'));
+ /* buyers often ask for the sea rules out of habit, by air and in containers; sometimes they already ask the right one */
+ const askTerm=opt.askTerm||(r()<.75?(want==='origin'?'FOB':want==='freight'?'CFR':'CIF'):(want==='origin'?'FCA':want==='freight'?'CPT':'CIP'));
  const askPay=pick(['oa60','oa90','oa30']);
  const seaPort=pick(ORIGIN_PLACES.sea);
  const c={ref:`RFQ-2027-${String(301+idx*7+Math.floor(r()*6)).padStart(3,'0')}`,base,product,buyer:buyer.id,dest,mode,want,profile,qty,costBox,inland,export:exp,rate,minCharge:mode==='air'?pick([85,95,110]):0,containers:mode==='sea'?1:0,ctr,thc,

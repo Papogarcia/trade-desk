@@ -2,7 +2,11 @@
    nombre de la etapa, partes con su máximo y nombres de las reglas. Solo módulos sin DOM. */
 import {RULE2} from '../stage02/data.js';
 import {MAX2} from '../stage02/grade.js';
+import {RULE3} from '../stage03/data.js';
+import {MAX3} from '../stage03/grade.js';
 const P2=(en,es)=>[en,es];
 export const TEACH={
  d2:{t:P2('Stage 2 · Negotiation and sale','Etapa 2 · Negociación y venta'),max:MAX2,rule:RULE2,
-  parts:[['term',P2('Incoterm','Incoterm')],['price',P2('Prices','Precios')],['pay',P2('Payment','Pago')],['counter',P2('Counter-offer','Contraoferta')],['pi',P2('Pro forma','Proforma')]]}};
+  parts:[['term',P2('Incoterm','Incoterm')],['price',P2('Prices','Precios')],['pay',P2('Payment','Pago')],['counter',P2('Counter-offer','Contraoferta')],['pi',P2('Pro forma','Proforma')]]},
+ d3:{t:P2('Stage 3 · Packing and cold chain','Etapa 3 · Empaque y cadena de frío'),max:MAX3,rule:RULE3,
+  parts:[['plan',P2('Pallet plan','Plan de estiba')],['pallet',P2('ISPM 15','NIMF 15')],['label',P2('Marks','Rótulo')],['cold',P2('Cold chain','Frío')],['quality',P2('Inspection','Inspección')],['list',P2('Packing list','Lista')]]}};

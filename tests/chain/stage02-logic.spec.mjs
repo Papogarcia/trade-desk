@@ -5,6 +5,7 @@ import {genCase2,tourCase2,demoCase2,prices,chargeable} from '../../src/chain/st
 import {grade2,perfect2,emptyAns2,expected2,agreed,lines,MAX2} from '../../src/chain/stage02/grade.js';
 import {PRODUCTS2,termsOk,payOk,SEA_ONLY,SRC2,RULE_SRC2,LATER2,WHY2,RULE2,POLICY2} from '../../src/chain/stage02/data.js';
 import {num} from '../../src/chain/kit/num.js';
+import {placeParse} from '../../src/chain/stage02/place.js';
 import {resultCode} from '../../src/chain/kit/code.js';
 import {readResultCode} from '../../src/chain/stage0/grade.js';
 test.beforeEach(({},ti)=>{test.skip(ti.project.name!=='escritorio','no depende del navegador')});
@@ -15,10 +16,11 @@ test('cada regla tiene su por qué y su fuente; cada consecuencia explota en una
  for(const x of Object.values(LATER2)){expect(x.st).toBeGreaterThan(2);expect(x.st).toBeLessThanOrEqual(9)}
  for(const k of Object.keys(SRC2))expect(SRC2[k][1]).toMatch(/2026|ficticia|estimado/)});
 
-test('Incoterms® 2020: FAS, FOB, CFR y CIF nunca son correctos para carga aérea; las reglas F y C según lo que pide el comprador',()=>{
+test('Incoterms® 2020: FAS, FOB, CFR y CIF nunca son correctos para carga aérea ni para contenedores; las reglas F y C según lo que pide el comprador',()=>{
  for(const w of ['origin','freight','insured'])for(const t of termsOk('air',w))expect(SEA_ONLY).not.toContain(t);
  expect(termsOk('air','origin')).toEqual(['FCA']);expect(termsOk('air','freight')).toEqual(['CPT']);expect(termsOk('air','insured')).toEqual(['CIP']);
- expect(termsOk('sea','origin')).toEqual(['FOB','FCA']);expect(termsOk('sea','insured')).toEqual(['CIF','CIP'])});
+ for(const w of ['origin','freight','insured'])for(const t of termsOk('sea',w))expect(SEA_ONLY).not.toContain(t);
+ expect(termsOk('sea','origin')).toEqual(['FCA']);expect(termsOk('sea','insured')).toEqual(['CIP'])});
 
 test('peso cobrable: el mayor entre bruto y volumétrico (÷ 6.000), redondeado al siguiente 0,5 kg',()=>{
  const ch=chargeable({box:[100,40,30],kg:18},10);expect(ch.vol).toBe(200);expect(ch.gross).toBe(180);expect(ch.kg).toBe(200);
@@ -98,24 +100,32 @@ test('seguro CIP: asegurar el 100 % en vez del 110 % se rechaza siempre',()=>{
  let n=0;for(let i=0;i<1500;i++){const c=genCase2(7000+i,i%9+1,B);if(c.want!=='insured')continue;const a=perfect2(c,'en'),P=prices(c,a.term),wrong=P.cpt/(1-P.insRate/100);
   if(Math.abs(wrong-P.cip)<=1)continue;a.cip=f(wrong);const g=grade2(c,a);expect(g.items.find(x=>x.id==='cip').ok).toBe(false);n++}
  expect(n).toBeGreaterThan(50)});
-test('por barco: CIP se calcula con Cláusulas A y CIF con Cláusulas C; las dos reglas son correctas',()=>{
- const c=findCase(c=>c.mode==='sea'&&c.want==='insured');
- const pA=prices(c,'CIP'),pC=prices(c,'CIF');expect(pA.insRate).toBe(c.insA);expect(pC.insRate).toBe(c.insC);
- for(const t of ['CIP','CIF']){const a=perfect2(c,'en');a.term=t;a.place='dest';const P=prices(c,t);a.cip=f(P.cip);
-  const X=expected2(c,t);a.maxD=X.maxD.toFixed(1);a.offerD=X.dec==='partial'?X.maxD.toFixed(1):'';const tot=agreed(c,a.dec,a.offerD,X.quote);a.piTotal=f(tot);a.piUnit=f(Math.round(tot/c.qty*100)/100);
-  expect(grade2(c,a).items.find(x=>x.id==='cip').ok).toBe(true)}
- const a=perfect2(c,'en');a.term='CIP';a.place='dest';a.cip=f(pC.cip);expect(grade2(c,a).items.find(x=>x.id==='cip').ok).toBe(false)});
-test('por barco: FOB suma el cargue en el terminal (THC) y FCA no',()=>{
+test('carga en contenedor: FCA, CPT y CIP son las reglas correctas; FOB, CFR y CIF no (notas de la ICC); CIP con Cláusulas A',()=>{
+ for(const w of ['origin','freight','insured']){const c=findCase(c=>c.mode==='sea'&&c.want===w),X=expected2(c);expect(X.terms).toEqual([{origin:'FCA',freight:'CPT',insured:'CIP'}[w]]);
+  const a=perfect2(c,'en');a.term={origin:'FOB',freight:'CFR',insured:'CIF'}[w];const g=grade2(c,a),it=g.items.find(x=>x.id==='term');expect(it.ok).toBe(false);expect(it.src).toBe('ctr');expect(g.later).toContain('seaTerm')}
+ const c=findCase(c=>c.mode==='sea'&&c.want==='insured');expect(prices(c,'CIP').insRate).toBe(c.insA);expect(prices(c,'CIF').insRate).toBe(c.insC);
+ const a=perfect2(c,'en');expect(grade2(c,a).score).toBe(100);a.cip=f(prices(c,'CIF').cip);expect(grade2(c,a).items.find(x=>x.id==='cip').ok).toBe(false)});
+test('por barco: FOB suma el cargue en el terminal (THC) y FCA no; el precio FCA no lleva THC',()=>{
  const c=findCase(c=>c.mode==='sea'&&c.want==='origin');expect(c.thc).toBeGreaterThan(0);
  const fob=prices(c,'FOB'),fca=prices(c,'FCA');expect(fob.first).toBeCloseTo(fca.first+c.thc,2);
- const a=perfect2(c,'en');a.term='FCA';a.place=c.port;a.fca=f(fob.first);expect(grade2(c,a).items.find(x=>x.id==='fca').ok).toBe(false);a.fca=f(fca.first);expect(grade2(c,a).items.find(x=>x.id==='fca').ok).toBe(true)});
+ const a=perfect2(c,'en');a.fca=f(fob.first);expect(grade2(c,a).items.find(x=>x.id==='fca').ok).toBe(false);a.fca=f(fca.first);expect(grade2(c,a).items.find(x=>x.id==='fca').ok).toBe(true)});
 test('descuento máximo: redondear hacia arriba y luego ofrecerlo no premia el valor y castiga después (trampa de redondeo)',()=>{
  let n=0;for(let i=0;i<4000&&n<40;i++){const c=genCase2(3000+i,i%9+1,B),X=expected2(c),up=Math.round(X.maxDraw*10)/10;if(up<=X.maxDraw)continue;
   const a=perfect2(c,'en');a.maxD=up.toFixed(1);const g=grade2(c,a);expect(g.items.find(x=>x.id==='maxD').ok).toBe(false);n++}
  expect(n).toBeGreaterThan(10)});
-test('FCA en nuestra planta es un lugar válido; FOB en la planta no',()=>{
+test('FCA en nuestra planta es un lugar válido; en una regla C la planta no',()=>{
  const c=findCase(c=>c.want==='origin'&&c.mode==='air'),a=perfect2(c,'en');a.term='FCA';a.place='farm';expect(grade2(c,a).items.find(x=>x.id==='place').ok).toBe(true);
- const s=findCase(c=>c.want==='origin'&&c.mode==='sea'),b=perfect2(s,'en');b.term='FOB';b.place='farm';expect(grade2(s,b).items.find(x=>x.id==='place').ok).toBe(false)});
+ const s=findCase(c=>c.want==='freight'),b=perfect2(s,'en');b.place='farm';expect(grade2(s,b).items.find(x=>x.id==='place').ok).toBe(false)});
+test('el lugar escrito: códigos y nombres en inglés o español; otro aeropuerto de la misma ciudad no sirve',()=>{
+ const lhr={mode:'air',destPlace:'London Heathrow (LHR)'},mia={mode:'air',destPlace:'Miami (MIA)'},rtm={mode:'sea',destPlace:'Rotterdam'},nrt={mode:'air',destPlace:'Tokyo Narita (NRT)'};
+ for(const [c,t,w] of [[lhr,'LHR','dest'],[lhr,'Londres Heathrow','dest'],[lhr,'London Gatwick','other'],[lhr,'LGW','other'],[mia,'Miami International (MIA)','dest'],[mia,'Opa-locka, Miami','other'],
+  [rtm,'Róterdam','dest'],[rtm,'Port of Rotterdam','dest'],[nrt,'Narita','dest'],[nrt,'Tokio Haneda','other'],[mia,'Bogotá, Aeropuerto El Dorado','bog'],[mia,'nuestra planta','farm'],[rtm,'Cartagena (Colombia)','ctg'],[mia,'','']])
+  expect([t,placeParse(c,t)]).toEqual([t,w])});
+test('una concesión sin pedir nada a cambio no es la decisión correcta (política: ninguna concesión sin contrapartida)',()=>{
+ const c=findCase(c=>c.counter.kind==='inside'),a=perfect2(c,'en');a.mail={...a.mail,cond:'none'};expect(grade2(c,a).items.find(x=>x.id==='dec').ok).toBe(false)});
+test('proforma: total = cantidad × precio unitario (como una factura real) se acepta siempre',()=>{
+ let n=0;for(let i=0;i<3000;i++){const c=genCase2(11000+i,i%9+1,B),a=perfect2(c,'en'),un=num(a.piUnit);a.piTotal=f(Math.round(c.qty*un*100)/100);
+  const g=grade2(c,a);expect(g.items.find(x=>x.id==='piVals').ok).toBe(true);n++}expect(n).toBe(3000)});
 test('una proforma coherente con la cotización propia del estudiante no se castiga dos veces',()=>{
  const c=findCase(c=>c.counter.kind==='inside'),a=perfect2(c,'en'),k=lines(c).slice(-1)[0][0];a[k]=f(num(a[k])+40);
  const tot=agreed(c,a.dec,a.offerD,num(a[k]));a.piTotal=f(tot);a.piUnit=f(Math.round(tot/c.qty*100)/100);const g=grade2(c,a);

@@ -31,8 +31,8 @@ export function lines(c){return c.want==='origin'?[['exw',15],['fca',15]]:c.want
 export function grade2(c,a){const X=expected2(c,a.term),items=[],miss=new Set(),later=new Set(),parts={term:0,price:0,pay:0,counter:0,pi:0};
  const add=(part,id,rule,pts,max,ok,more={})=>{parts[part]+=pts;items.push({id,rule,ok,pts,max,...more});if(!ok)miss.add(rule)};
  /* 1 · Incoterm and place */
- const tOk=X.terms.includes(a.term);add('term','term','term',tOk?10:0,10,tOk,{got:a.term,want:X.terms});
- if(!tOk){if(c.mode==='air'&&SEA_ONLY.includes(a.term))later.add('seaTerm');else later.add('wrongTerm')}
+ const tOk=X.terms.includes(a.term);add('term','term','term',tOk?10:0,10,tOk,{got:a.term,want:X.terms,src:c.mode==='sea'?'ctr':undefined});
+ if(!tOk){if(SEA_ONLY.includes(a.term))later.add('seaTerm');else later.add('wrongTerm')}
  const pList=placesOk(c,tOk?a.term:X.term),pWant=pList[0],pOk=!!a.place&&pList.includes(a.place);add('term','place','place',pOk?5:0,5,pOk,{got:a.place,want:pWant});if(!pOk)later.add('noPlace');
  /* 2 · cost sheet */
  const want={exw:X.exw,fca:X.first,frt:X.freight,cpt:X.cpt,cip:X.cip};let low=false;
@@ -46,7 +46,7 @@ export function grade2(c,a){const X=expected2(c,a.term),items=[],miss=new Set(),
     without a second penalty, on the student's own quote and product price */
  const md=num(a.maxD),oq=ownQuote(c,a),oe=num(a.exw),rawOwn=Number.isFinite(oq)&&oq>0&&Number.isFinite(oe)?Math.max(0,(oe-X.floorPrice)/oq*100):NaN;
  const mdOk=Number.isFinite(md)&&((md>=X.maxD-.15&&md<=X.maxDraw+1e-6)||(Number.isFinite(rawOwn)&&md>=Math.floor(rawOwn*10)/10-.15&&md<=rawOwn+1e-6));add('counter','maxD','floor',mdOk?8:0,8,mdOk,{got:a.maxD,want:X.maxD});
- let decOk=X.decs.includes(a.dec);const od=num(a.offerD);
+ const m0=a.mail||{};let decOk=X.decs.includes(a.dec)&&(a.dec==='reject'||!!m0.cond&&m0.cond!=='none');const od=num(a.offerD);
  if(a.dec==='partial')decOk=decOk&&Number.isFinite(od)&&od>0&&od<=X.maxDraw+1e-6&&(c.counter.kind==='above'||od<c.counter.d);
  add('counter','dec','counter',decOk?7:0,7,decOk,{got:a.dec,want:X.decs,od:a.offerD});
  const floorBroken=(a.dec==='grant'||a.dec==='accept')&&c.counter.kind==='above'||(a.dec==='partial'&&Number.isFinite(od)&&od>X.maxDraw+1e-6);if(floorBroken){miss.add('floor');later.add('floor')}
@@ -55,7 +55,9 @@ export function grade2(c,a){const X=expected2(c,a.term),items=[],miss=new Set(),
  /* 5 · pro forma */
  const total=agreed(c,a.dec,a.offerD,X.quote),tot=num(a.piTotal),own=Number.isFinite(oq)&&oq>0?agreed(c,a.dec,a.offerD,oq):NaN;
  /* the pro forma is right with the right quote, or consistent with the student's own quote (no second penalty) */
- const base=near(tot,total,1)?total:Number.isFinite(own)&&near(tot,own,1)?own:total,qOk=num(a.piQty)===c.qty,toOk=near(tot,base,1),un=num(a.piUnit),unOk=near(un,r2(base/c.qty),.011);
+ const base=near(tot,total,1)||near(tot,c.qty*r2(total/c.qty),.011)?total:Number.isFinite(own)&&(near(tot,own,1)||near(tot,c.qty*r2(own/c.qty),.011))?own:total,qOk=num(a.piQty)===c.qty,un=num(a.piUnit),unOk=near(un,r2(base/c.qty),.011);
+ /* a real pro forma: total = quantity × unit price (rounded to cents), or the agreed total within USD 1 */
+ const toOk=near(tot,base,1)||(unOk&&near(tot,r2(c.qty*un),.011));
  const pvOk=qOk&&toOk&&unOk;add('pi','piVals','pi',(qOk?3:0)+(toOk?6:0)+(unOk?3:0),12,pvOk,{qOk,toOk,unOk,total});if(!pvOk)later.add('piDiff');
  const days=a.piValid?daysBetween(c.base,a.piValid):NaN,vOk=Number.isFinite(days)&&days>0&&days<=POLICY2.validity;add('pi','piValid','valid',vOk?4:0,4,vOk,{days});if(!vOk)later.add('noValid');
  const ppOk=!!a.piPay&&a.piPay===a.pay;add('pi','piPay','pi',ppOk?4:0,4,ppOk);if(!ppOk)later.add('piDiff');
@@ -67,7 +69,7 @@ export function grade2(c,a){const X=expected2(c,a.term),items=[],miss=new Set(),
 export function perfect2(c,elang){const X=expected2(c),a=emptyAns2(elang),f=n=>n.toFixed(2);
  Object.assign(a,{term:X.term,place:X.place,exw:f(X.exw),fca:f(X.first),frt:f(X.freight),cpt:f(X.cpt),cip:f(X.cip),pay:X.pay,maxD:X.maxD.toFixed(1),dec:X.dec,offerD:X.dec==='partial'?X.maxD.toFixed(1):''});
  a.mail={greet:0,term:'fix',tMode:c.mode==='air'?'air':'sea',tRule:X.term,tAsk:c.askTerm,pos:X.dec,cond:X.dec==='reject'?'none':'adv',valid:'30'};
- const tot=agreed(c,a.dec,a.offerD,X.quote);Object.assign(a,{piQty:String(c.qty),piTotal:f(tot),piUnit:f(r2(tot/c.qty)),piValid:c.valid,piPay:X.pay});return a}
+ const tot=agreed(c,a.dec,a.offerD,X.quote),unit=r2(tot/c.qty);Object.assign(a,{piQty:String(c.qty),piTotal:f(r2(unit*c.qty)),piUnit:f(unit),piValid:c.valid,piPay:X.pay});return a}
 
 /* result code product tag */
 export const prOf2=c=>c.product;

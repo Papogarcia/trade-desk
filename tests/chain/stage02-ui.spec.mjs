@@ -34,6 +34,9 @@ test('primer día de la etapa 2: la inducción explica el puesto, el estudiante 
  await stepIs(page,17);await go('#tSeal');
  await expect(page.locator('.z-score .z-big')).toHaveText('100',{timeout:6000});await expect(page.locator('#dkNarrBox')).toHaveCount(0);
  const C=await page.evaluate(()=>JSON.parse(localStorage.getItem('tradeDesk.game')).chain);expect(C.s02.induct).toBeTruthy();expect(C.s02.runs.length).toBe(1);
+ /* guided: no badges, no best score, and the teacher code says it was the induction */
+ expect(Object.keys(C.s02.badges||{})).toEqual([]);expect(C.s02.best|0).toBe(0);
+ const code=await page.locator('#rcode').textContent();const o=JSON.parse(Buffer.from(code.trim().slice(5).replace(/-/g,'+').replace(/_/g,'/'),'base64').toString('utf8'));expect(o.md).toBe('tour');
  expect(e).toEqual([])});
 
 test('práctica de la etapa 2: caso completo con errores; cada error trae su regla, su fuente y su consecuencia; solución y repaso',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob),P=pane(page,mob);
@@ -112,3 +115,18 @@ test('guardado a mitad del caso: al recargar la página se sigue donde iba, con 
  await page.evaluate(()=>{const S=window.__td.chainState();Object.assign(S.ans,window.__td.s02.perfect(S.c,'en'));S.ui.seen.counter=true});
  await P('pc');await go('[data-app="pi"]');await go('#seal');await expect(page.locator('.z-score .z-big')).toBeVisible({timeout:6000});
  const w=await page.evaluate(()=>JSON.parse(localStorage.getItem('tradeDesk.game')).chain.s02.wip);expect(w).toBeFalsy();expect(e).toEqual([])});
+
+test('dos pestañas: cuando la otra guarda, esta deja de guardar y pide recargar (no borra el progreso nuevo)',async({page,context},ti)=>{test.skip(!!ti.project.use.hasTouch,'una vez basta');
+ const e=await openGame(page,{storage:store()});const b=await context.newPage();await b.goto(page.url());await b.waitForFunction(()=>!!window.__td);
+ await b.evaluate(()=>{const g=JSON.parse(localStorage.getItem('tradeDesk.game'));g.chain.s02.best=77;localStorage.setItem('tradeDesk.game',JSON.stringify(g))});
+ await expect(page.locator('#staleG')).toBeVisible();
+ await page.evaluate(()=>window.__td&&window.__td.saveNow&&window.__td.saveNow());
+ const best=await b.evaluate(()=>JSON.parse(localStorage.getItem('tradeDesk.game')).chain.s02.best);expect(best).toBe(77);
+ await page.locator('#staleReload').click();await page.waitForFunction(()=>!!window.__td);expect(e).toEqual([])});
+
+test('teclado: Escape mientras se escribe y luego Enter se queda en el caso; tras escoger, el foco sigue en el control',async({page},ti)=>{test.skip(!!ti.project.use.hasTouch,'teclado');const go=tap(page,false);
+ const e=await openGame(page,{storage:store()});await openStage2(page,go);await go('#mPractice');await expect(page.locator('.dkScene canvas')).toBeVisible();
+ await go('[data-app="sheet"]');await page.locator('#in_exw').focus();await page.keyboard.type('12');await page.keyboard.press('Escape');await expect(page.locator('.modal h2')).toBeVisible();
+ await page.keyboard.press('Enter');await expect(page.locator('.modal')).toHaveCount(0);await expect(page.locator('.dkTray')).toBeVisible();
+ await go('[data-app="credit"]');await page.locator('input[name=pay][value=lc]').focus();await page.keyboard.press('Space');
+ await expect.poll(()=>page.evaluate(()=>document.activeElement&&document.activeElement.getAttribute('value'))).toBe('lc');expect(e).toEqual([])});

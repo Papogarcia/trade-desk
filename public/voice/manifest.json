@@ -1,7 +1,7 @@
 {
  "version": 1,
  "updated": "2026-12-28",
- "note": "file y dur se llenan con tools/voice/generate.mjs",
+ "note": "Audios generados con Kokoro-82M (Apache 2.0) por tools/voice/kokoro_generate.py",
  "entries": [
   {
    "id": "2d23b755",
@@ -1559,9 +1559,10 @@
    "text": "Two pallets of 108 boxes each.",
    "pack": "glossary",
    "packTitle": "Glossary examples",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/glossary/9454e6bc.mp3",
+   "dur": 2.86,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "e3b14283",
@@ -1569,9 +1570,10 @@
    "text": "Nine boxes per layer, twelve layers.",
    "pack": "glossary",
    "packTitle": "Glossary examples",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/glossary/e3b14283.mp3",
+   "dur": 2.67,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "79955628",
@@ -1579,9 +1581,10 @@
    "text": "Please follow our shipping marks.",
    "pack": "glossary",
    "packTitle": "Glossary examples",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/glossary/79955628.mp3",
+   "dur": 2.18,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "4981d8f3",
@@ -1589,9 +1592,10 @@
    "text": "The pallets are ISPM 15 compliant.",
    "pack": "glossary",
    "packTitle": "Glossary examples",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/glossary/4981d8f3.mp3",
+   "dur": 2.77,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "bd88bcf9",
@@ -1599,9 +1603,10 @@
    "text": "Product of Colombia.",
    "pack": "glossary",
    "packTitle": "Glossary examples",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/glossary/bd88bcf9.mp3",
+   "dur": 1.66,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "1b99270c",
@@ -1609,9 +1614,10 @@
    "text": "AQL 2.5 for major defects.",
    "pack": "glossary",
    "packTitle": "Glossary examples",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/glossary/1b99270c.mp3",
+   "dur": 3.03,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "1d87c65f",
@@ -1619,9 +1625,10 @@
    "text": "A temperature logger is placed in each pallet.",
    "pack": "glossary",
    "packTitle": "Glossary examples",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/glossary/1d87c65f.mp3",
+   "dur": 2.73,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "83ca737f",
@@ -2289,9 +2296,10 @@
    "text": "The company is ready and the papers are in order.",
    "pack": "cine-chain2",
    "packTitle": "Scene · chain2",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/cine-chain2/95eb7829.mp3",
+   "dur": 2.73,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "27464627",
@@ -2299,9 +2307,10 @@
    "text": "Now someone has to sell: the buyers abroad are writing.",
    "pack": "cine-chain2",
    "packTitle": "Scene · chain2",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/cine-chain2/27464627.mp3",
+   "dur": 3.18,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "029a0a57",
@@ -2309,9 +2318,10 @@
    "text": "Every quote is a ladder: the product with its margin, then the truck, the freight and the insurance.",
    "pack": "cine-chain2",
    "packTitle": "Scene · chain2",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/cine-chain2/029a0a57.mp3",
+   "dur": 5.63,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "955bd4d2",
@@ -2319,9 +2329,10 @@
    "text": "One wrong step and the sale loses money.",
    "pack": "cine-chain2",
    "packTitle": "Scene · chain2",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/cine-chain2/955bd4d2.mp3",
+   "dur": 2.5,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "f5d4fd35",
@@ -2329,9 +2340,10 @@
    "text": "A buyer always asks for a discount.",
    "pack": "cine-chain2",
    "packTitle": "Scene · chain2",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/cine-chain2/f5d4fd35.mp3",
+   "dur": 2.47,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "fd636388",
@@ -2339,9 +2351,10 @@
    "text": "Before you answer, know exactly how far you can go.",
    "pack": "cine-chain2",
    "packTitle": "Scene · chain2",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/cine-chain2/fd636388.mp3",
+   "dur": 3.52,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "268d8c28",
@@ -2349,9 +2362,10 @@
    "text": "The sale is closed.",
    "pack": "cine-chain3",
    "packTitle": "Scene · chain3",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/cine-chain3/268d8c28.mp3",
+   "dur": 1.13,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "3c266add",
@@ -2359,9 +2373,10 @@
    "text": "Now the goods have to leave the plant: on pallets, marked, cold and checked.",
    "pack": "cine-chain3",
    "packTitle": "Scene · chain3",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/cine-chain3/3c266add.mp3",
+   "dur": 4.35,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "94a61626",
@@ -2369,9 +2384,10 @@
    "text": "A pallet too tall stays at the terminal.",
    "pack": "cine-chain3",
    "packTitle": "Scene · chain3",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/cine-chain3/94a61626.mp3",
+   "dur": 2.13,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "fb2b5cf2",
@@ -2379,9 +2395,10 @@
    "text": "Wood without its mark comes back.",
    "pack": "cine-chain3",
    "packTitle": "Scene · chain3",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/cine-chain3/fb2b5cf2.mp3",
+   "dur": 1.9,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "60c9567d",
@@ -2389,9 +2406,10 @@
    "text": "A warm room ruins a whole harvest.",
    "pack": "cine-chain3",
    "packTitle": "Scene · chain3",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/cine-chain3/60c9567d.mp3",
+   "dur": 2.18,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "b8d4c844",
@@ -2399,9 +2417,10 @@
    "text": "Count units, not defects.",
    "pack": "cine-chain3",
    "packTitle": "Scene · chain3",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/cine-chain3/b8d4c844.mp3",
+   "dur": 1.94,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "0785783e",
@@ -2409,9 +2428,10 @@
    "text": "And check every pallet mark before you pay for it.",
    "pack": "cine-chain3",
    "packTitle": "Scene · chain3",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/cine-chain3/0785783e.mp3",
+   "dur": 2.97,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "34dabdea",
@@ -7989,9 +8009,10 @@
    "text": "Please state your lead time, payment terms and the validity of the offer.",
    "pack": "chain02-mail-en",
    "packTitle": "Chain · stage 2 sales · emails",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-mail-en/88ec08d3.mp3",
+   "dur": 4.5,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "26303071",
@@ -7999,9 +8020,10 @@
    "text": "We understand freight rates are subject to final confirmation.",
    "pack": "chain02-mail-en",
    "packTitle": "Chain · stage 2 sales · emails",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-mail-en/26303071.mp3",
+   "dur": 4.2,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "931689d4",
@@ -8029,9 +8051,10 @@
    "text": "Hello again, Thank you for the quote.",
    "pack": "chain02-mail-en",
    "packTitle": "Chain · stage 2 sales · emails",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-mail-en/aa688e60.mp3",
+   "dur": 2.28,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "0b2544cc",
@@ -8059,9 +8082,10 @@
    "text": "If you agree, please send the pro forma invoice with your payment terms and the validity of the offer.",
    "pack": "chain02-mail-en",
    "packTitle": "Chain · stage 2 sales · emails",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-mail-en/d7cdb8eb.mp3",
+   "dur": 6.57,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "731c71ab",
@@ -8209,9 +8233,10 @@
    "text": "provided you confirm a second order of the same size within 60 days.",
    "pack": "chain02-mail-en",
    "packTitle": "Chain · stage 2 sales · emails",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-mail-en/6e985083.mp3",
+   "dur": 5.18,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "64560796",
@@ -8699,9 +8724,10 @@
    "text": "Your turn: Complete the sentence (air, FCA, FOB) and choose one line in each other part.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/d9041e62.mp3",
+   "dur": 6.25,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "37fa58c8",
@@ -9419,9 +9445,10 @@
    "text": "Maximum pallet height is 150 cm, pallet included.",
    "pack": "chain03-0",
    "packTitle": "Chain · stage 3 packing · Your new job: the cargo leaves well packed",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-0/756e98c2.mp3",
+   "dur": 4.84,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "cb2e8643",
@@ -9429,9 +9456,10 @@
    "text": "All wood packaging is ISPM 15 treated and marked.",
    "pack": "chain03-1",
    "packTitle": "Chain · stage 3 packing · ISPM 15 and the shipping marks",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-1/cb2e8643.mp3",
+   "dur": 3.63,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "ee833ed6",
@@ -9439,9 +9467,10 @@
    "text": "The lot passed the inspection at AQL 2.5.",
    "pack": "chain03-2",
    "packTitle": "Chain · stage 3 packing · Cold chain and the sampling inspection",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-2/ee833ed6.mp3",
+   "dur": 3.61,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "d2d28e97",
@@ -9449,9 +9478,10 @@
    "text": "Read the two mails: the buyer's packing instructions and the forwarder's maximum height.",
    "pack": "chain03-tips",
    "packTitle": "Chain · stage 3 packing · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-tips/d2d28e97.mp3",
+   "dur": 5.55,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "cceb6709",
@@ -9459,9 +9489,10 @@
    "text": "Open the pallet catalog: check each mark and buy the cheapest pallet that complies.",
    "pack": "chain03-tips",
    "packTitle": "Chain · stage 3 packing · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-tips/cceb6709.mp3",
+   "dur": 5.53,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "e394dbf4",
@@ -9469,9 +9500,10 @@
    "text": "Fill the pallet plan: boxes per layer, layers, boxes per pallet, pallets and gross weight of a full pallet.",
    "pack": "chain03-tips",
    "packTitle": "Chain · stage 3 packing · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-tips/e394dbf4.mp3",
+   "dur": 7.15,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "9d800024",
@@ -9479,9 +9511,10 @@
    "text": "Build the shipping marks: every field, origin in English and only the symbols that apply.",
    "pack": "chain03-tips",
    "packTitle": "Chain · stage 3 packing · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-tips/9d800024.mp3",
+   "dur": 6.12,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "242d0d99",
@@ -9489,9 +9522,10 @@
    "text": "In the cold room panel, choose the room, the set-point and the logger.",
    "pack": "chain03-tips",
    "packTitle": "Chain · stage 3 packing · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-tips/242d0d99.mp3",
+   "dur": 4.14,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "8858614d",
@@ -9499,9 +9533,10 @@
    "text": "In the inspection, find the plan in the table, count the defective units and decide.",
    "pack": "chain03-tips",
    "packTitle": "Chain · stage 3 packing · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-tips/8858614d.mp3",
+   "dur": 5.55,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "1758c548",
@@ -9509,9 +9544,10 @@
    "text": "Last: the packing list and your reply to the buyer.",
    "pack": "chain03-tips",
    "packTitle": "Chain · stage 3 packing · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-tips/1758c548.mp3",
+   "dur": 3.22,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "92623917",
@@ -9519,9 +9555,10 @@
    "text": "All set: stamp and hand over the packing list.",
    "pack": "chain03-tips",
    "packTitle": "Chain · stage 3 packing · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-tips/92623917.mp3",
+   "dur": 2.79,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "1cf4d985",
@@ -9529,9 +9566,10 @@
    "text": "Two mails matter: the buyer says how to mark and what AQL; the forwarder says the maximum height.",
    "pack": "chain03-tips",
    "packTitle": "Chain · stage 3 packing · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-tips/1cf4d985.mp3",
+   "dur": 6.7,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "815ea520",
@@ -9539,9 +9577,10 @@
    "text": "Wood needs the full ISPM 15 mark: IPPC symbol, CO, producer code, HT or MB.",
    "pack": "chain03-tips",
    "packTitle": "Chain · stage 3 packing · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-tips/815ea520.mp3",
+   "dur": 6.59,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "eab97602",
@@ -9549,9 +9588,10 @@
    "text": "Plastic and presswood do not.",
    "pack": "chain03-tips",
    "packTitle": "Chain · stage 3 packing · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-tips/eab97602.mp3",
+   "dur": 2.01,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "6492733c",
@@ -9559,9 +9599,10 @@
    "text": "Then the cheapest.",
    "pack": "chain03-tips",
    "packTitle": "Chain · stage 3 packing · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-tips/6492733c.mp3",
+   "dur": 1.32,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "867c0fcd",
@@ -9569,9 +9610,10 @@
    "text": "Try the box both ways on 120 × 100.",
    "pack": "chain03-tips",
    "packTitle": "Chain · stage 3 packing · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-tips/867c0fcd.mp3",
+   "dur": 4.05,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "82443fc2",
@@ -9579,9 +9621,10 @@
    "text": "Layers: maximum height minus the pallet, divided by the box height, down.",
    "pack": "chain03-tips",
    "packTitle": "Chain · stage 3 packing · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-tips/82443fc2.mp3",
+   "dur": 5.01,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "d6490b1e",
@@ -9589,9 +9632,10 @@
    "text": "Pallets: always up.",
    "pack": "chain03-tips",
    "packTitle": "Chain · stage 3 packing · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-tips/d6490b1e.mp3",
+   "dur": 1.51,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "7d831561",
@@ -9599,9 +9643,10 @@
    "text": "Origin in English: «Product of Colombia» or «Made in Colombia».",
    "pack": "chain03-tips",
    "packTitle": "Chain · stage 3 packing · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-tips/7d831561.mp3",
+   "dur": 4.48,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "741832a5",
@@ -9609,9 +9654,10 @@
    "text": "No description of what is inside.",
    "pack": "chain03-tips",
    "packTitle": "Chain · stage 3 packing · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-tips/741832a5.mp3",
+   "dur": 2.2,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "061b88f8",
@@ -9619,9 +9665,10 @@
    "text": "Symbols: only those that fit the goods.",
    "pack": "chain03-tips",
    "packTitle": "Chain · stage 3 packing · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-tips/061b88f8.mp3",
+   "dur": 2.6,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "b61325df",
@@ -9629,9 +9676,10 @@
    "text": "Roses 0 to 1 degree in the flower room; passion fruit 7 to 10 in the fruit room; cape gooseberry refrigerated in the fruit room.",
    "pack": "chain03-tips",
    "packTitle": "Chain · stage 3 packing · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-tips/b61325df.mp3",
+   "dur": 9.47,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "3b180e34",
@@ -9639,9 +9687,10 @@
    "text": "Dry goods: ambient.",
    "pack": "chain03-tips",
    "packTitle": "Chain · stage 3 packing · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-tips/3b180e34.mp3",
+   "dur": 1.54,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "7f1a6aad",
@@ -9649,9 +9698,10 @@
    "text": "Logger on anything perishable.",
    "pack": "chain03-tips",
    "packTitle": "Chain · stage 3 packing · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-tips/7f1a6aad.mp3",
+   "dur": 1.94,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "a3aa6478",

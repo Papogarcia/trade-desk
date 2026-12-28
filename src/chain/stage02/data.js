@@ -73,11 +73,13 @@ export const SEA_ONLY=['FAS','FOB','CFR','CIF'];
 export const TERM_NAME={EXW:'Ex Works',FCA:'Free Carrier',CPT:'Carriage Paid To',CIP:'Carriage and Insurance Paid To',DAP:'Delivered at Place',FAS:'Free Alongside Ship',FOB:'Free On Board',CFR:'Cost and Freight',CIF:'Cost, Insurance and Freight'};
 /* what the buyer wants: price at origin, freight paid to destination, or freight and insurance paid */
 export const WANTS2={origin:P2('a price at origin; our forwarder picks up','un precio en origen; nuestro agente de carga recoge'),freight:P2('freight paid to our airport or port; we insure the cargo ourselves','el flete pagado hasta nuestro aeropuerto o puerto; nosotros aseguramos la carga'),insured:P2('freight and insurance paid to our airport or port','el flete y el seguro pagados hasta nuestro aeropuerto o puerto')};
-/* the right terms for each case: any-mode rules always fit; sea-only rules only fit sea cargo */
-export function termsOk(mode,want){const air=mode==='air';
- if(want==='origin')return air?['FCA']:['FOB','FCA'];
- if(want==='freight')return air?['CPT']:['CFR','CPT'];
- return air?['CIP']:['CIF','CIP']}
+/* the right terms for each case. Air: the sea-only rules never fit. Sea in a container (all sea cargo of this game):
+   the goods are handed over at the container terminal before they are on board, and the ICC guidance says FOB, CFR
+   and CIF are not appropriate there; FCA, CPT and CIP are the rules to use. */
+export function termsOk(mode,want){
+ if(want==='origin')return ['FCA'];
+ if(want==='freight')return ['CPT'];
+ return ['CIP']}
 
 /* rules, why, sources */
 export const RULE2={term:P2('Incoterm® 2020 for the transport mode','Incoterm® 2020 según el medio de transporte'),place:P2('Named place of the Incoterm','Lugar convenido del Incoterm'),exw:P2('Price with the target margin','Precio con el margen objetivo'),
@@ -100,6 +102,7 @@ export const WHY2={
 export const SRC2={
  icc:P2('ICC, Incoterms® 2020 (publication 723E): rules for any mode and rules for sea and inland waterway transport. iccwbo.org — consulted 28 Dec. 2026','ICC, Incoterms® 2020 (publicación 723E): reglas para cualquier modo y reglas para transporte marítimo y fluvial. iccwbo.org — consultado el 28 dic. 2026'),
  ins:P2('Incoterms® 2020, A5 of CIP and CIF: Institute Cargo Clauses (A) for CIP, (C) for CIF, minimum 110% of the price (summary by DHL Global Forwarding) — consulted 28 Dec. 2026','Incoterms® 2020, A5 de CIP y CIF: Cláusulas A del Instituto para CIP, C para CIF, mínimo 110 % del precio (resumen de DHL Global Forwarding) — consultado el 28 dic. 2026'),
+ ctr:P2('ICC, Incoterms® 2020, explanatory notes for FOB, CFR and CIF: not appropriate when the goods are handed to the carrier before they are on board, as with containers delivered at a terminal; FCA, CPT or CIP should be used. iccwbo.org — consulted 28 Dec. 2026','ICC, Incoterms® 2020, notas explicativas de FOB, CFR y CIF: no son apropiadas cuando la mercancía se entrega al transportista antes de estar a bordo, como los contenedores entregados en un terminal; se debe usar FCA, CPT o CIP. iccwbo.org — consultado el 28 dic. 2026'),
  iata:P2('IATA rules taught in the ASEAN air freight training (C5, Calculation of Air Freight): volume weight = L × W × H (cm) ÷ 6,000; fractions below 0.5 kg go up to the next 0.5 kg, above it to the next full kg. asean.org — consulted 28 Dec. 2026','Reglas IATA del curso de carga aérea de la ASEAN (C5, Calculation of Air Freight): peso volumétrico = largo × ancho × alto (cm) ÷ 6.000; fracciones menores a 0,5 kg suben al siguiente 0,5 kg y las mayores al kilo siguiente. asean.org — consultado el 28 dic. 2026'),
  pay:P2('U.S. International Trade Administration, Trade Finance Guide, «Methods of Payment». trade.gov/methods-payment — consulted 28 Dec. 2026','Administración de Comercio Internacional de EE. UU., Trade Finance Guide, «Methods of Payment». trade.gov/methods-payment — consultado el 28 dic. 2026'),
  cisg:P2('CISG art. 19 (counter-offer), in force in Colombia by Law 518 of 1999 since 1 Aug. 2002 — consulted 28 Dec. 2026','CISG art. 19 (contraoferta), vigente en Colombia por la Ley 518 de 1999 desde el 1 de agosto de 2002 — consultado el 28 dic. 2026'),

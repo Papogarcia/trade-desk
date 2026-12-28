@@ -62,10 +62,11 @@ export function makeStage(def){
  function seal(){const S=st();if(S.stamping||!S.c||S.stg!==def.n)return;S.stamping=true;{const D0=data();if(D0.wip&&D0.wip.c===S.c||D0.wip&&D0.wip.c&&D0.wip.c.ref===S.c.ref)delete D0.wip}try{A.stamp()}catch(e){A.good()}
   const g=def.grade(S.c,S.ans);S.g=g;S.secs=Math.round((Date.now()-S.t0)/1000);
   const o=document.createElement('div');o.className='czSlam';o.setAttribute('aria-hidden','true');o.innerHTML=`<b style="color:#8a2b23">${esc(T(def.slam))}</b>`;document.body.appendChild(o);
-  const D=data();if(S.mode==='practice')D.idx++;for(const r of g.miss)D.nb[r]=(D.nb[r]||0)+1;
-  D.best=Math.max(D.best,g.score);D.runs.push({d:today(),mode:S.mode,sc:g.score,m:g.miss,secs:S.secs,hints:S.ui.hints|0});if(D.runs.length>200)D.runs=D.runs.slice(-200);
+  /* the induction is guided: it does not count for the best score, the notebook or the badges */
+  const D=data(),guided=S.mode==='tour';if(S.mode==='practice')D.idx++;if(!guided)for(const r of g.miss)D.nb[r]=(D.nb[r]||0)+1;
+  if(!guided)D.best=Math.max(D.best,g.score);D.runs.push({d:today(),mode:S.mode,sc:g.score,m:g.miss,secs:S.secs,hints:S.ui.hints|0});if(D.runs.length>200)D.runs=D.runs.slice(-200);
   if(S.tour){D.induct=today();D.idx=Math.max(D.idx,1);endTour(S)}
-  S.newBadges=award(D,S,g);if(S.mode==='chain'){const C=chainData();C.lastHandoff=g.handoff;C.lastStage=def.n;const lat=Array.isArray(C.pendingLater)?C.pendingLater:[];C.pendingLater=[...lat.filter(x=>x.from!==def.n),...g.later.map(k=>({from:def.n,k,st:def.LATER[k].st}))]}
+  S.newBadges=guided?[]:award(D,S,g);S.guided=guided;if(S.mode==='chain'){const C=chainData();C.lastHandoff=g.handoff;C.lastStage=def.n;const lat=Array.isArray(C.pendingLater)?C.pendingLater:[];C.pendingLater=[...lat.filter(x=>x.from!==def.n),...g.later.map(k=>({from:def.n,k,st:def.LATER[k].st}))]}
   saveG();setTimeout(()=>{o.remove();S.stamping=false;S.screen='result';render();window.scrollTo(0,0)},store.RM?350:1100)}
 
  /* ---------- result ---------- */
@@ -73,7 +74,7 @@ export function makeStage(def){
   return `<div class="z-item z-no"><h4>${title}</h4>${ex.what?`<p>${ex.what}</p>`:''}${ex.right?`<p>${ex.right}</p>`:''}<p>${esc(T(def.WHY[i.rule]))}</p><p class="z-src">${L('Source','Fuente')}: ${esc(T(def.SRC[(i.src&&def.SRC[i.src])?i.src:def.RULE_SRC[i.rule]]))}</p></div>`}
  function vResult(){const S=st(),c=S.c,g=S.g,C=chainData(),D=data();
   const lab=g.score>=90?L('Excellent work','Excelente trabajo'):g.score>=70?L('Good, with details to fix','Bien, con detalles por corregir'):L('Needs practice','Hay que practicar más');
-  const bad=g.items.filter(i=>!i.ok),code=resultCode('d'+def.n,C.name,c,g,today(),S.secs,def.prOf?def.prOf(c):'');const js=def.juanSays(g,S),nx=CHAIN_STAGES[def.n+1];
+  const bad=g.items.filter(i=>!i.ok),code=resultCode('d'+def.n,C.name,c,g,today(),S.secs,def.prOf?def.prOf(c):'',S.guided?'tour':undefined);const js=def.juanSays(g,S),nx=CHAIN_STAGES[def.n+1];
   app.innerHTML=CSS+(def.css||'')+`<main class="cz">
   <div class="czTop"><button class="btn2 czBack" id="czHub">‹ ${L('Export chain','Cadena exportadora')}</button><span class="z-sp"></span><span class="chip">${esc(c.ref)}</span></div>
   <div class="czJuan" style="border:1px solid var(--line);border-radius:12px;margin-bottom:10px"><span class="czAv" aria-hidden="true">${sp('boss',3)}</span><p><b>Juan:</b> ${T(js)} ${sayBtn(js[0])}</p></div>
