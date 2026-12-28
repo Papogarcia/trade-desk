@@ -77,7 +77,7 @@ html.calm .cin .prop,html.calm .cin .card{animation:none}
 .cin .dots{display:flex;gap:5px}.cin .dots i{width:9px;height:9px;background:var(--wall2)}.cin .dots i.on{background:var(--gold)}
 .cin .top{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;display:flex;gap:8px;z-index:3}.cin .top button{min-height:40px}
 .cin .hint{font-size:13px;color:var(--soft)}
-@media(max-width:699px){.cin .box{max-height:44vh;overflow:auto}.cin .txt{font-size:16px}.cin .sub{font-size:14px}.cin .hint,.cin .bk{display:none}.cin .bar{flex-wrap:nowrap}.cin .dots{flex-wrap:wrap;max-width:38%}.cin .top button{white-space:nowrap;padding:4px 10px;font-size:13px}.cin .card{top:auto;bottom:calc(46vh + 10px);right:10px;padding:10px 12px}.cin .card li{font-size:14px}}
+@media(max-width:699px){.cin .box{max-height:44vh;overflow:auto}.cin .txt{font-size:16px}.cin .sub{font-size:14px}.cin .hint,.cin .bk{display:none}.cin .bar{flex-wrap:nowrap}.cin .dots{flex-wrap:wrap;max-width:30%}.cin .bar .btn{white-space:nowrap;flex:none}.cin .top button{white-space:nowrap;padding:4px 10px;font-size:13px}.cin .card{top:auto;bottom:calc(46vh + 10px);right:10px;padding:10px 12px}.cin .card li{font-size:14px}}
 </style>
 <div class="cin" id="cin" role="dialog" aria-label="${esc(T(C.scene.title||['Story','Historia']))}">
  <canvas id="cinCv" aria-hidden="true"></canvas><div class="props" id="cinProps"></div><div class="veil ${store.RM?'':'on'}" id="cinV"></div>
@@ -128,7 +128,7 @@ function draw(){const Lo=layout();if(!Lo||!C)return;const {cv,W,H,K,fl}=Lo,ctx=c
  const p=new Pen(ctx,.5);let z=c[0]*K,ox=W/2-z*(WX+c[1]),oy=fl-z*(FL+c[2]);
  const room=ROOMS.has(shot.bg);
  /* a phone in portrait: as close as the people of the shot allow, and centred on them, so there is less ceiling */
- if(Lo.phone&&!room&&H>W*1.3){const xs=(shot.actors||[]).filter(a=>!a.behind).map(a=>a.to&&a.to.x!=null?a.to.x:a.x),lo=xs.length?Math.min(...xs):0,hi=xs.length?Math.max(...xs):0;z=Math.max(z,Math.min(z*1.42,W/(hi-lo+78)));const cx=xs.length?c[1]*.25+(lo+hi)/2*.75:c[1];ox=W/2-z*(WX+cx);oy=fl-z*(FL+c[2])}
+ if(Lo.phone&&!room&&H>W*1.3){const xs=(shot.actors||[]).map(a=>a.to&&a.to.x!=null?a.to.x:a.x).filter(x=>Math.abs(x)<150),lo=xs.length?Math.min(...xs):0,hi=xs.length?Math.max(...xs):0;z=Math.max(z,Math.min(z*1.42,W/(hi-lo+78)));const cx=xs.length?c[1]*.1+(lo+hi)/2*.9:c[1];ox=W/2-z*(WX+cx);oy=fl-z*(FL+c[2])}
  if(room){/* the shot's zoom still counts, but the ceiling never leaves an empty wall above it; phones show a wide strip instead */
   const bot=Math.min(H,fl+(H-fl)*.3),hh=Math.min(bot,Lo.phone?W*1.12:W*170/215),push=Math.max(1,Math.min(1.3,.86+c[0]*.24));z=hh/FL*push;ox=W/2-z*(WX+(Lo.phone?Math.max(-60,Math.min(60,c[1]*.8)):c[1]*.8));oy=bot-hh-(z*FL-hh)*.6}
  p.r(0,0,W,fl,room?'#0d0c11':SET_TOP[shot.bg]||'#0d0c11');p.r(0,fl,W,H-fl,SET_BOTTOM[shot.bg]||'#0d0c11');
