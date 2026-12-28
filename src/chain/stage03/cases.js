@@ -1,0 +1,67 @@
+/* Cadena exportadora · Etapa 3 — casos: el pedido que llega de la etapa 2 (o uno de práctica), la instrucción del
+   agente de carga, las estibas que ofrece el proveedor (con sus marcas para revisar) y el informe del inspector. */
+import {PRODUCTS2,DESTS2,BUYERS2,PACK3,PALLETS3,MAXH3,AQLS3,DEFECTS3,boxOf,planFor} from './data.js';
+import {rng,addDays} from '../stage0/cases.js';
+export const FIX3='2027-01-13';
+const r2=n=>Math.round(n*100)/100;
+
+/* the pallet plan for a box on a base, with the maximum height */
+export function plan(c){const [L,W,H]=boxOf(c.product),pl=PALLETS3[c.pallet||'wood'],[BL,BW]=pl.base;
+ const o1=Math.floor(BL/L)*Math.floor(BW/W),o2=Math.floor(BL/W)*Math.floor(BW/L),perLayer=Math.max(o1,o2);
+ const layers=Math.floor((c.maxH-pl.h)/H),perPallet=perLayer*layers,pallets=Math.ceil(c.qty/perPallet);
+ const gross=PRODUCTS2[c.product].kg,full=r2(perPallet*gross+pl.tare);
+ const totNet=r2(c.qty*PACK3[c.product].net),totGross=r2(c.qty*gross+pallets*pl.tare);
+ return {o1,o2,perLayer,layers,perPallet,pallets,full,totNet,totGross,height:pl.h+layers*H,box:[L,W,H]}}
+
+/* the plan with any pallet type: used to grade the plan against the pallet the student chose */
+export const planWith=(c,pal)=>plan({...c,pallet:pal});
+
+/* the cheapest pallet that complies, from the offers of the case */
+export const okOffer=o=>!PALLETS3[o.type].needsMark||o.fault==='none';
+export function bestOffer(c){return c.offers.filter(okOffer).sort((a,b)=>a.price-b.price)[0]}
+
+/* the inspector's log: one line per defect found; some units carry two defects; minor defects do not count */
+function inspection(r,c,pl){const fam=DEFECTS3[PACK3[c.product].defects],pick=a=>a[Math.floor(r()*a.length)];
+ /* the true number of defective units, around the acceptance number so the decision is real */
+ const kind=c.lotKind,d=kind==='accept'?Math.max(0,pl.ac-Math.floor(r()*Math.min(2,pl.ac+1))):kind==='edge'?pl.ac:pl.re+Math.floor(r()*2);
+ const units=new Set();while(units.size<d)units.add(1+Math.floor(r()*pl.n));
+ const minors=new Set();const nMin=2+Math.floor(r()*3);while(minors.size<nMin){const u=1+Math.floor(r()*pl.n);if(!units.has(u))minors.add(u)}
+ const log=[];[...units].forEach((u,i)=>{log.push({u,d:pick(fam.maj),maj:true});if(i%3===1)log.push({u,d:pick(fam.min),maj:false});if(i%4===2)log.push({u,d:pick(fam.maj),maj:true})});
+ [...minors].forEach(u=>log.push({u,d:pick(fam.min),maj:false}));log.sort((a,b)=>a.u-b.u);
+ return {defective:d,log}}
+
+/* pallet offers of the supplier: always at least one compliant option; prices vary per case (estimado del juego) */
+function offers(r,force){const faults=['noTreat','noCountry','hand','sticker','badCode','noMark'],pick=a=>a[Math.floor(r()*a.length)];
+ const woodOk={id:'o1',type:'wood',fault:'none',sup:'Estibas La Sabana S.A.S.',code:'CO-'+(1000+Math.floor(r()*8999))+'-HT',price:14+Math.floor(r()*6)};
+ const woodBad={id:'o2',type:'wood',fault:force&&force.fault||pick(faults),sup:'Maderas El Rincón',code:'CO-'+(1000+Math.floor(r()*8999)),price:9+Math.floor(r()*4)};
+ const ply={id:'o3',type:'ply',fault:'none',sup:'Aglomerados Andinos',price:16+Math.floor(r()*8)};
+ const plastic={id:'o4',type:'plastic',fault:'none',sup:'Plastiestibas',price:24+Math.floor(r()*10)};
+ /* sometimes the valid wood pallet is the cheapest, sometimes the presswood one */
+ if(force&&force.cheap==='ply'||!force&&r()<.35)ply.price=woodOk.price-1-Math.floor(r()*2);
+ if(force&&force.cheap==='wood')ply.price=Math.max(ply.price,woodOk.price+2);
+ const list=[woodOk,woodBad,ply,plastic];for(let i=list.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[list[i],list[j]]=[list[j],list[i]]}
+ list.forEach((o,i)=>o.id='o'+(i+1));return list}
+
+const ORDER=['rose','gulupa','physalis','cosmetic','coffee','candy','swim'];
+export function genCase3(seed,idx,base,opt={}){const r=rng(seed*7919+idx*104729+3),pick=a=>a[Math.floor(r()*a.length)];
+ const from=opt.from&&opt.from.stage===2&&PRODUCTS2[opt.from.product]?opt.from:null;
+ const product=opt.product||(from?from.product:pick(ORDER)),p=PRODUCTS2[product],k=PACK3[product];
+ const bId=opt.buyer||(from?from.buyer:pick(BUYERS2).id),buyer=BUYERS2.find(b=>b.id===bId)||BUYERS2[0],dest=from?from.dest:buyer.dest;
+ const mode=p.mode;
+ let qty=opt.qty||(from?from.qty:product==='coffee'?pick([250,275,300]):product==='candy'?pick([900,1100,1300]):product==='rose'?pick([60,80,100,120]):product==='swim'||product==='cosmetic'?pick([30,40,50]):pick([200,250,300,400]));
+ /* the inspection lot must fall in the plan table: the lot is the shipment, in inspection units */
+ let lot=qty*k.per;if(lot<151){qty=Math.ceil(151/k.per);lot=qty*k.per}if(lot>10000){qty=Math.floor(10000/k.per);lot=qty*k.per}
+ const [h0,h1]=MAXH3[mode],maxH=opt.maxH||(h0+Math.round(r()*(h1-h0)/10)*10);
+ const aqls=AQLS3.filter(a=>planFor(lot,a)),aql=opt.aql&&planFor(lot,opt.aql)?opt.aql:pick(aqls.includes('2.5')?['2.5','2.5','1.5','4.0'].filter(a=>aqls.includes(a)):aqls);
+ const pl=planFor(lot,aql),lotKind=opt.lotKind||pick(['accept','accept','edge','reject']);
+ const c={ref:`PO-2027-${String(410+idx*5+Math.floor(r()*4)).padStart(3,'0')}`,base,product,buyer:buyer.id,dest,mode,qty,lot,maxH,aql,lotKind,
+  destPlace:from&&from.destPlace?from.destPlace:(mode==='air'?DESTS2[dest].air:DESTS2[dest].sea),term:from?from.term:null,ship:from&&from.ship?from.ship:addDays(base,mode==='air'?5:14),
+  mark:buyer.co.split(/\s+/)[0].toUpperCase().replace(/[^A-Z]/g,'').slice(0,6)+'/'+(dest.toUpperCase()),fromChain:!!from};
+ c.offers=offers(r,opt.offers);
+ const ins=inspection(r,c,pl);c.defective=ins.defective;c.log=ins.log;c.plan=pl;
+ if(from){c.carry={termOk:from.termOk!==false,priceOk:from.priceOk!==false,payOk:from.payOk!==false,insOk:from.insOk!==false,piOk:from.piOk!==false}}
+ return c}
+
+/* the guided case of the first day and the class demo: fixed numbers */
+export function tourCase3(){return genCase3(20270113,0,FIX3,{product:'physalis',buyer:'b4',qty:200,maxH:150,aql:'2.5',lotKind:'edge',offers:{fault:'noTreat',cheap:'wood'}})}
+export function demoCase3(){return genCase3(20270114,1,FIX3,{product:'cosmetic',buyer:'b1',qty:40,maxH:160,aql:'2.5',lotKind:'reject',offers:{fault:'hand',cheap:'ply'}})}

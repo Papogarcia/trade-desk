@@ -1,0 +1,100 @@
+[WebServer] [INEFFECTIVE_DYNAMIC_IMPORT] src/ui/fx.js is dynamically imported by src/voice/voices.js but also statically imported by src/chain/desk0.js, src/chain/kit/stage.js, src/chain/view.js, src/chain/view00.js, src/core/bookings.js, ..., dynamic import will not move module into another chunk.
+[WebServer] 
+[WebServer] [INEFFECTIVE_DYNAMIC_IMPORT] src/ui/demo.js is dynamically imported by src/main.js but also statically imported by src/ui/views/title.js, dynamic import will not move module into another chunk.
+[WebServer] 
+[WebServer] [INEFFECTIVE_DYNAMIC_IMPORT] src/voice/voices.js is dynamically imported by src/main.js but also statically imported by src/chain/desk0.js, src/chain/desk00.js, src/chain/kit/desk.js, src/chain/tour0.js, src/cinematics/player.js, ..., dynamic import will not move module into another chunk.
+[WebServer] 
+[WebServer] [INEFFECTIVE_DYNAMIC_IMPORT] src/core/day.js is dynamically imported by src/ui/views/interview.js but also statically imported by src/core/economy.js, src/main.js, src/ui/demo.js, src/ui/router.js, src/ui/views/feedback.js, ..., dynamic import will not move module into another chunk.
+[WebServer] 
+[WebServer] [INEFFECTIVE_DYNAMIC_IMPORT] src/ui/modals.js is dynamically imported by src/ui/keys.js, src/ui/tour.js but also statically imported by src/chain/desk0.js, src/chain/desk00.js, src/chain/kit/desk.js, src/chain/kit/stage.js, src/chain/tour0.js, ..., dynamic import will not move module into another chunk.
+[WebServer] 
+[WebServer] [INEFFECTIVE_DYNAMIC_IMPORT] src/chain/view.js is dynamically imported by src/chain/kit/stage.js, src/chain/view00.js but also statically imported by src/chain/desk0.js, src/chain/desk00.js, src/chain/kit/desk.js, src/chain/kit/guide.js, src/chain/kit/stage.js, ..., dynamic import will not move module into another chunk.
+[WebServer] 
+[WebServer] [INEFFECTIVE_DYNAMIC_IMPORT] src/ui/router.js is dynamically imported by src/ui/keys.js but also statically imported by src/chain/desk0.js, src/chain/desk00.js, src/chain/guide.js, src/chain/guide00.js, src/chain/kit/desk.js, ..., dynamic import will not move module into another chunk.
+[WebServer] 
+
+[WebServer] [PLUGIN_TIMINGS] JavaScript callbacks ran for 4.1s of the 5.3s build (77%).
+[WebServer] 
+[WebServer]   total  %build  calls   avg   max  callback
+[WebServer]    2.1s     41%      1  2.1s  2.1s  plugin vite:prepare-out-dir · renderStart
+[WebServer]    1.3s     25%      1  1.3s  1.3s  plugin vite:worker-import-meta-url · transform
+[WebServer]       -       -      2     -     -  plugin vite:build-html · transform
+[WebServer] 
+[WebServer] A "-" means calls of that hook overlapped, so their times include other work.
+[WebServer] To see how much CPU time that hook uses, run the build with `node --cpu-prof`.
+[WebServer] 
+[WebServer] Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+[WebServer] 
+
+[WebServer] [INEFFECTIVE_DYNAMIC_IMPORT] src/ui/fx.js is dynamically imported by src/voice/voices.js but also statically imported by src/chain/desk0.js, src/chain/kit/stage.js, src/chain/view.js, src/chain/view00.js, src/core/bookings.js, ..., dynamic import will not move module into another chunk.
+[WebServer] 
+
+[WebServer] [INEFFECTIVE_DYNAMIC_IMPORT] src/ui/demo.js is dynamically imported by src/main.js but also statically imported by src/testing/hook.js, src/ui/views/title.js, dynamic import will not move module into another chunk.
+[WebServer] 
+[WebServer] [INEFFECTIVE_DYNAMIC_IMPORT] src/core/day.js is dynamically imported by src/ui/views/interview.js but also statically imported by src/core/economy.js, src/main.js, src/testing/hook.js, src/ui/demo.js, src/ui/router.js, ..., dynamic import will not move module into another chunk.
+[WebServer] 
+
+[WebServer] [INEFFECTIVE_DYNAMIC_IMPORT] src/ui/modals.js is dynamically imported by src/ui/keys.js, src/ui/tour.js but also statically imported by src/chain/desk0.js, src/chain/desk00.js, src/chain/kit/desk.js, src/chain/kit/stage.js, src/chain/tour0.js, ..., dynamic import will not move module into another chunk.
+[WebServer] 
+[WebServer] [INEFFECTIVE_DYNAMIC_IMPORT] src/chain/view.js is dynamically imported by src/chain/kit/stage.js, src/chain/view00.js but also statically imported by src/chain/desk0.js, src/chain/desk00.js, src/chain/kit/desk.js, src/chain/kit/guide.js, src/chain/kit/stage.js, ..., dynamic import will not move module into another chunk.
+[WebServer] 
+
+[WebServer] [INEFFECTIVE_DYNAMIC_IMPORT] src/ui/router.js is dynamically imported by src/ui/keys.js but also statically imported by src/chain/desk0.js, src/chain/desk00.js, src/chain/guide.js, src/chain/guide00.js, src/chain/kit/desk.js, ..., dynamic import will not move module into another chunk.
+[WebServer] 
+
+[WebServer] [PLUGIN_TIMINGS] JavaScript callbacks ran for 3.3s of the 5.1s build (66%).
+[WebServer] 
+[WebServer]   total  %build  calls   avg   max  callback
+[WebServer]    2.1s     42%      1  2.1s  2.1s  plugin vite:prepare-out-dir · renderStart
+[WebServer]       -       -      2     -     -  plugin vite:build-html · transform
+[WebServer] 
+[WebServer] A "-" means calls of that hook overlapped, so their times include other work.
+[WebServer] To see how much CPU time that hook uses, run the build with `node --cpu-prof`.
+[WebServer] 
+[WebServer] Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+[WebServer] 
+
+
+Running 38 tests using 2 workers
+
+[1/38] [escritorio] › tests/chain/stage02-logic.spec.mjs:13:1 › cada regla tiene su por qué y su fuente; cada consecuencia explota en una etapa posterior
+[2/38] [escritorio] › tests/chain/stage02-ui.spec.mjs:12:1 › primer día de la etapa 2: la inducción explica el puesto, el estudiante hace cada paso y termina con 100
+[3/38] [escritorio] › tests/chain/stage02-logic.spec.mjs:18:1 › Incoterms® 2020: FAS, FOB, CFR y CIF nunca son correctos para carga aérea; las reglas F y C según lo que pide el comprador
+[4/38] [escritorio] › tests/chain/stage02-logic.spec.mjs:23:1 › peso cobrable: el mayor entre bruto y volumétrico (÷ 6.000), redondeado al siguiente 0,5 kg
+[5/38] [escritorio] › tests/chain/stage02-logic.spec.mjs:28:1 › la escalera de precios: margen sobre el precio, logística al costo y CIP con 110 % asegurado
+[6/38] [escritorio] › tests/chain/stage02-logic.spec.mjs:38:1 › 1.500 casos: todo bien da 100, todo vacío da 0, siempre hay respuesta correcta y la contraoferta es de los dos tipos
+[7/38] [escritorio] › tests/chain/stage02-logic.spec.mjs:47:1 › las respuestas equivalentes se aceptan: coma o punto decimal, separador de miles y redondeo de hasta USD 1
+[8/38] [escritorio] › tests/chain/stage02-logic.spec.mjs:53:1 › cada error se detecta, se explica con su regla y deja su consecuencia en la etapa donde explota
+[9/38] [escritorio] › tests/chain/stage02-logic.spec.mjs:67:1 › una concesión dentro del espacio se acepta si pide algo a cambio; ofrecer más del máximo se rechaza
+[10/38] [escritorio] › tests/chain/stage02-logic.spec.mjs:73:1 › se puede terminar jugando al azar sin quedar bloqueado y el puntaje siempre está entre 0 y 100
+[11/38] [escritorio] › tests/chain/stage02-logic.spec.mjs:81:1 › el relevo lleva la proforma a las etapas 3, 4 y 8 y el código del profesor se lee
+[12/38] [escritorio] › tests/chain/stage02-logic.spec.mjs:86:1 › modo cadena: toma el producto y el comprador del envío de la etapa 1
+[13/38] [celular] › tests/chain/stage02-logic.spec.mjs:13:1 › cada regla tiene su por qué y su fuente; cada consecuencia explota en una etapa posterior
+[14/38] [celular] › tests/chain/stage02-logic.spec.mjs:18:1 › Incoterms® 2020: FAS, FOB, CFR y CIF nunca son correctos para carga aérea; las reglas F y C según lo que pide el comprador
+[15/38] [celular] › tests/chain/stage02-logic.spec.mjs:23:1 › peso cobrable: el mayor entre bruto y volumétrico (÷ 6.000), redondeado al siguiente 0,5 kg
+[16/38] [celular] › tests/chain/stage02-logic.spec.mjs:28:1 › la escalera de precios: margen sobre el precio, logística al costo y CIP con 110 % asegurado
+[17/38] [celular] › tests/chain/stage02-logic.spec.mjs:38:1 › 1.500 casos: todo bien da 100, todo vacío da 0, siempre hay respuesta correcta y la contraoferta es de los dos tipos
+[18/38] [celular] › tests/chain/stage02-logic.spec.mjs:47:1 › las respuestas equivalentes se aceptan: coma o punto decimal, separador de miles y redondeo de hasta USD 1
+[19/38] [celular] › tests/chain/stage02-logic.spec.mjs:53:1 › cada error se detecta, se explica con su regla y deja su consecuencia en la etapa donde explota
+[20/38] [celular] › tests/chain/stage02-logic.spec.mjs:67:1 › una concesión dentro del espacio se acepta si pide algo a cambio; ofrecer más del máximo se rechaza
+[21/38] [celular] › tests/chain/stage02-logic.spec.mjs:73:1 › se puede terminar jugando al azar sin quedar bloqueado y el puntaje siempre está entre 0 y 100
+[22/38] [celular] › tests/chain/stage02-logic.spec.mjs:81:1 › el relevo lleva la proforma a las etapas 3, 4 y 8 y el código del profesor se lee
+[23/38] [celular] › tests/chain/stage02-logic.spec.mjs:86:1 › modo cadena: toma el producto y el comprador del envío de la etapa 1
+[24/38] [celular] › tests/chain/stage02-ui.spec.mjs:12:1 › primer día de la etapa 2: la inducción explica el puesto, el estudiante hace cada paso y termina con 100
+[25/38] [escritorio] › tests/chain/stage02-ui.spec.mjs:39:1 › práctica de la etapa 2: caso completo con errores; cada error trae su regla, su fuente y su consecuencia; solución y repaso
+[26/38] [celular] › tests/chain/stage02-ui.spec.mjs:39:1 › práctica de la etapa 2: caso completo con errores; cada error trae su regla, su fuente y su consecuencia; solución y repaso
+[27/38] [escritorio] › tests/chain/stage02-ui.spec.mjs:62:1 › la solución de la clase de la etapa 2 avanza con las flechas del teclado y se puede salir con Esc
+[28/38] [celular] › tests/chain/stage02-ui.spec.mjs:62:1 › la solución de la clase de la etapa 2 avanza con las flechas del teclado y se puede salir con Esc
+[29/38] [celular] › tests/chain/stage02-ui.spec.mjs:70:1 › con todo en español los correos del comprador y la respuesta están en español
+[30/38] [escritorio] › tests/chain/stage02-ui.spec.mjs:70:1 › con todo en español los correos del comprador y la respuesta están en español
+[31/38] [celular] › tests/chain/stage02-ui.spec.mjs:76:1 › modo cadena: al terminar la etapa 1 se sigue a la etapa 2 con el producto y el comprador del envío
+[32/38] [celular] › tests/chain/stage02-ui.spec.mjs:81:1 › se sale de la inducción y del caso sin perder la partida; el guardado de otras etapas no cambia
+[33/38] [celular] › tests/chain/stage02-ui.spec.mjs:86:1 › la guía del cargo de la etapa 2 tiene sus pestañas, la tabla de Incoterms con fuente y las lecciones
+[34/38] [escritorio] › tests/chain/stage02-ui.spec.mjs:76:1 › modo cadena: al terminar la etapa 1 se sigue a la etapa 2 con el producto y el comprador del envío
+[35/38] [celular] › tests/chain/stage02-ui.spec.mjs:91:1 › la etapa 2 abre con su cinemática una sola vez (oficina de ventas, Juan en inglés, sin personaje del jugador) y se puede saltar
+[36/38] [escritorio] › tests/chain/stage02-ui.spec.mjs:81:1 › se sale de la inducción y del caso sin perder la partida; el guardado de otras etapas no cambia
+[37/38] [escritorio] › tests/chain/stage02-ui.spec.mjs:86:1 › la guía del cargo de la etapa 2 tiene sus pestañas, la tabla de Incoterms con fuente y las lecciones
+[38/38] [escritorio] › tests/chain/stage02-ui.spec.mjs:91:1 › la etapa 2 abre con su cinemática una sola vez (oficina de ventas, Juan en inglés, sin personaje del jugador) y se puede saltar
+  12 skipped
+  26 passed (2.5m)
+EXIT 0

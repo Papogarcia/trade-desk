@@ -7999,9 +7999,10 @@
    "text": "We confirm the Incoterm® 2020 rule you asked for.",
    "pack": "chain02-mail-en",
    "packTitle": "Chain · stage 2 sales · emails",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-mail-en/bcc2c96f.mp3",
+   "dur": 5.01,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "79fbb6dc",
@@ -8009,9 +8010,10 @@
    "text": "We can accept the discount you ask for",
    "pack": "chain02-mail-en",
    "packTitle": "Chain · stage 2 sales · emails",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-mail-en/79fbb6dc.mp3",
+   "dur": 2.41,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "cb1bba61",
@@ -8019,9 +8021,10 @@
    "text": "We cannot reach that discount, but we can offer a smaller one",
    "pack": "chain02-mail-en",
    "packTitle": "Chain · stage 2 sales · emails",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-mail-en/cb1bba61.mp3",
+   "dur": 3.88,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "c1646e6e",
@@ -8029,9 +8032,10 @@
    "text": "We are sorry: our price is already our best offer and we cannot give a discount",
    "pack": "chain02-mail-en",
    "packTitle": "Chain · stage 2 sales · emails",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-mail-en/c1646e6e.mp3",
+   "dur": 5.38,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "26bdb6c2",
@@ -8039,9 +8043,10 @@
    "text": "provided the advance payment is increased to 50%.",
    "pack": "chain02-mail-en",
    "packTitle": "Chain · stage 2 sales · emails",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-mail-en/26bdb6c2.mp3",
+   "dur": 3.56,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "7a352c49",
@@ -8049,9 +8054,10 @@
    "text": "provided the order is increased by 20%.",
    "pack": "chain02-mail-en",
    "packTitle": "Chain · stage 2 sales · emails",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-mail-en/7a352c49.mp3",
+   "dur": 2.97,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "64560796",
@@ -8059,9 +8065,10 @@
    "text": "with no further conditions.",
    "pack": "chain02-mail-en",
    "packTitle": "Chain · stage 2 sales · emails",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-mail-en/64560796.mp3",
+   "dur": 1.73,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "02bc08c0",
@@ -8069,9 +8076,10 @@
    "text": "This offer is valid for 30 days.",
    "pack": "chain02-mail-en",
    "packTitle": "Chain · stage 2 sales · emails",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-mail-en/02bc08c0.mp3",
+   "dur": 2.39,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "205673fe",
@@ -8079,9 +8087,10 @@
    "text": "This offer is valid for 90 days.",
    "pack": "chain02-mail-en",
    "packTitle": "Chain · stage 2 sales · emails",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-mail-en/205673fe.mp3",
+   "dur": 2.43,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "6c7ca3e7",
@@ -8089,9 +8098,10 @@
    "text": "Welcome to the sales desk.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/6c7ca3e7.mp3",
+   "dur": 1.45,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "8c3cf83c",
@@ -8099,9 +8109,10 @@
    "text": "You are the new international sales executive.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/8c3cf83c.mp3",
+   "dur": 2.65,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "7897209f",
@@ -8109,9 +8120,10 @@
    "text": "Buyers ask for quotes; you answer with a price that wins the sale and keeps the margin.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/7897209f.mp3",
+   "dur": 5.27,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "36b436bb",
@@ -8119,9 +8131,10 @@
    "text": "The policy memo (margins and payment terms), the Incoterms® 2020 card, the phone notes with today's rates, and the phone to call Juan.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/36b436bb.mp3",
+   "dur": 10.01,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "f16f6ef6",
@@ -8129,9 +8142,10 @@
    "text": "Read the RFQ.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/f16f6ef6.mp3",
+   "dur": 1.15,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "80b85082",
@@ -8139,9 +8153,10 @@
    "text": "Every case starts with the buyer's request for quotation.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/80b85082.mp3",
+   "dur": 3.41,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "5fbba480",
@@ -8149,9 +8164,10 @@
    "text": "Your turn: Open the Mail and the buyer's RFQ.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/5fbba480.mp3",
+   "dur": 2.99,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "029dfcad",
@@ -8159,9 +8175,10 @@
    "text": "What you take from it.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/029dfcad.mp3",
+   "dur": 1.11,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "4c124478",
@@ -8169,9 +8186,10 @@
    "text": "250 boxes of gulupa by air to Toronto.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/4c124478.mp3",
+   "dur": 3.63,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "97bc11f7",
@@ -8179,9 +8197,10 @@
    "text": "They ask for «FOB Bogotá» and want to collect with their own forwarder.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/97bc11f7.mp3",
+   "dur": 4.29,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "3ad83727",
@@ -8189,9 +8208,10 @@
    "text": "The Incoterms card.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/3ad83727.mp3",
+   "dur": 1.15,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "411e717d",
@@ -8199,9 +8219,10 @@
    "text": "Blue rules are only for ships.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/411e717d.mp3",
+   "dur": 1.69,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "b94b3905",
@@ -8209,9 +8230,10 @@
    "text": "This cargo flies.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/b94b3905.mp3",
+   "dur": 1.17,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "3b556926",
@@ -8219,9 +8241,10 @@
    "text": "Your turn: Open the Incoterms card on your desk.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/3b556926.mp3",
+   "dur": 3.03,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "46936ab2",
@@ -8229,9 +8252,10 @@
    "text": "Choose the rule.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/46936ab2.mp3",
+   "dur": 0.94,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "4065ff4b",
@@ -8239,9 +8263,10 @@
    "text": "Price at origin, buyer collects, by air: Free Carrier.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/4065ff4b.mp3",
+   "dur": 3.5,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "95a80d62",
@@ -8249,9 +8274,10 @@
    "text": "Your turn: In the Quote sheet, choose FCA.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/95a80d62.mp3",
+   "dur": 2.77,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "b5da3062",
@@ -8259,9 +8285,10 @@
    "text": "And its place.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/b5da3062.mp3",
+   "dur": 0.9,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "534f2fa1",
@@ -8269,9 +8296,10 @@
    "text": "In an F rule the place is where we hand over in Colombia: the airport.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/534f2fa1.mp3",
+   "dur": 4.03,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "bf4d78ec",
@@ -8279,9 +8307,10 @@
    "text": "Your turn: Choose Bogotá, El Dorado Airport.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/bf4d78ec.mp3",
+   "dur": 2.94,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "a9ebfd95",
@@ -8289,9 +8318,10 @@
    "text": "Today's costs.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/a9ebfd95.mp3",
+   "dur": 0.98,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "41d79389",
@@ -8299,9 +8329,10 @@
    "text": "The truck to the airport and the customs agency with documents and inspection.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/41d79389.mp3",
+   "dur": 4.71,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "5d0e3890",
@@ -8309,9 +8340,10 @@
    "text": "Your turn: Open the phone notes.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/5d0e3890.mp3",
+   "dur": 1.96,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "73f497e9",
@@ -8319,9 +8351,10 @@
    "text": "Product price with the margin.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/73f497e9.mp3",
+   "dur": 1.79,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "41220ea3",
@@ -8329,9 +8362,10 @@
    "text": "Total cost 2,600.00 ÷ 0.75 = 3,466.67.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/41220ea3.mp3",
+   "dur": 10.18,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "0d311005",
@@ -8339,9 +8373,10 @@
    "text": "Your turn: Type it in the first line.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/0d311005.mp3",
+   "dur": 2.24,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "46915c25",
@@ -8349,9 +8384,10 @@
    "text": "Up to the carrier.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/46915c25.mp3",
+   "dur": 0.98,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "fa6abb2e",
@@ -8359,9 +8395,10 @@
    "text": "3,466.67 + truck 149.00 + export 197.00 = 3,812.67.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/fa6abb2e.mp3",
+   "dur": 14.46,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "0ba06efe",
@@ -8369,9 +8406,10 @@
    "text": "Your turn: Type the FCA price.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/0ba06efe.mp3",
+   "dur": 2.22,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "84642cb6",
@@ -8379,9 +8417,10 @@
    "text": "Payment term.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/84642cb6.mp3",
+   "dur": 0.9,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "21d8061e",
@@ -8389,9 +8428,10 @@
    "text": "This buyer has paid on time for three years.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/21d8061e.mp3",
+   "dur": 2.3,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "f0e1e3b2",
@@ -8399,9 +8439,10 @@
    "text": "The policy allows open account at 30 days with credit insurance.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/f0e1e3b2.mp3",
+   "dur": 4.2,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "48da9ab3",
@@ -8409,9 +8450,10 @@
    "text": "Your turn: In the Credit file, choose open account 30 days with insurance.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/48da9ab3.mp3",
+   "dur": 4.86,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "f5784896",
@@ -8419,9 +8461,10 @@
    "text": "The counter-offer.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/f5784896.mp3",
+   "dur": 0.94,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "ba4f23d9",
@@ -8429,9 +8472,10 @@
    "text": "They «accept» if you give 8% off.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/ba4f23d9.mp3",
+   "dur": 2.07,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "6d72da63",
@@ -8439,9 +8483,10 @@
    "text": "That is a counter-offer.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/6d72da63.mp3",
+   "dur": 1.19,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "fe2b1a9a",
@@ -8449,9 +8494,10 @@
    "text": "Your turn: Open the new mail.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/fe2b1a9a.mp3",
+   "dur": 1.88,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "77046be5",
@@ -8459,9 +8505,10 @@
    "text": "How far can you go?.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/77046be5.mp3",
+   "dur": 1.19,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "1765b8ee",
@@ -8469,9 +8516,10 @@
    "text": "Floor: 3,058.82.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/1765b8ee.mp3",
+   "dur": 2.67,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "b20f30c0",
@@ -8479,9 +8527,10 @@
    "text": "(3,466.67 − 3,058.82) ÷ 3,812.67 = 10.6%.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/b20f30c0.mp3",
+   "dur": 12.2,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "e95f2824",
@@ -8489,9 +8538,10 @@
    "text": "Your turn: Type the maximum discount in Negotiation.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/e95f2824.mp3",
+   "dur": 3.61,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "b29b38a4",
@@ -8499,9 +8549,10 @@
    "text": "8% is inside the room: you can give it, but ask for something in return.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/b29b38a4.mp3",
+   "dur": 4.84,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "db833559",
@@ -8509,9 +8560,10 @@
    "text": "Your turn: Choose «Give the discount, in exchange for something».",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/db833559.mp3",
+   "dur": 3.56,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "592cf2f3",
@@ -8519,9 +8571,10 @@
    "text": "Your reply.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/592cf2f3.mp3",
+   "dur": 0.83,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "3fc77cb8",
@@ -8529,9 +8582,10 @@
    "text": "Correct the Incoterm politely, give your position, ask for a bigger advance and set 30 days of validity.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/3fc77cb8.mp3",
+   "dur": 6.53,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "8879abde",
@@ -8539,9 +8593,10 @@
    "text": "Your turn: Choose one line in each part of the reply.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/8879abde.mp3",
+   "dur": 3.33,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "37fa58c8",
@@ -8549,9 +8604,10 @@
    "text": "The pro forma invoice.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/37fa58c8.mp3",
+   "dur": 1.28,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "f5824117",
@@ -8559,9 +8615,10 @@
    "text": "Final total after 8% off: 3,507.66; unit price 14.03.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/f5824117.mp3",
+   "dur": 8.06,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "750f6b84",
@@ -8569,9 +8626,10 @@
    "text": "Valid 30 days, same payment term.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/750f6b84.mp3",
+   "dur": 2.33,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "b57d9765",
@@ -8579,9 +8637,10 @@
    "text": "Your turn: Fill the quantity, unit price, total, payment and validity.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/b57d9765.mp3",
+   "dur": 4.42,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "a4b9d467",
@@ -8589,9 +8648,10 @@
    "text": "Send it.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/a4b9d467.mp3",
+   "dur": 0.64,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "71a25b39",
@@ -8599,9 +8659,10 @@
    "text": "Stamp and send the pro forma.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/71a25b39.mp3",
+   "dur": 1.75,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "1279ee47",
@@ -8609,9 +8670,10 @@
    "text": "You will see your score and why, with its source.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/1279ee47.mp3",
+   "dur": 2.43,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "35169fbb",
@@ -8619,9 +8681,10 @@
    "text": "RFQ.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/35169fbb.mp3",
+   "dur": 0.87,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "83b395d3",
@@ -8629,9 +8692,10 @@
    "text": "Request for quotation: the buyer asks for price and terms for a product, quantity and destination.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/83b395d3.mp3",
+   "dur": 6.66,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "eda2074f",
@@ -8639,9 +8703,10 @@
    "text": "Price ladder.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/eda2074f.mp3",
+   "dur": 0.94,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "2c7e54bf",
@@ -8649,9 +8714,10 @@
    "text": "EXW price with margin → + inland and export costs = FCA → + main freight = CPT → + insurance = CIP.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/2c7e54bf.mp3",
+   "dur": 12.74,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "f9d8abbc",
@@ -8659,9 +8725,10 @@
    "text": "Margin on price.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/f9d8abbc.mp3",
+   "dur": 1.11,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "fb1d8628",
@@ -8669,9 +8736,10 @@
    "text": "Price = cost ÷ (1 − margin).",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/fb1d8628.mp3",
+   "dur": 3.39,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "b8aacd17",
@@ -8679,9 +8747,10 @@
    "text": "It is not the same as adding a % to the cost.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/b8aacd17.mp3",
+   "dur": 2.5,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "8dcdcb14",
@@ -8689,9 +8758,10 @@
    "text": "Incoterms® 2020.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/8dcdcb14.mp3",
+   "dur": 2.58,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "6c0c09b5",
@@ -8699,9 +8769,10 @@
    "text": "ICC rules on who pays each cost and where the risk passes.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/6c0c09b5.mp3",
+   "dur": 3.95,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "15102a3c",
@@ -8709,9 +8780,10 @@
    "text": "Four are only for sea: FAS, FOB, CFR, CIF.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/15102a3c.mp3",
+   "dur": 4.48,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "74979c02",
@@ -8719,9 +8791,10 @@
    "text": "Chargeable weight.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/74979c02.mp3",
+   "dur": 1.13,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "d41c7008",
@@ -8729,9 +8802,10 @@
    "text": "The higher of gross weight and volumetric weight (L × W × H in cm ÷ 6,000).",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/d41c7008.mp3",
+   "dur": 7.98,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "efc260df",
@@ -8739,9 +8813,10 @@
    "text": "Air freight is charged on it.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/efc260df.mp3",
+   "dur": 1.45,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "5f7b3d27",
@@ -8749,9 +8824,10 @@
    "text": "Insurance in CIP.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/5f7b3d27.mp3",
+   "dur": 1.41,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "626506a2",
@@ -8759,9 +8835,10 @@
    "text": "Clauses (A), at least 110% of the price.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/626506a2.mp3",
+   "dur": 3.52,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "c960a8ed",
@@ -8769,9 +8846,10 @@
    "text": "Premium = rate × 110% × CIP, so CIP = CPT ÷ (1 − 1.1 × rate).",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/c960a8ed.mp3",
+   "dur": 9.88,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "04494b69",
@@ -8779,9 +8857,10 @@
    "text": "Payment terms.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/04494b69.mp3",
+   "dur": 0.98,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "f24730ba",
@@ -8789,9 +8868,10 @@
    "text": "From safest to riskiest for the exporter: cash in advance, letter of credit, documentary collection, open account.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/f24730ba.mp3",
+   "dur": 7.17,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "1b54b94f",
@@ -8799,9 +8879,10 @@
    "text": "Counter-offer.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/1b54b94f.mp3",
+   "dur": 0.81,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "5f6c5513",
@@ -8809,9 +8890,10 @@
    "text": "A reply that accepts but changes the terms is a rejection plus a new offer (CISG art.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/5f6c5513.mp3",
+   "dur": 5.82,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "f11342dd",
@@ -8819,9 +8901,10 @@
    "text": "19).",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/f11342dd.mp3",
+   "dur": 0.81,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "bace5a51",
@@ -8829,9 +8912,10 @@
    "text": "Pro forma invoice.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/bace5a51.mp3",
+   "dur": 1.19,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "29a3b00d",
@@ -8839,9 +8923,10 @@
    "text": "The quote in invoice form, with validity.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/29a3b00d.mp3",
+   "dur": 2.33,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "57c95e97",
@@ -8849,9 +8934,10 @@
    "text": "Once accepted it becomes the commercial invoice.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/57c95e97.mp3",
+   "dur": 2.69,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "489f30ff",
@@ -8859,9 +8945,10 @@
    "text": "Four things come out of the RFQ: product and quantity, destination and mode, how far we deliver, and the payment they want.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/489f30ff.mp3",
+   "dur": 7.79,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "160a315c",
@@ -8869,9 +8956,10 @@
    "text": "80 boxes (QB, 10 bunches of 25).",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/160a315c.mp3",
+   "dur": 3.46,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "fbaf67f9",
@@ -8879,9 +8967,10 @@
    "text": "By air.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/fbaf67f9.mp3",
+   "dur": 0.62,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "0fe0c7f4",
@@ -8889,9 +8978,10 @@
    "text": "Asks CIF",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/0fe0c7f4.mp3",
+   "dur": 1.02,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "19cad541",
@@ -8899,9 +8989,10 @@
    "text": "Choose the Incoterm and its place.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/19cad541.mp3",
+   "dur": 1.9,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "2a0d39bf",
@@ -8909,9 +9000,10 @@
    "text": "The cargo flies, so sea rules do not fit.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/2a0d39bf.mp3",
+   "dur": 2.73,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "c4896c86",
@@ -8919,9 +9011,10 @@
    "text": "The buyer wants freight and insurance paid to our airport or port: that is CIP.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/c4896c86.mp3",
+   "dur": 4.99,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "10f7d0b1",
@@ -8929,9 +9022,10 @@
    "text": "CIP London Heathrow (LHR).",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/10f7d0b1.mp3",
+   "dur": 2.43,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "4232ea8e",
@@ -8939,9 +9033,10 @@
    "text": "CIF is for ships",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/4232ea8e.mp3",
+   "dur": 1.28,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "df737f61",
@@ -8949,9 +9044,10 @@
    "text": "The margin is on the price: cost divided by one minus 25%.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/df737f61.mp3",
+   "dur": 4.8,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "ad3d85df",
@@ -8959,9 +9055,10 @@
    "text": "3,320.00 ÷ 0.75 = 4,426.67",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/ad3d85df.mp3",
+   "dur": 9.98,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "f777d306",
@@ -8969,9 +9066,10 @@
    "text": "Truck and export clearance go on top, at cost.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/f777d306.mp3",
+   "dur": 2.86,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "f58ea3cf",
@@ -8979,9 +9077,10 @@
    "text": "4,426.67 + 143.00 + 210.00 = 4,779.67",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/f58ea3cf.mp3",
+   "dur": 13.8,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "ddfcdda4",
@@ -8989,9 +9088,10 @@
    "text": "Main freight.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/ddfcdda4.mp3",
+   "dur": 0.83,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "0adf4d20",
@@ -8999,9 +9099,10 @@
    "text": "Gross 760.00 kg against volume 473.20 kg: the airline charges the higher one.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/0adf4d20.mp3",
+   "dur": 9.96,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "64073a37",
@@ -9009,9 +9110,10 @@
    "text": "Chargeable 760.00 kg × 2.96 = 2,249.60.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/64073a37.mp3",
+   "dur": 9.49,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "9e76c5d0",
@@ -9019,9 +9121,10 @@
    "text": "Freight paid: 7,029.27",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/9e76c5d0.mp3",
+   "dur": 3.22,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "f0be0412",
@@ -9029,9 +9132,10 @@
    "text": "Insurance.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/f0be0412.mp3",
+   "dur": 0.83,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "7560fd08",
@@ -9039,9 +9143,10 @@
    "text": "The insured value is 110% of the final price, so the premium is calculated on the price that already includes it.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/7560fd08.mp3",
+   "dur": 7.79,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "11107e2f",
@@ -9049,9 +9154,10 @@
    "text": "7,029.27 ÷ (1 − 1.1 × 0.41%) = 7,061.12",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/11107e2f.mp3",
+   "dur": 11.09,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "41682db8",
@@ -9059,9 +9165,10 @@
    "text": "The policy matrix crosses the buyer profile with the amount of the order.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/41682db8.mp3",
+   "dur": 4.37,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "df8e907c",
@@ -9069,9 +9176,10 @@
    "text": "New buyer, no history with us.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/df8e907c.mp3",
+   "dur": 1.88,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "8d37fabe",
@@ -9079,9 +9187,10 @@
    "text": "30% advance by wire",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/8d37fabe.mp3",
+   "dur": 1.86,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "c566d655",
@@ -9089,9 +9198,10 @@
    "text": "Maximum discount.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/c566d655.mp3",
+   "dur": 1.22,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "53aa9b32",
@@ -9099,9 +9209,10 @@
    "text": "The floor is the product price that still leaves 15% margin.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/53aa9b32.mp3",
+   "dur": 4.05,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "67ededa0",
@@ -9109,9 +9220,10 @@
    "text": "The room is the distance to it, as a share of the total quoted.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/67ededa0.mp3",
+   "dur": 3.5,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "63e6e31f",
@@ -9119,9 +9231,10 @@
    "text": "Floor 3,905.88.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/63e6e31f.mp3",
+   "dur": 3.07,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "288586c9",
@@ -9129,9 +9242,10 @@
    "text": "(4,426.67 − 3,905.88) ÷ 7,061.12 = 7.3%.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/288586c9.mp3",
+   "dur": 13.23,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "d7b06737",
@@ -9139,9 +9253,10 @@
    "text": "They ask 10%",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/d7b06737.mp3",
+   "dur": 1.26,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "af498c7d",
@@ -9149,9 +9264,10 @@
    "text": "Decide and reply.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/af498c7d.mp3",
+   "dur": 1.24,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "c7c0b269",
@@ -9159,9 +9275,10 @@
    "text": "Their «we accept if» is a counter-offer.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/c7c0b269.mp3",
+   "dur": 1.88,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "c55922dd",
@@ -9169,9 +9286,10 @@
    "text": "Never give something for nothing, and set the validity.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/c55922dd.mp3",
+   "dur": 2.84,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "edb09f8e",
@@ -9179,9 +9297,10 @@
    "text": "Above the room: offer 7.3% at most.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/edb09f8e.mp3",
+   "dur": 3.14,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "e2b0911c",
@@ -9189,9 +9308,10 @@
    "text": "Valid 30 days",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/e2b0911c.mp3",
+   "dur": 1.17,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "61d4efbd",
@@ -9199,9 +9319,10 @@
    "text": "The pro forma carries the final deal after the negotiation.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/61d4efbd.mp3",
+   "dur": 3.8,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "7623e2f0",
@@ -9209,9 +9330,10 @@
    "text": "Once accepted, it becomes the commercial invoice of stage 4.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/7623e2f0.mp3",
+   "dur": 3.82,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "d6307574",
@@ -9219,9 +9341,10 @@
    "text": "Total 6,545.66.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/d6307574.mp3",
+   "dur": 3.56,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "af6315f3",
@@ -9229,9 +9352,10 @@
    "text": "Unit 81.82.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/af6315f3.mp3",
+   "dur": 1.58,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "c5f67996",
@@ -9239,9 +9363,10 @@
    "text": "Stage 2.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/c5f67996.mp3",
+   "dur": 0.85,
+   "provider": "kokoro",
+   "voice": "af_bella"
   },
   {
    "id": "b6442e7f",
@@ -9249,9 +9374,10 @@
    "text": "Negotiation and sale.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain02-narr-en/b6442e7f.mp3",
+   "dur": 1.43,
+   "provider": "kokoro",
+   "voice": "af_bella"
   }
  ]
 }

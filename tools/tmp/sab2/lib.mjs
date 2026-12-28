@@ -20,7 +20,7 @@ export async function toStage(page,mode='#mPractice'){
  for(let i=0;i<6;i++){await page.waitForTimeout(700);const v=await page.evaluate(()=>window.__td.view);if(v!=='cinematic')break;await page.keyboard.press('Escape')}
  await page.waitForFunction(()=>{const S=window.__td&&window.__td.chainState();return S&&S.screen==='desk'&&S.c},null,{timeout:30000}).catch(()=>{});await page.waitForTimeout(800);
  // dismiss arrival
- const arr=await page.$('#dkArr');if(arr){await arr.click().catch(()=>{});await page.waitForTimeout(600)}
+ const arr=await page.$('#dkArr');if(arr){await arr.click({timeout:3000}).catch(()=>{});await page.waitForTimeout(600)}
 }
 export const st=page=>page.evaluate(()=>{const S=window.__td.chainState();return S&&{screen:S.screen,mode:S.mode,stg:S.stg,ans:S.ans,ui:S.ui,c:S.c,g:S.g&&{score:S.g.score,parts:S.g.parts,miss:S.g.miss,later:S.g.later}}});
 export async function app(page,a){await page.click(`.dkApp[data-app=${a}]`);await page.waitForTimeout(250)}
@@ -42,7 +42,7 @@ export async function play(page,A,{sealIt=true}={}){
  await app(page,'pi');
  for(const k of ['piQty','piUnit','piTotal'])if(A[k]!=null)await page.fill('#in_'+k,String(A[k]));
  if(A.piPay!=null)await page.selectOption('#selPiPay',A.piPay);
- if(A.piValid!=null)await page.selectOption('#selPiValid',A.piValid);
+ if(A.piValid==='LAST'){const v=await page.$$eval('#selPiValid option',o=>o[o.length-1].value);await page.selectOption('#selPiValid',v)}else if(A.piValid!=null)await page.selectOption('#selPiValid',A.piValid);
  await page.waitForTimeout(300);
  if(sealIt){const dis=await page.$eval('#seal',b=>b.disabled);if(dis)return {sealed:false};await page.click('#seal');await page.waitForFunction(()=>window.__td.chainState().screen==='result',null,{timeout:20000});return {sealed:true}}
  return {sealed:false}}

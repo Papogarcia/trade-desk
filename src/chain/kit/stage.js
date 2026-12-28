@@ -64,7 +64,7 @@ export function makeStage(def){
 
  /* ---------- result ---------- */
  function itemHTML(i,S){const ex=def.itemText?def.itemText(i,S):{};const title=ex.title||esc(T(def.RULE[i.rule]));
-  return `<div class="z-item z-no"><h4>${title}</h4>${ex.what?`<p>${ex.what}</p>`:''}${ex.right?`<p>${ex.right}</p>`:''}<p>${esc(T(def.WHY[i.rule]))}</p><p class="z-src">${L('Source','Fuente')}: ${esc(T(def.SRC[def.RULE_SRC[i.rule]]))}</p></div>`}
+  return `<div class="z-item z-no"><h4>${title}</h4>${ex.what?`<p>${ex.what}</p>`:''}${ex.right?`<p>${ex.right}</p>`:''}<p>${esc(T(def.WHY[i.rule]))}</p><p class="z-src">${L('Source','Fuente')}: ${esc(T(def.SRC[(i.src&&def.SRC[i.src])?i.src:def.RULE_SRC[i.rule]]))}</p></div>`}
  function vResult(){const S=st(),c=S.c,g=S.g,C=chainData(),D=data();
   const lab=g.score>=90?L('Excellent work','Excelente trabajo'):g.score>=70?L('Good, with details to fix','Bien, con detalles por corregir'):L('Needs practice','Hay que practicar más');
   const bad=g.items.filter(i=>!i.ok),code=resultCode('d'+def.n,C.name,c,g,today(),S.secs,def.prOf?def.prOf(c):'');const js=def.juanSays(g,S),nx=CHAIN_STAGES[def.n+1];

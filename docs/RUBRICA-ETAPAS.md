@@ -161,3 +161,43 @@ G6. Inducción, guía del ejecutivo de ventas internacionales, solución con los
 - Nueva 13 (pedir algo a cambio antes de ceder) y 17 (corregir FOB por FCA en inglés con cortesía): detalles del oficio que la ficha nombra y el borrador no preguntaba.
 - 15 agrega «validity» y «subject to final confirmation», que protegen al exportador cuando suben los fletes.
 - G2 agrega el arancel de la etapa 0 (no se suma al CIP); G3 agrega margen como recargo y Cláusulas C en CIP; G4 lista lo que se debe rechazar; G5 exige que la cadena siga con el error.
+
+## Etapa 3 · Empaque y cadena de frío (coordinador de empaque y calidad)
+Borrador escrito el 28 dic. 2026 a partir de `docs/cadena/ETAPA-3-EMPAQUE.md`, antes de programar.
+
+### Contenido
+1. El plan de estiba prueba las dos orientaciones de la caja sobre la base y usa la que deja más cajas por cama.
+2. El número de camas sale de la altura máxima del agente menos el alto de la estiba, dividido por el alto de la caja y redondeado hacia abajo.
+3. Una estiba de madera solo se acepta con marca NIMF 15 completa (símbolo CIPF, código de país, código del productor y HT o MB), y la de madera procesada o plástico se acepta sin marca.
+4. Para un destino en EE. UU. el rótulo exige el país de origen con su nombre en inglés, y la etapa lo relaciona con el arancel adicional de 10 %.
+5. La temperatura que se fija corresponde al rango de la fuente para cada perecedero (rosa 0–1 °C, gulupa 7–10 °C) y los no perecederos van a temperatura ambiente.
+6. La inspección cuenta unidades defectuosas (no defectos) y compara con Ac y Re del plan que corresponde al tamaño del lote y al AQL pactado.
+
+### Motivación
+7. Elegir estiba obliga a pesar costo contra trámite (madera con NIMF 15, plástico o aglomerado) sin una opción gratis y perfecta.
+8. Un lote en el límite del número de aceptación pone al estudiante a decidir con la tabla, sabiendo que rechazar también cuesta.
+
+### Usabilidad
+9. Al cambiar la altura o la orientación, el plan de estiba muestra cuántas cajas caben y si la estiba pasa de la altura máxima, sin borrar lo escrito.
+10. En celular se marcan las unidades defectuosas de la bandeja con un toque y se ve el conteo, sin que la bandeja se salga de la pantalla.
+
+### Apariencia
+11. La bodega se reconoce como un área de empaque de exportación (estibas, cajas, cuarto frío, báscula, zuncho) y se distingue de la oficina de ventas de la etapa 2.
+12. La marca NIMF 15 y el rótulo del bulto se ven como reales (proporciones, campos, pictogramas reconocibles) sin copiar logotipos de empresas.
+
+### Aprendizaje
+13. Después de jugar, el estudiante puede decir qué elementos lleva una marca NIMF 15 y reconocer una marca inválida.
+14. Después de jugar, el estudiante puede calcular cuántas estibas necesita un pedido dadas las medidas de la caja y la altura máxima.
+15. Después de jugar, el estudiante puede encontrar en la tabla la muestra y el número de aceptación para un lote y un AQL dados, y decidir.
+
+### Inglés
+16. Las instrucciones del comprador y del agente de carga usan el lenguaje real del oficio (shipping marks, carton, pallet, max height, ISPM 15, gross/net weight, keep refrigerated, AQL).
+17. El estudiante escribe el rótulo en inglés (Product of Colombia, Gross weight, Net weight, Package 1 of N) y responde en inglés al comprador con el resultado de la inspección.
+
+### G · Funcionalidad esperada (se responde con pruebas ejecutadas)
+G1. Las tareas del cargo se hacen y no solo se leen: calcular cajas por cama, camas, cajas por estiba, estibas y peso bruto; revisar la marca de la estiba; llenar el rótulo y escoger pictogramas; fijar la temperatura; marcar las unidades defectuosas y decidir el lote.
+G2. Recibe de la etapa 2 producto, cantidad de cajas, unidades por caja, comprador, destino, Incoterm y modo; entrega a las etapas 4, 5, 7 y 9 la lista de empaque con bultos, estibas, pesos neto y bruto, medidas, marcas, temperatura y resultado de calidad.
+G3. Cada error posible (estiba más alta que la máxima, cálculo de estibas o peso errado, madera sin marca o con marca inválida, origen ausente o no en inglés para EE. UU., pictogramas que faltan o sobran, temperatura fuera de rango, gulupa con rosas, lote aceptado sobre Re o rechazado bajo Ac) se detecta, se explica con su fuente y deja su consecuencia en la etapa 4, 5, 7 o 9 según la ficha.
+G4. Toda respuesta correcta se acepta (cualquier orientación que dé el máximo, coma o punto decimal, peso con redondeo razonable, «Product of Colombia» o «Made in Colombia», cualquier temperatura dentro del rango) y toda incorrecta se rechaza.
+G5. Se puede terminar la etapa jugando todo bien, todo mal o al azar sin quedar bloqueado, y la cadena sigue con el error a cuestas.
+G6. Inducción, guía del coordinador de empaque y calidad, solución con los números del caso, práctica con productos, cajas, alturas y lotes variados, guardado a mitad del plan y código del profesor funcionan.

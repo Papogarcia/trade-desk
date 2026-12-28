@@ -18,7 +18,7 @@ const acts={3:async()=>{await sw('pc');await page.click('.dkApp[data-app=mail]')
  14:async()=>{await page.check('input[name=dec][value=grant]')},
  15:async()=>{for(const k of ['term:fix','pos:grant','cond:adv','valid:30']){await page.click(`[data-km="${k}"]`);await page.waitForTimeout(300)}},
  16:async()=>{await page.click('.dkApp[data-app=pi]');await page.fill('#in_piQty',P.piQty);await page.fill('#in_piUnit',P.piUnit);await page.fill('#in_piTotal',P.piTotal);await page.selectOption('#selPiPay',P.piPay);await page.selectOption('#selPiValid',P.piValid)},
- 17:async()=>{await sw('desk');await page.click('#seal')}};
+ 17:async()=>{await page.click('#tSeal')}};
 const done=new Set();const texts={};
 for(let i=0;i<120;i++){const s=await st(page);if(s.screen==='result')break;
  const t=await page.evaluate(()=>{const n=document.querySelector('#dkNarrBox');return n?n.innerText:''});
