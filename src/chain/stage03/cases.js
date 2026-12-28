@@ -58,7 +58,7 @@ export function genCase3(seed,idx,base,opt={}){const r=rng(seed*7919+idx*104729+
  const pl=planFor(lot,aql),lotKind=opt.lotKind||pick(['accept','accept','edge','reject']);
  const c={iuBox,ref:from&&from.po?from.po:`PO-2027-${String(410+idx*5+Math.floor(r()*4)).padStart(3,'0')}`,base,product,buyer:buyer.id,dest,mode,qty,lot,maxH,aql,lotKind,
   destPlace:from&&from.destPlace?from.destPlace:(mode==='air'?DESTS2[dest].air:DESTS2[dest].sea),term:from?from.term:null,ship:from&&from.ship?from.ship:addDays(base,mode==='air'?5:14),
-  mark:buyer.co.split(/\s+/)[0].toUpperCase().replace(/[^A-Z]/g,'').slice(0,6)+'/'+(dest.toUpperCase()),fromChain:!!from};
+  mark:buyer.co.split(/\s+/)[0].toUpperCase().replace(/[^A-Z]/g,'').slice(0,8)+'/'+(dest.toUpperCase()),fromChain:!!from};
  c.offers=offers(r,opt.offers);
  const ins=inspection(r,c,pl);c.defective=ins.defective;c.log=ins.log;c.plan=pl;
  if(from){c.carry={termOk:from.termOk!==false,priceOk:from.priceOk!==false,payOk:from.payOk!==false,insOk:from.insOk!==false,piOk:from.piOk!==false}}

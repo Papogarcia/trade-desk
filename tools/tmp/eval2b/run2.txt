@@ -1,0 +1,94 @@
+[WebServer] [INEFFECTIVE_DYNAMIC_IMPORT] src/ui/fx.js is dynamically imported by src/voice/voices.js but also statically imported by src/chain/desk0.js, src/chain/kit/stage.js, src/chain/view.js, src/chain/view00.js, src/core/bookings.js, ..., dynamic import will not move module into another chunk.
+[WebServer] 
+
+[WebServer] [INEFFECTIVE_DYNAMIC_IMPORT] src/ui/demo.js is dynamically imported by src/main.js but also statically imported by src/ui/views/title.js, dynamic import will not move module into another chunk.
+[WebServer] 
+
+[WebServer] [INEFFECTIVE_DYNAMIC_IMPORT] src/voice/voices.js is dynamically imported by src/main.js but also statically imported by src/chain/desk0.js, src/chain/desk00.js, src/chain/kit/desk.js, src/chain/tour0.js, src/cinematics/player.js, ..., dynamic import will not move module into another chunk.
+[WebServer] 
+[WebServer] [INEFFECTIVE_DYNAMIC_IMPORT] src/core/day.js is dynamically imported by src/ui/views/interview.js but also statically imported by src/core/economy.js, src/main.js, src/ui/demo.js, src/ui/router.js, src/ui/views/feedback.js, ..., dynamic import will not move module into another chunk.
+[WebServer] 
+[WebServer] [INEFFECTIVE_DYNAMIC_IMPORT] src/ui/modals.js is dynamically imported by src/ui/keys.js, src/ui/tour.js but also statically imported by src/chain/desk0.js, src/chain/desk00.js, src/chain/kit/desk.js, src/chain/kit/stage.js, src/chain/tour0.js, ..., dynamic import will not move module into another chunk.
+[WebServer] 
+[WebServer] [INEFFECTIVE_DYNAMIC_IMPORT] src/chain/view.js is dynamically imported by src/chain/kit/stage.js, src/chain/view00.js but also statically imported by src/chain/desk0.js, src/chain/desk00.js, src/chain/kit/desk.js, src/chain/kit/guide.js, src/chain/kit/stage.js, ..., dynamic import will not move module into another chunk.
+[WebServer] 
+
+[WebServer] [INEFFECTIVE_DYNAMIC_IMPORT] src/ui/router.js is dynamically imported by src/ui/keys.js but also statically imported by src/chain/desk0.js, src/chain/desk00.js, src/chain/guide.js, src/chain/guide00.js, src/chain/kit/desk.js, ..., dynamic import will not move module into another chunk.
+[WebServer] 
+
+[WebServer] [INEFFECTIVE_DYNAMIC_IMPORT] src/ui/fx.js is dynamically imported by src/voice/voices.js but also statically imported by src/chain/desk0.js, src/chain/kit/stage.js, src/chain/view.js, src/chain/view00.js, src/core/bookings.js, ..., dynamic import will not move module into another chunk.
+[WebServer] 
+
+[WebServer] [INEFFECTIVE_DYNAMIC_IMPORT] src/ui/demo.js is dynamically imported by src/main.js but also statically imported by src/testing/hook.js, src/ui/views/title.js, dynamic import will not move module into another chunk.
+[WebServer] 
+[WebServer] [INEFFECTIVE_DYNAMIC_IMPORT] src/core/day.js is dynamically imported by src/ui/views/interview.js but also statically imported by src/core/economy.js, src/main.js, src/testing/hook.js, src/ui/demo.js, src/ui/router.js, ..., dynamic import will not move module into another chunk.
+[WebServer] 
+
+[WebServer] [INEFFECTIVE_DYNAMIC_IMPORT] src/ui/modals.js is dynamically imported by src/ui/keys.js, src/ui/tour.js but also statically imported by src/chain/desk0.js, src/chain/desk00.js, src/chain/kit/desk.js, src/chain/kit/stage.js, src/chain/tour0.js, ..., dynamic import will not move module into another chunk.
+[WebServer] 
+
+[WebServer] [INEFFECTIVE_DYNAMIC_IMPORT] src/chain/view.js is dynamically imported by src/chain/kit/stage.js, src/chain/view00.js but also statically imported by src/chain/desk0.js, src/chain/desk00.js, src/chain/kit/desk.js, src/chain/kit/guide.js, src/chain/kit/stage.js, ..., dynamic import will not move module into another chunk.
+[WebServer] 
+
+[WebServer] [INEFFECTIVE_DYNAMIC_IMPORT] src/ui/router.js is dynamically imported by src/ui/keys.js but also statically imported by src/chain/desk0.js, src/chain/desk00.js, src/chain/guide.js, src/chain/guide00.js, src/chain/kit/desk.js, ..., dynamic import will not move module into another chunk.
+[WebServer] 
+
+
+Running 64 tests using 2 workers
+
+[1/64] [escritorio] › tests/chain/stage02-logic.spec.mjs:14:1 › cada regla tiene su por qué y su fuente; cada consecuencia explota en una etapa posterior
+[2/64] [escritorio] › tests/chain/stage02-logic.spec.mjs:19:1 › Incoterms® 2020: FAS, FOB, CFR y CIF nunca son correctos para carga aérea ni para contenedores; las reglas F y C según lo que pide el comprador
+[3/64] [escritorio] › tests/chain/stage02-ui.spec.mjs:12:1 › primer día de la etapa 2: la inducción explica el puesto, el estudiante hace cada paso y termina con 100
+[4/64] [escritorio] › tests/chain/stage02-logic.spec.mjs:25:1 › peso cobrable: el mayor entre bruto y volumétrico (÷ 6.000), redondeado al siguiente 0,5 kg
+[5/64] [escritorio] › tests/chain/stage02-logic.spec.mjs:30:1 › la escalera de precios: margen sobre el precio, logística al costo y CIP con 110 % asegurado
+[6/64] [escritorio] › tests/chain/stage02-logic.spec.mjs:40:1 › 1.500 casos: todo bien da 100, todo vacío da 0, siempre hay respuesta correcta y la contraoferta es de los dos tipos
+[7/64] [escritorio] › tests/chain/stage02-logic.spec.mjs:49:1 › las respuestas equivalentes se aceptan: coma o punto decimal, separador de miles y redondeo de hasta USD 1
+[8/64] [escritorio] › tests/chain/stage02-logic.spec.mjs:55:1 › cada error se detecta, se explica con su regla y deja su consecuencia en la etapa donde explota
+[9/64] [escritorio] › tests/chain/stage02-logic.spec.mjs:69:1 › una concesión dentro del espacio se acepta si pide algo a cambio; ofrecer más del máximo se rechaza
+[10/64] [escritorio] › tests/chain/stage02-logic.spec.mjs:75:1 › se puede terminar jugando al azar sin quedar bloqueado y el puntaje siempre está entre 0 y 100
+[11/64] [escritorio] › tests/chain/stage02-logic.spec.mjs:83:1 › el relevo lleva la proforma a las etapas 3, 4 y 8 y el código del profesor se lee
+[12/64] [escritorio] › tests/chain/stage02-logic.spec.mjs:88:1 › modo cadena: el mismo envío de la etapa 1 (producto, cajas, comprador, fecha y pedido), no una rosa cualquiera
+[13/64] [escritorio] › tests/chain/stage02-logic.spec.mjs:99:1 › seguro CIP: asegurar el 100 % en vez del 110 % se rechaza siempre
+[14/64] [escritorio] › tests/chain/stage02-logic.spec.mjs:103:1 › carga en contenedor: FCA, CPT y CIP son las reglas correctas; FOB, CFR y CIF no (notas de la ICC); CIP con Cláusulas A
+[15/64] [escritorio] › tests/chain/stage02-logic.spec.mjs:108:1 › por barco: FOB suma el cargue en el terminal (THC) y FCA no; el precio FCA no lleva THC
+[16/64] [escritorio] › tests/chain/stage02-logic.spec.mjs:112:1 › descuento máximo: redondear hacia arriba y luego ofrecerlo no premia el valor y castiga después (trampa de redondeo)
+[17/64] [escritorio] › tests/chain/stage02-logic.spec.mjs:116:1 › FCA en nuestra planta es un lugar válido; en una regla C la planta no
+[18/64] [escritorio] › tests/chain/stage02-logic.spec.mjs:119:1 › el lugar escrito: códigos y nombres en inglés o español; otro aeropuerto de la misma ciudad no sirve
+[19/64] [escritorio] › tests/chain/stage02-logic.spec.mjs:124:1 › una concesión sin pedir nada a cambio no es la decisión correcta (política: ninguna concesión sin contrapartida)
+[20/64] [escritorio] › tests/chain/stage02-logic.spec.mjs:126:1 › proforma: total = cantidad × precio unitario (como una factura real) se acepta siempre
+[21/64] [escritorio] › tests/chain/stage02-logic.spec.mjs:129:1 › una proforma coherente con la cotización propia del estudiante no se castiga dos veces
+[22/64] [escritorio] › tests/chain/stage02-logic.spec.mjs:133:1 › contenedor: el café va en 20 pies y los caramelos en 40 pies, y no se pide más volumen del que cabe
+[23/64] [celular] › tests/chain/stage02-logic.spec.mjs:14:1 › cada regla tiene su por qué y su fuente; cada consecuencia explota en una etapa posterior
+[24/64] [celular] › tests/chain/stage02-logic.spec.mjs:19:1 › Incoterms® 2020: FAS, FOB, CFR y CIF nunca son correctos para carga aérea ni para contenedores; las reglas F y C según lo que pide el comprador
+[25/64] [celular] › tests/chain/stage02-logic.spec.mjs:25:1 › peso cobrable: el mayor entre bruto y volumétrico (÷ 6.000), redondeado al siguiente 0,5 kg
+[26/64] [celular] › tests/chain/stage02-logic.spec.mjs:30:1 › la escalera de precios: margen sobre el precio, logística al costo y CIP con 110 % asegurado
+[27/64] [celular] › tests/chain/stage02-logic.spec.mjs:40:1 › 1.500 casos: todo bien da 100, todo vacío da 0, siempre hay respuesta correcta y la contraoferta es de los dos tipos
+[28/64] [celular] › tests/chain/stage02-logic.spec.mjs:49:1 › las respuestas equivalentes se aceptan: coma o punto decimal, separador de miles y redondeo de hasta USD 1
+[29/64] [celular] › tests/chain/stage02-logic.spec.mjs:55:1 › cada error se detecta, se explica con su regla y deja su consecuencia en la etapa donde explota
+[30/64] [celular] › tests/chain/stage02-logic.spec.mjs:69:1 › una concesión dentro del espacio se acepta si pide algo a cambio; ofrecer más del máximo se rechaza
+[31/64] [celular] › tests/chain/stage02-logic.spec.mjs:75:1 › se puede terminar jugando al azar sin quedar bloqueado y el puntaje siempre está entre 0 y 100
+[32/64] [celular] › tests/chain/stage02-logic.spec.mjs:83:1 › el relevo lleva la proforma a las etapas 3, 4 y 8 y el código del profesor se lee
+[33/64] [celular] › tests/chain/stage02-logic.spec.mjs:88:1 › modo cadena: el mismo envío de la etapa 1 (producto, cajas, comprador, fecha y pedido), no una rosa cualquiera
+[34/64] [celular] › tests/chain/stage02-logic.spec.mjs:99:1 › seguro CIP: asegurar el 100 % en vez del 110 % se rechaza siempre
+[35/64] [celular] › tests/chain/stage02-logic.spec.mjs:103:1 › carga en contenedor: FCA, CPT y CIP son las reglas correctas; FOB, CFR y CIF no (notas de la ICC); CIP con Cláusulas A
+[36/64] [celular] › tests/chain/stage02-logic.spec.mjs:108:1 › por barco: FOB suma el cargue en el terminal (THC) y FCA no; el precio FCA no lleva THC
+[37/64] [celular] › tests/chain/stage02-logic.spec.mjs:112:1 › descuento máximo: redondear hacia arriba y luego ofrecerlo no premia el valor y castiga después (trampa de redondeo)
+[38/64] [celular] › tests/chain/stage02-logic.spec.mjs:116:1 › FCA en nuestra planta es un lugar válido; en una regla C la planta no
+[39/64] [celular] › tests/chain/stage02-logic.spec.mjs:119:1 › el lugar escrito: códigos y nombres en inglés o español; otro aeropuerto de la misma ciudad no sirve
+[40/64] [celular] › tests/chain/stage02-logic.spec.mjs:124:1 › una concesión sin pedir nada a cambio no es la decisión correcta (política: ninguna concesión sin contrapartida)
+[41/64] [celular] › tests/chain/stage02-logic.spec.mjs:126:1 › proforma: total = cantidad × precio unitario (como una factura real) se acepta siempre
+[42/64] [celular] › tests/chain/stage02-logic.spec.mjs:129:1 › una proforma coherente con la cotización propia del estudiante no se castiga dos veces
+[43/64] [celular] › tests/chain/stage02-logic.spec.mjs:133:1 › contenedor: el café va en 20 pies y los caramelos en 40 pies, y no se pide más volumen del que cabe
+[44/64] [celular] › tests/chain/stage02-ui.spec.mjs:12:1 › primer día de la etapa 2: la inducción explica el puesto, el estudiante hace cada paso y termina con 100
+[45/64] [escritorio] › tests/chain/stage02-ui.spec.mjs:42:1 › práctica de la etapa 2: caso completo con errores; cada error trae su regla, su fuente y su consecuencia; solución y repaso
+[46/64] [celular] › tests/chain/stage02-ui.spec.mjs:42:1 › práctica de la etapa 2: caso completo con errores; cada error trae su regla, su fuente y su consecuencia; solución y repaso
+[47/64] [escritorio] › tests/chain/stage02-ui.spec.mjs:66:1 › la solución de la clase de la etapa 2 avanza con las flechas del teclado y se puede salir con Esc
+[48/64] [escritorio] › tests/chain/stage02-ui.spec.mjs:74:1 › con todo en español los correos del comprador y la respuesta están en español
+[49/64] [celular] › tests/chain/stage02-ui.spec.mjs:66:1 › la solución de la clase de la etapa 2 avanza con las flechas del teclado y se puede salir con Esc
+[50/64] [celular] › tests/chain/stage02-ui.spec.mjs:74:1 › con todo en español los correos del comprador y la respuesta están en español
+[51/64] [escritorio] › tests/chain/stage02-ui.spec.mjs:80:1 › modo cadena: al terminar la etapa 1 se sigue a la etapa 2 con el producto y el comprador del envío
+[52/64] [escritorio] › tests/chain/stage02-ui.spec.mjs:85:1 › se sale de la inducción y del caso sin perder la partida; el guardado de otras etapas no cambia
+[53/64] [celular] › tests/chain/stage02-ui.spec.mjs:80:1 › modo cadena: al terminar la etapa 1 se sigue a la etapa 2 con el producto y el comprador del envío
+[54/64] [celular] › tests/chain/stage02-ui.spec.mjs:85:1 › se sale de la inducción y del caso sin perder la partida; el guardado de otras etapas no cambia
+[55/64] [escritorio] › tests/chain/stage02-ui.spec.mjs:90:1 › la guía del cargo de la etapa 2 tiene sus pestañas, la tabla de Incoterms con fuente y las lecciones
+[56/64] [celular] › tests/chain/stage02-ui.spec.mjs:90:1 › la guía del cargo de la etapa 2 tiene sus pestañas, la tabla de Incoterms con fuente y las lecciones
