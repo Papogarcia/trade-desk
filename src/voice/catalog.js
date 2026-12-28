@@ -25,6 +25,9 @@ import {tourCase2,demoCase2} from '../chain/stage02/cases.js';
 import {narrationTexts3,LESSONS3,TIPS3,CALL3,buyerMail,forwarderMail,CINE3} from '../chain/st03.js';
 import {GLOSS3,MAILKIT3} from '../chain/stage03/lessons.js';
 import {tourCase3,demoCase3} from '../chain/stage03/cases.js';
+import {narrationTexts4,LESSONS4,TIPS4,CALL4,fwdMail,agencyMail,CINE4} from '../chain/st04.js';
+import {GLOSS4} from '../chain/stage04/lessons.js';
+import {tourCase4,demoCase4} from '../chain/stage04/cases.js';
 export function collectVoiceTexts(){const out=[],seen=new Set();
  const add=(who,text,pack,packTitle)=>{if(!text||/\{who\}/.test(text))return;if(/\{name\}/.test(text))add(who,String(text).replace(/\{name\}/g,'analyst'),pack,packTitle);text=stripName(String(text),'{name}');if(/\{name\}/.test(text))return;for(const s of sentences(String(text).replace(/^"|"$/g,''))){const id=voiceId(who,s);if(seen.has(id))continue;seen.add(id);out.push({id,who,text:s,pack,packTitle})}};
  LESSONS.forEach((l,i)=>{const t=`Level 1 · ${l.t[0]}`;add('juan',l.phrase,`lesson1-${i}`,t);(QPOOL[i]||[]).forEach(q=>add('juan',q.q[0],`lesson1-${i}`,t))});
@@ -71,6 +74,13 @@ export function collectVoiceTexts(){const out=[],seen=new Set();
  CINE3.scene.shots.forEach(sh=>(sh.lines||[]).forEach(l=>add(l.en?l.who:'narrator',l.t[0],'cine-chain3','Scene · chain3')));
  try{const N=narrationTexts3();N.en.forEach(t=>add('narrator',t,'chain03-narr-en','Chain · stage 3 packing · tutorials (English)'))}catch(e){console.warn(e)}
  Object.values(GLOSS3).forEach(g=>add('juan',g[1],'glossary','Glossary examples'));
+ /* stage 4 · documents */
+ LESSONS4.forEach((l,i)=>add('juan',l.phrase,`chain04-${i}`,`Chain · stage 4 documents · ${l.t[0]}`));
+ [...Object.values(TIPS4),...Object.values(CALL4)].forEach(t=>add('juan',t[0].replace(/<[^>]+>/g,''),'chain04-tips','Chain · stage 4 documents · Juan'));
+ for(const c of [tourCase4(),demoCase4()]){add('juan',fwdMail(c,'en').replace(/\n+/g,' '),'chain04-mail-en','Chain · stage 4 documents · emails');add('juan',agencyMail(c,'en').replace(/\n+/g,' '),'chain04-mail-en','Chain · stage 4 documents · emails')}
+ CINE4.scene.shots.forEach(sh=>(sh.lines||[]).forEach(l=>add(l.en?l.who:'narrator',l.t[0],'cine-chain4','Scene · chain4')));
+ try{const N=narrationTexts4();N.en.forEach(t=>add('narrator',t,'chain04-narr-en','Chain · stage 4 documents · tutorials (English)'))}catch(e){console.warn(e)}
+ Object.values(GLOSS4).forEach(g=>add('juan',g[1],'glossary','Glossary examples'));
  return out}
 const FIXED=['This is the ORDER SUMMARY.','It is the truth: it is always right.','Now the PACKING LIST.',"There's the error!",'Tap that value to flag it in red.','Good!','Flag the total too.',
  'You found the problems. Now drag the red REJECTED stamp onto any paper (or tap it, then tap a paper). With errors, never approve.',

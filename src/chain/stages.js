@@ -4,7 +4,8 @@
 import {CHAIN_STAGES} from './stage0/data.js';
 import {STAGE2} from './st02.js';
 import {STAGE3} from './st03.js';
-export const STAGE_KITS={2:STAGE2,3:STAGE3};
+import {STAGE4} from './st04.js';
+export const STAGE_KITS={2:STAGE2,3:STAGE3,4:STAGE4};
 const OPEN=[];
 const TEST=typeof import.meta!=='undefined'&&import.meta.env&&import.meta.env.MODE==='test';
 for(const n of Object.keys(STAGE_KITS))CHAIN_STAGES[n].ready=OPEN.includes(+n)||!!TEST;

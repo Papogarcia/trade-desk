@@ -1624,6 +1624,56 @@
    "provider": "kokoro"
   },
   {
+   "id": "cb5eaf86",
+   "who": "juan",
+   "text": "Port of entry: Miami (MIA).",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "006d2f54",
+   "who": "juan",
+   "text": "The proof of origin is on the invoice.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "647d524d",
+   "who": "juan",
+   "text": "Please send the draft air waybill.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "202b55da",
+   "who": "juan",
+   "text": "Please amend the consignee.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "bf053589",
+   "who": "juan",
+   "text": "We are not an approved exporter.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
    "id": "83ca737f",
    "who": "juan",
    "text": "First we assess our export potential.",
@@ -2412,6 +2462,56 @@
    "file": "voice/cine-chain3/0785783e.mp3",
    "dur": 2.97,
    "provider": "kokoro"
+  },
+  {
+   "id": "c2136303",
+   "who": "narrator",
+   "text": "The goods are packed and waiting.",
+   "pack": "cine-chain4",
+   "packTitle": "Scene · chain4",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "9becf7cc",
+   "who": "narrator",
+   "text": "Without their papers they do not move a metre.",
+   "pack": "cine-chain4",
+   "packTitle": "Scene · chain4",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "8685187f",
+   "who": "narrator",
+   "text": "One wrong digit on a draft and the cargo waits at the terminal, or the bank refuses to pay.",
+   "pack": "cine-chain4",
+   "packTitle": "Scene · chain4",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "ca08c7d6",
+   "who": "juan",
+   "text": "Our invoice and packing list are the truth.",
+   "pack": "cine-chain4",
+   "packTitle": "Scene · chain4",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "244b5ee8",
+   "who": "juan",
+   "text": "Every other paper must match them.",
+   "pack": "cine-chain4",
+   "packTitle": "Scene · chain4",
+   "file": null,
+   "dur": null,
+   "provider": null
   },
   {
    "id": "34dabdea",
@@ -10434,14 +10534,14 @@
    "provider": "kokoro"
   },
   {
-   "id": "abdffee2",
+   "id": "8f162820",
    "who": "narrator",
-   "text": "IPPC symbol + ISO country code + producer code + HT or MB.",
+   "text": "IPPC symbol + ISO country code + producer code + treatment code (HT, MB, DH, SF).",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": "voice/chain03-narr-en/abdffee2.mp3",
-   "dur": 5.42,
-   "provider": "kokoro"
+   "file": null,
+   "dur": null,
+   "provider": null
   },
   {
    "id": "31a98a75",
@@ -10762,6 +10862,846 @@
    "file": "voice/glossary/e81a4a95.mp3",
    "dur": 2.26,
    "provider": "kokoro"
+  },
+  {
+   "id": "d74651f1",
+   "who": "juan",
+   "text": "Please find attached the commercial invoice and the packing list.",
+   "pack": "chain04-0",
+   "packTitle": "Chain · stage 4 documents · Your new job: the papers travel with the goods",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "2fcc98f7",
+   "who": "juan",
+   "text": "The goods qualify as originating under the agreement.",
+   "pack": "chain04-1",
+   "packTitle": "Chain · stage 4 documents · The proof of origin",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "38f220b6",
+   "who": "juan",
+   "text": "Please amend the gross weight to 370 kg before issuing the final air waybill.",
+   "pack": "chain04-2",
+   "packTitle": "Chain · stage 4 documents · Checking other people's papers",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "793a838f",
+   "who": "juan",
+   "text": "Read the mails: the forwarder's and the customs agency's drafts are waiting.",
+   "pack": "chain04-tips",
+   "packTitle": "Chain · stage 4 documents · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "b5a1ecd9",
+   "who": "juan",
+   "text": "Fill the commercial invoice from the pro forma and the packing list on your desk.",
+   "pack": "chain04-tips",
+   "packTitle": "Chain · stage 4 documents · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "8902c366",
+   "who": "juan",
+   "text": "Choose the proof of origin with the agreements table and the value in euros.",
+   "pack": "chain04-tips",
+   "packTitle": "Chain · stage 4 documents · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "10883d7f",
+   "who": "juan",
+   "text": "In Draft review, tap every value that does not match and write the right one.",
+   "pack": "chain04-tips",
+   "packTitle": "Chain · stage 4 documents · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "dfc9d7dd",
+   "who": "juan",
+   "text": "Send the correction request.",
+   "pack": "chain04-tips",
+   "packTitle": "Chain · stage 4 documents · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "6c07e3c2",
+   "who": "juan",
+   "text": "All set: stamp and hand over the documents.",
+   "pack": "chain04-tips",
+   "packTitle": "Chain · stage 4 documents · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "fc06215d",
+   "who": "juan",
+   "text": "Two drafts arrived: the forwarder's and the customs agency's. Do the invoice first; then check them against it.",
+   "pack": "chain04-tips",
+   "packTitle": "Chain · stage 4 documents · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "0a3c202a",
+   "who": "juan",
+   "text": "Copy the deal from the pro forma, not the first quote.",
+   "pack": "chain04-tips",
+   "packTitle": "Chain · stage 4 documents · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "8e17f1e6",
+   "who": "juan",
+   "text": "Packages and weights come from the packing list.",
+   "pack": "chain04-tips",
+   "packTitle": "Chain · stage 4 documents · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "e05c3890",
+   "who": "juan",
+   "text": "In CPT or CIP, freight and insurance go apart.",
+   "pack": "chain04-tips",
+   "packTitle": "Chain · stage 4 documents · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "33e4c344",
+   "who": "juan",
+   "text": "United States: our own certification.",
+   "pack": "chain04-tips",
+   "packTitle": "Chain · stage 4 documents · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "41483a74",
+   "who": "juan",
+   "text": "Canada: BSF459.",
+   "pack": "chain04-tips",
+   "packTitle": "Chain · stage 4 documents · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "48d833f3",
+   "who": "juan",
+   "text": "Europe or the UK: up to 6,000 euros on the invoice, above that EUR.1.",
+   "pack": "chain04-tips",
+   "packTitle": "Chain · stage 4 documents · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "10c2bd1d",
+   "who": "juan",
+   "text": "Japan: nothing preferential.",
+   "pack": "chain04-tips",
+   "packTitle": "Chain · stage 4 documents · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "b030be22",
+   "who": "juan",
+   "text": "Go field by field.",
+   "pack": "chain04-tips",
+   "packTitle": "Chain · stage 4 documents · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "e80751a7",
+   "who": "juan",
+   "text": "Weights with swapped digits, an extra pallet, another airport, the net copied from the gross: those are the usual ones.",
+   "pack": "chain04-tips",
+   "packTitle": "Chain · stage 4 documents · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "9457c746",
+   "who": "juan",
+   "text": "For each difference, the right value.",
+   "pack": "chain04-tips",
+   "packTitle": "Chain · stage 4 documents · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "66cb0b66",
+   "who": "juan",
+   "text": "Then send.",
+   "pack": "chain04-tips",
+   "packTitle": "Chain · stage 4 documents · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "23855eb9",
+   "who": "juan",
+   "text": "Stamp it.",
+   "pack": "chain04-tips",
+   "packTitle": "Chain · stage 4 documents · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "8862f298",
+   "who": "juan",
+   "text": "Good morning, Attached is the draft air waybill for order PO-2027-412.",
+   "pack": "chain04-mail-en",
+   "packTitle": "Chain · stage 4 documents · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "ece4bd90",
+   "who": "juan",
+   "text": "Please check it and confirm before 3 p.m. so we can issue the final one.",
+   "pack": "chain04-mail-en",
+   "packTitle": "Chain · stage 4 documents · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "78685350",
+   "who": "juan",
+   "text": "Regards, Andrea Gómez Carga Andina Logística",
+   "pack": "chain04-mail-en",
+   "packTitle": "Chain · stage 4 documents · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "9b381a14",
+   "who": "juan",
+   "text": "Good morning, Please find the draft export declaration for order PO-2027-412 with the data we have.",
+   "pack": "chain04-mail-en",
+   "packTitle": "Chain · stage 4 documents · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "20d93e67",
+   "who": "juan",
+   "text": "Please confirm or correct it.",
+   "pack": "chain04-mail-en",
+   "packTitle": "Chain · stage 4 documents · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "efecaa14",
+   "who": "juan",
+   "text": "Best regards, Mauricio Peña Altiplano Customs Agency",
+   "pack": "chain04-mail-en",
+   "packTitle": "Chain · stage 4 documents · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "286ce8d4",
+   "who": "juan",
+   "text": "Good morning, Attached is the draft air waybill for order PO-2027-416.",
+   "pack": "chain04-mail-en",
+   "packTitle": "Chain · stage 4 documents · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "7de42328",
+   "who": "juan",
+   "text": "Good morning, Please find the draft export declaration for order PO-2027-416 with the data we have.",
+   "pack": "chain04-mail-en",
+   "packTitle": "Chain · stage 4 documents · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "20d3621e",
+   "who": "narrator",
+   "text": "Welcome to the documents office.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "c8db6f3c",
+   "who": "narrator",
+   "text": "You are the new export documentation analyst.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "6c5f7441",
+   "who": "narrator",
+   "text": "The goods are packed; their papers start here.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "364f2de9",
+   "who": "narrator",
+   "text": "The pro forma.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "2ef93d26",
+   "who": "narrator",
+   "text": "The deal the buyer accepted.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "680c6bc0",
+   "who": "narrator",
+   "text": "The invoice copies it.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "d98d1994",
+   "who": "narrator",
+   "text": "Your turn: Open the pro forma on your desk.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "daece8b2",
+   "who": "narrator",
+   "text": "The drafts arrived.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "443b867e",
+   "who": "narrator",
+   "text": "The forwarder and the customs agency want you to confirm their drafts.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "489672b3",
+   "who": "narrator",
+   "text": "Your turn: Open both mails.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "4f46dc56",
+   "who": "narrator",
+   "text": "Invoice number and port.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "dd311396",
+   "who": "narrator",
+   "text": "The last invoice was FV-2027-0420: this one is FV-2027-0421.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "d50d5c87",
+   "who": "narrator",
+   "text": "Port of entry: London Heathrow (LHR).",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "9e0f9487",
+   "who": "narrator",
+   "text": "Your turn: Type the invoice number and the port of entry.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "c436eb92",
+   "who": "narrator",
+   "text": "Description and HS.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "2c07c295",
+   "who": "narrator",
+   "text": "A clear description in English, like «Natural soap bars and creams, gift sets», and HS 3401.11.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "5ae48b7a",
+   "who": "narrator",
+   "text": "Your turn: Type the description and the HS.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "8aa22993",
+   "who": "narrator",
+   "text": "The deal.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "7105248c",
+   "who": "narrator",
+   "text": "40 × 148.46 = 5938.4, CIP London Heathrow (LHR), same payment terms.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "7d858dfb",
+   "who": "narrator",
+   "text": "Your turn: Fill quantity, unit price, total, Incoterm with its place and payment terms.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "9085922a",
+   "who": "narrator",
+   "text": "The packing list.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "b7b1a9f3",
+   "who": "narrator",
+   "text": "Packages and weights come from here, as they were weighed.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "6c2c8e76",
+   "who": "narrator",
+   "text": "Your turn: Open the packing list.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "abb9a972",
+   "who": "narrator",
+   "text": "Packages, weights, freight and insurance.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "9f07ce91",
+   "who": "narrator",
+   "text": "2 pallets, 40 boxes, net 284, gross 370.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "cc8c558d",
+   "who": "narrator",
+   "text": "CIP: freight 910.02 and insurance 26.72 apart.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "d032d097",
+   "who": "narrator",
+   "text": "Your turn: Fill packages, weights, freight and insurance.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "aadbc836",
+   "who": "narrator",
+   "text": "The proof of origin.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "407b9b7c",
+   "who": "narrator",
+   "text": "London, EUR 5421.76: up to EUR 6,000 the origin goes as a declaration on the invoice.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "11a34ca1",
+   "who": "narrator",
+   "text": "Your turn: Choose the invoice declaration.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "ed2e3145",
+   "who": "narrator",
+   "text": "Review the drafts.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "52d92b9e",
+   "who": "narrator",
+   "text": "Two values do not match: Invoice number and Net weight (kg).",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "d11d7897",
+   "who": "narrator",
+   "text": "Find them.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "f1e4f362",
+   "who": "narrator",
+   "text": "Your turn: Tap the two values that do not match.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "6c033331",
+   "who": "narrator",
+   "text": "The right values.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "c2e4b3ac",
+   "who": "narrator",
+   "text": "Invoice number: FV-2027-0421 · Net weight (kg): 284 Your turn: Type each right value and send the request.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "ab0a1491",
+   "who": "narrator",
+   "text": "Hand them over.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "2a003408",
+   "who": "narrator",
+   "text": "Stamp and hand over the documents.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "50458475",
+   "who": "narrator",
+   "text": "Commercial invoice.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "430f284e",
+   "who": "narrator",
+   "text": "The pro forma made final: number, date, port of entry, marks, packages and weights added.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "06062af2",
+   "who": "narrator",
+   "text": "Freight and insurance apart.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "f783bb3e",
+   "who": "narrator",
+   "text": "In CPT and CIP the invoice shows freight and insurance separately from the goods.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "0ad02a73",
+   "who": "narrator",
+   "text": "Proof of origin.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "bdbe8b61",
+   "who": "narrator",
+   "text": "US self-certification, Canada BSF459, EU and UK invoice declaration up to EUR 6,000, none for Japan.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "8af103cd",
+   "who": "narrator",
+   "text": "Draft review.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "8f0d8fed",
+   "who": "narrator",
+   "text": "Field by field against the invoice and the packing list; flag the real differences and give the right value.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "afc987ec",
+   "who": "narrator",
+   "text": "Before they are final, they must match our invoice and packing list.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "c799c6fc",
+   "who": "narrator",
+   "text": "The deal is copied from the final pro forma, not from the first quote.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "694c08bf",
+   "who": "narrator",
+   "text": "Packages and weights come from the packing list; in CPT or CIP freight and insurance go apart.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "046ebf7b",
+   "who": "narrator",
+   "text": "Destination first, then the value in euros for Europe and the UK.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "79135484",
+   "who": "narrator",
+   "text": "Each marked value differs from our invoice or packing list.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "e808274f",
+   "who": "narrator",
+   "text": "Everything else matches.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "93047ac9",
+   "who": "narrator",
+   "text": "A clear request names the field and the right value.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "898e9c6f",
+   "who": "juan",
+   "text": "Consignee: Harbor Lane Produce LLC.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": null,
+   "dur": null,
+   "provider": null
   }
  ]
 }
