@@ -264,39 +264,44 @@ G7. En cada caso hay 2 o 3 diferencias reales sembradas en los borradores, ningu
 G8. La prueba de origen correcta de cada destino coincide con la tabla de acuerdos del escritorio y con la fuente fechada que cita.
 
 ## Etapa 5 · Reserva y transporte (coordinador de logística de exportaciones)
-Borrador escrito el 28 dic. 2026 a partir de `docs/cadena/ETAPA-5-RESERVA.md`, antes de programar.
+Borrador escrito el 28 dic. 2026 antes de programar; revisado el mismo día por un agente aparte (`docs/evaluacion/ETAPA-5-REVISION-PREGUNTAS.md`) y corregido. Revisión interna, no validación por expertos.
 
 ### Contenido
-1. En carga aérea el estudiante calcula el peso cobrable (mayor entre bruto y volumétrico a 1:6.000) con las medidas y los bultos de la lista de empaque, y la etapa rechaza el bruto cuando el volumétrico es mayor.
-2. En carga marítima el estudiante calcula la VGM por el método 2 (carga con estibas y material de amarre más la tara del contenedor) y la etapa rechaza la suma sin tara o sin estibas.
-3. La salida escogida cumple a la vez el cierre (de recibo aéreo, o documental y físico marítimo), la capacidad, el equipo (frío o seco) y la llegada antes del plazo del comprador; cada opción trampa falla por una sola razón visible en la tabla.
-4. Para un contenedor refrigerado la reserva lleva temperatura de consigna y ventilación coherentes con la etapa 3, y la etapa rechaza una consigna por debajo de la temperatura de transporte.
+1. En carga aérea el estudiante calcula el peso cobrable de las estibas de la lista de empaque (volumétrico = largo × ancho × alto en cm ÷ 6.000, redondeado hacia arriba a 0,5 kg como en la etapa 2), y la etapa rechaza el peso bruto cuando el volumétrico es mayor.
+2. En carga marítima el estudiante calcula la VGM por el método 2 (peso bruto de la carga con estibas, más el material de amarre, más la tara que figura en el contenedor asignado) y la etapa rechaza la suma sin tara o sin amarre.
+3. La salida escogida cumple a la vez el cierre (de recibo aéreo, o documental y físico marítimo), la capacidad, el equipo (frío o seco, 20 o 40 pies) y la llegada antes del plazo del comprador.
+4. La reserva de un contenedor refrigerado lleva una consigna dentro del rango de temperatura de transporte del producto, en °C, y la ventilación de aire fresco abierta para fruta que respira (caso de práctica: aguacate Hass).
+5. (N1) La etapa hace reservar el transporte principal a quien corresponde según el Incoterm®: en CPT o CIP lo pide el estudiante con nuestro agente; en FCA lo reserva el agente designado del comprador y el estudiante le envía los datos del envío.
+6. (N2) En carga marítima el plan retira el contenedor vacío dentro del tiempo libre; retirarlo antes de lo necesario deja un cobro visible (detención, estimado del juego).
+7. (N3) En carga aérea la solicitud de reserva lleva el código de manejo especial que corresponde al producto (PEF para flores; PER o PEP para fruta; GEN para carga general) y la etapa rechaza uno equivocado.
 
 ### Motivación
-5. Encontrar en la confirmación de reserva la diferencia (equipo, puerto, salida o temperatura) antes de que el contenedor salga da la sensación de haber evitado un problema caro.
-6. Ver que la lista de empaque de la etapa 3 y la factura de la etapa 4 dan los pesos y bultos de la reserva hace sentir que el envío es uno solo.
+8. Encontrar en la confirmación de reserva la diferencia (equipo, puerto, salida, temperatura o cierre) antes del embarque da la sensación de haber evitado un problema caro.
+9. Ver que la lista de empaque de la etapa 3 y la factura de la etapa 4 dan los pesos y bultos de la reserva hace sentir que el envío es uno solo.
 
 ### Usabilidad
-7. El tablero de salidas se puede ordenar o filtrar y se lee en celular sin desplazamiento lateral; la lista de empaque se puede consultar sin perder lo escrito.
-8. El plan del camión se arma con horas y la etapa muestra de inmediato si falta margen antes del cierre.
+10. El tablero de salidas se lee completo en celular sin desplazamiento lateral y sin perder las columnas de cierre, capacidad, equipo y llegada.
+11. El plan del camión se arma con horas de 24 h y se puede corregir una hora sin borrar las demás; el margen se califica al sellar.
 
 ### Apariencia
-9. El escritorio se reconoce como una oficina de logística (tablero de salidas, mapa de rutas, contenedor a escala o avión en pista) y se distingue de la oficina de documentos.
-10. La confirmación de reserva y la instrucción de VGM se ven como documentos reales de transportador, sin logos ni nombres de empresas reales.
+12. El escritorio se reconoce como una oficina de logística (tablero de salidas, mapa de rutas, contenedor a escala, puerto y avión por la ventana) y se distingue de la oficina de documentos.
+13. La confirmación de reserva y la instrucción de VGM se ven como documentos reales de transportador: número de reserva, motonave o vuelo, puertos, cierres, equipo, y en la VGM el número de contenedor, el método y la firma del responsable.
 
 ### Aprendizaje
-11. Después de jugar, el estudiante explica la diferencia entre cierre documental y cierre físico y por qué se programa el camión hacia atrás desde el cierre.
-12. Después de jugar, el estudiante calcula una VGM o un peso cobrable para un envío nuevo.
-13. Después de jugar, el estudiante dice qué datos debe llevar la reserva de un contenedor refrigerado (consigna, unidad, ventilación) y por qué se piden al reservar.
+14. Después de jugar, el estudiante explica la diferencia entre el cierre documental y el cierre físico, y qué tiene que estar entregado antes de cada uno.
+15. Después de jugar, el estudiante calcula, para un envío nuevo, el peso cobrable de una carga aérea y la VGM de un contenedor.
+16. Después de jugar, el estudiante programa hacia atrás desde el cierre las horas de un camión para un caso nuevo, con margen.
 
 ### Inglés
-14. Los correos del agente de carga y del transportador usan el lenguaje real (booking confirmation, cut-off, VGM, setpoint, ETD/ETA, roll over, empty pick-up).
-15. El estudiante escribe en inglés la solicitud de corrección de la confirmación, nombrando el campo y el valor correcto.
+17. Los correos del agente de carga y del transportador usan el lenguaje real del oficio (booking confirmation, cut-off, VGM, set-point, ETD/ETA, free time, nominated forwarder) y cada término aparece en contexto.
+18. El estudiante escribe en inglés la solicitud de corrección de la confirmación, nombrando el campo y el valor correcto (grupo B mientras el juego redacte el correo).
 
 ### G · Funcionalidad esperada (se responde con pruebas ejecutadas)
-G1. Las tareas del cargo se hacen y no solo se leen: calcular peso cobrable o VGM, escoger la salida, llenar la reserva, revisar la confirmación, armar el plan del camión y enviar la VGM o confirmar el recibo.
-G2. Recibe de las etapas 2–4 la PO, el modo, el destino, la fecha, el tipo de contenedor, los bultos, los pesos y la temperatura, y entrega a las etapas 6, 7 y 9 la reserva, la salida, el contenedor, la VGM y la hora en terminal.
-G3. Cada error posible (cierre no alcanzado, llegada tarde, sin frío, capacidad corta, equipo equivocado, consigna mala, VGM mal sumada o tarde, diferencia no vista o falsa alarma, camión sin margen) se detecta, se explica con su fuente y deja su consecuencia en la etapa 6, 7 o 9.
-G4. Toda respuesta correcta se acepta (coma o punto, kg con o sin decimales dentro de la tolerancia dicha, horas en formato 24 h) y toda incorrecta se rechaza.
-G5. Se puede terminar la etapa jugando todo bien, todo mal o al azar sin quedar bloqueado, y la cadena sigue con el error a cuestas.
-G6. Inducción, guía del coordinador de logística, solución con los números del caso, práctica variada (aérea y marítima), guardado a mitad del caso y código del profesor funcionan; el nivel 2 del modo historia sigue funcionando igual.
+G1. Las tareas del cargo se hacen y no solo se leen: decidir según el Incoterm® a quién va la solicitud, calcular el peso cobrable o la VGM, escoger la salida, llenar la reserva (código de manejo en aéreo; equipo, consigna y ventilación en marítimo), revisar la confirmación, armar el plan del camión y enviar la VGM.
+G2. Recibe de las etapas 2 a 4 la PO, el comprador, el Incoterm®, el modo, el destino, la factura, las estibas y los pesos, con los errores que traen; entrega a las etapas 6, 7 y 9 el número de reserva, la salida, el contenedor y el precinto, la VGM, la hora de llegada a la terminal y los errores cometidos.
+G3. Cada error posible (reservar con el agente equivocado según el Incoterm®; peso cobrable con el bruto; cierre no alcanzado; llegada tarde; sin frío; capacidad corta; equipo equivocado; consigna fuera de rango; código de manejo equivocado; VGM sin tara o sin amarre, o sin enviar; vacío retirado fuera del tiempo libre; diferencia no vista; corrección con un valor errado; falsa alarma; camión sin margen) se detecta, se explica con su fuente y deja su consecuencia en la etapa 6, 7, 8 o 9.
+G4. Se acepta lo equivalente (coma o punto; kg con la tolerancia dicha; horas como 14:30, 14.30 o 14h30; destino por código o por nombre; correcciones sin importar mayúsculas ni tildes) y se rechaza lo incorrecto (el bruto cuando el volumétrico es mayor, la VGM sin tara, una hora imposible).
+G5. Se puede terminar la etapa jugando todo bien, todo mal o al azar sin quedar bloqueado, con los dos modos, los Incoterms® FCA, CPT y CIP y envíos de la cadena; la cadena sigue con el error a cuestas.
+G6. Inducción, guía del coordinador de logística, solución con los números del caso, práctica variada (aérea y marítima, seca y refrigerada), guardado a mitad del caso y código del profesor funcionan; transportadores, motonaves, itinerarios, tarifas, taras y tiempos aparecen como ficticios o estimados del juego; el nivel 2 del modo historia sigue igual.
+G7. En cada caso hay al menos una salida válida, cada opción trampa falla por una razón visible en la tabla, la confirmación trae 1 o 2 diferencias reales que no coinciden por azar con lo pedido, y en 2.000 casos jugar todo bien da 100 y dejar todo vacío da 0.
+G8. Las reglas que la etapa da como hechos (método 2 de la VGM y la Resolución 0004 de 2016 de la DIMAR, peso cobrable 1:6.000, consigna según la carga, quién reserva según el Incoterm®) coinciden con la fuente fechada que cita la guía.
