@@ -109,7 +109,7 @@ export function grade6(c,a){const X=expected6(c,a),items=[],miss=new Set(),later
 /* the answers a perfect customs assistant gives (tests and the class solution) */
 const fixedOr=(c,a,k,v)=>{if(!a.recSent||a.act[k]!=='fix')return v;const x=numU((a.val||{})[k]);return Number.isFinite(x)?x:v};
 /* the subheading that goes on: the one corrected in the record, else the one declared */
-const hsFinal=(c,a)=>{const v=a.recSent&&a.act.hs==='fix'?(a.val||{}).hs:(a.sae||{}).hs;return c.hsReal&&hsSame(v,c.hsReal)?c.hsReal:c.doc.hs};
+const hsFinal=(c,a)=>{const v=a.recSent&&a.act.hs==='fix'?(a.val||{}).hs:(a.sae||{}).hs;return c.hsReal&&hsSame(v,c.hsReal)?c.hsReal:String(v||'').trim()||c.doc.hs};
 /* an invoice that was reissued goes on with its right total */
 const doc4Out=c=>{const d=c.h&&c.h.doc4;if(!d)return null;return c.doc.fixTotal!=null&&d.inv?{...d,inv:{...d.inv,total:c.doc.total}}:d};
 export function perfect6(c){const a=emptyAns6();a.docs=Object.fromEntries(c.need.map(k=>[k,true]));a.docsSent=true;

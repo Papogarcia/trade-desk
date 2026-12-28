@@ -351,8 +351,8 @@ G8. Los hechos que la etapa da por ciertos (inicio con la SAE, vistos buenos por
 | G | Resultado | Prueba |
 |---|---|---|
 | G1 | Pasa | `stage06-ui` «primer día…termina con 100» (expediente, SAE, cita, acta, aviso hechos por el estudiante); la DEX queda para la etapa 7 (DECISIONES). |
-| G2 | Pasa en parte | `stage06-logic` «modo cadena…» y `stage06-ui` «modo cadena…»: recibe de la etapa 5 reserva, puerto, cierre, camión y factura de la etapa 4; entrega SAE, estado y FOB. No recibe RUT ni inscripción antinarcóticos de la etapa 1 (DECISIONES, N1). |
-| G3 | Pasa en parte | `stage06-logic`: permisos faltantes o de más, aduana, FOB igual al total, cita imposible, acta mal resuelta, aviso equivocado; cada uno con fuente y consecuencia. Sin RUT ni antinarcóticos (N1). |
+| G2 | Pasa | `stage06-logic` «FALLAS 63», «ronda 2» y «ronda 3»: recibe con sus errores la subpartida, el RUT y la inscripción antinarcóticos (etapa 1), los pesos y el total (etapa 4) y el camión (etapa 5); entrega SAE, estado, subpartida y FOB. |
+| G3 | Pasa | `stage06-logic`: cada error de la lista se detecta, se explica con su fuente y deja su propia consecuencia; evaluación ronda 5. |
 | G4 | Pasa | `stage06-logic` «la aduana…subpartida con o sin puntos…país en los dos idiomas» y «aviso…sin importar mayúsculas ni guiones». |
 | G5 | Pasa | `stage06-logic` «2.000 casos…» (8 productos, dos modos, tres selectividades, tres estados) y «jugar al azar nunca rompe…». |
 | G6 | Pasa | `stage06-ui`: inducción, guía, cinemática, retirar y corregir la SAE; solución en `demoSteps`; agencia y números ficticios. |

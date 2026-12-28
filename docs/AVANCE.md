@@ -13,8 +13,8 @@ Documentos de trabajo: `docs/VARA.md` (vara de calidad), `docs/RUBRICA.md` (41 p
 | 3 Empaque y cadena de frío | Coordinador de empaque y calidad | Ficha con fuentes, preguntas revisadas por agente y corregidas, escritorio, bodega, cinemática, voces; solo en el build de pruebas | 9 lógica + 14 pantalla | evaluación ronda 1 en curso (agente); sabotaje |
 | 4 Documentos de exportación | Analista documental (integra nivel 1) | Ficha con fuentes (F1–F4, O1–O6, E1–E2), preguntas en borrador, escritorio (correo, factura, prueba de origen, revisión de borradores, solicitud de corrección), oficina, cinemática, inducción de 12 pasos, guía; solo en el build de pruebas; commit 8911e43 | 7 lógica + 14 pantalla | revisión de preguntas (agente, en curso); evaluación; sabotaje; tema claro; voces grabándose |
 | 5 Reserva y transporte | Coordinador de logística (integra la lógica del nivel 2) | Ficha con fuentes, preguntas revisadas por agente y corregidas, escritorio aéreo y marítimo (peso cobrable, VGM, refrigerado, quién reserva según el Incoterm, confirmación, camión), oficina, cinemática, inducción de 11 pasos, guía; solo en el build de pruebas (d9a698b) | 13 lógica + 14 pantalla | evaluación ronda 1; sabotaje; voces grabándose |
-| 6 Trámite aduanero | Auxiliar de agencia de aduanas | Construida; sabotaje 1 y evaluación 1 hechos (grupo A 3,00 antes de arreglos); arreglos FALLAS 54–62 hechos; solo en el build de pruebas | 20 lógica + 8 pantalla, pasan | FALLAS 63 (abiertas); evaluación ronda 2 |
-| 7 Embarque y documento de transporte | Operador de carga | Ficha con fuentes y 17 preguntas + G1–G9 revisadas por agente y corregidas; escena `src/chain/art/cargoTerminal.js` dibujada; sin código de la etapa | — | diseño cerrado abajo; programar |
+| 6 Trámite aduanero | Auxiliar de agencia de aduanas | **Cerrada** (28 dic. 2026): cinco rondas de evaluación aparte, grupo A 4,00, G1–G8 pasan; sabotaje ronda 1; abierta en la rama (`OPEN=[6]`), sin publicar | 35 lógica + 11 pantalla (escritorio y celular), pasan | grupo B (7, 8, 13, 14, 16) espera jugadores; pendiente de validación por expertos; cotejar el texto de los arts. 349–352 del Decreto 1165 de 2019 |
+| 7 Embarque y documento de transporte | Operador de carga | Ficha con fuentes y 17 preguntas + G1–G9 revisadas por agente y corregidas; escena `src/chain/art/cargoTerminal.js` dibujada; sin código de la etapa | — | **siguiente**: diseño cerrado abajo; programar |
 | 8 Cobro y divisas | Analista de tesorería internacional | Próximamente | — | — |
 | 9 Llegada y entrega | Agente en destino | Próximamente | — | — |
 | Broker y dispatcher | — | Bloqueado hasta validación de la amiga | — | solo si 2–9 cierran |
@@ -37,35 +37,34 @@ Las etapas 0 y 1 repiten mucho código. Para que 8 etapas tengan el mismo nivel 
 - `view.js` despacha por un registro de etapas en vez de `S.stg===0`.
 
 ## Siguiente paso
-Estado al 28 dic. 2026, 13:40 (Bogotá). Rama `cadena-exportadora`. Ninguna etapa 2–6 está abierta a jugadores (`OPEN=[]` en `src/chain/stages.js`); todas se juegan en el build de pruebas.
+Estado al 28 dic. 2026, tarde (Bogotá). Rama `cadena-exportadora`. **Etapa 6 cerrada. Sigue la etapa 7, en un chat nuevo: programarla con el diseño de abajo.**
 
-**Pruebas (resultado real):**
-- Última suite completa: 451 pasan, 111 omitidas, 0 fallan (antes de construir la etapa 6).
-- Después: etapa 6 lógica 20/20 y pantalla 14/14 (escritorio y celular); etapa 0 «la ruta cambia…» 2/2 tras pasar el «Próximamente» a la etapa 7; etapas 5 y 0 sin fallas (73 pasan) tras cambiar el relevo de la etapa 5. Corrida etapas 6 + 0 + 2 con la prueba nueva de Escape: 53 pasan, 8 omitidas, 1 falla (la prueba de teclado de la etapa 2 esperaba el comportamiento viejo); se actualizó al nuevo (Escape en una casilla solo sale de ella y conserva lo escrito) y pasa.
-- Suite completa pendiente al cerrar la etapa 6.
+**Pruebas (resultado real):** suite completa al cerrar la etapa 6: 541 pasan, 112 omitidas y 1 falla. La que falló (`phase5/voices`, voz Kokoro en el navegador) fue porque en este espacio faltaba `public/voice/kokoro/`, que no está en git; reconstruida la carpeta, esa prueba pasa (11/11 del archivo). Ver «Lo que no está en git».
 
-**Etapa 6 — qué falta para cerrarla:**
-1. Suite completa una vez (el cambio de Escape en `src/chain/view.js`, `wireKeys`, toca a todas las etapas).
-2. FALLAS 63 (abiertas): leer `pendingLater` del relevo y mostrar al llegar los errores heredados (sirve a todas las etapas; `src/chain/kit/desk.js` o `stage.js`); casillas «tipo de declaración» y «lugar de embarque» en la SAE (`src/chain/st06.js` `appSae`, `src/chain/stage06/grade.js` `grade6`); acta con número, fecha, lugar y firmas (`appInsp`); aviso de demora con la nueva hora estimada (`stage06/lessons.js` `noticeText6`); en embarque automático no mostrar «Inspección 0/30» (kit `makeStage`, barra de partes); pregunta 6 (antinarcóticos de la etapa 1) queda «pendiente» en DECISIONES si no hay mecanismo con fuente.
-3. Evaluación ronda 2 con agente aparte (Opus, alto) y sabotaje ronda 2 si la ronda 2 encuentra fallas; luego suite completa; si el grupo A queda en 4, abrir la etapa (agregar 6 a `OPEN`) y actualizar el artefacto de prueba.
+**Lo que cambió para todas las etapas (kit):**
+- `src/chain/kit/inherit.js`: cada etapa guarda en `pendingLater` lo que dejó mal; la etapa donde se nota lo muestra al llegar (`#kInh`) y en el resultado (`#inhRes`), y `genCase(...,{inherit:[claves]})` lo recibe para cambiar el caso. La definición del escritorio puede dar textos propios con `inheritText(x,c)`. **Las etapas 2–5 ya muestran lo heredado, pero todavía no cambian el caso ni tienen textos propios.**
+- La ventana del computador conserva su lugar al volver a dibujar. `g.na` oculta las partes que no aplican (`naNote` dice por qué).
+- La etapa 5 toma pesos y estibas de la lista de empaque, no de lo escrito en la factura.
 
-**Etapa 7 — diseño cerrado (después de cerrar la 6):** ficha `docs/cadena/ETAPA-7-EMBARQUE.md`, preguntas en `docs/RUBRICA-ETAPAS.md` (revisión: `docs/evaluacion/ETAPA-7-REVISION-PREGUNTAS.md`).
+**Apertura:** `OPEN=[6]` en `src/chain/stages.js`. Las etapas 2–5 siguen cerradas a jugadores. **Decidir con Juan antes de publicar** si se publica la 6 sola (solo práctica) o se cierran primero las 2–5.
+
+**Etapa 7 — diseño cerrado:** ficha `docs/cadena/ETAPA-7-EMBARQUE.md`, preguntas en `docs/RUBRICA-ETAPAS.md` (revisión: `docs/evaluacion/ETAPA-7-REVISION-PREGUNTAS.md`).
 - Partes (100): recepción 15 (embarcar / dejar en espera / pedir corrección; semillas: sin novedad, falta una estiba, báscula > 1 %, precinto nuevo tras inspección física), documento y consignatario 25, llenado 30, flete 10, transmisión dentro de 24 h 10, aviso a la agencia 10. Carga retenida en la etapa 6: solo recepción y aviso, puntaje llevado a 100.
 - Matriz: aéreo siempre guía aérea no negociable (consignatario: comprador; banco emisor con carta de crédito; banco cobrador con su acuerdo en D/P; parte a notificar el comprador). Marítimo: carta de crédito → B/L «to order of» banco emisor, 3 originales; D/P → B/L «to order» endosado en blanco, 3; anticipo o cuenta abierta → sea waybill al comprador, 0 originales.
 - CPT/CIP (y demás C/D): Carga Andina emite la hija ligada a la master (embarcador de la master: Carga Andina; consignatario: su agente en destino). FCA: el borrador lo emite el agente del comprador (`buyerFwd`) con 2 errores sembrados y el estudiante lo corrige. Flete: prepagado en C/D, al cobro en E/F.
 - Salida perdida (etapa 5 tarde o etapa 6 `rolled`): el documento lleva el vuelo o la motonave y la fecha reales.
 - Esta etapa genera el extracto de la carta de crédito o de la instrucción de cobranza y lo pasa a la etapa 8.
-- Ya preparado: el relevo de la etapa 5 pasa `shc` y `buyerFwd`; el de la etapa 6 pasa `shc`, `buyerFwd`, `equip`, `ctrNo`, `seal`, `phys`, `hs`, `arrive`, `vgm`, `grossFinal`; la forma de pago llega en `doc4.pi.pay`. Escena `src/chain/art/cargoTerminal.js` (sin registrar). Nada más de la etapa 7 está escrito.
+- Ya preparado: el relevo de la etapa 5 pasa `shc` y `buyerFwd`; el de la etapa 6 pasa `shc`, `buyerFwd`, `equip`, `ctrNo`, `seal`, `phys`, `hs`, `arrive`, `vgm`, `grossFinal`; la forma de pago llega en `doc4.pi.pay`. Escena `src/chain/art/cargoTerminal.js` (sin registrar). Nada más de la etapa 7 está escrito. La etapa 6 le deja con `st:7` las consecuencias `docs`, `extra`, `booking`, `mode`, `type`, `office`, `slot`, `insp` y `ent` (textos en `LATER6`); su relevo trae `hs` tal como quedó declarada o corregida en el acta.
 
 **Etapas 2–5 · pendientes:** ver `docs/evaluacion/ETAPA-2-RONDA-2.md` (P8, P10, P16–P17, dificultad), `ETAPA-3-RONDA-1.md` (lote < 16, dificultad), `ETAPA-4-RONDA-1.md` (subpartida de 10 dígitos, corrección escrita en inglés), `docs/sabotaje/ETAPA-5-RONDA-1.md` (hallazgos 15–25 bajos).
 **Etapas 8–9:** sin empezar. Broker/dispatcher bloqueado hasta validación.
 
-**Artefacto de prueba:** «Trade Desk · Cadena exportadora (prueba interna)», https://claude.ai/artifact/VQVwPJ2nHr37tjR3bMSVy8 (privado de Juan). Actualizado el 28 dic. con el código de las etapas 2–6; faltan ~1.250 audios nuevos (se suben al cerrar la etapa: archivos de `dist/voice/` que no estén en el artefacto, sin `voice/kokoro/` ni el `.wasm`, en tandas de ≤ 250 archivos con `publish_files` en modo patch).
+**Artefacto de prueba:** «Trade Desk · Cadena exportadora (prueba interna)», https://claude.ai/artifact/VQVwPJ2nHr37tjR3bMSVy8 (privado de Juan). Actualizado el 28 dic. al cerrar la etapa 6, con las etapas 2–6 abiertas y todas las voces. Cómo se arma: copiar el proyecto a una carpeta aparte, poner `OPEN=[2,…,N]` solo en esa copia, `npx vite build`, `node tools/voice/pack-neural.mjs dist`, `node tools/voice/bundle-packs.mjs dist <paquetes chain*, cine-chain* y glossary>` y subir con `publish_files` en modo patch solo lo que cambió (~55 archivos). No subir `voice/chain0-narr-es/` (no está en el manifiesto).
 
 ## Lo que no está en git y cómo recuperarlo
 - **Dependencias:** `npm ci` (usa `package-lock.json`); navegador de pruebas: `npx playwright install chromium`.
 - **Modelo de voz Kokoro** (para grabar las voces en inglés; los .mp3 ya grabados sí están en `public/voice/`): `pip install kokoro-onnx soundfile` (y `ffmpeg`); descargar `kokoro-v1.0.int8.onnx` y `voices-v1.0.bin` de https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0 a una carpeta, p. ej. `/home/claude/kokoro`. Grabar lo pendiente: `npm run build:test && node tools/voice/build-manifest.mjs && python3 tools/voice/kokoro_generate.py --models /home/claude/kokoro` (correrlo con `nohup` en segundo plano; ~10 s por frase).
-- `public/voice/kokoro/` (modelo para el navegador, 92 MB) está en `.gitignore`; no se publica.
+- `public/voice/kokoro/` (modelo para el navegador, 92 MB) está en `.gitignore`. Sin ella falla una prueba de `tests/phase5/voices.spec.mjs`. Para rehacerla: copiar `kokoro-v1.0.int8.onnx` como `kokoro-82m-int8.onnx` y guardar cada voz de `voices-v1.0.bin` (con `numpy.load`; `am_michael`, `af_heart`, `bf_emma`, `bm_george`, `af_bella`) como `<voz>.bin` en float32.
 - `dist/`, `test-results/`, `tests/.tmp/` se regeneran.
 
 ## Decisiones de esta sesión

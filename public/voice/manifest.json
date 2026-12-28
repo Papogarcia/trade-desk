@@ -1,7 +1,7 @@
 {
  "version": 1,
  "updated": "2026-12-28",
- "note": "Audios generados con Kokoro-82M (Apache 2.0) por tools/voice/kokoro_generate.py",
+ "note": "file y dur se llenan con tools/voice/generate.mjs",
  "entries": [
   {
    "id": "2d23b755",
@@ -1751,8 +1751,7 @@
    "packTitle": "Glossary examples",
    "file": "voice/glossary/e795b967.mp3",
    "dur": 4.2,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "9dbcfa64",
@@ -1762,8 +1761,7 @@
    "packTitle": "Glossary examples",
    "file": "voice/glossary/9dbcfa64.mp3",
    "dur": 3.61,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "7bd6eecd",
@@ -1773,8 +1771,7 @@
    "packTitle": "Glossary examples",
    "file": "voice/glossary/7bd6eecd.mp3",
    "dur": 3.14,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "6d5c35bc",
@@ -1784,8 +1781,7 @@
    "packTitle": "Glossary examples",
    "file": "voice/glossary/6d5c35bc.mp3",
    "dur": 2.35,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "bfbf3cad",
@@ -1795,8 +1791,7 @@
    "packTitle": "Glossary examples",
    "file": "voice/glossary/bfbf3cad.mp3",
    "dur": 2.07,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "838db0b9",
@@ -1806,8 +1801,7 @@
    "packTitle": "Glossary examples",
    "file": "voice/glossary/838db0b9.mp3",
    "dur": 3.03,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "f6e0c0ba",
@@ -1817,19 +1811,17 @@
    "packTitle": "Glossary examples",
    "file": "voice/glossary/f6e0c0ba.mp3",
    "dur": 2.9,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
-   "id": "8121229d",
+   "id": "069e8262",
    "who": "juan",
-   "text": "Keep the supporting documents for five years.",
+   "text": "Please send us the supporting documents today.",
    "pack": "glossary",
    "packTitle": "Glossary examples",
-   "file": "voice/glossary/8121229d.mp3",
-   "dur": 2.79,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "file": "voice/glossary/069e8262.mp3",
+   "dur": 3.01,
+   "provider": "kokoro"
   },
   {
    "id": "28bdd94c",
@@ -1839,8 +1831,7 @@
    "packTitle": "Glossary examples",
    "file": "voice/glossary/28bdd94c.mp3",
    "dur": 3.39,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "83ca737f",
@@ -2740,8 +2731,7 @@
    "packTitle": "Scene · chain6",
    "file": "voice/cine-chain6/f2558314.mp3",
    "dur": 1.81,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "510d252c",
@@ -2751,8 +2741,7 @@
    "packTitle": "Scene · chain6",
    "file": "voice/cine-chain6/510d252c.mp3",
    "dur": 2.6,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "a20726b6",
@@ -2762,8 +2751,7 @@
    "packTitle": "Scene · chain6",
    "file": "voice/cine-chain6/a20726b6.mp3",
    "dur": 5.78,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "e0491323",
@@ -2773,8 +2761,7 @@
    "packTitle": "Scene · chain6",
    "file": "voice/cine-chain6/e0491323.mp3",
    "dur": 2.05,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "fcc0949e",
@@ -2784,8 +2771,7 @@
    "packTitle": "Scene · chain6",
    "file": "voice/cine-chain6/fcc0949e.mp3",
    "dur": 3.37,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "34dabdea",
@@ -8335,8 +8321,7 @@
    "packTitle": "Chain · stage 2 sales · emails",
    "file": "voice/chain02-mail-en/4803a562.mp3",
    "dur": 17.09,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "39ce5bf5",
@@ -8386,8 +8371,7 @@
    "packTitle": "Chain · stage 2 sales · emails",
    "file": "voice/chain02-mail-en/0026274c.mp3",
    "dur": 3.99,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "aa688e60",
@@ -10177,8 +10161,7 @@
    "packTitle": "Chain · stage 3 packing · emails",
    "file": "voice/chain03-mail-en/5b461594.mp3",
    "dur": 3.18,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "3cfa9528",
@@ -12218,8 +12201,7 @@
    "packTitle": "Chain · stage 5 booking · emails",
    "file": "voice/chain05-mail-en/67fb46f1.mp3",
    "dur": 39.01,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "ced3ae54",
@@ -12259,8 +12241,7 @@
    "packTitle": "Chain · stage 5 booking · emails",
    "file": "voice/chain05-mail-en/5e543aea.mp3",
    "dur": 42.32,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "62459549",
@@ -12820,8 +12801,7 @@
    "packTitle": "Chain · stage 6 customs · Your new job: the customs clearance",
    "file": "voice/chain06-0/2d3e250d.mp3",
    "dur": 7.81,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "80d1ce10",
@@ -12831,8 +12811,7 @@
    "packTitle": "Chain · stage 6 customs · Permits: what the product needs",
    "file": "voice/chain06-1/80d1ce10.mp3",
    "dur": 6.53,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "7d098841",
@@ -12842,8 +12821,7 @@
    "packTitle": "Chain · stage 6 customs · Selectivity and the simultaneous inspection",
    "file": "voice/chain06-2/7d098841.mp3",
    "dur": 6.66,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "ccdc9273",
@@ -12853,8 +12831,7 @@
    "packTitle": "Chain · stage 6 customs · Juan",
    "file": "voice/chain06-tips/ccdc9273.mp3",
    "dur": 3.43,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "6f1007d8",
@@ -12864,8 +12841,7 @@
    "packTitle": "Chain · stage 6 customs · Juan",
    "file": "voice/chain06-tips/6f1007d8.mp3",
    "dur": 3.46,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "45b67d54",
@@ -12875,8 +12851,7 @@
    "packTitle": "Chain · stage 6 customs · Juan",
    "file": "voice/chain06-tips/45b67d54.mp3",
    "dur": 3.8,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "c8207645",
@@ -12886,8 +12861,7 @@
    "packTitle": "Chain · stage 6 customs · Juan",
    "file": "voice/chain06-tips/c8207645.mp3",
    "dur": 2.5,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "0c63926e",
@@ -12897,19 +12871,17 @@
    "packTitle": "Chain · stage 6 customs · Juan",
    "file": "voice/chain06-tips/0c63926e.mp3",
    "dur": 3.52,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
-   "id": "e12cfd0e",
+   "id": "14738aa8",
    "who": "juan",
-   "text": "Tell the buyer the real status, with the SAE number.",
+   "text": "Tell the buyer the real status, with the SAE number and the departure.",
    "pack": "chain06-tips",
    "packTitle": "Chain · stage 6 customs · Juan",
-   "file": "voice/chain06-tips/e12cfd0e.mp3",
-   "dur": 3.43,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "file": "voice/chain06-tips/14738aa8.mp3",
+   "dur": 4.63,
+   "provider": "kokoro"
   },
   {
    "id": "4b32d4f5",
@@ -12919,8 +12891,7 @@
    "packTitle": "Chain · stage 6 customs · Juan",
    "file": "voice/chain06-tips/4b32d4f5.mp3",
    "dur": 2.39,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "b4c753f1",
@@ -12930,8 +12901,7 @@
    "packTitle": "Chain · stage 6 customs · Juan",
    "file": "voice/chain06-tips/b4c753f1.mp3",
    "dur": 3.16,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "65af8183",
@@ -12941,8 +12911,7 @@
    "packTitle": "Chain · stage 6 customs · Juan",
    "file": "voice/chain06-tips/65af8183.mp3",
    "dur": 1.94,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "79532cc1",
@@ -12952,8 +12921,7 @@
    "packTitle": "Chain · stage 6 customs · Juan",
    "file": "voice/chain06-tips/79532cc1.mp3",
    "dur": 1.75,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "8b0b001f",
@@ -12963,19 +12931,17 @@
    "packTitle": "Chain · stage 6 customs · Juan",
    "file": "voice/chain06-tips/8b0b001f.mp3",
    "dur": 4.39,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
-   "id": "68f0a686",
+   "id": "9939d8aa",
    "who": "juan",
-   "text": "The office is where the cargo is.",
+   "text": "The office, the mode and the place of loading come from the booking.",
    "pack": "chain06-tips",
    "packTitle": "Chain · stage 6 customs · Juan",
-   "file": "voice/chain06-tips/68f0a686.mp3",
-   "dur": 2.13,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "file": "voice/chain06-tips/9939d8aa.mp3",
+   "dur": 3.84,
+   "provider": "kokoro"
   },
   {
    "id": "41bdb8af",
@@ -12985,30 +12951,27 @@
    "packTitle": "Chain · stage 6 customs · Juan",
    "file": "voice/chain06-tips/41bdb8af.mp3",
    "dur": 3.39,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
-   "id": "52b586dc",
+   "id": "a1e5c6c9",
    "who": "juan",
-   "text": "Physical inspection: after the truck arrives.",
+   "text": "After the truck arrives, and finishing before the release time.",
    "pack": "chain06-tips",
    "packTitle": "Chain · stage 6 customs · Juan",
-   "file": "voice/chain06-tips/52b586dc.mp3",
-   "dur": 3.03,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "file": "voice/chain06-tips/a1e5c6c9.mp3",
+   "dur": 3.82,
+   "provider": "kokoro"
   },
   {
-   "id": "358f077b",
+   "id": "809cf2b7",
    "who": "juan",
-   "text": "All: finish before the release time.",
+   "text": "Compare with your papers and the mail.",
    "pack": "chain06-tips",
    "packTitle": "Chain · stage 6 customs · Juan",
-   "file": "voice/chain06-tips/358f077b.mp3",
-   "dur": 2.26,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "file": "voice/chain06-tips/809cf2b7.mp3",
+   "dur": 2.11,
+   "provider": "kokoro"
   },
   {
    "id": "cb0333f7",
@@ -13018,8 +12981,7 @@
    "packTitle": "Chain · stage 6 customs · Juan",
    "file": "voice/chain06-tips/cb0333f7.mp3",
    "dur": 2.37,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "54e0ad41",
@@ -13029,8 +12991,7 @@
    "packTitle": "Chain · stage 6 customs · Juan",
    "file": "voice/chain06-tips/54e0ad41.mp3",
    "dur": 2.54,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "c48319c2",
@@ -13040,41 +13001,37 @@
    "packTitle": "Chain · stage 6 customs · Juan",
    "file": "voice/chain06-tips/c48319c2.mp3",
    "dur": 1.9,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
-   "id": "7b19c402",
+   "id": "7175d17a",
    "who": "juan",
-   "text": "Say what really happened: cleared, under inspection or held.",
+   "text": "Say what really happened: cleared, moved to the next departure or held.",
    "pack": "chain06-tips",
    "packTitle": "Chain · stage 6 customs · Juan",
-   "file": "voice/chain06-tips/7b19c402.mp3",
-   "dur": 3.93,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "file": "voice/chain06-tips/7175d17a.mp3",
+   "dur": 4.69,
+   "provider": "kokoro"
   },
   {
-   "id": "8a4a421a",
+   "id": "04926603",
    "who": "juan",
-   "text": "Hi, Handing over order PO-2027-412 (invoice FV-2027-0434) for Maple Market Trading Inc. for customs clearance: • 80 boxes (QB, 10 bunches of 25) of fresh cut roses • Destination: Toronto (YYZ) (Canada) • Departure: flight AC266, booking AWB-BKG-897119, from Bogotá · El Dorado Airport customs • Reception cut-off: Thu Jan 21 · 05:00 • The carrier needs the cargo released by Thu Jan 21 · 07:30 • The truck reaches the terminal Wed Jan 20 · 13:30.",
-   "pack": "chain06-mail-en",
-   "packTitle": "Chain · stage 6 customs · emails",
-   "file": "voice/chain06-mail-en/8a4a421a.mp3",
-   "dur": 49.02,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "text": "The forwarder's mail has the next date.",
+   "pack": "chain06-tips",
+   "packTitle": "Chain · stage 6 customs · Juan",
+   "file": "voice/chain06-tips/04926603.mp3",
+   "dur": 2.45,
+   "provider": "kokoro"
   },
   {
-   "id": "5b3cda99",
+   "id": "e90e3ab8",
    "who": "juan",
-   "text": "The invoice, the packing list and the permits are in the file.",
+   "text": "Hi, Handing over order PO-2027-412 (invoice FV-2027-0434) for Maple Market Trading Inc. for customs clearance: • 80 boxes (QB, 10 bunches of 25) of fresh cut roses • Destination: Toronto (YYZ) (Canada) • Departure: flight AC266, booking AWB-BKG-897119, from El Dorado customs (Bogotá) • Reception cut-off: Thu Jan 21 · 05:00 • The carrier needs the cargo released by Thu Jan 21 · 07:30 • The truck reaches the terminal Wed Jan 20 · 13:30. • The SAE is filed Wed Jan 20 · 10:00 The invoice, the packing list, the phytosanitary certificate and the power of attorney for you, our customs broker, are in the file.",
    "pack": "chain06-mail-en",
    "packTitle": "Chain · stage 6 customs · emails",
-   "file": "voice/chain06-mail-en/5b3cda99.mp3",
-   "dur": 3.54,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "file": "voice/chain06-mail-en/e90e3ab8.mp3",
+   "dur": 61.75,
+   "provider": "kokoro"
   },
   {
    "id": "06755670",
@@ -13084,30 +13041,107 @@
    "packTitle": "Chain · stage 6 customs · emails",
    "file": "voice/chain06-mail-en/06755670.mp3",
    "dur": 3.69,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
-   "id": "35f3f31f",
+   "id": "113ddaaa",
    "who": "juan",
-   "text": "Hi, Handing over order PO-2027-422 (invoice FV-2027-0435) for Thistle & Co. Imports Ltd for customs clearance: • 250 bags of 70 kg of specialty green coffee, washed arabica • Destination: Felixstowe (United Kingdom) • Departure: vessel MV Río Magdalena, booking BKG723898, from Cartagena customs • Reception cut-off: Sun Jan 24 · 06:00 • The carrier needs the cargo released by Mon Jan 25 · 06:00 • The truck reaches the terminal Sun Jan 24 · 04:00.",
+   "text": "Hi, Booking AWB-BKG-897119.",
    "pack": "chain06-mail-en",
    "packTitle": "Chain · stage 6 customs · emails",
-   "file": "voice/chain06-mail-en/35f3f31f.mp3",
-   "dur": 50.55,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "file": "voice/chain06-mail-en/113ddaaa.mp3",
+   "dur": 6.49,
+   "provider": "kokoro"
   },
   {
-   "id": "90a5722d",
+   "id": "3bfedc91",
    "who": "juan",
-   "text": "Hi, Attached is the Coffee Federation re-weighing certificate: the verified gross weight is 18344.3 kg.",
+   "text": "As the customs broker, have you filed the shipping authorization request? • The cargo must be cleared for export by Thu Jan 21 · 07:30.",
    "pack": "chain06-mail-en",
    "packTitle": "Chain · stage 6 customs · emails",
-   "file": "voice/chain06-mail-en/90a5722d.mp3",
-   "dur": 10.58,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "file": "voice/chain06-mail-en/3bfedc91.mp3",
+   "dur": 10.94,
+   "provider": "kokoro"
+  },
+  {
+   "id": "20364d19",
+   "who": "juan",
+   "text": "If not, we move it to the next departure: Fri Jan 22 · 09:00. • If it is selected for a customs inspection or an anti-narcotics inspection, please tell us at once. • If it is held for inspection, we give no new date until customs releases it. • The phytosanitary certificate travels with the cargo.",
+   "pack": "chain06-mail-en",
+   "packTitle": "Chain · stage 6 customs · emails",
+   "file": "voice/chain06-mail-en/20364d19.mp3",
+   "dur": 22.76,
+   "provider": "kokoro"
+  },
+  {
+   "id": "896bb7ff",
+   "who": "juan",
+   "text": "After loading we certify the shipment, and you can file the export declaration.",
+   "pack": "chain06-mail-en",
+   "packTitle": "Chain · stage 6 customs · emails",
+   "file": "voice/chain06-mail-en/896bb7ff.mp3",
+   "dur": 5.4,
+   "provider": "kokoro"
+  },
+  {
+   "id": "154f72fa",
+   "who": "juan",
+   "text": "Thanks, Andrea Gómez · Carga Andina Logística",
+   "pack": "chain06-mail-en",
+   "packTitle": "Chain · stage 6 customs · emails",
+   "file": "voice/chain06-mail-en/154f72fa.mp3",
+   "dur": 3.46,
+   "provider": "kokoro"
+  },
+  {
+   "id": "74bea592",
+   "who": "juan",
+   "text": "Hi, Handing over order PO-2027-422 (invoice FV-2027-0435) for Thistle & Co. Imports Ltd for customs clearance: • 250 bags of 70 kg of specialty green coffee, washed arabica • Destination: Felixstowe (United Kingdom) • Departure: vessel MV Río Magdalena, booking BKG723898, from Cartagena customs • Reception cut-off: Sun Jan 24 · 06:00 • The carrier needs the cargo released by Mon Jan 25 · 06:00 • The truck reaches the terminal Sun Jan 24 · 04:00. • The SAE is filed Sat Jan 23 · 08:00 The invoice, the packing list, the phytosanitary certificate and the power of attorney for you, our customs broker, are in the file.",
+   "pack": "chain06-mail-en",
+   "packTitle": "Chain · stage 6 customs · emails",
+   "file": "voice/chain06-mail-en/74bea592.mp3",
+   "dur": 59.83,
+   "provider": "kokoro"
+  },
+  {
+   "id": "e0b9c178",
+   "who": "juan",
+   "text": "Hi, Booking BKG723898.",
+   "pack": "chain06-mail-en",
+   "packTitle": "Chain · stage 6 customs · emails",
+   "file": "voice/chain06-mail-en/e0b9c178.mp3",
+   "dur": 5.46,
+   "provider": "kokoro"
+  },
+  {
+   "id": "f4db639a",
+   "who": "juan",
+   "text": "As the customs broker, have you filed the shipping authorization request? • The cargo must be cleared for export by Mon Jan 25 · 06:00.",
+   "pack": "chain06-mail-en",
+   "packTitle": "Chain · stage 6 customs · emails",
+   "file": "voice/chain06-mail-en/f4db639a.mp3",
+   "dur": 11.41,
+   "provider": "kokoro"
+  },
+  {
+   "id": "8aabe425",
+   "who": "juan",
+   "text": "If not, we move it to the next departure: Mon Feb 1 · 18:00. • If it is selected for a customs inspection or an anti-narcotics inspection, please tell us at once. • If it is held for inspection, we give no new date until customs releases it. • The phytosanitary certificate travels with the cargo.",
+   "pack": "chain06-mail-en",
+   "packTitle": "Chain · stage 6 customs · emails",
+   "file": "voice/chain06-mail-en/8aabe425.mp3",
+   "dur": 22.17,
+   "provider": "kokoro"
+  },
+  {
+   "id": "526e4fd9",
+   "who": "juan",
+   "text": "Hi, Attached is the Coffee Federation re-weighing certificate: the verified gross weight is 18,344.30 kg.",
+   "pack": "chain06-mail-en",
+   "packTitle": "Chain · stage 6 customs · emails",
+   "file": "voice/chain06-mail-en/526e4fd9.mp3",
+   "dur": 11.16,
+   "provider": "kokoro"
   },
   {
    "id": "8881af91",
@@ -13117,8 +13151,7 @@
    "packTitle": "Chain · stage 6 customs · emails",
    "file": "voice/chain06-mail-en/8881af91.mp3",
    "dur": 2.41,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "f0199db1",
@@ -13128,8 +13161,7 @@
    "packTitle": "Chain · stage 6 customs · emails",
    "file": "voice/chain06-mail-en/f0199db1.mp3",
    "dur": 3.01,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "54e14941",
@@ -13139,8 +13171,7 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/54e14941.mp3",
    "dur": 1.94,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "7bbc9733",
@@ -13150,8 +13181,7 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/7bbc9733.mp3",
    "dur": 2.3,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "bfd6a534",
@@ -13161,8 +13191,7 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/bfd6a534.mp3",
    "dur": 3.88,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "f05ce03c",
@@ -13172,8 +13201,7 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/f05ce03c.mp3",
    "dur": 1.41,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "dd739dbd",
@@ -13183,8 +13211,7 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/dd739dbd.mp3",
    "dur": 5.18,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "7abf528a",
@@ -13194,8 +13221,7 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/7abf528a.mp3",
    "dur": 3.11,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "830d81b7",
@@ -13205,8 +13231,7 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/830d81b7.mp3",
    "dur": 0.7,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "40cd8981",
@@ -13216,8 +13241,7 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/40cd8981.mp3",
    "dur": 7.81,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "5b54450b",
@@ -13227,8 +13251,7 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/5b54450b.mp3",
    "dur": 1.75,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "90332624",
@@ -13238,8 +13261,7 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/90332624.mp3",
    "dur": 1.54,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "3569ac1b",
@@ -13249,8 +13271,7 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/3569ac1b.mp3",
    "dur": 6.46,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "50faf008",
@@ -13260,8 +13281,7 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/50faf008.mp3",
    "dur": 3.56,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "3743e32e",
@@ -13271,8 +13291,7 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/3743e32e.mp3",
    "dur": 2.62,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "459dc6db",
@@ -13282,8 +13301,7 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/459dc6db.mp3",
    "dur": 1.37,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "5c2920ff",
@@ -13293,8 +13311,7 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/5c2920ff.mp3",
    "dur": 9.83,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "63e2cc2e",
@@ -13304,8 +13321,7 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/63e2cc2e.mp3",
    "dur": 1.81,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "1c0864ae",
@@ -13315,19 +13331,27 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/1c0864ae.mp3",
    "dur": 0.83,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
-   "id": "ca2b33f2",
+   "id": "d314f2f3",
    "who": "narrator",
-   "text": "Office: El Dorado.",
+   "text": "Final export, single shipment, definitive data.",
    "pack": "chain06-narr-en",
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
-   "file": "voice/chain06-narr-en/ca2b33f2.mp3",
-   "dur": 1.69,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "file": "voice/chain06-narr-en/d314f2f3.mp3",
+   "dur": 3.01,
+   "provider": "kokoro"
+  },
+  {
+   "id": "be3d7dd2",
+   "who": "narrator",
+   "text": "Office and place of loading: El Dorado, by air.",
+   "pack": "chain06-narr-en",
+   "packTitle": "Chain · stage 6 customs · tutorials (English)",
+   "file": "voice/chain06-narr-en/be3d7dd2.mp3",
+   "dur": 3.05,
+   "provider": "kokoro"
   },
   {
    "id": "a1ac0cbe",
@@ -13337,8 +13361,7 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/a1ac0cbe.mp3",
    "dur": 13.38,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "a6da5d8a",
@@ -13348,8 +13371,7 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/a6da5d8a.mp3",
    "dur": 3.99,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "25e7ca0d",
@@ -13359,8 +13381,7 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/25e7ca0d.mp3",
    "dur": 2.39,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "228a1231",
@@ -13370,8 +13391,7 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/228a1231.mp3",
    "dur": 1.13,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "5782235c",
@@ -13381,8 +13401,7 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/5782235c.mp3",
    "dur": 2.3,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "ffb18577",
@@ -13392,8 +13411,7 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/ffb18577.mp3",
    "dur": 9.56,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "2994d7d8",
@@ -13403,8 +13421,7 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/2994d7d8.mp3",
    "dur": 1.69,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "dccadae6",
@@ -13414,8 +13431,7 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/dccadae6.mp3",
    "dur": 0.7,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "33f81276",
@@ -13425,30 +13441,27 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/33f81276.mp3",
    "dur": 2.99,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
-   "id": "5cd2f890",
+   "id": "b5091922",
    "who": "narrator",
-   "text": "The rest matches.",
+   "text": "The rest matches: every row is in order.",
    "pack": "chain06-narr-en",
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
-   "file": "voice/chain06-narr-en/5cd2f890.mp3",
-   "dur": 1.02,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "file": "voice/chain06-narr-en/b5091922.mp3",
+   "dur": 2.43,
+   "provider": "kokoro"
   },
   {
-   "id": "2ec08052",
+   "id": "aa9e92f6",
    "who": "narrator",
-   "text": "Every row is in order.",
+   "text": "Below, answer each entity: open the boxes the police wants to see, show the ICA its certificate, and nothing for INVIMA.",
    "pack": "chain06-narr-en",
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
-   "file": "voice/chain06-narr-en/2ec08052.mp3",
-   "dur": 1.28,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "file": "voice/chain06-narr-en/aa9e92f6.mp3",
+   "dur": 8.17,
+   "provider": "kokoro"
   },
   {
    "id": "bd34e286",
@@ -13458,8 +13471,7 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/bd34e286.mp3",
    "dur": 2.15,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "46875a5f",
@@ -13469,30 +13481,27 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/46875a5f.mp3",
    "dur": 0.92,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
-   "id": "4e9cc5b7",
+   "id": "3405c5ae",
    "who": "narrator",
-   "text": "Cleared for export, with the number SAE-2027-605178841.",
+   "text": "Cleared for export, on the booked departure, with the number SAE-2027-664732494.",
    "pack": "chain06-narr-en",
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
-   "file": "voice/chain06-narr-en/4e9cc5b7.mp3",
-   "dur": 10.18,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "file": "voice/chain06-narr-en/3405c5ae.mp3",
+   "dur": 11.46,
+   "provider": "kokoro"
   },
   {
-   "id": "e9c9afbd",
+   "id": "51d546bf",
    "who": "narrator",
-   "text": "Your turn: Choose the status, write the SAE number and send.",
+   "text": "Your turn: Choose the status and the departure, write the SAE number and send.",
    "pack": "chain06-narr-en",
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
-   "file": "voice/chain06-narr-en/e9c9afbd.mp3",
-   "dur": 3.67,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "file": "voice/chain06-narr-en/51d546bf.mp3",
+   "dur": 4.84,
+   "provider": "kokoro"
   },
   {
    "id": "8651bf01",
@@ -13502,8 +13511,7 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/8651bf01.mp3",
    "dur": 0.68,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "adfe6907",
@@ -13513,8 +13521,7 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/adfe6907.mp3",
    "dur": 1.45,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "e2238e17",
@@ -13524,8 +13531,7 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/e2238e17.mp3",
    "dur": 1.34,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "882958a1",
@@ -13535,8 +13541,7 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/882958a1.mp3",
    "dur": 5.35,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "0dd150a6",
@@ -13546,8 +13551,7 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/0dd150a6.mp3",
    "dur": 1.05,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "8bdc275a",
@@ -13557,8 +13561,27 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/8bdc275a.mp3",
    "dur": 2.84,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
+  },
+  {
+   "id": "9e9b6b14",
+   "who": "narrator",
+   "text": "Booking boxes.",
+   "pack": "chain06-narr-en",
+   "packTitle": "Chain · stage 6 customs · tutorials (English)",
+   "file": "voice/chain06-narr-en/9e9b6b14.mp3",
+   "dur": 1,
+   "provider": "kokoro"
+  },
+  {
+   "id": "130a30a7",
+   "who": "narrator",
+   "text": "Type of declaration, mode and place of loading: they must match the booking.",
+   "pack": "chain06-narr-en",
+   "packTitle": "Chain · stage 6 customs · tutorials (English)",
+   "file": "voice/chain06-narr-en/130a30a7.mp3",
+   "dur": 4.42,
+   "provider": "kokoro"
   },
   {
    "id": "662a0200",
@@ -13568,8 +13591,7 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/662a0200.mp3",
    "dur": 1.07,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "86c6cc30",
@@ -13579,8 +13601,7 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/86c6cc30.mp3",
    "dur": 6.21,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "599f74f0",
@@ -13590,8 +13611,7 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/599f74f0.mp3",
    "dur": 1.07,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "36c05b51",
@@ -13601,8 +13621,7 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/36c05b51.mp3",
    "dur": 3.95,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "184226f3",
@@ -13612,8 +13631,7 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/184226f3.mp3",
    "dur": 1.09,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "86e2637d",
@@ -13623,8 +13641,27 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/86e2637d.mp3",
    "dur": 3.95,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
+  },
+  {
+   "id": "93080ab1",
+   "who": "narrator",
+   "text": "Simultaneous inspection.",
+   "pack": "chain06-narr-en",
+   "packTitle": "Chain · stage 6 customs · tutorials (English)",
+   "file": "voice/chain06-narr-en/93080ab1.mp3",
+   "dur": 1.58,
+   "provider": "kokoro"
+  },
+  {
+   "id": "88c61bfb",
+   "who": "narrator",
+   "text": "Each entity checks its own subject in the same visit; show each one only what it asks for.",
+   "pack": "chain06-narr-en",
+   "packTitle": "Chain · stage 6 customs · tutorials (English)",
+   "file": "voice/chain06-narr-en/88c61bfb.mp3",
+   "dur": 5.21,
+   "provider": "kokoro"
   },
   {
    "id": "b2eb53f6",
@@ -13634,8 +13671,7 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/b2eb53f6.mp3",
    "dur": 4.18,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "7efa465b",
@@ -13645,19 +13681,17 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/7efa465b.mp3",
    "dur": 4.52,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
-   "id": "51af262b",
+   "id": "2d78b9db",
    "who": "narrator",
-   "text": "Every box from the invoice and the packing list; the office is where the cargo is.",
+   "text": "Every box from the invoice and the packing list; the office, the mode and the place of loading from the booking.",
    "pack": "chain06-narr-en",
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
-   "file": "voice/chain06-narr-en/51af262b.mp3",
-   "dur": 4.67,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "file": "voice/chain06-narr-en/2d78b9db.mp3",
+   "dur": 6.38,
+   "provider": "kokoro"
   },
   {
    "id": "1c9b00a5",
@@ -13667,8 +13701,7 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/1c9b00a5.mp3",
    "dur": 3.48,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "5d65110b",
@@ -13678,19 +13711,27 @@
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
    "file": "voice/chain06-narr-en/5d65110b.mp3",
    "dur": 5.16,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
-   "id": "9f795872",
+   "id": "7417ff77",
    "who": "narrator",
-   "text": "Tell the buyer what really happened, with the SAE number.",
+   "text": "Each entity gets only what it asks for.",
    "pack": "chain06-narr-en",
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
-   "file": "voice/chain06-narr-en/9f795872.mp3",
-   "dur": 3.07,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "file": "voice/chain06-narr-en/7417ff77.mp3",
+   "dur": 2.22,
+   "provider": "kokoro"
+  },
+  {
+   "id": "ab222964",
+   "who": "narrator",
+   "text": "Tell the buyer what really happened, with the SAE number and the departure.",
+   "pack": "chain06-narr-en",
+   "packTitle": "Chain · stage 6 customs · tutorials (English)",
+   "file": "voice/chain06-narr-en/ab222964.mp3",
+   "dur": 4.14,
+   "provider": "kokoro"
   },
   {
    "id": "83004e59",
@@ -13700,8 +13741,7 @@
    "packTitle": "Glossary examples",
    "file": "voice/glossary/83004e59.mp3",
    "dur": 3.18,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   }
  ]
 }
