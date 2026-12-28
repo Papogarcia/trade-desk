@@ -6,14 +6,13 @@
    Se carga de forma diferida (import dinámico) y solo si hay WebGL. */
 import Phaser from 'phaser';
 import {store} from '../core/store.js';
+import {pacer} from '../core/pace.js';
 import {stage} from '../core/util.js';
 import {on} from '../core/events.js';
 import {cv,drawScene,sizeStage,wx,skyCol} from '../scene/scene.js';
 
-const FPS_MS=33; /* the original scene ran at about 30 frames per second; keep it */
+const pace=pacer(); /* 60 frames per second when the device can (core/pace.js) */
 let game=null;
-/* menu backgrounds move slowly: 20 frames per second is enough there and saves battery and processor */
-const frameMs=()=>/\b(title|chainhub)\b/.test(stage.className)?50:FPS_MS;
 
 class StageScene extends Phaser.Scene{
  constructor(){super('stage')}
@@ -43,10 +42,10 @@ class StageScene extends Phaser.Scene{
   }
   return true}
  update(){
-  const now=performance.now();if(now-this.last<frameMs())return;this.last=now;
+  const now=performance.now();if(!pace.due(now))return;this.last=now;
   if(!this.syncWorld())return;
   const tt=store.RM?30:(store.FIXED_TT!=null?store.FIXED_TT:now/1000); /* FIXED_TT: solo para pruebas */
-  try{drawScene(tt)}catch(e){if(!this.warned){this.warned=1;console.warn('scene draw failed:',e)}}this.worldTex.refresh();
+  try{drawScene(tt)}catch(e){if(!this.warned){this.warned=1;console.warn('scene draw failed:',e)}}this.worldTex.refresh();pace.done(performance.now()-now);
   this.weather(tt);
  }
  weather(tt){

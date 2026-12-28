@@ -32,7 +32,7 @@ test('primer día de la etapa 5: la inducción explica el puesto, el estudiante 
 test('práctica de la etapa 5: un caso marítimo refrigerado completo sin la VGM pierde ese punto y explica la regla con su fuente',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob),P=pane(page,mob);
  const e=await openGame(page,{storage:store({idx:2})});await open5(page,go);await go('#mDemo');await expect(page.locator('#dkNarrBox .nCount')).toBeVisible();await go('#dQuit');
  /* play a practice case until a sea one comes, at most 6 tries */
- let c,p;for(let i=0;i<6;i++){await go('#mPractice');await expect(page.locator('.dkScene canvas')).toBeVisible();({c,p}=await X(page));if(c.mode==='sea')break;await page.evaluate(()=>{const S=window.__td.chainState();S.c=null});await page.reload();await open5(page,go)}
+ let c,p;for(let i=0;i<6;i++){await go('#mPractice');await expect(page.locator('.dkScene canvas,#layer .modal #mNo').first()).toBeVisible();if(await page.locator('#layer .modal #mNo').isVisible())await go('#mNo');await expect(page.locator('.dkScene canvas')).toBeVisible();({c,p}=await X(page));if(c.mode==='sea')break;await page.evaluate(()=>{const S=window.__td.chainState();S.c=null});await page.reload();await open5(page,go)}
  test.skip(c.mode!=='sea','sin caso marítimo en 6 intentos');
  await P('pc');await go('[data-app="mail"]');await go('[data-mail="hand"]');await go('[data-app="mail"]');await go('[data-mail="fwd"]');
  await go('[data-app="board"]');await go(`input[name=opt][value="${p.opt}"]`);await go('[data-app="req"]');await doReq(page,go,c,p);

@@ -32,7 +32,7 @@ test('primer día de la etapa 6: la inducción explica el puesto, el estudiante 
 
 test('práctica de la etapa 6: declarar el total como FOB y adjuntar el certificado de origen restan y se explican con su fuente y su consecuencia',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob),P=pane(page,mob);
  const e=await openGame(page,{storage:store({idx:2})});await open6(page,go);
- let c,p;for(let i=0;i<8;i++){await go('#mPractice');await expect(page.locator('.dkScene canvas')).toBeVisible();({c,p}=await X(page));if(c.term!=='FCA'&&c.sel!=='auto')break;await page.evaluate(()=>{const S=window.__td.chainState();S.c=null});await page.reload();await open6(page,go)}
+ let c,p;for(let i=0;i<8;i++){await go('#mPractice');await expect(page.locator('.dkScene canvas,#layer .modal #mNo').first()).toBeVisible();if(await page.locator('#layer .modal #mNo').isVisible())await go('#mNo');await expect(page.locator('.dkScene canvas')).toBeVisible();({c,p}=await X(page));if(c.term!=='FCA'&&c.sel!=='auto')break;await page.evaluate(()=>{const S=window.__td.chainState();S.c=null});await page.reload();await open6(page,go)}
  test.skip(c.term==='FCA'||c.sel==='auto','sin caso CPT o CIP con inspección en 8 intentos');
  await P('pc');await go('[data-app="mail"]');await go('[data-mail="hand"]');await go('[data-app="docs"]');await doDocs(page,go,c,p,['origin']);
  await go('[data-app="sae"]');await doSae(page,go,c,p,{fob:String(c.doc.total)});
@@ -96,7 +96,7 @@ test('la SAE que no cuadra con la reserva se devuelve una vez diciendo qué casi
 
 test('embarque automático: el resultado no muestra «Inspección 0/30» y dice por qué',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob),P=pane(page,mob);
  const e=await openGame(page,{storage:store({idx:1})});await open6(page,go);let c,p;
- for(let i=0;i<20;i++){await go('#mPractice');await expect(page.locator('.dkScene canvas')).toBeVisible();({c,p}=await X(page));if(c.sel==='auto')break;await page.evaluate(()=>{const g=JSON.parse(localStorage.getItem('tradeDesk.game'));delete g.chain.s06.wip;localStorage.setItem('tradeDesk.game',JSON.stringify(g))});await page.reload();await open6(page,go)}
+ for(let i=0;i<20;i++){await go('#mPractice');await expect(page.locator('.dkScene canvas,#layer .modal #mNo').first()).toBeVisible();if(await page.locator('#layer .modal #mNo').isVisible())await go('#mNo');await expect(page.locator('.dkScene canvas')).toBeVisible();({c,p}=await X(page));if(c.sel==='auto')break;await page.evaluate(()=>{const g=JSON.parse(localStorage.getItem('tradeDesk.game'));delete g.chain.s06.wip;localStorage.setItem('tradeDesk.game',JSON.stringify(g))});await page.reload();await open6(page,go)}
  test.skip(c.sel!=='auto','sin embarque automático en 20 intentos');
  await P('pc');await go('[data-app="mail"]');await go('[data-mail="hand"]');await go('[data-app="docs"]');await doDocs(page,go,c,p);await go('[data-app="sae"]');await doSae(page,go,c,p);await go('[data-app="notice"]');await doNotice(page,go,p);await go('#seal');
  await expect(page.locator('.z-score .z-big')).toHaveText('100',{timeout:6000});await expect(page.locator('.z-bars')).not.toContainText('Inspección');await expect(page.locator('.czCard').first()).toContainText('70 puntos');expect(e).toEqual([])});

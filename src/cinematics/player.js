@@ -18,6 +18,7 @@ import {setRain} from '../audio/sfx.js';
 import {Pen} from './art/pen.js';
 import {drawCharacter,charHeight} from './art/characters.js';
 import {relight,lampsStart} from './art/relight.js';
+import {pacer} from '../core/pace.js';
 import {ROOMS,drawSet,drawSetFront,drawPlane,SET_TOP,SET_BOTTOM} from './art/sets.js';
 import {fk} from '../data/trade.js';
 
@@ -106,7 +107,8 @@ function layout(){const cv=document.getElementById('cinCv');if(!cv)return null;c
  /* device pixels per world unit before the camera zoom */
  const K=P*dpr*Math.min(1,Wc/(300*P));
  return {cv,W,H,K,fl:Math.round(flCss*dpr),phone}}
-function loop(){if(!C)return;C.raf=requestAnimationFrame(loop);try{draw()}catch(e){console.error(e)}}
+function loop(){if(!C)return;C.raf=requestAnimationFrame(loop);const now=performance.now();if(!PC.due(now))return;try{draw()}catch(e){console.error(e)}PC.done(performance.now()-now)}
+const PC=pacer();
 /* The scene is drawn in fixed world units: the floor at FL=170 and the room spread around x=200.
    The set always has the same width (SW), so nothing in it shifts while the camera moves. */
 const FL=170,WX=200,SW=1000;
@@ -126,7 +128,7 @@ function draw(){const Lo=layout();if(!Lo||!C)return;const {cv,W,H,K,fl}=Lo,ctx=c
  const p=new Pen(ctx,.5);let z=c[0]*K,ox=W/2-z*(WX+c[1]),oy=fl-z*(FL+c[2]);
  const room=ROOMS.has(shot.bg);
  if(room){/* the shot's zoom still counts, but the ceiling never leaves an empty wall above it; phones show a wide strip instead */
-  const bot=Math.min(H,fl+(H-fl)*.3),hh=Math.min(bot,W*170/215),push=Math.max(1,Math.min(1.3,.86+c[0]*.24));z=hh/FL*push;ox=W/2-z*(WX+c[1]*.8);oy=bot-hh-(z*FL-hh)*.6}
+  const bot=Math.min(H,fl+(H-fl)*.3),hh=Math.min(bot,Lo.phone?W*1.12:W*170/215),push=Math.max(1,Math.min(1.3,.86+c[0]*.24));z=hh/FL*push;ox=W/2-z*(WX+(Lo.phone?Math.max(-60,Math.min(60,c[1]*.8)):c[1]*.8));oy=bot-hh-(z*FL-hh)*.6}
  p.r(0,0,W,fl,room?'#0d0c11':SET_TOP[shot.bg]||'#0d0c11');p.r(0,fl,W,H-fl,SET_BOTTOM[shot.bg]||'#0d0c11');
  if(room){ctx.save();ctx.beginPath();ctx.rect(0,Math.max(0,oy),W,H);ctx.clip()}
  ctx.setTransform(z,0,0,z,ox,oy);

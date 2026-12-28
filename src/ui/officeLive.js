@@ -3,17 +3,18 @@
    tug), the flag moving, steam from the coffee, planes along the routes on the map and a clock with the
    player's own time. With reduced motion it is drawn still and only the clock moves, once a second. */
 import {store} from '../core/store.js';
+import {pacer} from '../core/pace.js';
 import {Pen} from '../cinematics/art/pen.js';
 import {drawOfficeWall} from '../cinematics/art/sets.js';
 import {relight,lampsStart} from '../cinematics/art/relight.js';
 import {hourOf} from '../chain/art/lux.js';
 const T0=performance.now(),H=90;
-function run(cv){const ctx=cv.getContext('2d');let last=0;
+function run(cv){const ctx=cv.getContext('2d');let last=0;const pc=pacer();
  const frame=now=>{if(!cv.isConnected)return;
   const still=!!store.RM,dpr=Math.min(2,window.devicePixelRatio||1),r=cv.getBoundingClientRect(),Wp=Math.round(r.width*dpr),Hp=Math.round(r.height*dpr);
-  if(Wp&&Hp&&!document.hidden&&(now-last>=40||!last)){last=now;if(cv.width!==Wp||cv.height!==Hp){cv.width=Wp;cv.height=Hp}
+  if(Wp&&Hp&&!document.hidden&&(pc.due(now)||!last)){last=now;const c0=performance.now();if(cv.width!==Wp||cv.height!==Hp){cv.width=Wp;cv.height=Hp}
    const z=Hp/H;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,Wp,Hp);ctx.setTransform(z,0,0,z,0,0);ctx.imageSmoothingEnabled=false;
-   try{lampsStart();const d=hourOf(new Date());drawOfficeWall(new Pen(ctx,.5),{W:Wp/z,H,t:still?2:(now-T0)/1000,now:new Date()});relight(cv,{px:z*.5,t:still?2:(now-T0)/1000,day:d.day,sunCol:d.gold>.3?'#ffc080':'#fff1d6',sunK:.9,floor:Hp*.9,reflect:.2,fog:.14,horizon:Hp*.5,ground:.5,fogCol:'#d8c4a8',lampK:.9})}catch(e){console.warn(e);return}}
+   try{lampsStart();const d=hourOf(new Date());drawOfficeWall(new Pen(ctx,.5),{W:Wp/z,H,t:still?2:(now-T0)/1000,now:new Date()});relight(cv,{px:z*.5,t:still?2:(now-T0)/1000,day:d.day,sunCol:d.gold>.3?'#ffc080':'#fff1d6',sunK:.9,floor:Hp*.9,reflect:.2,fog:.14,horizon:Hp*.5,ground:.5,fogCol:'#d8c4a8',lampK:.9})}catch(e){console.warn(e);return}pc.done(performance.now()-c0)}
   if(still)setTimeout(()=>requestAnimationFrame(frame),1000);else requestAnimationFrame(frame)};
  requestAnimationFrame(frame)}
 /* starts every office canvas on the page that is not running yet */

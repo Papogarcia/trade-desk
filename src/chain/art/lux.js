@@ -34,13 +34,14 @@ float fbm(vec2 p){return ns(p)*.5+ns(p*2.03+7.)*.27+ns(p*4.1+3.)*.15;}
 vec3 tx(vec2 p){return texture2D(A,vec2(p.x,R.y-p.y)/R).rgb;}
 vec3 mt(vec2 p){return texture2D(M,vec2(p.x,R.y-p.y)/R).rgb;}
 float ht(vec2 p){vec3 m=mt(p);return m.r+(ns(p/P*1.7)-.5)*.02*(1.-m.g);}
-void main(){vec2 p=vec2(v.x,1.-v.y)*R;p=(floor(p/P)+.5)*P;
- float z0=mt(p).r;p+=MO*(z0-.45)*P*3.;p=(floor(p/P)+.5)*P;p=clamp(p,vec2(.5),R-.5);
+/* the drawing is read at the screen's own pixels, so slow things glide instead of jumping one thick pixel at a time */
+void main(){vec2 p=(floor(vec2(v.x,1.-v.y)*R)+.5);
+ float z0=mt(p).r;p+=MO*(z0-.45)*P*3.;p=floor(p)+.5;p=clamp(p,vec2(.5),R-.5);
  vec3 m=mt(p),al=tx(p);al=pow(al,vec3(2.2));float h=m.r,gl=m.g,em=m.b;vec2 e=vec2(P,0.);
  float hx=ht(p+e)-ht(p-e),hy=ht(p+e.yx)-ht(p-e.yx),bx=mt(p+e*3.).r-mt(p-e*3.).r,by=mt(p+e.yx*3.).r-mt(p-e.yx*3.).r;
  vec3 n=normalize(vec3(-(hx*3.2+bx*1.5),-(hy*3.2+by*1.5),1.));
  float floorK=smoothstep(FL-P,FL+P,p.y)*step(h,.62);n=normalize(mix(n,normalize(vec3(n.x,-.75,.62)),floorK*.8));
- float ao=0.;for(int i=0;i<8;i++){float a=float(i)*.785+h1(p)*.6;vec2 d=vec2(cos(a),sin(a));ao+=max(0.,mt(p+d*P*3.).r-h-.03)*.9+max(0.,mt(p+d*P*8.).r-h-.05)*.55;}ao=clamp(1.-ao*.42,.3,1.);
+ float ao=0.;for(int i=0;i<8;i++){float a=float(i)*.785+h1(floor(p/P))*.6;vec2 d=vec2(cos(a),sin(a));ao+=max(0.,mt(p+d*P*3.).r-h-.03)*.9+max(0.,mt(p+d*P*8.).r-h-.05)*.55;}ao=clamp(1.-ao*.42,.3,1.);
  float sh=1.;vec2 sd=normalize(-SUN.xy)*P;for(int i=1;i<14;i++){float k=float(i)*1.5;float o=mt(p-sd*k).r-h-k*.011;sh=min(sh,1.-smoothstep(0.,.1,o)*(1.-k/24.));}
  float nl=max(0.,dot(n,normalize(SUN)));vec3 li=AC*AMB*ao*(.82+.18*n.y*-1.)+SC*nl*mix(.18,1.,sh);
  if(WN.z>0.&&p.y>FL&&h<.6){vec2 w0=vec2(p.x+SUN.x*(p.y-FL)*1.7,0.);float pool=smoothstep(WN.x,WN.x+P*8.,w0.x)*(1.-smoothstep(WN.x+WN.z-P*8.,WN.x+WN.z,w0.x))*(1.-smoothstep(FL,R.y,p.y)*.55);pool*=.6+.4*step(.12,fract((w0.x-WN.x)/WN.z*4.));li+=SC*DAY*pool*.55*sh;}
@@ -61,7 +62,7 @@ void main(){vec2 p=vec2(v.x,1.-v.y)*R;p=(floor(p/P)+.5)*P;
   c+=SC*DAY*sf*(.12+dot1*.45)*(1.-em)*step(h,.98);}
  float fg=FOG*fbm(p/P*vec2(.022,.05)+vec2(T*.035,0.))*(1.-h)*smoothstep(R.y*.15,R.y*.9,p.y+R.y*.2);c=mix(c,(AC*AMB+SC*.35)*.62,clamp(fg,0.,.6));
  c=c*(1.+c*.16)/(1.+c*.58);float gy=dot(c,vec3(.3,.59,.11));c=max(vec3(0.),mix(vec3(gy),c,1.18));c=clamp(c,0.,1.);c=mix(c,c*c*(3.-2.*c),.28);c=pow(max(c,0.),vec3(1./2.2));
- float vg=smoothstep(1.25,.35,length((v-.5)*vec2(1.25,1.1)));c*=mix(.8,1.,vg);c+=(h1(p+floor(T*8.))-.5)*.012;
+ float vg=smoothstep(1.25,.35,length((v-.5)*vec2(1.25,1.1)));c*=mix(.8,1.,vg);c+=(h1(floor(p/P)+floor(T*8.))-.5)*.012;
  gl_FragColor=vec4(c,1.);}`;
 let GL=null;
 function init(){if(GL!==null)return GL;GL=false;if(typeof document==='undefined')return GL;
@@ -112,6 +113,6 @@ export function roomLight(now,{side=-1,win=null,floor=70,lamps=[],reflect=.5,fog
 /* a lit copy of a scene for the cinematics (they move the camera over it) */
 const SETS={};
 export function litSet(key,draw,look,{W,H=90,t,now}){if(!luxOn())return null;const S=SETS[key]||(SETS[key]={cv:document.createElement('canvas'),t:-9});
- if(Math.abs(t-S.t)>.045||!S.cv.width){const Wp=Math.min(2160,Math.round(W*4)),Hp=Math.round(Wp*H/W),f=luxFrame(draw,look,{Wp,Hp,H,t,now,still:true});if(!f)return null;if(S.cv.width!==f.width||S.cv.height!==f.height){S.cv.width=f.width;S.cv.height=f.height}S.cv.getContext('2d').drawImage(f,0,0);S.t=t}
+ if(Math.abs(t-S.t)>.012||!S.cv.width){const Wp=Math.min(2160,Math.round(W*4)),Hp=Math.round(Wp*H/W),f=luxFrame(draw,look,{Wp,Hp,H,t,now,still:true});if(!f)return null;if(S.cv.width!==f.width||S.cv.height!==f.height){S.cv.width=f.width;S.cv.height=f.height}S.cv.getContext('2d').drawImage(f,0,0);S.t=t}
  return S.cv}
 export {hash};
