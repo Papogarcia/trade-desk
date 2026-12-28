@@ -24,6 +24,7 @@ import {LESSONS0,TIPS0} from './stage0/lessons.js';
 import {mountFarmLive} from './art/farmLive.js';
 import {vGuide} from './guide.js';
 import {chainData00,start00,vResult00,vBrief00,vReview00,startReview00,vDesk00,BADGES00} from './view00.js';
+import {STAGE_KITS} from './stages.js';
 import {sp,spr,SP,PAL} from '../scene/sprites.js';
 import {menuCss,HAND} from '../ui/views/title.js';
 import {GLOSS} from '../data/trade.js';
@@ -134,10 +135,14 @@ html.calm .z-hl{animation:none}
 .z-demoBar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 </style>`;
 
+/* ---------- the stages: 0 and 1 have their own modules; 2 to 9 are built with the common kit (kit/stage.js) ---------- */
+export function MOD(n){n=n|0;if(n===0)return {n:0,chainData:chainData00,start:start00,vResult:vResult00,vBrief:vBrief00,vReview:vReview00,startReview:startReview00,vDesk:vDesk00,BADGES:BADGES00};
+ if(n>=2&&STAGE_KITS[n])return STAGE_KITS[n];return {n:1,chainData,start:m=>start(m),vResult,vBrief,vReview,startReview,vDesk:vDesk0,BADGES:BADGES0}}
+export const startStageN=(n,m)=>MOD(n).start(m);
 /* ---------- entry point ---------- */
 export function vChain(){const S=st();chainData();document.body.classList.remove('ingame');
  /* stage 0 (S.stg===0) has its own desk, result, lessons and review (view00.js); stage 1 keeps the ones below */
- const z=S.stg===0;({hub:vHub,brief:z?vBrief00:vBrief,guide:vGuide,desk:z?vDesk00:vDesk0,result:z?vResult00:vResult,review:z?vReview00:vReview})[S.screen||'hub']();
+ const M=MOD(S.stg);({hub:vHub,brief:M.vBrief,guide:vGuide,desk:M.vDesk,result:M.vResult,review:M.vReview})[S.screen||'hub']();
  wireKeys()}
 
 let keysOn=false;function wireKeys(){if(keysOn)return;keysOn=true;
@@ -206,7 +211,7 @@ html:not(.calm) .chPeek.on .hd{animation:jBob 3.2s ease-in-out infinite}
 export const langMode=()=>store.G.lang!=='es'?'en':store.G.chainSim==='en'?'mix':'es';
 const mi=(k,b,sm,chev=true)=>`<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">${IC[k]}</svg></span><span class="tx"><b>${b}</b>${sm?`<small>${sm}</small>`:''}</span>${chev?'<span class="chev" aria-hidden="true">›</span>':''}`;
 const JHUB=[['Peekaboo! Ready for your first day?','¡Te vi! ¿Listo para tu primer día?'],['Papers first, cargo after.','Primero los papeles, después la carga.'],['A box with the wrong code travels… but never arrives.','Una caja mal clasificada viaja… pero no llega.'],['The buyer abroad is waiting for our shipment.','El comprador en el exterior espera nuestro envío.'],['Business days, not calendar days!','¡Días hábiles, no calendario!'],['Stage 0 is open: press Play!','La etapa 0 está abierta: ¡dale a Jugar!']];
-function vHub(){const S=st();const z=(S.sel||0)===0,C=z?chainData00():chainData();const nbN=Object.values(C.nb).reduce((a,b)=>a+b,0),nBad=Object.keys(C.badges||{}).length;
+function vHub(){const S=st();const z=(S.sel||0)===0,C=MOD(S.sel||0).chainData();const nbN=Object.values(C.nb).reduce((a,b)=>a+b,0),nBad=Object.keys(C.badges||{}).length;
  const s0=CHAIN_STAGES[S.sel||0]||CHAIN_STAGES[0],rd=!!s0.ready,soon=L('Coming soon','Próximamente'),dis=rd?'':' disabled aria-disabled="true"';
  app.innerHTML=menuCss+CSS+HUBCSS+`<div class="chHub">
  <div class="chTopBar"><button class="btn2" id="czExit">‹ ${L('Main menu','Menú principal')}</button><span class="sp"></span><span class="chTag">${L('Internal test','Prueba interna')}</span></div>
@@ -253,21 +258,21 @@ function vHub(){const S=st();const z=(S.sel||0)===0,C=z?chainData00():chainData(
  /* picking a stage on the route keeps the same menu, now for that stage (its practice, first day, solution and its own guide) */
  document.querySelectorAll('.chPins .czSt').forEach(b=>b.onclick=()=>{const n=+b.dataset.st,s=CHAIN_STAGES[n];A.select();if(n===s0.n)return;S.sel=n;render();
   requestAnimationFrame(()=>{const e=document.querySelector(`.chPins .czSt[data-st="${n}"]`);if(e)e.focus()});if(!s.ready)toast(L(`Stage ${s.n} · ${T(s.role)}: coming soon`,`Etapa ${s.n} · ${T(s.role)}: próximamente`))});
- const go2=m=>{A.select();(z?start00:start)(m)};on('mChain',()=>go2('chain'));on('mPractice',()=>go2('practice'));on('mDemo',()=>go2('demo'));on('mTour',()=>go2('tour'));
+ const go2=m=>{A.select();MOD(S.sel||0).start(m)};on('mChain',()=>go2('chain'));on('mPractice',()=>go2('practice'));on('mDemo',()=>go2('demo'));on('mTour',()=>go2('tour'));
  on('czLessons',()=>{A.select();S.stg=S.sel||0;S.screen='guide';S.gq='';render()});
- on('czProg',()=>progressModal(z));
+ on('czProg',()=>progressModal(S.sel||0));
  document.querySelectorAll('[data-cl]').forEach(b=>b.onclick=()=>{const k=b.dataset.cl;store.G.lang=k==='en'?'en':'es';store.G.chainSim=k==='es'?'es':'en';document.documentElement.lang=store.G.lang;saveG();A.select();render()})}
 /* scales the menu panel (and Juan above it) so everything fits below the route board */
 function fitHub(){const m=document.querySelector('.chHub .chMain'),p=m&&m.querySelector('.panel');if(!p)return;p.style.transform='';p.style.marginTop='';
  const top=104,av=m.clientHeight-6,k=Math.max(.5,Math.min(1,av/(p.offsetHeight+top)));p.style.marginTop=Math.round(top*k)+'px';if(k<1)p.style.transform=`scale(${k.toFixed(3)})`}
-function progressModal(z){const C=z?chainData00():chainData(),BG=z?BADGES00:BADGES0;const nbN=Object.values(C.nb).reduce((a,b)=>a+b,0);A.select();
+function progressModal(sn){const M=MOD(sn),C=M.chainData(),BG=M.BADGES;const nbN=Object.values(C.nb).reduce((a,b)=>a+b,0);A.select();
  modal(`<div class="chProg" style="text-align:left"><h2>${L('My progress','Mi progreso')}</h2>
   <div class="czStats"><span>${L('Best score','Mejor puntaje')}: <b>${C.best}</b>/100</span><span>${L('Cases','Casos')}: <b>${C.runs.length}</b></span><span>${L('Errors to review','Errores por repasar')}: <b>${nbN}</b></span></div>
   <div class="z-badges" aria-label="${L('Badges','Insignias')}">${Object.keys(BG).map(k=>{const on=(C.badges||{})[k];return `<span class="z-badge" style="${on?'':'opacity:.45;filter:grayscale(1);animation:none'}">${on?'🏅':'🔒'} <b>${esc(T([BG[k][0],BG[k][1]]))}</b><small>${esc(T([BG[k][2],BG[k][3]]))}</small></span>`}).join('')}</div>
-  <p style="margin:8px 0 0;color:var(--soft);font-size:13px">${z?L('Stage 0 · Export diagnosis','Etapa 0 · Diagnóstico exportador'):L('Stage 1 · Before exporting','Etapa 1 · Antes de exportar')}</p><div class="czName" style="margin-top:12px"><label for="czN">${L('Your name (for the teacher\'s result code)','Tu nombre (para el código de resultado del profesor)')}</label><input id="czN" maxlength="40" value="${esc(chainData().name)}" autocomplete="name"></div>
+  <p style="margin:8px 0 0;color:var(--soft);font-size:13px">${L(`Stage ${sn} · ${CHAIN_STAGES[sn].t[0]}`,`Etapa ${sn} · ${CHAIN_STAGES[sn].t[1]}`)}</p><div class="czName" style="margin-top:12px"><label for="czN">${L('Your name (for the teacher\'s result code)','Tu nombre (para el código de resultado del profesor)')}</label><input id="czN" maxlength="40" value="${esc(chainData().name)}" autocomplete="name"></div>
   <button class="btn2" id="czReview" style="margin-top:12px" ${nbN?'':'disabled'}>${L('Review my errors','Repasar mis errores')}${nbN?` (${nbN})`:''}</button></div>`,L('Close','Cerrar'),null,null,{wide:true});
  const n=document.getElementById('czN'),CC=chainData();n.onchange=()=>{CC.name=n.value.trim().slice(0,40);saveG()};
- const r=document.getElementById('czReview');if(r)r.onclick=()=>{CC.name=n.value.trim().slice(0,40);saveG();document.getElementById('layer').innerHTML='';(z?startReview00:startReview)()}}
+ const r=document.getElementById('czReview');if(r)r.onclick=()=>{CC.name=n.value.trim().slice(0,40);saveG();document.getElementById('layer').innerHTML='';M.startReview()}}
 
 /* ---------- starting a case ---------- */
 export const startStage1=m=>start(m);

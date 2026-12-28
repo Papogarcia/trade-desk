@@ -22,12 +22,12 @@ Documentos de trabajo: `docs/VARA.md` (vara de calidad), `docs/RUBRICA.md` (41 p
 ## Sección 0 (28 dic. 2026)
 - Código de la rama `cadena-exportadora` (local en `/home/claude/papogarcia/trade-desk`) completo y más reciente que el último .zip; build OK.
 - Pruebas de partida: suite completa de 366 pruebas lanzada (`/tmp/baseline-all.log`); resultado abajo.
-- **Commit y push: bloqueados** por el modo automático de permisos al intentar `git commit` + `git push -u origin cadena-exportadora`. Hay que pedirle a Juan que lo apruebe. Nada se ha subido.
+- Commit de respaldo `f539ebd` y push de `cadena-exportadora` a GitHub (28 dic., aprobado por Juan). `main` no se tocó.
 - Hechos: `docs/VARA.md`, `docs/RUBRICA.md`, `docs/AVANCE.md`, `docs/DECISIONES.md`, `docs/FALLAS.md`; `.gitignore` excluye `public/voice/kokoro/`.
 - Mensaje de continuación programado: «Lee docs/AVANCE.md y sigue» (renovar mientras falte trabajo).
 
 ## Resultado de pruebas de partida
-(se completa al terminar la corrida)
+366 pruebas: **306 pasan, 60 omitidas** (las que solo aplican a escritorio o a celular), **0 fallan** (9,3 min, 28 dic. 2026, antes de cualquier cambio).
 
 ## Arquitectura para las etapas 2–9 (decidida el 28 dic.)
 Las etapas 0 y 1 repiten mucho código. Para que 8 etapas tengan el mismo nivel sin copiar 160 KB cada una, se crea un **kit común**:
@@ -37,6 +37,7 @@ Las etapas 0 y 1 repiten mucho código. Para que 8 etapas tengan el mismo nivel 
 - `view.js` despacha por un registro de etapas en vez de `S.stg===0`.
 
 ## Siguiente paso
-1. Esperar el informe del agente que revisa las preguntas (etapa 2 y escribe 0 y 1) y dejarlas fijas.
+1. ✔ Preguntas fijas en `docs/RUBRICA-ETAPAS.md` (etapas 0, 1 y 2), revisadas por agente aparte.
+   Huecos de continuidad que encontró y que la cadena debe resolver (sección 3): la ficha de la etapa 1 está escrita solo para EE. UU. aunque la etapa 0 puede elegir otro mercado; la etapa 1 no promete entregar cantidad, unidad, destino, comprador y fecha que la etapa 2 necesita; posible choque entre el 0 % de EE. UU. (etapa 0) y la advertencia de la sección 301 (etapa 1). En el código ambas etapas usan la misma empresa (Ruta Andina Export S.A.S.).
 2. Escribir el kit (`kit/stage.js`, `kit/desk.js`) y el registro en `view.js`, sin romper etapas 0 y 1 (correr `tests/chain`).
 3. Construir la etapa 2 con el kit siguiendo `docs/cadena/ETAPA-2-NEGOCIACION.md`.

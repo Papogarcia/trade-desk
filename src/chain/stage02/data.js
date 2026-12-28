@@ -1,0 +1,109 @@
+/* Cadena exportadora · Etapa 2 «Negociación y venta» — los datos del cargo (ejecutivo de ventas internacionales).
+   Productos variados de Ruta Andina Export (empresa ficticia), compradores ficticios, la política comercial de la
+   empresa (ficticia: márgenes, contrapartidas, matriz de pago), las reglas reales con su fuente y lo que cada error
+   causa más adelante en la cadena. Fuentes y fecha de consulta: docs/cadena/ETAPA-2-NEGOCIACION.md. */
+const P2=(en,es)=>[en,es];
+export const REVIEWED2='2026-12-28';
+
+/* products: HS at 6 digits (international level; the 10-digit Colombian line is set in stage 1), box in cm, gross kg per box, units per box, production + packing cost per box (USD, estimado del juego) */
+export const PRODUCTS2={
+ rose:{name:P2('Fresh cut roses','Rosas frescas cortadas'),hs:'0603.11',unit:P2('boxes (QB, 10 bunches of 25)','cajas (QB, 10 ramos de 25)'),box:[105,26,13],kg:9.5,cost:[38,46],mode:'air',origin:P2('Facatativá, Cundinamarca','Facatativá, Cundinamarca')},
+ gulupa:{name:P2('Fresh purple passion fruit (gulupa)','Gulupa fresca'),hs:'0810.90',unit:P2('boxes of 2.3 kg','cajas de 2,3 kg'),box:[38,28,12],kg:2.6,cost:[9,12],mode:'air',origin:P2('Tibacuy, Cundinamarca','Tibacuy, Cundinamarca')},
+ physalis:{name:P2('Fresh cape gooseberry (uchuva) with husk','Uchuva fresca con capuchón'),hs:'0810.90',unit:P2('boxes of 12 clamshells','cajas de 12 bandejas'),box:[40,30,11],kg:3.4,cost:[11,15],mode:'air',origin:P2('Ventaquemada, Boyacá','Ventaquemada, Boyacá')},
+ cosmetic:{name:P2('Natural soap bars and creams (gift sets)','Jabones y cremas naturales (sets de regalo)'),hs:'3401.11',unit:P2('cartons of 24 sets','cartones de 24 sets'),box:[50,40,30],kg:8.0,cost:[86,104],mode:'air',origin:P2('Medellín, Antioquia','Medellín, Antioquia')},
+ coffee:{name:P2('Specialty green coffee, washed Arabica','Café verde especial, arábica lavado'),hs:'0901.11',unit:P2('bags of 70 kg','sacos de 70 kg'),box:null,kg:70.4,cost:[290,340],mode:'sea',origin:P2('Pitalito, Huila','Pitalito, Huila')},
+ candy:{name:P2('Hard candies and lollipops','Caramelos duros y chupetines'),hs:'1704.90',unit:P2('cartons of 10 kg','cartones de 10 kg'),box:[50,35,30],kg:10.8,cost:[24,29],mode:'sea',origin:P2('Cali, Valle del Cauca','Cali, Valle del Cauca')},
+ swim:{name:P2('Women\'s swimwear of synthetic fibres','Vestidos de baño de fibras sintéticas para mujer'),hs:'6112.41',unit:P2('cartons of 40 pieces','cartones de 40 piezas'),box:[60,40,35],kg:7.5,cost:[300,360],mode:'air',origin:P2('Medellín, Antioquia','Medellín, Antioquia')}};
+export const PROD_ORDER2=['rose','gulupa','physalis','cosmetic','coffee','candy','swim'];
+
+/* ports and airports */
+export const ORIGIN_PLACES={air:{id:'bog',name:'Bogotá, El Dorado Airport (BOG)'},sea:[{id:'ctg',name:'Cartagena (Colombia)'},{id:'bun',name:'Buenaventura (Colombia)'}]};
+export const DESTS2={
+ us:{city:'Miami, FL',air:'Miami (MIA)',sea:'Port Everglades, FL',flag:'🇺🇸',country:P2('United States','Estados Unidos')},
+ ca:{city:'Toronto, ON',air:'Toronto (YYZ)',sea:'Montreal, QC',flag:'🇨🇦',country:P2('Canada','Canadá')},
+ uk:{city:'London',air:'London Heathrow (LHR)',sea:'Felixstowe',flag:'🇬🇧',country:P2('United Kingdom','Reino Unido')},
+ nl:{city:'Aalsmeer',air:'Amsterdam Schiphol (AMS)',sea:'Rotterdam',flag:'🇳🇱',country:P2('Netherlands','Países Bajos')},
+ jp:{city:'Tokyo',air:'Tokyo Narita (NRT)',sea:'Yokohama',flag:'🇯🇵',country:P2('Japan','Japón')}};
+
+/* fictional buyers with fictional credit files */
+export const BUYERS2=[
+ {id:'b1',co:'Harbor Lane Produce LLC',name:'Megan Torres',dest:'us',style:'brief'},
+ {id:'b2',co:'Maple Market Foods Inc.',name:'Olivia Martin',dest:'ca',style:'warm'},
+ {id:'b3',co:'Thistle & Co. Imports Ltd',name:'James Whitaker',dest:'uk',style:'formal'},
+ {id:'b4',co:'Tulip Gate Trading B.V.',name:'Sanne de Vries',dest:'nl',style:'direct'},
+ {id:'b5',co:'Sakura Select K.K.',name:'Kenji Watanabe',dest:'jp',style:'formal'},
+ {id:'b6',co:'Sunrise Blooms Wholesale LLC',name:'Carlos Rivera',dest:'us',style:'tough'}];
+/* credit profiles: how the buyer has paid us; the company policy decides the payment term from this (estimado del juego) */
+export const PROFILES2={
+ newb:{t:P2('New buyer, no history with us','Comprador nuevo, sin historial con nosotros'),years:0,late:0},
+ good:{t:P2('Buys from us for 3 years, always pays on time','Nos compra hace 3 años, siempre paga a tiempo'),years:3,late:0},
+ late:{t:P2('Buys from us for 2 years, paid 3 invoices 25–40 days late','Nos compra hace 2 años, pagó 3 facturas con 25–40 días de retraso'),years:2,late:3}};
+
+/* company commercial policy (fictional: written in the manager's memo on the desk) */
+export const POLICY2={minM:15,targetM:25,validity:30,bigOrder:20000};
+export const PAYMENTS2={
+ cia:P2('30% advance by wire, 70% before shipment (cash in advance)','30 % de anticipo por transferencia y 70 % antes del embarque (pago anticipado)'),
+ lc:P2('Irrevocable letter of credit, confirmed by a Colombian bank (UCP 600)','Carta de crédito irrevocable, confirmada por un banco colombiano (UCP 600)'),
+ dp:P2('Documentary collection, documents against payment (D/P, URC 522)','Cobranza documentaria, documentos contra pago (D/P, URC 522)'),
+ oa:P2('Open account, 30 days from invoice, with export credit insurance','Cuenta abierta a 30 días de la factura, con seguro de crédito a la exportación'),
+ oa90:P2('Open account, 90 days, no guarantee','Cuenta abierta a 90 días, sin garantía')};
+export const PAY_ORDER2=['cia','lc','dp','oa','oa90'];
+/* the policy matrix: which terms are acceptable for each profile and order size */
+export function payOk(profile,total){
+ if(profile==='newb')return total>=POLICY2.bigOrder?['cia','lc']:['cia'];
+ if(profile==='late')return total>=POLICY2.bigOrder?['lc','cia']:['dp','lc','cia'];
+ return ['oa','dp','lc','cia']}
+
+/* Incoterms® 2020 groups (ICC) */
+export const TERMS2=['EXW','FCA','CPT','CIP','DAP','FAS','FOB','CFR','CIF'];
+export const SEA_ONLY=['FAS','FOB','CFR','CIF'];
+export const TERM_NAME={EXW:'Ex Works',FCA:'Free Carrier',CPT:'Carriage Paid To',CIP:'Carriage and Insurance Paid To',DAP:'Delivered at Place',FAS:'Free Alongside Ship',FOB:'Free On Board',CFR:'Cost and Freight',CIF:'Cost, Insurance and Freight'};
+/* what the buyer wants: price at origin, freight paid to destination, or freight and insurance paid */
+export const WANTS2={origin:P2('a price at origin; our forwarder picks up','un precio en origen; nuestro agente de carga recoge'),freight:P2('freight paid to our airport or port; we insure the cargo ourselves','el flete pagado hasta nuestro aeropuerto o puerto; nosotros aseguramos la carga'),insured:P2('freight and insurance paid to our airport or port','el flete y el seguro pagados hasta nuestro aeropuerto o puerto')};
+/* the right terms for each case: any-mode rules always fit; sea-only rules only fit sea cargo */
+export function termsOk(mode,want){const air=mode==='air';
+ if(want==='origin')return air?['FCA']:['FOB','FCA'];
+ if(want==='freight')return air?['CPT']:['CFR','CPT'];
+ return air?['CIP']:['CIF','CIP']}
+
+/* rules, why, sources */
+export const RULE2={term:P2('Incoterm® 2020 for the transport mode','Incoterm® 2020 según el medio de transporte'),place:P2('Named place of the Incoterm','Lugar convenido del Incoterm'),exw:P2('Price with the target margin','Precio con el margen objetivo'),
+ fca:P2('Costs up to the carrier','Costos hasta el transportista'),freight:P2('Main freight on chargeable weight','Flete principal sobre el peso cobrable'),ins:P2('Insurance in CIP and CIF','Seguro en CIP y CIF'),
+ pay:P2('Payment term by buyer risk','Forma de pago según el riesgo del comprador'),counter:P2('Answer to the counter-offer','Respuesta a la contraoferta'),floor:P2('Minimum margin','Margen mínimo'),
+ mail:P2('Negotiation email in English','Correo de negociación en inglés'),pi:P2('Pro forma invoice','Factura proforma'),valid:P2('Validity of the offer','Validez de la oferta')};
+export const WHY2={
+ term:P2('FAS, FOB, CFR and CIF are rules for sea and inland waterway transport only. Air cargo is quoted in FCA, CPT or CIP, which work for any mode.','FAS, FOB, CFR y CIF son reglas solo para transporte marítimo y fluvial. La carga aérea se cotiza en FCA, CPT o CIP, que sirven para cualquier medio.'),
+ place:P2('Every Incoterm needs a named place: in F rules it is the place of delivery in Colombia; in C rules it is the destination the freight is paid to. Without it, nobody knows who pays which leg.','Todo Incoterm necesita un lugar convenido: en las reglas F es el lugar de entrega en Colombia; en las reglas C es el destino hasta donde se paga el flete. Sin él, nadie sabe quién paga cada tramo.'),
+ exw:P2('A margin on the price is not a markup on the cost: price = cost ÷ (1 − margin). A 25% margin on a 100 cost is 133.33, not 125.','Un margen sobre el precio no es un recargo sobre el costo: precio = costo ÷ (1 − margen). Un margen de 25 % sobre un costo de 100 es 133,33, no 125.'),
+ fca:P2('In FCA the seller pays the inland transport and the export clearance up to the carrier: those costs go on top of the product price.','En FCA el vendedor paga el transporte interno y el despacho de exportación hasta el transportista: esos costos se suman al precio del producto.'),
+ freight:P2('Airlines charge the higher of the gross weight and the volumetric weight (L × W × H in cm ÷ 6,000). A light, large box can cost more than its real weight.','Las aerolíneas cobran el mayor entre el peso bruto y el peso volumétrico (largo × ancho × alto en cm ÷ 6.000). Una caja liviana y grande puede costar más que su peso real.'),
+ ins:P2('Under Incoterms® 2020, CIP requires cover of the Institute Cargo Clauses (A) and CIF of clauses (C), in both cases for at least 110% of the contract price. The premium is charged on that insured value.','Con los Incoterms® 2020, CIP exige cobertura de las Cláusulas A del Instituto y CIF de las Cláusulas C, en ambos casos por al menos el 110 % del precio del contrato. La prima se cobra sobre ese valor asegurado.'),
+ pay:P2('Cash in advance protects the exporter most and open account least. The company policy assigns each buyer profile the terms that keep the risk acceptable.','El pago anticipado protege más al exportador y la cuenta abierta menos. La política de la empresa asigna a cada perfil de comprador las formas que mantienen el riesgo aceptable.'),
+ counter:P2('A reply that “accepts” but changes the price or the terms is a rejection and a counter-offer (CISG art. 19). Our policy: no concession without something in return.','Una respuesta que «acepta» pero cambia el precio o las condiciones es un rechazo y una contraoferta (CISG art. 19). Nuestra política: ninguna concesión sin algo a cambio.'),
+ floor:P2('The minimum margin is the line the executive cannot cross: below it the sale loses money once the real costs arrive.','El margen mínimo es la línea que el ejecutivo no puede cruzar: por debajo, la venta pierde plata cuando llegan los costos reales.'),
+ mail:P2('A negotiation email is short and polite: it thanks, states the position with figures, asks for something in return and sets a validity date.','Un correo de negociación es corto y cortés: agradece, da la posición con cifras, pide algo a cambio y fija una fecha de validez.'),
+ pi:P2('The pro forma invoice is the quotation in invoice form; once accepted it becomes the commercial invoice, so it must carry exactly what was agreed.','La factura proforma es la cotización en forma de factura; cuando se acepta se convierte en la factura comercial, así que debe llevar exactamente lo acordado.'),
+ valid:P2('An offer with a validity date protects the exporter when freight or exchange rates move. Company policy: 30 days at most.','Una oferta con fecha de validez protege al exportador cuando se mueven los fletes o la tasa de cambio. Política de la empresa: máximo 30 días.')};
+export const SRC2={
+ icc:P2('ICC, Incoterms® 2020 (publication 723E): rules for any mode and rules for sea and inland waterway transport. iccwbo.org — consulted 28 Dec. 2026','ICC, Incoterms® 2020 (publicación 723E): reglas para cualquier modo y reglas para transporte marítimo y fluvial. iccwbo.org — consultado el 28 dic. 2026'),
+ ins:P2('Incoterms® 2020, A5 of CIP and CIF: Institute Cargo Clauses (A) for CIP, (C) for CIF, minimum 110% of the price (summary by DHL Global Forwarding) — consulted 28 Dec. 2026','Incoterms® 2020, A5 de CIP y CIF: Cláusulas A del Instituto para CIP, C para CIF, mínimo 110 % del precio (resumen de DHL Global Forwarding) — consultado el 28 dic. 2026'),
+ iata:P2('IATA rule for volumetric weight in air cargo: L × W × H (cm) ÷ 6,000 — consulted 28 Dec. 2026','Regla IATA de peso volumétrico en carga aérea: largo × ancho × alto (cm) ÷ 6.000 — consultado el 28 dic. 2026'),
+ pay:P2('U.S. International Trade Administration, Trade Finance Guide, «Methods of Payment». trade.gov/methods-payment — consulted 28 Dec. 2026','Administración de Comercio Internacional de EE. UU., Trade Finance Guide, «Methods of Payment». trade.gov/methods-payment — consultado el 28 dic. 2026'),
+ cisg:P2('CISG art. 19 (counter-offer), in force in Colombia by Law 518 of 1999 since 1 Aug. 2002 — consulted 28 Dec. 2026','CISG art. 19 (contraoferta), vigente en Colombia por la Ley 518 de 1999 desde el 1 de agosto de 2002 — consultado el 28 dic. 2026'),
+ pi:P2('U.S. International Trade Administration, «Pro Forma Invoice» and «Common Export Documents». trade.gov — consulted 28 Dec. 2026','Administración de Comercio Internacional de EE. UU., «Pro Forma Invoice» y «Common Export Documents». trade.gov — consultado el 28 dic. 2026'),
+ cost:P2('ProColombia, «How to calculate export costs — international physical distribution» (presentation) — consulted 28 Dec. 2026','ProColombia, «Cómo calcular los costos de exportación — distribución física internacional» (presentación) — consultado el 28 dic. 2026'),
+ policy:P2('Ruta Andina Export commercial policy (fictional company: margins, concessions, payment matrix and validity are game estimates)','Política comercial de Ruta Andina Export (empresa ficticia: márgenes, concesiones, matriz de pago y validez son estimados del juego)'),
+ job:P2('Job offers for international sales executives on elempleo.com and magneto365.com (Nov.–Dec. 2026)','Ofertas de empleo de ejecutivo de ventas internacionales en elempleo.com y magneto365.com (nov.–dic. 2026)')};
+export const RULE_SRC2={term:'icc',place:'icc',exw:'policy',fca:'cost',freight:'iata',ins:'ins',pay:'pay',counter:'cisg',floor:'policy',mail:'job',pi:'pi',valid:'policy'};
+
+/* what each error causes later in the chain (st = stage where it shows up) */
+export const LATER2={
+ seaTerm:{st:5,t:P2('A sea-only Incoterm on air cargo: the logistics coordinator does not know who books the flight or where the risk passes, and the boxes wait in the cold room.','Un Incoterm marítimo en carga aérea: el coordinador de logística no sabe quién reserva el vuelo ni dónde pasa el riesgo, y las cajas esperan en el cuarto frío.')},
+ wrongTerm:{st:5,t:P2('The Incoterm does not match what the buyer asked for: either we pay a freight we did not charge, or the buyer refuses to pay one he thought was included.','El Incoterm no es el que pidió el comprador: o pagamos un flete que no cobramos, o el comprador se niega a pagar uno que creía incluido.')},
+ noPlace:{st:5,t:P2('No named place: discussion over who pays the truck to the airport or port.','Sin lugar convenido: discusión sobre quién paga el camión hasta el aeropuerto o el puerto.')},
+ lowPrice:{st:8,t:P2('The price does not cover the costs with the margin: the treasury analyst collects every dollar and the sale still loses money.','El precio no cubre los costos con el margen: el analista de tesorería cobra cada dólar y aun así la venta pierde plata.')},
+ noIns:{st:9,t:P2('CIP or CIF without the required insurance: damaged cargo arrives and the claim has no policy to cover it.','CIP o CIF sin el seguro exigido: llega carga dañada y el reclamo no tiene póliza que lo cubra.')},
+ riskyPay:{st:8,t:P2('A payment term too risky for this buyer: the invoice is not paid on time and there is no guarantee to call.','Una forma de pago demasiado riesgosa para este comprador: la factura no se paga a tiempo y no hay garantía que cobrar.')},
+ floor:{st:8,t:P2('The concession broke the minimum margin: the treasury analyst records a sale below cost.','La concesión rompió el margen mínimo: el analista de tesorería registra una venta por debajo del costo.')},
+ piDiff:{st:4,t:P2('The pro forma does not match the deal: the document analyst copies it into the commercial invoice and the buyer\'s bank rejects the documents.','La proforma no coincide con lo acordado: el analista documental la copia en la factura comercial y el banco del comprador rechaza los documentos.')},
+ noValid:{st:4,t:P2('Offer without validity: the buyer accepts weeks later at an old price, after freight went up.','Oferta sin validez: el comprador acepta semanas después a un precio viejo, cuando el flete ya subió.')}};

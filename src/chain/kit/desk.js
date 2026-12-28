@@ -29,16 +29,7 @@ const clock=(m,start)=>{const t=(start||8*60)+m;return String(Math.floor(t/60)%2
 export const spend=(S,m)=>{S.ui.min+=m};
 const strip=s=>String(s||'').replace(/<[^>]+>/g,'');
 
-/* a number typed by a student: accepts 1.234,5 · 1,234.5 · 1234,5 · 1234.5 · $ and spaces; returns NaN if not a number */
-export function num(v){if(v==null)return NaN;let s=String(v).trim().replace(/[\s$€£%]|USD|COP|US/gi,'');if(!s)return NaN;
- if(!/^-?[\d.,]+$/.test(s))return NaN;const lc=s.lastIndexOf(','),ld=s.lastIndexOf('.');
- if(lc>-1&&ld>-1){s=lc>ld?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'')}
- else if(lc>-1){const parts=s.split(',');s=parts.length===2&&parts[1].length!==3?parts.join('.'):s.replace(/,/g,'')}
- else if(ld>-1){const parts=s.split('.');if(!(parts.length===2&&parts[1].length!==3))s=s.replace(/\./g,'')}
- const n=Number(s);return Number.isFinite(n)?n:NaN}
-export const near=(got,want,tol)=>Number.isFinite(got)&&Math.abs(got-want)<=Math.max(tol==null?0.01:tol,Math.abs(want)*0.0005);
-export const money=(n,lg)=>Number.isFinite(n)?n.toLocaleString(lg==='es'?'es-CO':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
-export const int=(n,lg)=>Number.isFinite(n)?Math.round(n).toLocaleString(lg==='es'?'es-CO':'en-US'):'—';
+export {num,near,money,int} from './num.js';
 
 const KCSS=`<style>
 .kPill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:99px;background:#eef2f6;border:1px solid #c3ccd7;font:600 12px Inter;color:#1b2430}
@@ -141,4 +132,4 @@ export function makeDesk(def){
  if(typeof document!=='undefined'){const flag='__dkKitKeys'+def.n;if(!window[flag]){window[flag]=1;document.addEventListener('keydown',e=>{const S=store.ch;if(!S||S.stg!==def.n||!S.demo||S.screen!=='desk'||document.querySelector('#layer .modal'))return;
   if(/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName||''))return;if(e.key==='ArrowRight'){e.preventDefault();S.demo.auto=false;demoGo(S,1)}else if(e.key==='ArrowLeft'){e.preventDefault();S.demo.auto=false;demoGo(S,-1)}},true)}}
 
- return {vDesk,newUi,startDemo,refresh,ready,steps,demoLine:line,rulesModal}}
+ return {vDesk,newUi,startDemo,refresh,ready,steps,demoLine:line,rulesModal,scene:def.scene}}
