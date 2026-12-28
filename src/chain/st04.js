@@ -60,6 +60,8 @@ const CSS4=`<style>
 .invDoc h4{margin:0;font:700 17px 'IBM Plex Mono',monospace;color:#2f5d3a;letter-spacing:1px}
 .ivGrid{display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);gap:6px 10px;align-items:center}.ivGrid dt{color:#5b6676;font-size:12.5px}.ivGrid dd{margin:0}
 .ivGrid .kIn{width:100%;box-sizing:border-box}
+.ivTw{overflow-x:auto;margin:8px 0}.ivT{width:100%;border-collapse:collapse;font-size:12.5px}.ivT th{background:#eef3ee;color:#2f5d3a;text-align:left;padding:5px;border:1px solid #c9d2dc;font-weight:700}.ivT td{border:1px solid #c9d2dc;padding:4px;vertical-align:top}.ivT td:first-child{min-width:180px}.ivT .kIn{width:100%;box-sizing:border-box;min-width:70px}
+@media(max-width:560px){.ivT thead{display:none}.ivT,.ivT tbody,.ivT tr,.ivT td{display:block;width:100%;box-sizing:border-box}.ivT td::before{content:attr(data-l);display:block;font-size:11.5px;color:#5b6676}}
 .org{display:grid;gap:6px}.org label{display:flex;gap:8px;align-items:flex-start;padding:8px;border:2px solid #c3ccd7;border-radius:8px;background:#fff;cursor:pointer;font-size:13.5px}
 .org label.on{border-color:#1f6fd1;background:#eaf2fd;font-weight:600}
 .draft{background:#fbfaf6;border:1px solid #c9c2b0;border-radius:4px;padding:10px;margin:6px 0}.draft h5{margin:0 0 6px;font:700 13px 'IBM Plex Mono',monospace;color:#6b5e48;text-transform:uppercase}
@@ -105,7 +107,7 @@ function viewAgree(S){const c=S.c;
 
 /* ---------- the computer ---------- */
 function mails(S){const lg=elOf(S),es=lg==='es';
- return [{id:'fwd',from:'Andrea Gómez · Carga Andina Logística',sub:T(docName(S.c))+' · '+S.c.po,time:'09:10',body:fwdMail(S.c,lg)},
+ return [{id:'fwd',from:'Andrea Gómez · Carga Andina Logística',sub:docName(S.c)[elOf(S)==='es'?1:0]+' · '+S.c.po,time:'09:10',body:fwdMail(S.c,lg)},
   {id:'agency',from:'Mauricio Peña · Agencia de Aduanas Altiplano',sub:(es?'Borrador de declaración de exportación · ':'Draft export declaration · ')+S.c.po,time:'09:40',body:agencyMail(S.c,lg)},
   {id:'news',from:es?'Boletín de la DIAN':'DIAN newsletter',sub:es?'Horarios de fin de año':'Year-end opening hours',time:'07:00',body:es?'Horarios de atención de fin de año.\n\n(Boletín: nada que hacer en este caso.)':'Year-end opening hours.\n\n(Newsletter: nothing to do in this case.)'}]}
 function appMail(S){const u=S.ui,M=mails(S);
@@ -114,16 +116,15 @@ function appMail(S){const u=S.ui,M=mails(S);
  return `<div class="dkInbox">${M.map(m=>`<button class="dkMail ${u.seen[m.id]?'':'unread'}" data-mail="${m.id}"><span class="u"></span><span><b>${esc(m.from)}</b><br>${esc(m.sub)}</span><span class="dt">${m.time}</span></button>`).join('')}</div>`}
 function appInv(S){const c=S.c,a=S.ans,b=B(c),ro=S.demo?'readonly':'',i=(k,ph,w)=>`<input class="kIn" id="in_${k}" data-k="${k}" value="${esc(a[k])}" placeholder="${esc(ph)}" ${w?`style="width:${w}"`:''} ${ro} aria-label="${esc(ph)}">`;
  const split=c.pi.term==='CPT'||c.pi.term==='CIP';
- return `<div class="dkForm" style="padding:10px"><div class="invDoc"><div class="hd"><div><h4>${DX('COMMERCIAL INVOICE','FACTURA COMERCIAL')}</h4><small>${esc(COMPANY4.name)} · NIT ${COMPANY4.nit} · ${esc(COMPANY4.city)}</small></div><div style="text-align:right"><small>${fd(c.base)}</small></div></div>
+ return `<div class="dkForm" style="padding:10px"><div class="invDoc"><div class="hd"><div><h4>${DX('COMMERCIAL INVOICE','FACTURA COMERCIAL')}</h4><small>${esc(COMPANY4.name)} · NIT ${COMPANY4.nit} · ${esc(COMPANY4.city)}</small></div><div style="text-align:right"><small>${(LG()==='es'?fmtDateEs(c.base):fmtDate(c.base))}</small></div></div>
  <dl class="ivGrid">
   <dt>${DX('Invoice no.','Factura n.º')}</dt><dd>${i('invNo','FV-2027-0000')}<small class="kNote">${L(`Last invoice issued: ${c.prevInv}`,`Última factura emitida: ${c.prevInv}`)}</small></dd>
   <dt>${DX('Buyer (consignee)','Comprador (consignatario)')}</dt><dd>${esc(b.co)} · ${esc(DESTS2[c.dest].city)}</dd>
   <dt>${DX('Port of entry','Puerto de entrada')}</dt><dd>${i('port',L('airport or port of destination','aeropuerto o puerto de destino'))}</dd>
-  <dt>${DX('Description of goods (in English)','Descripción de la mercancía (en inglés)')}</dt><dd>${i('desc',L('e.g. Fresh cut roses, 80 boxes','p. ej. Fresh cut roses, 80 boxes'))}</dd>
-  <dt>HS</dt><dd>${i('hs','0000.00')}</dd>
-  <dt>${DX('Quantity','Cantidad')}</dt><dd>${i('qty','0','110px')} ${esc(T(PR(c).unit))}</dd>
-  <dt>${DX('Unit price (USD)','Precio unitario (USD)')}</dt><dd>${i('unit','0.00','140px')}</dd>
-  <dt>${DX('Total (USD)','Total (USD)')}</dt><dd>${i('total','0.00','160px')}</dd>
+  </dl>
+  <div class="ivTw"><table class="ivT"><thead><tr><th>${DX('Description of goods (in English)','Descripción de la mercancía (en inglés)')}</th><th>HS</th><th>${DX('Quantity','Cantidad')}</th><th>${DX('Unit price (USD)','Precio unitario (USD)')}</th><th>${DX('Total (USD)','Total (USD)')}</th></tr></thead>
+  <tbody><tr><td data-l="${esc(T(P2('Description','Descripción')))}">${i('desc',L('e.g. Fresh cut roses, 80 boxes','p. ej. Fresh cut roses, 80 boxes'))}</td><td data-l="HS">${i('hs','0000.00')}</td><td data-l="${esc(T(P2('Quantity','Cantidad')))}">${i('qty','0')}<small class="kNote">${esc(PR(c).unit[LG()==='es'?1:0])}</small></td><td data-l="${esc(T(P2('Unit price','Precio unitario')))}">${i('unit','0.00')}</td><td data-l="Total">${i('total','0.00')}</td></tr></tbody></table></div>
+  <dl class="ivGrid" style="margin-top:8px">
   ${split?`<dt>${DX('of which freight (USD)','del cual flete (USD)')}</dt><dd>${i('freight','0.00','140px')}</dd>${c.pi.term==='CIP'?`<dt>${DX('of which insurance (USD)','del cual seguro (USD)')}</dt><dd>${i('ins','0.00','140px')}</dd>`:''}<dt>${DX('of which goods (USD)','del cual mercancía (USD)')}</dt><dd id="ivGoods">${(()=>{const t=num(a.total),f=num(a.freight),n=num(a.ins);return Number.isFinite(t)&&Number.isFinite(f)?money(Math.round((t-f-(Number.isFinite(n)?n:0))*100)/100,LG()):'—'})()} <small class="kNote">${L('= total − freight − insurance','= total − flete − seguro')}</small></dd>`:''}
   <dt>Incoterm® 2020</dt><dd style="display:flex;gap:6px;flex-wrap:wrap"><select class="kSel" id="selTerm4" ${S.demo?'disabled':''}><option value="">—</option>${['EXW','FCA','CPT','CIP','DAP','FOB','CIF'].map(t=>`<option ${a.term===t?'selected':''}>${t}</option>`).join('')}</select>${i('place',L('named place','lugar convenido'),'min(240px,100%)')}</dd>
   <dt>${DX('Payment terms','Forma de pago')}</dt><dd><select class="kSel" id="selPay4" ${S.demo?'disabled':''}><option value="">—</option>${PAY_ORDER2.map(k=>`<option value="${k}" ${a.pay===k?'selected':''}>${esc(T(PAYMENTS2[k]))}</option>`).join('')}</select></dd>

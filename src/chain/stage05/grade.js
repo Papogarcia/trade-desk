@@ -4,6 +4,8 @@ import {prod5,shcOk,equipOk,EQUIP5,RULE_SRC5,DEPOT5,STUFF5,FREE5,MARGIN5} from '
 import {chargeOf,volOf,okOpt,bestOpt,hoursOf,WRONG_DEST5,WRONG_POD5} from './cases.js';
 import {placeParse} from '../stage02/place.js';
 import {num,near} from '../kit/num.js';
+/* numbers with their unit or sign written ("412.5 kg", "+5 °C", "-0,5") */
+export const numU=v=>num(String(v??'').replace(/(kgs?|°\s*c|ºc|\bc\b|grados)/gi,'').replace(/^\s*\+/,'').trim());
 export const MAX5={weight:15,opt:25,req:20,review:20,truck:20};
 export const emptyAns5=()=>({ch:'',vgm:'',vgmSent:false,opt:'',req:{},reqSent:false,flags:{},fix:{},sent:false,truck:{pDay:'',pTime:'',aDay:'',aTime:''}});
 const r2=n=>Math.round(n*100)/100;
@@ -17,14 +19,15 @@ const rightShc=c=>c.product==='rose'||(c.product.startsWith('fl_')&&c.product!==
 /* the right value of every confirmation field (the departure is the student's own choice, graded apart) */
 export function rightConf(c,a){const q=a.req||{},o=optOf(c,a)||bestOpt(c);
  if(c.mode==='air')return {flight:o.code,dest:c.destPlace,pieces:String(c.pl.pallets),chargeable:String(chargeOf(c)),shc:shcOk(c.product,q.shc)?q.shc:rightShc(c),cutoff:o.cut};
- const sp=num(q.setpoint);return {vessel:`${o.vessel} · ${o.voy}`,pod:c.destPlace,equip:equipOk(c.size,c.reefer,q.equip==='40HC'&&!c.reefer?'40DV':q.equip)?q.equip:c.equip,setpoint:c.reefer?String(Number.isFinite(sp)&&sp>=c.temp[0]&&sp<=c.temp[1]?sp:c.temp[0]):'—',docCut:o.docCut,physCut:o.physCut}}
+ const sp=numU(q.setpoint);return {vessel:`${o.vessel} · ${o.voy}`,pod:c.destPlace,equip:equipOk(c.size,c.reefer,q.equip==='40HC'&&!c.reefer?'40DV':q.equip)?q.equip:c.equip,setpoint:c.reefer?String(Number.isFinite(sp)&&sp>=c.temp[0]&&sp<=c.temp[1]?sp:c.temp[0]):'—',docCut:o.docCut,physCut:o.physCut}}
 /* what the student asked for (the carrier echoes it) */
 export function echoConf(c,a){const q=a.req||{},R=rightConf(c,a);
  if(c.mode==='air')return {...R,dest:destOk(c,q.dest)?c.destPlace:String(q.dest||'—'),pieces:String(q.pieces||'—'),chargeable:String(a.ch||'—'),shc:String(q.shc||'—')};
  return {...R,pod:destOk(c,q.pod)?c.destPlace:String(q.pod||'—'),equip:String(q.equip||'—'),setpoint:c.reefer?String(q.setpoint||'—'):'—'}}
 const same=(k,x,y)=>timeKeys5.includes(k)?Number(x)===Number(y):norm(x)===norm(y)||(Number.isFinite(num(x))&&num(x)===num(y));
 /* the carrier's mistakes are seeded only where the student asked right, so a seeded value is never the right one */
-export const effErrs=(c,a)=>{const R=rightConf(c,a),E=echoConf(c,a);return c.confErr.filter(k=>same(k,R[k],E[k]))};
+export const effErrs=(c,a)=>{const R=rightConf(c,a),E=echoConf(c,a),ok=k=>same(k,R[k],E[k])&&(k!=='setpoint'||c.reefer);const out=c.confErr.filter(ok);
+ for(const k of Object.keys(R)){if(out.length>=c.confErr.length)break;if(!out.includes(k)&&ok(k))out.push(k)}return out};
 export const ownErrs=(c,a)=>{const R=rightConf(c,a),E=echoConf(c,a);return Object.keys(R).filter(k=>!same(k,R[k],E[k]))};
 export const requestTruth=rightConf;
 export function confShown(c,a){const R=rightConf(c,a),S=echoConf(c,a),T=R,other=c.opts.find(o=>o.id!==(optOf(c,a)||bestOpt(c)).id)||c.opts[0];
@@ -46,7 +49,7 @@ export function confShown(c,a){const R=rightConf(c,a),S=echoConf(c,a),T=R,other=
 export function reqComplete(c,a){const q=a.req||{},f=v=>String(v??'').trim()!=='';
  return f(q.to)&&(c.mode==='air'?f(a.ch)&&['dest','flight','pieces','gross','shc','cold'].every(k=>f(q[k])):['pod','vessel','equip','gross','vent'].every(k=>f(q[k]))&&(!String(q.equip||'').endsWith('RF')||f(q.setpoint)))}
 /* numbers with their unit written ("412.5 kg", "5 °C", "-0,5") */
-const numU=v=>num(String(v??'').replace(/(kg|kgs|°\s*c|ºc|c\b|grados)/gi,'').trim());
+
 const DAYRX=/\b([0-3]?\d)\b/g;
 /* a typed correction says the right value: times by day and hour, places by the place, equipment by its code,
    numbers by value (units allowed), words by content; copying the carrier's wrong value is never right */
@@ -56,6 +59,7 @@ export function fixOk5(want,got,isTime,c,k,wrong){const g0=String(got??'').trim(
   const wd=c?Number(String(addDaysIso(c.base,Math.floor(Number(want)/24))).slice(8,10)):null;return wd==null||days.includes(wd)}
  if(wrong!=null&&norm(g0)===norm(String(wrong)))return false;
  if(c&&(k==='dest'||k==='pod'))return destOk(c,g0);
+ if(k==='vessel'){const nm=norm(String(want).split(' · ')[0]).replace(/^mv /,''),g=norm(g0).replace(/^mv /,'');return g.includes(nm)&&(!/·/.test(String(want))||!String(want).split(' · ')[1]||g===nm||g.includes(norm(String(want).split(' · ')[1]))||!/\d/.test(g))}
  if(k==='equip')return g0.toUpperCase().replace(/[\s′'’]|FT|PIES/g,'').replace(/^(20|40)(DRY|SECO)$/,'$1DV').replace(/^(20|40)(REEFER|REFRIGERADO|RF)$/,'$1RF')===String(want).toUpperCase();
  const a=num(want),b=numU(g0);if(Number.isFinite(a)&&/^-?[\d.,\s]+$/.test(String(want)))return Number.isFinite(b)&&Math.abs(a-b)<=0.011;
  const w=norm(want),g=norm(g0);if(g===w)return true;const ws=w.split(' ').filter(x=>x.length>1&&!/^(fl|the|mv)$/.test(x));return ws.length>0&&ws.every(x=>g.includes(x))}
@@ -70,8 +74,8 @@ export function grade5(c,a){const X=expected5(c,a),items=[],miss=new Set(),later
  const add=(part,id,rule,pts,ok,more={})=>{const got=ok?pts:(more.partial||0);parts[part]+=got;items.push({id,rule,ok,pts:got,max:pts,src:more.src||RULE_SRC5[rule],...more});if(!ok){miss.add(rule);if(more.lat!==null)later.add(more.lat||rule)}};
  const rs=!!a.reqSent&&reqComplete(c,a);
  /* 1 · weight for the carrier */
- if(c.mode==='air')add('weight','ch','weight',15,near(num(a.ch),X.ch,.01),{got:a.ch,want:X.ch,lat:'cost'});
- else add('weight','vgm','vgm',15,!!a.vgmSent&&near(num(a.vgm),X.vgm,1),{got:a.vgm,want:X.vgm,lat:'vgm'});
+ if(c.mode==='air')add('weight','ch','weight',15,near(numU(a.ch),X.ch,.01),{got:a.ch,want:X.ch,lat:Number.isFinite(numU(a.ch))&&numU(a.ch)>X.ch?'cost':'req'});
+ else add('weight','vgm','vgm',15,!!a.vgmSent&&near(numU(a.vgm),X.vgm,1),{got:a.vgm,want:X.vgm,lat:'vgm'});
  /* 2 · the departure */
  add('opt','valid',o&&o.fault?o.fault==='equip'?'cap':o.fault==='phys'||o.fault==='doc'?'cut':o.fault:'cut',15,!!o&&okOpt(o),{got:o?o.id:'',lat:o&&o.fault?({equip:'cap',phys:'cut',doc:'cut'}[o.fault]||o.fault):'cut'});
  /* who books: in FCA the buyer's nominated forwarder (price is the buyer's); in CPT and CIP we book the cheapest valid */
@@ -82,16 +86,16 @@ export function grade5(c,a){const X=expected5(c,a),items=[],miss=new Set(),later
  if(c.mode==='air'){
   add('req','dest','req',4,rs&&destOk(c,q.dest),{got:q.dest});
   add('req','flight','req',2,rs&&!!o&&q.flight===o.id,{got:q.flight});
-  add('req','pieces','req',3,rs&&num(q.pieces)===c.pl.pallets,{got:q.pieces});
-  add('req','gross','req',3,rs&&near(num(q.gross),c.pl.gross,.5),{got:q.gross});
+  add('req','pieces','req',3,rs&&numU(q.pieces)===c.pl.pallets,{got:q.pieces});
+  add('req','gross','req',3,rs&&near(numU(q.gross),c.pl.gross,.5),{got:q.gross});
   add('req','shc','req',4,rs&&shcOk(c.product,q.shc),{got:q.shc,src:'shc'});
   add('req','cold','cold',4,rs&&(q.cold==='yes'||q.cold==='no')&&(q.cold==='yes')===!!c.temp,{got:q.cold,src:'temp'})}
  else{
   add('req','pod','req',3,rs&&destOk(c,q.pod),{got:q.pod});
   add('req','vessel','req',2,rs&&!!o&&q.vessel===o.id,{got:q.vessel});
   add('req','equip','reefer',5,rs&&equipOk(c.size,c.reefer,q.equip==='40HC'&&!c.reefer?'40DV':q.equip),{got:q.equip,src:c.reefer?'reefer':'game'});
-  add('req','gross','req',3,rs&&near(num(q.gross),c.pl.gross,.5),{got:q.gross});
-  const sp=num(q.setpoint);add('req','setpoint','reefer',4,rs&&(c.reefer?Number.isFinite(sp)&&sp>=c.temp[0]-1e-9&&sp<=c.temp[1]+1e-9:String(q.setpoint||'').trim()===''||/^(n\/?a|—|-)$/i.test(String(q.setpoint).trim())),{got:q.setpoint,src:c.reefer?'reefer':'game'});
+  add('req','gross','req',3,rs&&near(numU(q.gross),c.pl.gross,.5),{got:q.gross});
+  const sp=numU(q.setpoint);add('req','setpoint','reefer',4,rs&&(c.reefer?Number.isFinite(sp)&&sp>=c.temp[0]-1e-9&&sp<=c.temp[1]+1e-9:String(q.setpoint||'').trim()===''||/^(n\/?a|—|-)$/i.test(String(q.setpoint).trim())),{got:q.setpoint,src:c.reefer?'reefer':'game'});
   add('req','vent','reefer',3,rs&&(c.reefer?q.vent===c.vent:!q.vent||q.vent==='na'),{got:q.vent,src:'reefer'})}
  /* 4 · review of the confirmation: the carrier's mistakes (found 6, corrected 3); flagging your own mistake and
     giving the right value is fine; each false alarm costs 3 */
@@ -100,8 +104,8 @@ export function grade5(c,a){const X=expected5(c,a),items=[],miss=new Set(),later
   add('review','find:'+k,'review',6,found&&rs,{field:k,got:S[k],want:R[k]});
   add('review','fix:'+k,'review',3,right&&rs,{field:k,got:fx[k],want:R[k],lat:found?'review':null})}
  const fa=flags.filter(k=>!EE.includes(k)&&!OWN.includes(k)),room=20-9*EE.length;
- if(room>0)add('review','alarms','alarm',room,!!a.sent&&rs&&fa.length===0,{partial:a.sent&&rs?Math.max(0,room-fa.length*Math.ceil(room/2)):0,got:fa,lat:null});
- if(fa.length&&parts.review>0){const cut=Math.min(parts.review,3*fa.length);parts.review-=cut;items.push({id:'falseAlarms',rule:'alarm',ok:false,pts:-cut,max:0,src:RULE_SRC5.alarm,got:fa});miss.add('alarm')}
+ const allFound=EE.every(k=>flags.includes(k));if(room>0)add('review','alarms','alarm',room,!!a.sent&&rs&&allFound&&fa.length===0,{partial:a.sent&&rs&&allFound?Math.max(0,room-fa.length*Math.ceil(room/2)):0,got:fa,lat:null});
+ if(fa.length&&parts.review>0){const cut=Math.min(parts.review,3*fa.length);parts.review-=cut;items.push({id:'falseAlarms',rule:'alarm',ok:false,pts:-cut,max:0,src:RULE_SRC5.alarm,got:fa});miss.add('alarm');later.add('alarm')}
  /* 5 · the truck: a plan that can happen, with the company's margin before the cut-off */
  const t=a.truck||{},P=hoursOf(t.pDay,t.pTime),Rr=hoursOf(t.aDay,t.aTime),cut=o?(c.mode==='air'?o.cut:o.physCut):X.cut;
  if(c.mode==='air'){const feas=Number.isFinite(P)&&Number.isFinite(Rr)&&P>=c.ready-1e-9&&Rr-P>=c.drive-0.26;
@@ -111,7 +115,7 @@ export function grade5(c,a){const X=expected5(c,a),items=[],miss=new Set(),later
  else{const start=Math.max(P+DEPOT5,c.ready),feas=Number.isFinite(P)&&Number.isFinite(Rr)&&Rr>=start+STUFF5+c.drive-0.26;
   add('truck','chain','truck',6,feas,{got:[P,Rr]});
   add('truck','intime','cut',8,feas&&Rr<=cut-MARGIN5+1e-9,{got:Rr,want:cut,lat:'truck'});
-  add('truck','free','truck',6,feas&&Rr-P<=FREE5*24+1e-9,{got:[P,Rr],lat:'free'})}
+  add('truck','free','truck',6,feas&&Rr-P<=FREE5*24+1e-9,{got:[P,Rr],lat:feas?'free':'truck'})}
  const score=Math.round(Object.values(parts).reduce((s,v)=>s+v,0));
  const handoff={stage:5,term:c.term,booker:q.to||null,product:c.product,qty:c.qty,dest:c.dest,destPlace:c.destPlace,buyer:c.buyer,mode:c.mode,po:c.po,invNo:c.invNo,pl:c.pl,bkNo:c.bkNo,
   opt:o?{id:o.id,code:o.code||null,vessel:o.vessel||null,voy:o.voy||null,dep:o.dep??o.etd,arr:o.arr??o.eta,cut:o.cut??o.physCut,docCut:o.docCut??null,fault:o.fault}:null,

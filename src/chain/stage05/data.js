@@ -98,4 +98,5 @@ export const LATER5={
  review:{st:7,t:P2('A difference in the confirmation went unseen: the cargo travels with the wrong booking.','Una diferencia de la confirmación no se vio: la carga viaja con la reserva equivocada.')},
  truck:{st:6,t:P2('The truck has no margin: there is no time for the customs inspection and the cut-off is at risk.','El camión no tiene margen: no queda tiempo para la inspección aduanera y el cierre peligra.')},
  free:{st:7,t:P2('The empty was picked up too early: the carrier charges detention.','El vacío se retiró muy pronto: la naviera cobra detención.')},
+ alarm:{st:7,t:P2('False alarms in the amendment: the carrier delays the real corrections.','Falsas alarmas en la corrección: el transportador demora las correcciones reales.')},
  vgm:{st:7,t:P2('Wrong or missing VGM: the container is not loaded and the carrier charges a VGM fee.','VGM errada o sin enviar: el contenedor no se carga y la naviera cobra por error de VGM.')}};

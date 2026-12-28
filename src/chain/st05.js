@@ -34,7 +34,8 @@ const W=(c,h)=>whenOf(c.base,h,LG());
 /* short form for the board: weekday, day and time (the month is the same or the next) */
 const Ws=(c,h)=>W(c,h).replace(/ ?\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)\b ?/,' ').replace(/\s+/g,' ');
 const CONF=c=>c.mode==='air'?CONF_AIR5:CONF_SEA5;
-const LB=(c,k)=>{const x=CONF(c).find(r=>r[0]===k);return x?T(x[1]):k};
+/* the fields of a carrier's confirmation are in the document's language */
+const LB=(c,k)=>{const x=CONF(c).find(r=>r[0]===k);return x?x[1][LG()==='es'?1:0]:k};
 const isT=k=>timeKeys5.includes(k);
 const FAULT5={cut:['the cut-off cannot be met','no alcanza el cierre'],late:['arrives after the buyer\'s date','llega después de la fecha del comprador'],cold:['no cold chain','sin cadena de frío'],cap:['not enough space','sin espacio suficiente'],phys:['the physical cut-off cannot be met','no alcanza el cierre físico'],doc:['the documentary cut-off is too soon','el cierre documental es muy pronto'],equip:['no equipment','sin equipo']};
 const TO5={ours:P2('our forwarder','nuestro agente'),buyer:P2("the buyer's forwarder",'el agente del comprador'),carrier:P2('the carrier directly','el transportador directamente')};
@@ -170,7 +171,7 @@ function wire(S,refresh){const a=S.ans,u=S.ui;
  document.querySelectorAll('[data-rq]').forEach(el=>{const h=()=>{a.req={...(a.req||{}),[el.dataset.rq]:el.value};a.reqSent=false;a.sent=false;unsend();refresh()};if(el.tagName==='SELECT')el.onchange=()=>{h();A.tick();render()};else el.oninput=h});
  const sr=document.getElementById('sendReq');if(sr)sr.onclick=()=>{a.reqSent=true;a.flags={};a.fix={};a.sent=false;u.seen.conf=false;spend(S,3);A.tick();render()};
  document.querySelectorAll('[data-flag]').forEach(b=>b.onclick=()=>{const k=b.dataset.flag;a.flags={...(a.flags||{}),[k]:!(a.flags||{})[k]};if(!a.flags[k]){const f={...(a.fix||{})};delete f[k];a.fix=f}a.sent=false;spend(S,1);A.tick();render()});
- document.querySelectorAll('input[data-fix]').forEach(i=>i.oninput=()=>{a.fix={...(a.fix||{}),[i.dataset.fix]:i.value};a.sent=false;const sb=document.getElementById('sendAmend');if(sb)sb.classList.remove('on');const mp=document.getElementById('mprev5');if(mp)mp.textContent=amendText(S.c,a,k=>LB(S.c,k),elOf(S));refresh()});
+ document.querySelectorAll('input[data-fix]').forEach(i=>i.oninput=()=>{a.fix={...(a.fix||{}),[i.dataset.fix]:i.value};a.sent=false;const sb=document.getElementById('sendAmend');if(sb){sb.classList.remove('on');sb.textContent=L('Send the amendment request','Enviar la solicitud de corrección')}const mp=document.getElementById('mprev5');if(mp)mp.textContent=amendText(S.c,a,k=>LB(S.c,k),elOf(S));refresh()});
  const sa=document.getElementById('sendAmend');if(sa)sa.onclick=()=>{a.sent=true;spend(S,2);A.tick();render()};
  const sv=document.getElementById('sendVgm');if(sv)sv.onclick=()=>{a.vgmSent=true;spend(S,2);A.tick();render()};
  document.querySelectorAll('[data-tk]').forEach(el=>{const h=()=>{a.truck={...(a.truck||{}),[el.dataset.tk]:el.value};refresh()};if(el.tagName==='SELECT')el.onchange=()=>{h();A.tick()};else el.oninput=h});
@@ -247,10 +248,10 @@ function itemText(i,S){const c=S.c,X=S.g.exp,a=S.ans,q=a.req||{},w=v=>L(`You wro
  if(i.id==='pieces')return {what:w(q.pieces),right:`<b>${c.pl.pallets}</b>.`};
  if(i.id==='gross')return {what:w(q.gross),right:`<b>${c.pl.gross} kg</b>.`};
  if(i.id==='shc')return {what:w(q.shc),right:`<b>${esc(X.shc)}</b>.`};
- if(i.id==='cold')return {what:w(q.cold),right:c.temp?L('<b>Yes</b>: perishable.','<b>Sí</b>: perecedero.'):L('<b>No</b>.','<b>No</b>.')};
+ if(i.id==='cold')return {what:w(q.cold==='yes'?L('yes','sí'):q.cold==='no'?'no':''),right:c.temp?L('<b>Yes</b>: perishable.','<b>Sí</b>: perecedero.'):L('<b>No</b>.','<b>No</b>.')};
  if(i.id==='equip')return {what:w(q.equip),right:`<b>${esc(c.equip)}</b>${c.size==='40'&&!c.reefer?' (40HC)':''}.`};
  if(i.id==='setpoint')return {what:w(q.setpoint),right:c.reefer?L(`Between <b>${c.temp[0]} and ${c.temp[1]} °C</b>, never lower.`,`Entre <b>${c.temp[0]} y ${c.temp[1]} °C</b>, nunca más baja.`):L('Empty: not a reefer.','Vacía: no es refrigerado.')};
- if(i.id==='vent')return {what:w(q.vent),right:c.reefer?`<b>${c.vent}</b>.`:L('Not a reefer.','No es refrigerado.')};
+ if(i.id==='vent'){const V={open:P2('open','abierta'),closed:P2('closed','cerrada'),na:P2('not a reefer','no es refrigerado')};return {what:w(V[q.vent]?T(V[q.vent]):''),right:c.reefer?`<b>${T(V[c.vent])}</b>.`:L('Not a reefer.','No es refrigerado.')}}
  if(i.id.startsWith('find:')||i.id.startsWith('fix:')){const k=i.field;return {title:esc(LB(c,k)),what:i.id.startsWith('find:')?L(`The confirmation said <b>${esc(shownVal(c,k,i.got))}</b> and you did not mark it.`,`La confirmación decía <b>${esc(shownVal(c,k,i.got))}</b> y no lo marcaste.`):w(i.got),right:`<b>${esc(shownVal(c,k,i.want))}</b>.`}}
  if(i.id==='alarms')return {what:a.sent?L(`False alarms: ${(i.got||[]).map(k=>LB(c,k)).join(', ')||'—'}.`,`Falsas alarmas: ${(i.got||[]).map(k=>LB(c,k)).join(', ')||'—'}.`):L('The reply was not sent.','La respuesta no se envió.')};
  if(['depart','drive','intime','chain','free'].includes(i.id))return {right:L(`Cut-off ${o?W(c,c.mode==='air'?o.cut:o.physCut):'—'}; e.g. ${perfect5(c).truck.pTime} → ${perfect5(c).truck.aTime} for the best option.`,`Cierre ${o?W(c,c.mode==='air'?o.cut:o.physCut):'—'}; p. ej. ${perfect5(c).truck.pTime} → ${perfect5(c).truck.aTime} con la mejor opción.`)};

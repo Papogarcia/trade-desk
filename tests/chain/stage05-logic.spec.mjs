@@ -79,3 +79,11 @@ test('correcciones con unidad o escritas de otra forma se aceptan: MIA, «London
 test('aguacate: el comprador y el destino coinciden, y a Japón por barco se sale por Buenaventura',()=>{
  for(let i=0;i<300;i++){const c=genCase5(6000+i,i%5,B,{product:'avocado'});const b=BUYERS2.find(x=>x.id===c.buyer);expect(b.dest).toBe(c.dest)}
  const d=demoCase5();expect(BUYERS2.find(x=>x.id===d.buyer).dest).toBe(d.dest)});
+test('evaluación ronda 1: unidades y signos se aceptan; confirmar sin mirar no premia a quien pidió mal; la motonave sin viaje vale',()=>{
+ many(300,c=>{const a=perfect5(c);
+  if(c.mode==='air'){expect(grade5(c,{...a,ch:a.ch+' kg'}).items.find(i=>i.id==='ch').ok).toBe(true)}
+  else{expect(grade5(c,{...a,vgm:a.vgm+' kg',vgmSent:true}).items.find(i=>i.id==='vgm').ok).toBe(true);if(c.reefer)expect(grade5(c,{...a,req:{...a.req,setpoint:'+'+a.req.setpoint+' °C'}}).items.find(i=>i.id==='setpoint').ok).toBe(true)}
+  /* ask everything wrong, then confirm without looking: still differences to find */
+  const bad={...a,req:{...a.req,pieces:'99',gross:'1',shc:'AVI',equip:c.mode==='sea'?(c.reefer?'20DV':'20RF'):a.req.equip},ch:c.mode==='air'?'1':a.ch,flags:{},fix:{}};
+  expect(effErrs(c,bad).length).toBeGreaterThan(0);expect(grade5(c,bad).parts.review).toBeLessThan(10)});
+ const c=genCase5(55,2,B,{mode:'sea',product:'coffee'}),a=perfect5(c),T=requestTruth(c,a),nm=T.vessel.split(' · ')[0];expect(fixOk5(T.vessel,nm,false,c,'vessel')).toBe(true);expect(fixOk5(T.vessel,'MV Otra',false,c,'vessel')).toBe(false)});
