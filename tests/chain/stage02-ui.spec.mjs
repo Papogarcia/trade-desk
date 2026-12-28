@@ -103,6 +103,8 @@ test('la etapa 2 abre con su cinemática una sola vez (oficina de ventas, Juan e
  const C=await page.evaluate(()=>JSON.parse(localStorage.getItem('tradeDesk.game')).chain.s02);expect(C.cine).toBeTruthy();
  /* the second case goes straight to the desk */
  await page.reload();await page.waitForFunction(()=>!!window.__td);await openStage2(page,go);await go('#mPractice');
+ /* the case left half done may have been saved: then the game asks whether to go on with it */
+ await expect(page.locator('.dkTray,#layer .modal').first()).toBeVisible({timeout:8000});if(await page.locator('#layer .modal #mOk').isVisible())await go('#mOk');
  await expect(page.locator('.dkTray').first()).toBeVisible({timeout:8000});await expect(page.locator('#cinTxt')).toHaveCount(0);expect(e).toEqual([])});
 
 test('guardado a mitad del caso: al recargar la página se sigue donde iba, con lo escrito; al sellar el guardado se borra',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob),P=pane(page,mob);
