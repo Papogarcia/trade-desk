@@ -258,3 +258,41 @@ G3. Cada error posible (dato faltante o distinto de la proforma, pesos distintos
 G4. Toda respuesta correcta se acepta (formatos de fecha, coma o punto, descripciones equivalentes) y toda incorrecta se rechaza.
 G5. Se puede terminar la etapa jugando todo bien, todo mal o al azar sin quedar bloqueado, y la cadena sigue con el error a cuestas.
 G6. Inducción, guía del analista documental, solución con los números del caso, práctica variada, guardado a mitad del caso y código del profesor funcionan; el nivel 1 del modo historia sigue funcionando igual.
+
+## Etapa 5 · Reserva y transporte (coordinador de logística de exportaciones)
+Borrador escrito el 28 dic. 2026 a partir de `docs/cadena/ETAPA-5-RESERVA.md`, antes de programar.
+
+### Contenido
+1. En carga aérea el estudiante calcula el peso cobrable (mayor entre bruto y volumétrico a 1:6.000) con las medidas y los bultos de la lista de empaque, y la etapa rechaza el bruto cuando el volumétrico es mayor.
+2. En carga marítima el estudiante calcula la VGM por el método 2 (carga con estibas y material de amarre más la tara del contenedor) y la etapa rechaza la suma sin tara o sin estibas.
+3. La salida escogida cumple a la vez el cierre (de recibo aéreo, o documental y físico marítimo), la capacidad, el equipo (frío o seco) y la llegada antes del plazo del comprador; cada opción trampa falla por una sola razón visible en la tabla.
+4. Para un contenedor refrigerado la reserva lleva temperatura de consigna y ventilación coherentes con la etapa 3, y la etapa rechaza una consigna por debajo de la temperatura de transporte.
+
+### Motivación
+5. Encontrar en la confirmación de reserva la diferencia (equipo, puerto, salida o temperatura) antes de que el contenedor salga da la sensación de haber evitado un problema caro.
+6. Ver que la lista de empaque de la etapa 3 y la factura de la etapa 4 dan los pesos y bultos de la reserva hace sentir que el envío es uno solo.
+
+### Usabilidad
+7. El tablero de salidas se puede ordenar o filtrar y se lee en celular sin desplazamiento lateral; la lista de empaque se puede consultar sin perder lo escrito.
+8. El plan del camión se arma con horas y la etapa muestra de inmediato si falta margen antes del cierre.
+
+### Apariencia
+9. El escritorio se reconoce como una oficina de logística (tablero de salidas, mapa de rutas, contenedor a escala o avión en pista) y se distingue de la oficina de documentos.
+10. La confirmación de reserva y la instrucción de VGM se ven como documentos reales de transportador, sin logos ni nombres de empresas reales.
+
+### Aprendizaje
+11. Después de jugar, el estudiante explica la diferencia entre cierre documental y cierre físico y por qué se programa el camión hacia atrás desde el cierre.
+12. Después de jugar, el estudiante calcula una VGM o un peso cobrable para un envío nuevo.
+13. Después de jugar, el estudiante dice qué datos debe llevar la reserva de un contenedor refrigerado (consigna, unidad, ventilación) y por qué se piden al reservar.
+
+### Inglés
+14. Los correos del agente de carga y del transportador usan el lenguaje real (booking confirmation, cut-off, VGM, setpoint, ETD/ETA, roll over, empty pick-up).
+15. El estudiante escribe en inglés la solicitud de corrección de la confirmación, nombrando el campo y el valor correcto.
+
+### G · Funcionalidad esperada (se responde con pruebas ejecutadas)
+G1. Las tareas del cargo se hacen y no solo se leen: calcular peso cobrable o VGM, escoger la salida, llenar la reserva, revisar la confirmación, armar el plan del camión y enviar la VGM o confirmar el recibo.
+G2. Recibe de las etapas 2–4 la PO, el modo, el destino, la fecha, el tipo de contenedor, los bultos, los pesos y la temperatura, y entrega a las etapas 6, 7 y 9 la reserva, la salida, el contenedor, la VGM y la hora en terminal.
+G3. Cada error posible (cierre no alcanzado, llegada tarde, sin frío, capacidad corta, equipo equivocado, consigna mala, VGM mal sumada o tarde, diferencia no vista o falsa alarma, camión sin margen) se detecta, se explica con su fuente y deja su consecuencia en la etapa 6, 7 o 9.
+G4. Toda respuesta correcta se acepta (coma o punto, kg con o sin decimales dentro de la tolerancia dicha, horas en formato 24 h) y toda incorrecta se rechaza.
+G5. Se puede terminar la etapa jugando todo bien, todo mal o al azar sin quedar bloqueado, y la cadena sigue con el error a cuestas.
+G6. Inducción, guía del coordinador de logística, solución con los números del caso, práctica variada (aérea y marítima), guardado a mitad del caso y código del profesor funcionan; el nivel 2 del modo historia sigue funcionando igual.

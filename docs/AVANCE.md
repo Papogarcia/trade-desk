@@ -10,8 +10,8 @@ Documentos de trabajo: `docs/VARA.md` (vara de calidad), `docs/RUBRICA.md` (41 p
 | 0 Diagnóstico exportador | Analista de inteligencia de mercados | Jugable | pasan | preguntas propias (agente aparte), cinemática, tema claro |
 | 1 Antes de exportar | Asistente de comercio exterior | Jugable | pasan | preguntas propias (agente aparte), cinemática, tema claro |
 | 2 Negociación y venta | Ejecutivo de ventas internacionales | Construida; arreglos de evaluación ronda 1 y sabotaje ronda 1 hechos; ronda 2 de evaluación en curso; abierta solo en el build de pruebas | 21 lógica + 19 pantalla (escritorio y celular) | ronda 2 de evaluación; sabotaje ronda 2; abrir en producción |
-| 3 Empaque y cadena de frío | Coordinador de empaque y calidad | Ficha con fuentes, preguntas (revisión de agente pendiente: espera permiso de WebFetch del usuario), lógica, escritorio, bodega, cinemática, voces grabándose; solo en el build de pruebas | 9 lógica + 14 pantalla | revisión de preguntas; evaluación; sabotaje; tema claro |
-| 4 Documentos de exportación | Analista documental (integra nivel 1) | Próximamente | — | — |
+| 3 Empaque y cadena de frío | Coordinador de empaque y calidad | Ficha con fuentes, preguntas revisadas por agente y corregidas, escritorio, bodega, cinemática, voces; solo en el build de pruebas | 9 lógica + 14 pantalla | evaluación ronda 1 en curso (agente); sabotaje |
+| 4 Documentos de exportación | Analista documental (integra nivel 1) | Ficha con fuentes (F1–F4, O1–O6, E1–E2), preguntas en borrador, escritorio (correo, factura, prueba de origen, revisión de borradores, solicitud de corrección), oficina, cinemática, inducción de 12 pasos, guía; solo en el build de pruebas; commit 8911e43 | 7 lógica + 14 pantalla | revisión de preguntas (agente, en curso); evaluación; sabotaje; tema claro; voces grabándose |
 | 5 Reserva y transporte | Coordinador de logística (integra nivel 2) | Próximamente | — | — |
 | 6 Trámite aduanero | Auxiliar de agencia de aduanas | Próximamente | — | — |
 | 7 Embarque y documento de transporte | Operador de carga | Próximamente | — | — |
@@ -37,6 +37,7 @@ Las etapas 0 y 1 repiten mucho código. Para que 8 etapas tengan el mismo nivel 
 - `view.js` despacha por un registro de etapas en vez de `S.stg===0`.
 
 ## Siguiente paso
+0. (28 dic., 02:10) Etapa 4 subida en 8911e43. Agentes en curso: evaluación etapa 3 (`docs/evaluacion/ETAPA-3-RONDA-1.md`), revisión de preguntas etapa 4 (`docs/evaluacion/ETAPA-4-REVISION-PREGUNTAS.md`), ronda 2 etapa 2 (espera permiso de WebFetch de Juan). Mientras tanto: investigar y escribir la ficha de la etapa 5 (`docs/cadena/ETAPA-5-RESERVA.md`).
 1. Leer `docs/evaluacion/ETAPA-2-RONDA-2.md` (agente aparte) y arreglar lo demostrable < 4. Pendientes ya conocidos de la ronda 1: cambio de tarifa a mitad del caso (pregunta 8), reacción del comprador a la respuesta (pregunta 6), redacción en inglés más libre (16).
 2. Sabotaje ronda 2 de la etapa 2 (agente aparte) sobre el código nuevo.
 3. Etapa 3: cuando el agente revise las preguntas (`docs/RUBRICA-ETAPAS.md`), evaluación y sabotaje con agentes aparte; revisar tema claro.
