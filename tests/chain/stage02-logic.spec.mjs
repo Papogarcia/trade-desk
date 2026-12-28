@@ -102,7 +102,7 @@ test('seguro CIP: asegurar el 100 % en vez del 110 % se rechaza siempre',()=>{
  expect(n).toBeGreaterThan(50)});
 test('carga en contenedor: FCA, CPT y CIP son las reglas correctas; FOB, CFR y CIF no (notas de la ICC); CIP con Cláusulas A',()=>{
  for(const w of ['origin','freight','insured']){const c=findCase(c=>c.mode==='sea'&&c.want===w),X=expected2(c);expect(X.terms).toEqual([{origin:'FCA',freight:'CPT',insured:'CIP'}[w]]);
-  const a=perfect2(c,'en');a.term={origin:'FOB',freight:'CFR',insured:'CIF'}[w];const g=grade2(c,a),it=g.items.find(x=>x.id==='term');expect(it.ok).toBe(false);expect(it.src).toBe('ctr');expect(g.later).toContain('seaTerm')}
+  const a=perfect2(c,'en');a.term={origin:'FOB',freight:'CFR',insured:'CIF'}[w];const g=grade2(c,a),it=g.items.find(x=>x.id==='term');expect(it.ok).toBe(false);expect(it.src).toBe('ctr');expect(g.later).toContain('ctrTerm');expect(g.later).not.toContain('seaTerm')}
  const c=findCase(c=>c.mode==='sea'&&c.want==='insured');expect(prices(c,'CIP').insRate).toBe(c.insA);expect(prices(c,'CIF').insRate).toBe(c.insC);
  const a=perfect2(c,'en');expect(grade2(c,a).score).toBe(100);a.cip=f(prices(c,'CIF').cip);expect(grade2(c,a).items.find(x=>x.id==='cip').ok).toBe(false)});
 test('por barco: FOB suma el cargue en el terminal (THC) y FCA no; el precio FCA no lleva THC',()=>{
@@ -116,6 +116,10 @@ test('descuento máximo: redondear hacia arriba y luego ofrecerlo no premia el v
 test('FCA en nuestra planta es un lugar válido; en una regla C la planta no',()=>{
  const c=findCase(c=>c.want==='origin'&&c.mode==='air'),a=perfect2(c,'en');a.term='FCA';a.place='farm';expect(grade2(c,a).items.find(x=>x.id==='place').ok).toBe(true);
  const s=findCase(c=>c.want==='freight'),b=perfect2(s,'en');b.place='farm';expect(grade2(s,b).items.find(x=>x.id==='place').ok).toBe(false)});
+test('FCA en nuestra planta: el precio no lleva el camión al puerto (ICC: entrega en el local del vendedor)',()=>{
+ const c=findCase(c=>c.want==='origin'&&c.mode==='air'),a=perfect2(c,'en');a.term='FCA';a.place='farm';const P=prices(c),noTruck=Math.round((P.exw+c.export)*100)/100;
+ a.fca=noTruck.toFixed(2);expect(grade2(c,a).items.find(x=>x.id==='fca').ok).toBe(true);
+ a.fca=P.fca.toFixed(2);expect(grade2(c,a).items.find(x=>x.id==='fca').ok).toBe(false)});
 test('el lugar escrito: códigos y nombres en inglés o español; otro aeropuerto de la misma ciudad no sirve',()=>{
  const lhr={mode:'air',destPlace:'London Heathrow (LHR)'},mia={mode:'air',destPlace:'Miami (MIA)'},rtm={mode:'sea',destPlace:'Rotterdam'},nrt={mode:'air',destPlace:'Tokyo Narita (NRT)'};
  for(const [c,t,w] of [[lhr,'LHR','dest'],[lhr,'Londres Heathrow','dest'],[lhr,'London Gatwick','other'],[lhr,'LGW','other'],[mia,'Miami International (MIA)','dest'],[mia,'Opa-locka, Miami','other'],

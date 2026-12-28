@@ -25,6 +25,8 @@ import {st,T,CSS,chainData} from '../view.js';
 export {resultCode} from './code.js';
 import {resultCode} from './code.js';
 
+/* lesson options are shown in a fixed shuffled order (the right one is not always first); data-o keeps the original index */
+export function lessonOrder(Lz,k,i){const n=Lz.opts[k].length,h=[...String(Lz.q&&Lz.q[0]||i)].reduce((x,ch)=>(x*31+ch.charCodeAt(0))>>>0,7+i);const ord=[...Array(n).keys()];for(let m=n-1;m>0;m--){const j=(h>>>(m*3))%(m+1);[ord[m],ord[j]]=[ord[j],ord[m]]}if(n>1&&ord[0]===Lz.a&&(h%3)!==0){const t=ord[0];ord[0]=ord[1];ord[1]=t}return ord}
 export function makeStage(def){
  const key='s'+String(def.n).padStart(2,'0');
  for(const [k,v] of Object.entries(def.GLOSS||{}))if(!GLOSS[k])GLOSS[k]=v;
@@ -107,7 +109,7 @@ export function makeStage(def){
    <p><i>«${esc(Lz.phrase)}»</i> ${sayBtn(Lz.phrase)}</p>
    <div class="czCard" style="background:var(--wall2);box-shadow:none;margin-top:10px">
     <p style="margin:0 0 8px;font-weight:700">${T(Lz.q)}</p>
-    ${Lz.opts[k].map((o,j)=>`<button class="z-opt" data-o="${j}" style="width:100%;text-align:left" ${picked!=null?'disabled':''}>${picked!=null?(j===Lz.a?'✓ ':j===picked?'✗ ':''):''}${esc(o)}</button>`).join('')}
+    ${lessonOrder(Lz,k,i).map(j=>[Lz.opts[k][j],j]).map(([o,j])=>`<button class="z-opt" data-o="${j}" style="width:100%;text-align:left" ${picked!=null?'disabled':''}>${picked!=null?(j===Lz.a?'✓ ':j===picked?'✗ ':''):''}${esc(o)}</button>`).join('')}
     ${picked!=null?`<p style="margin:8px 0 0"><b>${picked===Lz.a?L('Correct.','Correcto.'):L('Not quite.','No exactamente.')}</b> ${T(Lz.why)}</p><p class="z-src" style="font-size:12.5px;color:var(--soft);margin:4px 0 0">${L('Source','Fuente')}: ${esc(T(def.SRC[Lz.src]))}</p>`:''}
    </div>
    <details style="margin:10px 0"><summary style="cursor:pointer;font-weight:600">${L('New words','Palabras nuevas')} (${Lz.terms.length})</summary><dl style="margin:6px 0 0">${Lz.terms.map(w=>{const gl=GLOSS[w];return gl?`<dt style="font-weight:700;margin-top:6px">${esc(w)} ${sayBtn(gl[1])}</dt><dd style="margin:0;color:var(--soft)">${esc(ix()?gl[2]:gl[0])}<br><i>${esc(gl[1])}</i></dd>`:''}).join('')}</dl></details>

@@ -114,6 +114,8 @@ export const RULE_SRC2={term:'icc',place:'icc',exw:'policy',fca:'cost',freight:'
 
 /* what each error causes later in the chain (st = stage where it shows up) */
 export const LATER2={
+ ctrTerm:{st:7,t:P2('FOB, CFR or CIF on a container: the risk passes at the ship\'s rail, but the container was handed over days before at the terminal; any damage in between is nobody\'s and the claim stalls.','FOB, CFR o CIF con un contenedor: el riesgo pasa en la borda del barco, pero el contenedor se entregó días antes en el terminal; un daño en medio no es de nadie y el reclamo se traba.')},
+ longValid:{st:4,t:P2('Validity longer than the 30-day policy: if freight or the exchange rate moves, we must honour the old price.','Validez mayor a la política de 30 días: si se mueve el flete o la tasa, debemos respetar el precio viejo.')},
  seaTerm:{st:5,t:P2('A sea-only Incoterm on air cargo: the logistics coordinator does not know who books the flight or where the risk passes, and the boxes wait in the cold room.','Un Incoterm marítimo en carga aérea: el coordinador de logística no sabe quién reserva el vuelo ni dónde pasa el riesgo, y las cajas esperan en el cuarto frío.')},
  wrongTerm:{st:5,t:P2('The Incoterm does not match what the buyer asked for: either we pay a freight we did not charge, or the buyer refuses to pay one he thought was included.','El Incoterm no es el que pidió el comprador: o pagamos un flete que no cobramos, o el comprador se niega a pagar uno que creía incluido.')},
  noPlace:{st:5,t:P2('No named place: discussion over who pays the truck to the airport or port.','Sin lugar convenido: discusión sobre quién paga el camión hasta el aeropuerto o el puerto.')},

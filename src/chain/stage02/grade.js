@@ -32,10 +32,12 @@ export function grade2(c,a){const X=expected2(c,a.term),items=[],miss=new Set(),
  const add=(part,id,rule,pts,max,ok,more={})=>{parts[part]+=pts;items.push({id,rule,ok,pts,max,...more});if(!ok)miss.add(rule)};
  /* 1 · Incoterm and place */
  const tOk=X.terms.includes(a.term);add('term','term','term',tOk?10:0,10,tOk,{got:a.term,want:X.terms,src:c.mode==='sea'?'ctr':undefined});
- if(!tOk){if(SEA_ONLY.includes(a.term))later.add('seaTerm');else later.add('wrongTerm')}
+ if(!tOk){if(SEA_ONLY.includes(a.term))later.add(c.mode==='sea'?'ctrTerm':'seaTerm');else later.add('wrongTerm')}
  const pList=placesOk(c,tOk?a.term:X.term),pWant=pList[0],pOk=!!a.place&&pList.includes(a.place);add('term','place','place',pOk?5:0,5,pOk,{got:a.place,want:pWant});if(!pOk)later.add('noPlace');
  /* 2 · cost sheet */
- const want={exw:X.exw,fca:X.first,frt:X.freight,cpt:X.cpt,cip:X.cip};let low=false;
+ /* FCA at our plant: the buyer's carrier collects there, so the price has no truck to the port */
+ const atPlant=a.term==='FCA'&&a.place==='farm'&&c.want==='origin',fcaWant=atPlant?r2(X.exw+c.export):X.first;
+ const want={exw:X.exw,fca:fcaWant,frt:X.freight,cpt:X.cpt,cip:X.cip};let low=false;
  for(const [k,pts] of lines(c)){const g=num(a[k]),ok=near(g,want[k],1);add('price',k,k==='exw'?'exw':k==='fca'?'fca':k==='frt'||k==='cpt'?'freight':'ins',ok?pts:0,pts,ok,{got:a[k],want:want[k]});
   if(!ok&&Number.isFinite(g)&&g<want[k]-1)low=true;if(!ok&&k==='cip')later.add('noIns')}
  if(low)later.add('lowPrice');
@@ -59,10 +61,10 @@ export function grade2(c,a){const X=expected2(c,a.term),items=[],miss=new Set(),
  /* a real pro forma: total = quantity × unit price (rounded to cents), or the agreed total within USD 1 */
  const toOk=near(tot,base,1)||(unOk&&near(tot,r2(c.qty*un),.011));
  const pvOk=qOk&&toOk&&unOk;add('pi','piVals','pi',(qOk?3:0)+(toOk?6:0)+(unOk?3:0),12,pvOk,{qOk,toOk,unOk,total});if(!pvOk)later.add('piDiff');
- const days=a.piValid?daysBetween(c.base,a.piValid):NaN,vOk=Number.isFinite(days)&&days>0&&days<=POLICY2.validity;add('pi','piValid','valid',vOk?4:0,4,vOk,{days});if(!vOk)later.add('noValid');
+ const days=a.piValid?daysBetween(c.base,a.piValid):NaN,vOk=Number.isFinite(days)&&days>0&&days<=POLICY2.validity;add('pi','piValid','valid',vOk?4:0,4,vOk,{days});if(!vOk)later.add(Number.isFinite(days)&&days>POLICY2.validity?'longValid':'noValid');
  const ppOk=!!a.piPay&&a.piPay===a.pay;add('pi','piPay','pi',ppOk?4:0,4,ppOk);if(!ppOk)later.add('piDiff');
  const score=Math.round(Object.values(parts).reduce((x,y)=>x+y,0));
- const handoff={stage:2,po:c.po||null,unitPrice:Number.isFinite(un)?un:null,freight:X.freight,premium:/CIP|CIF/.test(a.term||'')?X.premium:0,placeTxt:a.placeTxt||'',cond:(a.mail||{}).cond||null,hs:PRODUCTS2[c.product].hs,product:c.product,qty:c.qty,unit:PRODUCTS2[c.product].unit,mode:c.mode,term:a.term,place:a.place,destPlace:c.destPlace,dest:c.dest,buyer:c.buyer,total:Number.isFinite(tot)?tot:total,pay:a.pay,ship:c.ship,valid:a.piValid,termOk:tOk,insOk:c.want!=='insured'||items.find(i=>i.id==='cip').ok,payOk:payOK,priceOk:!low,piOk:pvOk&&ppOk};
+ const handoff={stage:2,po:c.po||null,unitPrice:Number.isFinite(un)?un:null,freight:X.freight,premium:/CIP|CIF/.test(a.term||'')?X.premium:0,placeTxt:a.placeTxt||'',cond:(a.mail||{}).cond||null,hs:c.hs||PRODUCTS2[c.product].hs,currency:'USD',origin:'Colombia',market:c.dest,product:c.product,qty:c.qty,unit:PRODUCTS2[c.product].unit,mode:c.mode,term:a.term,place:a.place,destPlace:c.destPlace,dest:c.dest,buyer:c.buyer,total:Number.isFinite(tot)?tot:total,pay:a.pay,ship:c.ship,valid:a.piValid,termOk:tOk,insOk:c.want!=='insured'||items.find(i=>i.id==='cip').ok,payOk:payOK,priceOk:!low,piOk:pvOk&&ppOk};
  return {score,max:100,parts,items,miss:[...miss],later:[...later],exp:X,handoff}}
 
 /* everything right, for tests and the class solution */
