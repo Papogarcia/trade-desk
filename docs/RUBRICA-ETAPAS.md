@@ -164,43 +164,61 @@ G6. Inducción, guía del ejecutivo de ventas internacionales, solución con los
 
 ## Etapa 3 · Empaque y cadena de frío (coordinador de empaque y calidad)
 Borrador escrito el 28 dic. 2026 a partir de `docs/cadena/ETAPA-3-EMPAQUE.md`, antes de programar.
+**Revisada por agente aparte el 28 dic. 2026 — fija.**
 
 ### Contenido
-1. El plan de estiba prueba las dos orientaciones de la caja sobre la base y usa la que deja más cajas por cama.
-2. El número de camas sale de la altura máxima del agente menos el alto de la estiba, dividido por el alto de la caja y redondeado hacia abajo.
-3. Una estiba de madera solo se acepta con marca NIMF 15 completa (símbolo CIPF, código de país, código del productor y HT o MB), y la de madera procesada o plástico se acepta sin marca.
-4. Para un destino en EE. UU. el rótulo exige el país de origen con su nombre en inglés, y la etapa lo relaciona con el arancel adicional de 10 %.
-5. La temperatura que se fija corresponde al rango de la fuente para cada perecedero (rosa 0–1 °C, gulupa 7–10 °C) y los no perecederos van a temperatura ambiente.
-6. La inspección cuenta unidades defectuosas (no defectos) y compara con Ac y Re del plan que corresponde al tamaño del lote y al AQL pactado.
+1. El plan de estiba prueba las dos orientaciones de la caja sobre la base de 120 × 100 cm y usa la que deja más cajas por cama.
+2. Una estiba de madera se rechaza si su marca NIMF 15 no trae código de tratamiento o código de país, está hecha a mano, es una etiqueta adhesiva o lleva un código de tratamiento que no existe.
+3. Para un destino en EE. UU., el rótulo acepta «Product of Colombia» o «Made in Colombia» como origen y rechaza el nombre de una ciudad o de una región.
+4. La temperatura aceptada para cada perecedero coincide con su fuente: rosa 0–1 °C y gulupa 7–10 °C (UC Davis), y uchuva 2–10 °C, marcado como rango del juego.
+5. Guardar la gulupa en el cuarto de flores o las rosas en el de frutas se califica como error de etileno, con la tabla de compatibilidad de UC Davis como fuente, y no como un simple error de temperatura.
+6. En modo cadena, una flor de la etapa 1 distinta de la rosa (clavel, crisantemo, hortensia, rosa preservada, plantas de rosa) recibe el cuarto, el rango y la fuente de esa flor, y no los de la uchuva ni los de la rosa.
+7. Los pesos netos por caja, las taras y los precios de las estibas aparecen en pantalla marcados como estimado del juego.
+8. Las etapas 4 y 5 reciben las estibas y los pesos totales que el estudiante escribió en la lista de empaque (no los de la solución), porque esa lista es el relevo a documentos y reserva.
 
 ### Motivación
-7. Elegir estiba obliga a pesar costo contra trámite (madera con NIMF 15, plástico o aglomerado) sin una opción gratis y perfecta.
-8. Un lote en el límite del número de aceptación pone al estudiante a decidir con la tabla, sabiendo que rechazar también cuesta.
+9. En unos casos la estiba de madera con NIMF 15 es la más barata que cumple y en otros lo es la de aglomerado, así que hay que revisar el catálogo en cada caso y no sirve una regla fija.
+10. Un lote con defectuosos justo en el número de aceptación obliga a decidir con la tabla, sabiendo que retener un lote que cumple hace perder la reserva.
 
 ### Usabilidad
-9. Al cambiar la altura o la orientación, el plan de estiba muestra cuántas cajas caben y si la estiba pasa de la altura máxima, sin borrar lo escrito.
-10. En celular se marcan las unidades defectuosas de la bandeja con un toque y se ve el conteo, sin que la bandeja se salga de la pantalla.
+11. Al escribir el número de camas, la hoja muestra el alto total de la estiba y avisa si pasa la altura máxima del agente de carga.
+12. En celular, el registro del inspector (unidad, defecto, mayor o menor) se lee completo, con desplazamiento, sin salirse de la pantalla.
 
 ### Apariencia
-11. La bodega se reconoce como un área de empaque de exportación (estibas, cajas, cuarto frío, báscula, zuncho) y se distingue de la oficina de ventas de la etapa 2.
-12. La marca NIMF 15 y el rótulo del bulto se ven como reales (proporciones, campos, pictogramas reconocibles) sin copiar logotipos de empresas.
+13. La bodega se reconoce como un área de empaque de exportación (estibas, cajas, cuarto frío, báscula, zuncho) y se distingue de la oficina de ventas de la etapa 2.
+14. La marca NIMF 15 de cada oferta se ve como una marca estarcida real (símbolo a la izquierda, código de país y productor, código de tratamiento), con un símbolo propio del juego en lugar del de la CIPF y avisado en pantalla.
 
 ### Aprendizaje
-13. Después de jugar, el estudiante puede decir qué elementos lleva una marca NIMF 15 y reconocer una marca inválida.
-14. Después de jugar, el estudiante puede calcular cuántas estibas necesita un pedido dadas las medidas de la caja y la altura máxima.
-15. Después de jugar, el estudiante puede encontrar en la tabla la muestra y el número de aceptación para un lote y un AQL dados, y decidir.
+15. Después de jugar, el estudiante puede calcular cuántas estibas necesita un pedido dadas las medidas de la caja, la estiba y la altura máxima.
+16. Después de jugar, el estudiante decide un lote contando unidades con defecto mayor (una unidad con dos defectos cuenta una vez, los menores no cuentan) contra el Ac y el Re de la tabla.
 
 ### Inglés
-16. Las instrucciones del comprador y del agente de carga usan el lenguaje real del oficio (shipping marks, carton, pallet, max height, ISPM 15, gross/net weight, keep refrigerated, AQL).
-17. El estudiante escribe el rótulo en inglés (Product of Colombia, Gross weight, Net weight, Package 1 of N) y responde en inglés al comprador con el resultado de la inspección.
+17. Los correos del comprador y del agente de carga usan el lenguaje real del oficio (shipping marks, carton, pallet, maximum pallet height, ISPM 15, gross/net weight, keep refrigerated, temperature logger, AQL, major defects).
+18. El estudiante responde en inglés al comprador con el resultado real de la inspección («passed» y despacho, o «did not pass» y retención) y las cifras de la muestra.
 
 ### G · Funcionalidad esperada (se responde con pruebas ejecutadas)
-G1. Las tareas del cargo se hacen y no solo se leen: calcular cajas por cama, camas, cajas por estiba, estibas y peso bruto; revisar la marca de la estiba; llenar el rótulo y escoger pictogramas; fijar la temperatura; marcar las unidades defectuosas y decidir el lote.
-G2. Recibe de la etapa 2 producto, cantidad de cajas, unidades por caja, comprador, destino, Incoterm y modo; entrega a las etapas 4, 5, 7 y 9 la lista de empaque con bultos, estibas, pesos neto y bruto, medidas, marcas, temperatura y resultado de calidad.
-G3. Cada error posible (estiba más alta que la máxima, cálculo de estibas o peso errado, madera sin marca o con marca inválida, origen ausente o no en inglés para EE. UU., pictogramas que faltan o sobran, temperatura fuera de rango, gulupa con rosas, lote aceptado sobre Re o rechazado bajo Ac) se detecta, se explica con su fuente y deja su consecuencia en la etapa 4, 5, 7 o 9 según la ficha.
-G4. Toda respuesta correcta se acepta (cualquier orientación que dé el máximo, coma o punto decimal, peso con redondeo razonable, «Product of Colombia» o «Made in Colombia», cualquier temperatura dentro del rango) y toda incorrecta se rechaza.
-G5. Se puede terminar la etapa jugando todo bien, todo mal o al azar sin quedar bloqueado, y la cadena sigue con el error a cuestas.
-G6. Inducción, guía del coordinador de empaque y calidad, solución con los números del caso, práctica con productos, cajas, alturas y lotes variados, guardado a mitad del plan y código del profesor funcionan.
+G1. Las tareas del cargo se hacen y no solo se leen: calcular cajas por cama, camas, cajas por estiba, estibas y peso bruto de una estiba llena; revisar la marca de cada estiba y comprar una; llenar el rótulo y escoger pictogramas; escoger cuarto, temperatura y registrador; buscar letra, muestra, Ac y Re en la tabla, contar unidades defectuosas en el registro del inspector y decidir el lote; llenar la lista de empaque y la respuesta al comprador.
+G2. Recibe de la etapa 2 producto (incluidas las flores de la etapa 1), cantidad de cajas, unidades por caja, comprador, destino y lugar, Incoterm, modo, fecha de despacho y número de pedido, con los errores que trae; entrega a las etapas 4, 5, 7, 8 y 9 la lista de empaque con estibas y su tipo, pesos neto y bruto totales, medidas, marcas, temperatura fijada y resultado de calidad.
+G3. Cada error posible (estiba más alta que la máxima, cálculo de estibas o peso errado, madera sin marca o con marca inválida, estiba que cumple pero no es la más barata, origen ausente o no en inglés para EE. UU., contenido escrito en el rótulo, pictogramas que faltan o sobran, cuarto o temperatura fuera de rango, gulupa con rosas, perecedero sin registrador, defectuosos mal contados, lote aceptado con defectuosos ≥ Re o rechazado con defectuosos ≤ Ac, respuesta al comprador que no dice el resultado real) se detecta, se explica con su fuente y deja su consecuencia en la etapa 4, 5, 7, 8 o 9 según la ficha.
+G4. Toda respuesta correcta se acepta (cualquier orientación que dé el máximo, medidas de la caja en cualquier orden, coma o punto decimal, peso de la estiba llena con ±1 kg, «Product of Colombia» o «Made in Colombia», cualquier temperatura dentro del rango, estiba de plástico o aglomerado sin marca) y toda incorrecta se rechaza (ciudad o región como origen, madera con marca inválida, temperatura fuera de rango, pictogramas de más).
+G5. Se puede terminar la etapa jugando todo bien, todo mal o al azar sin quedar bloqueado, también con lotes de menos de 51 o más de 10 000 unidades (se inspeccionan en cajas) y con cualquier flor de la etapa 1, y la cadena sigue con el error a cuestas.
+G6. Inducción, guía del coordinador de empaque y calidad, solución con los números del caso, práctica con productos, cajas, alturas, estibas y lotes variados, guardado a mitad del plan y código del profesor funcionan.
+
+### Cambios de la revisión
+- Quitada 2 del borrador (redondeo de las camas): queda en el aviso de altura (11), en el cálculo de estibas (15) y en G3.
+- Partida 3 (NIMF 15): la marca inválida quedó en 2; el plástico y el aglomerado sin marca pasaron a G4 como respuesta correcta.
+- 4 del borrador (origen en EE. UU. más arancel): medía dos cosas. Quedó lo que se acepta y lo que se rechaza como origen (3); el 10 % ya está en G3.
+- 5 (temperaturas): se quitó «los no perecederos a ambiente», que era otra idea, y se exige que la uchuva figure como rango del juego (4).
+- 6 (unidades frente a Ac/Re) pasó a aprendizaje como una sola idea (16); la tabla quedó en G1.
+- 9 (plan de estiba): medía dos cosas. Quedó el aviso de altura (11), que el juego sí muestra.
+- 10 (marcar la bandeja en celular): el juego no tiene bandeja sino el registro del inspector; se preguntó por ese registro (12).
+- 12 (marca y rótulo «reales»): medía dos cosas. Quedó la marca NIMF 15 con el aviso del símbolo sustituto (14).
+- 13 (elementos de la marca): repetía la 2; 15 (buscar en la tabla y decidir) se unió con el conteo de unidades (16).
+- 17 (rótulo y correo en inglés): medía dos cosas. El origen en inglés está en 3; quedó la respuesta con el resultado real (18).
+- Nuevas: separación por etileno (5), flores de la etapa 1 en modo cadena (6), estimados del juego a la vista (7), la lista de empaque como relevo (8) y las ofertas que cambian de caso a caso (9).
+- 7 del borrador («sin una opción gratis y perfecta»): no se podía verificar; se reemplazó por la 9.
+- G2 agrega fecha, pedido, flores de la etapa 1 y la etapa 8; G3 agrega estiba más cara, contenido escrito, registrador, conteo y respuesta al comprador; G4 lista lo que se rechaza; G5 agrega lotes fuera de 51–10 000 y flores de la etapa 1.
+- Ver «Revisión del 28 dic. 2026 (agente)» en la ficha: las preguntas 4 a 6 y G2 tocan hallazgos del código (fuente de la uchuva citada para otras flores, hoja de frío sin esas flores, plantas de rosa en el cuarto de la gulupa, relevo sin temperatura fijada ni marcas).
 
 ## Etapa 4 · Documentos (analista documental de exportaciones)
 Borrador escrito el 28 dic. 2026 a partir de `docs/cadena/ETAPA-4-DOCUMENTOS.md`, antes de programar.

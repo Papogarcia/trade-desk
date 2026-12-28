@@ -60,12 +60,14 @@ export const MARK_FAULTS={
  noCountry:P2('The two-letter ISO country code is missing','Falta el código ISO de dos letras del país'),
  hand:P2('The mark is hand-drawn','La marca está hecha a mano'),
  sticker:P2('The mark is a stick-on label','La marca es una etiqueta adhesiva'),
- badCode:P2('"XT" is not an ISPM 15 treatment code','«XT» no es un código de tratamiento de la NIMF 15'),
+ badCode:P2('"XT" is not an ISPM 15 treatment code (HT, MB, DH or SF)','«XT» no es un código de tratamiento de la NIMF 15'),
  noMark:P2('There is no ISPM 15 mark at all','No tiene marca NIMF 15')};
 
 /* the sampling plan the game uses: MIL-STD-105E tables I and II-A, general level II, normal, single.
    [lot from, lot to, letter, sample, {AQL: [Ac, Re]}] */
 export const PLAN3=[
+ [16,25,'C',5,{'1.0':null,'1.5':null,'2.5':[0,1],'4.0':null}],
+ [26,50,'D',8,{'1.0':null,'1.5':[0,1],'2.5':null,'4.0':null}],
  [51,90,'E',13,{'1.0':[0,1],'1.5':null,'2.5':null,'4.0':[1,2]}],
  [91,150,'F',20,{'1.0':null,'1.5':null,'2.5':[1,2],'4.0':[2,3]}],
  [151,280,'G',32,{'1.0':null,'1.5':[1,2],'2.5':[2,3],'4.0':[3,4]}],
@@ -98,14 +100,14 @@ export const RULE3={
  layer:P2('Boxes per layer: try both orientations of the box on the pallet base and keep the larger count.','Cajas por cama: prueba las dos orientaciones de la caja sobre la base y quédate con la que da más.'),
  layers:P2('Layers = (maximum height − pallet height) ÷ box height, rounded down. A pallet above the forwarder\'s maximum is refused.','Camas = (altura máxima − alto de la estiba) ÷ alto de la caja, redondeado hacia abajo. Una estiba más alta que la máxima del agente se rechaza.'),
  pallets:P2('Pallets = boxes ÷ boxes per pallet, rounded up. Gross weight per full pallet = boxes × gross kg + pallet tare.','Estibas = cajas ÷ cajas por estiba, redondeado hacia arriba. Peso bruto de una estiba llena = cajas × kg brutos + tara de la estiba.'),
- ispm:P2('Wood packaging in international trade must be treated and carry the ISPM 15 mark: IPPC symbol, ISO country code, producer code and HT or MB, not hand-drawn, not a label. Processed wood and plastic are outside ISPM 15.','El embalaje de madera en comercio internacional debe ir tratado y con la marca NIMF 15: símbolo CIPF, código ISO del país, código del productor y HT o MB, no hecha a mano ni en etiqueta. La madera procesada y el plástico quedan fuera de la NIMF 15.'),
+ ispm:P2('Wood packaging in international trade must be treated and carry the ISPM 15 mark: IPPC symbol, ISO country code, producer code and the treatment code (HT, MB, DH or SF), not hand-drawn, not a label. Processed wood and plastic are outside ISPM 15.','El embalaje de madera en comercio internacional debe ir tratado y con la marca NIMF 15: símbolo CIPF, código ISO del país, código del productor y el código del tratamiento (HT, MB, DH o SF), no hecha a mano ni en etiqueta. La madera procesada y el plástico quedan fuera de la NIMF 15.'),
  cheap:P2('Company policy: among the pallets that comply, buy the cheapest.','Política de la empresa: entre las estibas que cumplen, compra la más barata.'),
  origin:P2('For the United States the country of origin must appear in English, legibly and indelibly (19 CFR 134.11, 134.41); unmarked goods pay 10 % extra duty (19 CFR 134.2).','Para Estados Unidos el país de origen debe ir en inglés, legible e indeleble (19 CFR 134.11 y 134.41); sin marca se paga un arancel adicional de 10 % (19 CFR 134.2).'),
  marks:P2('Shipping marks: buyer\'s mark, destination, order number, package number, gross and net weight in kg, dimensions in cm, origin. Do not write what is inside.','Rótulo: marca del comprador, destino, número de pedido, número de bulto, pesos bruto y neto en kg, medidas en cm y origen. No escribas qué hay adentro.'),
  syms:P2('Use only the ISO 780 handling symbols that apply to the goods.','Usa solo los pictogramas ISO 780 que aplican a la mercancía.'),
  temp:P2('Store roses dry at 0–1 °C; partially ripe passion fruit at 7–10 °C; cape gooseberry refrigerated (the game accepts 2–10 °C). Non-perishables go at ambient temperature.','Rosa en seco a 0–1 °C; gulupa parcialmente madura a 7–10 °C; uchuva refrigerada (el juego acepta 2–10 °C). Lo no perecedero va a temperatura ambiente.'),
  eth:P2('Passion fruit is among the highest ethylene producers and some roses are ethylene-sensitive: do not store them together.','La gulupa es de las frutas que más etileno producen y algunas rosas son sensibles al etileno: no se guardan juntas.'),
- logger:P2('A perishable load travels with a temperature logger so the cold chain can be proved.','Una carga perecedera viaja con registrador de temperatura para poder demostrar la cadena de frío.'),
+ logger:P2('Company policy: a perishable load travels with a temperature logger so the cold chain can be proved.','Política de la empresa: una carga perecedera viaja con registrador de temperatura para poder demostrar la cadena de frío.'),
  aql:P2('Sampling by attributes (level II, normal, single): the lot size gives the code letter and sample size; the AQL gives Ac and Re. Defective units ≤ Ac: accept. ≥ Re: reject. Count defective units, not defects; minor defects do not count against a major-defect AQL.','Muestreo por atributos (nivel II, normal, simple): el tamaño del lote da la letra y la muestra; el AQL da Ac y Re. Unidades defectuosas ≤ Ac: se acepta. ≥ Re: se rechaza. Se cuentan unidades defectuosas, no defectos; los defectos menores no cuentan contra un AQL de defectos mayores.')};
 export const WHY3={
  layer:P2('A badly oriented box wastes space: more pallets, more freight.','Una caja mal orientada desperdicia espacio: más estibas y más flete.'),
@@ -126,15 +128,15 @@ export const SRC3={
  iso780:P2('ISO 780:2015, Graphical symbols for handling and storage of packages. iso.org — consulted 28 Dec. 2026','ISO 780:2015, símbolos gráficos para manejo y almacenamiento de bultos. iso.org — consultado el 28 dic. 2026'),
  cfr:P2('19 CFR 134.2, 134.11 and 134.41 (country of origin marking). ecfr.gov — consulted 28 Dec. 2026','19 CFR 134.2, 134.11 y 134.41 (marcado del país de origen). ecfr.gov — consultado el 28 dic. 2026'),
  rose:P2('UC Davis Postharvest Center, «Rose»: store dry at 0–1 °C; some cultivars are ethylene sensitive. postharvest.ucdavis.edu — consulted 28 Dec. 2026','UC Davis Postharvest Center, «Rose»: guardar en seco a 0–1 °C; algunos cultivares son sensibles al etileno. postharvest.ucdavis.edu — consultado el 28 dic. 2026'),
- passion:P2('UC Davis Postharvest Center, «Passion Fruit» (A. Kader): 7–10 °C partially ripe, 90–95% RH; highest ethylene producer. postharvest.ucdavis.edu — consulted 28 Dec. 2026','UC Davis Postharvest Center, «Passion Fruit» (A. Kader): 7–10 °C parcialmente madura, 90–95 % HR; el mayor productor de etileno. postharvest.ucdavis.edu — consultado el 28 dic. 2026'),
+ passion:P2('UC Davis Postharvest Center, «Passion Fruit» (A. Kader): 7–10 °C partially ripe, 90–95% RH; among the highest ethylene producers. postharvest.ucdavis.edu — consulted 28 Dec. 2026','UC Davis Postharvest Center, «Passion Fruit» (A. Kader): 7–10 °C parcialmente madura, 90–95 % HR; de los mayores productores de etileno. postharvest.ucdavis.edu — consultado el 28 dic. 2026'),
  physalis:P2('Balaguera-López et al. (2015), Agronomía Colombiana 33(3) (2 and 6 °C); García-Muñoz and Tarazona (2024), AIMS Agriculture and Food 9(3) (10 °C). Game range 2–10 °C based on these studies — consulted 28 Dec. 2026','Balaguera-López et al. (2015), Agronomía Colombiana 33(3) (2 y 6 °C); García-Muñoz y Tarazona (2024), AIMS Agriculture and Food 9(3) (10 °C). Rango del juego 2–10 °C basado en esos estudios — consultado el 28 dic. 2026'),
  temperate:P2('UC Davis Postharvest Center: most temperate cut flowers are stored at 0–1 °C (note in «Bouvardia»). postharvest.ucdavis.edu — consulted 28 Dec. 2026','UC Davis Postharvest Center: la mayoría de las flores de corte de clima templado se guardan a 0–1 °C (nota en «Bouvardia»). postharvest.ucdavis.edu — consultado el 28 dic. 2026'),
  compat:P2('UC Davis Postharvest Center, Compatibility chart for short-term transport or storage (ethylene below 1 ppm; keep producers and sensitive products apart) — consulted 28 Dec. 2026','UC Davis Postharvest Center, tabla de compatibilidad para transporte o almacenamiento corto (etileno bajo 1 ppm; separar productores y sensibles) — consultado el 28 dic. 2026'),
  aql:P2('U.S. DoD, MIL-STD-105E (1989): 3.1, 4.9.1, 4.10.1.1, tables I and II-A (numbers kept in ANSI/ASQ Z1.4 and ISO 2859-1). Values pending validation by a quality expert — consulted 28 Dec. 2026','U.S. DoD, MIL-STD-105E (1989): 3.1, 4.9.1, 4.10.1.1, tablas I y II-A (números conservados en ANSI/ASQ Z1.4 e ISO 2859-1). Valores pendientes de validación por un experto en calidad — consultado el 28 dic. 2026'),
- policy:P2('Ruta Andina Export packing purchase policy (fictional company; game estimate)','Política de compras de empaque de Ruta Andina Export (empresa ficticia; estimado del juego)'),
+ policy:P2('Ruta Andina Export internal policy: packing purchases and temperature loggers (fictional company; game estimate)','Política interna de Ruta Andina Export: compras de empaque y registradores de temperatura (empresa ficticia; estimado del juego)'),
  plan:P2('The forwarder\'s instruction in the case and the arithmetic of the pallet plan (pallet tares: game estimate)','La instrucción del agente de carga del caso y la aritmética del plan de estiba (taras de estiba: estimado del juego)'),
  job:P2('Real job offers in Colombia (elempleo, computrabajo, magneto365) — consulted 28 Dec. 2026','Ofertas de empleo reales en Colombia (elempleo, computrabajo, magneto365) — consultado el 28 dic. 2026')};
-export const RULE_SRC3={layer:'plan',layers:'plan',pallets:'plan',ispm:'ispm',cheap:'policy',origin:'cfr',marks:'marks',syms:'iso780',temp:'rose',eth:'compat',logger:'compat',aql:'aql'};
+export const RULE_SRC3={layer:'plan',layers:'plan',pallets:'plan',ispm:'ispm',cheap:'policy',origin:'cfr',marks:'marks',syms:'iso780',temp:'rose',eth:'compat',logger:'policy',aql:'aql'};
 /* temperature source depends on the product */
 export const tempSrc=p=>p==='rose'?'rose':p==='gulupa'?'passion':p==='physalis'?'physalis':p.startsWith('fl_')&&p!=='fl_preserved'&&p!=='fl_roseplant'?'temperate':'plan';
 

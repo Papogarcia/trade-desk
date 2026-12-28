@@ -1,0 +1,69 @@
+/* Cadena exportadora · Etapa 4 «Documentos» — los datos del cargo (analista documental de exportaciones).
+   La factura comercial nace de la proforma (etapa 2) y cuadra con la lista de empaque (etapa 3); la prueba de origen
+   depende del destino y del acuerdo comercial; los borradores del agente de carga y de la agencia de aduanas se revisan
+   contra esos dos documentos. Fuentes y fecha de consulta: docs/cadena/ETAPA-4-DOCUMENTOS.md. */
+import {PRODUCTS2,DESTS2,BUYERS2} from '../stage02/data.js';
+export {PRODUCTS2,DESTS2,BUYERS2};
+const P2=(en,es)=>[en,es];
+export const REVIEWED4='2026-12-28';
+
+/* proofs of origin the student can choose */
+export const ORIGIN4={
+ apc:P2('Certification of origin, Colombia–US Trade Promotion Agreement (self-certified by the exporter, art. 4.15)','Certificación de origen del Acuerdo de Promoción Comercial Colombia–EE. UU. (autocertificación del exportador, art. 4.15)'),
+ bsf459:P2('Certificate of Origin BSF459, Canada–Colombia FTA (signed by the exporter)','Certificado de origen BSF459 del TLC Canadá–Colombia (lo firma el exportador)'),
+ invDecl:P2('Origin declaration on the invoice (shipments up to EUR 6,000, any exporter)','Declaración de origen en la factura (envíos de hasta 6.000 euros, cualquier exportador)'),
+ eur1:P2('EUR.1 movement certificate issued through DIAN (above EUR 6,000, not an approved exporter)','Certificado de circulación EUR.1 expedido por la DIAN (más de 6.000 euros, sin ser exportador autorizado)'),
+ none:P2('No preferential proof of origin (no trade agreement in force)','Ninguna prueba de origen preferencial (no hay acuerdo comercial vigente)')};
+export const ORIGIN_ORDER4=['apc','bsf459','invDecl','eur1','none'];
+/* the right proof for a destination and a value in euros (Ruta Andina is not an approved exporter: game fact) */
+export function originFor(dest,eur){if(dest==='us')return 'apc';if(dest==='ca')return 'bsf459';if(dest==='uk'||dest==='nl')return eur<=6000?'invDecl':'eur1';return 'none'}
+export const AGREE4={us:P2('Colombia–US Trade Promotion Agreement (in force)','Acuerdo de Promoción Comercial Colombia–EE. UU. (vigente)'),ca:P2('Canada–Colombia FTA (in force)','TLC Canadá–Colombia (vigente)'),
+ uk:P2('UK–Colombia, Ecuador and Peru Trade Agreement (in force)','Acuerdo comercial Reino Unido–Colombia, Ecuador y Perú (vigente)'),nl:P2('EU–Colombia, Peru and Ecuador Trade Agreement (in force)','Acuerdo comercial UE–Colombia, Perú y Ecuador (vigente)'),
+ jp:P2('No agreement in force (EPA negotiation reactivated in August 2026)','Sin acuerdo vigente (negociación del EPA reactivada en agosto de 2026)')};
+
+/* words a clear commercial description must carry, by product (English) */
+export const DESC4={rose:[/\broses?\b/],gulupa:[/passion ?fruit|gulupa/],physalis:[/gooseberr|physalis|golden ?berr|uchuva/],cosmetic:[/soap/],coffee:[/coffee/],candy:[/cand(y|ies)|lollipop/],swim:[/swim/],
+ fl_carnMini:[/carnation/],fl_carn:[/carnation/],fl_pompon:[/chrysanthemum|pompon/],fl_disbud:[/chrysanthemum|disbud/],fl_alstro:[/alstroemeria/],fl_gyp:[/gypsophila|baby'?s ?breath/],fl_hydr:[/hydrangea/],fl_preserved:[/preserved/,/roses?/],fl_roseplant:[/plants?|cuttings?/,/roses?/]};
+export const FRESH4=p=>/^(rose|gulupa|physalis)$/.test(p)||(p.startsWith('fl_')&&!['fl_preserved','fl_roseplant'].includes(p));
+
+/* the fields of the third-party drafts */
+export const AWB4=[['shipper',P2('Shipper','Exportador')],['consignee',P2('Consignee','Consignatario')],['from',P2('Airport / port of departure','Aeropuerto o puerto de salida')],['to',P2('Airport / port of destination','Aeropuerto o puerto de destino')],
+ ['pieces',P2('Pieces (pallets)','Piezas (estibas)')],['gross',P2('Gross weight (kg)','Peso bruto (kg)')],['goods',P2('Nature and quantity of goods','Naturaleza y cantidad de la mercancía')]];
+export const DEX4=[['exporter',P2('Exporter and NIT','Exportador y NIT')],['buyer',P2('Buyer','Comprador')],['country',P2('Country of destination','País de destino')],['hs',P2('Subheading','Subpartida')],
+ ['qty',P2('Quantity (commercial units)','Cantidad (unidades comerciales)')],['net',P2('Net weight (kg)','Peso neto (kg)')],['gross',P2('Gross weight (kg)','Peso bruto (kg)')],['invNo',P2('Invoice number','Número de factura')],['value',P2('Invoice value (USD)','Valor de la factura (USD)')]];
+
+export const RULE4={
+ inv:P2('The commercial invoice carries the deal of the pro forma: description, quantity, unit price, total, currency, Incoterm® with place and payment terms.','La factura comercial lleva el trato de la proforma: descripción, cantidad, precio unitario, total, moneda, Incoterm® con lugar y forma de pago.'),
+ port:P2('For the United States the invoice names the port of entry (19 CFR 141.86(a)(1)); we name the destination airport or port for every buyer.','Para EE. UU. la factura nombra el puerto de entrada (19 CFR 141.86(a)(1)); nombramos el aeropuerto o puerto de destino para todo comprador.'),
+ desc:P2('A clear commercial description in English, not only the subheading.','Una descripción comercial clara en inglés, no solo la subpartida.'),
+ pl:P2('Packages and weights on the invoice are those of the packing list.','Los bultos y pesos de la factura son los de la lista de empaque.'),
+ split:P2('When the price includes freight (CPT) or freight and insurance (CIP), show them apart from the value of the goods.','Cuando el precio incluye flete (CPT) o flete y seguro (CIP), se muestran aparte del valor de la mercancía.'),
+ origin:P2('The proof of origin depends on the destination and the agreement: US self-certification, Canada BSF459, EU and UK invoice declaration up to EUR 6,000 (EUR.1 above, if not an approved exporter), none for Japan.','La prueba de origen depende del destino y del acuerdo: autocertificación para EE. UU., BSF459 para Canadá, declaración en factura para la UE y el Reino Unido hasta 6.000 euros (EUR.1 por encima, sin ser exportador autorizado), ninguna para Japón.'),
+ review:P2('Check every field of a third-party draft against the invoice and the packing list; ask for each correction with the right value.','Revisa cada dato del borrador de un tercero contra la factura y la lista de empaque; pide cada corrección con el valor correcto.'),
+ alarm:P2('Flag only real differences: a false alarm delays the shipment for nothing.','Marca solo diferencias reales: una falsa alarma demora el embarque por nada.')};
+export const WHY4={
+ inv:P2('The bank, the buyer and both customs compare the invoice with the pro forma: any difference stops the payment or the goods.','El banco, el comprador y las dos aduanas comparan la factura con la proforma: cualquier diferencia frena el pago o la mercancía.'),
+ port:P2('Customs at destination uses it to receive the entry.','La aduana de destino lo usa para recibir la declaración.'),
+ desc:P2('A vague description makes customs ask questions or hold the goods.','Una descripción vaga hace que la aduana pregunte o retenga la mercancía.'),
+ pl:P2('Customs compares the invoice, the packing list and the scale.','La aduana compara la factura, la lista de empaque y la báscula.'),
+ split:P2('Customs values the goods; if freight and insurance are mixed in, it may use its own criterion.','La aduana valora la mercancía; si el flete y el seguro van mezclados, puede usar su propio criterio.'),
+ origin:P2('Without the right proof the buyer pays the full duty instead of the preferential one.','Sin la prueba correcta el comprador paga el arancel pleno en vez del preferencial.'),
+ review:P2('A draft that does not match travels as a document that does not match: the cargo is held.','Un borrador que no cuadra viaja como un documento que no cuadra: la carga se retiene.'),
+ alarm:P2('Every correction request costs a day with the forwarder or the agency.','Cada solicitud de corrección cuesta un día con el agente o la agencia.')};
+export const SRC4={
+ cfr:P2('19 CFR 141.86, Contents of invoices and general requirements. ecfr.gov — consulted 28 Dec. 2026','19 CFR 141.86, contenido de las facturas. ecfr.gov — consultado el 28 dic. 2026'),
+ pi:P2('U.S. ITA, «Pro Forma Invoice», «Commercial Invoice» and «Packing List». trade.gov — consulted 28 Dec. 2026','U.S. ITA, «Pro Forma Invoice», «Commercial Invoice» y «Packing List». trade.gov — consultado el 28 dic. 2026'),
+ fedex:P2('FedEx, «How to fill out a commercial invoice» (freight and insurance shown separately). fedex.com — consulted 28 Dec. 2026','FedEx, «How to fill out a commercial invoice» (flete y seguro por separado). fedex.com — consultado el 28 dic. 2026'),
+ origin:P2('DIAN: US–Colombia TPA FAQ (art. 4.15 self-certification) and «exports under EUR 6,000 do not need EUR.1»; CBSA: BSF459; MinCIT: agreements in force and the Japan EPA reactivated on 27 Aug. 2026 — consulted 28 Dec. 2026','DIAN: preguntas del APC con EE. UU. (autocertificación, art. 4.15) y «exportaciones de menos de 6.000 euros no requieren EUR.1»; CBSA: BSF459; MinCIT: acuerdos vigentes y EPA con Japón reactivado el 27 ago. 2026 — consultado el 28 dic. 2026'),
+ job:P2('The job of the documentary analyst: compare third-party drafts with the invoice and the packing list (same task as level 1 of the story mode)','El trabajo del analista documental: comparar los borradores de terceros con la factura y la lista de empaque (la misma tarea del nivel 1 del modo historia)'),
+ game:P2('Exchange rate of the day and invoice numbering: game estimate (fictional company)','Tasa de cambio del día y numeración de facturas: estimado del juego (empresa ficticia)')};
+export const RULE_SRC4={inv:'pi',port:'cfr',desc:'cfr',pl:'pi',split:'fedex',origin:'origin',review:'job',alarm:'job'};
+export const LATER4={
+ inv:{st:8,t:P2('The bank or the buyer objects to the invoice and the payment is delayed.','El banco o el comprador objeta la factura y el pago se demora.')},
+ port:{st:9,t:P2('Customs at destination asks for the port of entry before receiving the goods.','La aduana de destino pide el puerto de entrada antes de recibir la mercancía.')},
+ desc:{st:9,t:P2('Customs at destination holds the goods to ask what they are.','La aduana de destino retiene la mercancía para preguntar qué es.')},
+ pl:{st:6,t:P2('Export customs stops the cargo: invoice, packing list and scale do not match.','La aduana de salida detiene la carga: factura, lista de empaque y báscula no cuadran.')},
+ split:{st:9,t:P2('Customs at destination may value the goods with freight and insurance inside.','La aduana de destino puede valorar la mercancía con el flete y el seguro adentro.')},
+ origin:{st:9,t:P2('The buyer pays the full duty instead of the preferential one, or loses time with a proof that does not apply.','El comprador paga el arancel pleno en vez del preferencial, o pierde tiempo con una prueba que no aplica.')},
+ review:{st:7,t:P2('The cargo travels with a document that does not match and is held at the terminal or at destination.','La carga viaja con un documento que no cuadra y se retiene en la terminal o en destino.')},
+ alarm:{st:5,t:P2('A correction asked for nothing delays the booking one day.','Una corrección pedida por nada demora un día la reserva.')}};

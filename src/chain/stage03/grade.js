@@ -1,6 +1,6 @@
 /* Cadena exportadora · Etapa 3 — calificación. Cada parte compara lo que hizo el estudiante con lo que sale de las
    reglas y de los datos del caso; cada error trae su regla, su fuente y lo que causa más adelante. */
-import {PRODUCTS2,DESTS2,PACK3,PALLETS3,SYMS3,RULE3,WHY3,SRC3,RULE_SRC3,LATER3,tempRange,roomOf,tempSrc,planFor} from './data.js';
+import {boxOf,PRODUCTS2,DESTS2,PACK3,PALLETS3,SYMS3,RULE3,WHY3,SRC3,RULE_SRC3,LATER3,tempRange,roomOf,tempSrc,planFor} from './data.js';
 import {plan,planWith,okOffer,bestOffer} from './cases.js';
 import {num,near} from '../kit/num.js';
 export const MAX3={plan:25,pallet:15,label:20,cold:15,quality:20,list:5};
@@ -41,7 +41,8 @@ export function grade3(c,a){const X=expected3(c,a),items=[],miss=new Set(),later
  add('label','syms',3,symOk,'syms',['Handling symbols that apply','Pictogramas que aplican'],null,null,'syms');
  /* 4 · cold chain */
  const R=X.temp,perish=!!R,t=String(a.temp).trim();
- const eth=(c.product==='gulupa'&&a.room==='rose')||(c.product==='rose'&&a.room==='fruit');
+ /* passion fruit gives off ethylene; roses and the other fresh cut flowers are sensitive: they never share a room */
+ const flower=c.product==='rose'||(c.product.startsWith('fl_')&&c.product!=='fl_preserved'&&c.product!=='fl_roseplant'),eth=(c.product==='gulupa'&&a.room==='rose')||(flower&&a.room==='fruit');
  add('cold','room',5,a.room===X.room,eth?'eth':'temp',['Storage room','Cuarto de almacenamiento'],null,eth?'compat':tempSrc(c.product),eth?'eth':'temp');
  const tv=num(a.temp),tOk=perish?Number.isFinite(tv)&&tv>=R[0]&&tv<=R[1]:t==='amb';
  add('cold','temp',7,tOk,'temp',['Set-point inside the range of the product','Temperatura dentro del rango del producto'],null,tempSrc(c.product),'temp');
@@ -63,7 +64,7 @@ export function grade3(c,a){const X=expected3(c,a),items=[],miss=new Set(),later
  const score=Object.values(parts).reduce((s,v)=>s+v,0);
  const handoff={stage:3,product:c.product,qty:c.qty,dest:c.dest,destPlace:c.destPlace,buyer:c.buyer,mode:c.mode,term:c.term,ship:c.ship,ref:c.ref,
   pallets:Number.isFinite(pa)?pa:null,palletType:off?off.type:null,totNet:num(a.plNet),totGross:num(a.plGross),dims:dims,maxH:c.maxH,
-  heightOk:!over,ispmOk:comp,originOk:originOk(a.lOrigin),symsOk:symOk,tempOk:tOk&&!eth,released:a.qDec==='accept',lotOk:decOk,carry:c.carry||null};
+  heightOk:!over,ispmOk:comp,originOk:originOk(a.lOrigin),symsOk:symOk,tempOk:tOk&&!eth,released:a.qDec==='accept',lotOk:decOk,room:a.room,temp:a.temp,logger:!!a.logger,marks:{mark:a.lMark,dest:a.lDest,po:a.lPO,origin:a.lOrigin,syms:(a.syms||[]).slice()},carry:c.carry||null,pi:c.pi||null,mark:c.mark,boxDims:boxOf(c.product),netBox:PACK3[c.product].net,grossBox:PRODUCTS2[c.product].kg,po:c.ref};
  return {score,max:100,parts,items,miss:[...miss],later:[...later],exp:X,handoff}}
 
 /* the answers a perfect coordinator gives (for tests and for the solution) */
