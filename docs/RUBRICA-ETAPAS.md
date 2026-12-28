@@ -201,3 +201,42 @@ G3. Cada error posible (estiba más alta que la máxima, cálculo de estibas o p
 G4. Toda respuesta correcta se acepta (cualquier orientación que dé el máximo, coma o punto decimal, peso con redondeo razonable, «Product of Colombia» o «Made in Colombia», cualquier temperatura dentro del rango) y toda incorrecta se rechaza.
 G5. Se puede terminar la etapa jugando todo bien, todo mal o al azar sin quedar bloqueado, y la cadena sigue con el error a cuestas.
 G6. Inducción, guía del coordinador de empaque y calidad, solución con los números del caso, práctica con productos, cajas, alturas y lotes variados, guardado a mitad del plan y código del profesor funcionan.
+
+## Etapa 4 · Documentos (analista documental de exportaciones)
+Borrador escrito el 28 dic. 2026 a partir de `docs/cadena/ETAPA-4-DOCUMENTOS.md`, antes de programar.
+
+### Contenido
+1. La factura comercial trae los datos que exige 19 CFR 141.86 para EE. UU. (puerto de entrada, descripción, cantidad, precio unitario y total, moneda) y la etapa marca la falta de cada uno.
+2. Cuando el precio es CPT o CIP, la factura separa el flete y el seguro del valor de la mercancía.
+3. La prueba de origen cambia con el destino: autocertificación APC para EE. UU., BSF459 para Canadá, declaración en factura hasta 6.000 euros para la UE y el Reino Unido, y ninguna preferencial para Japón.
+4. Los bultos y pesos de la factura son los de la lista de empaque de la etapa 3, no los que se calcularían de nuevo.
+
+### Motivación
+5. Encontrar en el borrador de la guía o de la declaración la diferencia que haría retener la carga da la sensación de haberla salvado.
+6. Ver que la proforma de la etapa 2 y la lista de empaque de la etapa 3 reaparecen como base de la factura hace sentir que el envío es uno solo.
+
+### Usabilidad
+7. Se puede poner al lado la proforma o la lista de empaque mientras se llena la factura, en computador y en celular, sin perder lo escrito.
+8. En la revisión de borradores, tocar un valor lo marca y tocarlo otra vez lo desmarca, con el conteo visible.
+
+### Apariencia
+9. La factura comercial se ve como un documento real de exportación (encabezado, partes, tabla de mercancía, totales, firma) sin marcas de empresas reales.
+10. El escritorio se reconoce como una oficina de documentos (archivador, carpetas del envío, sellos) y se distingue de la oficina de ventas y de la bodega.
+
+### Aprendizaje
+11. Después de jugar, el estudiante puede decir qué datos de la proforma pasan a la factura y cuáles se agregan (número, fecha, puerto de llegada, marcas, bultos, pesos).
+12. Después de jugar, el estudiante puede escoger la prueba de origen correcta para un destino y un valor dados.
+13. Después de jugar, el estudiante revisa un documento de un tercero contra la factura y la lista de empaque, dato por dato.
+
+### Inglés
+14. Los correos del agente de carga y de la agencia de aduanas usan el lenguaje real (draft AWB, shipper, consignee, notify party, pieces, gross weight, please confirm).
+15. El estudiante describe la mercancía en inglés en la factura con una descripción comercial clara (no solo la subpartida).
+16. El estudiante pide en inglés la corrección de un borrador, nombrando el dato y el valor correcto.
+
+### G · Funcionalidad esperada (se responde con pruebas ejecutadas)
+G1. Las tareas del cargo se hacen y no solo se leen: llenar la factura, escoger la prueba de origen y marcar las diferencias de los borradores.
+G2. Recibe de la etapa 2 la proforma y de la etapa 3 la lista de empaque, y entrega a las etapas 5, 6 y 8 la factura, la lista y la prueba de origen.
+G3. Cada error posible (dato faltante o distinto de la proforma, pesos distintos de la lista de empaque, flete y seguro sin separar, prueba de origen equivocada o innecesaria, diferencia no vista o falsa alarma en un borrador) se detecta, se explica con su fuente y deja su consecuencia en la etapa 5, 6, 7, 8 o 9.
+G4. Toda respuesta correcta se acepta (formatos de fecha, coma o punto, descripciones equivalentes) y toda incorrecta se rechaza.
+G5. Se puede terminar la etapa jugando todo bien, todo mal o al azar sin quedar bloqueado, y la cadena sigue con el error a cuestas.
+G6. Inducción, guía del analista documental, solución con los números del caso, práctica variada, guardado a mitad del caso y código del profesor funcionan; el nivel 1 del modo historia sigue funcionando igual.
