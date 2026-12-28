@@ -9,7 +9,7 @@ Documentos de trabajo: `docs/VARA.md` (vara de calidad), `docs/RUBRICA.md` (41 p
 |---|---|---|---|---|
 | 0 Diagnóstico exportador | Analista de inteligencia de mercados | Jugable | pasan | preguntas propias (agente aparte), cinemática, tema claro |
 | 1 Antes de exportar | Asistente de comercio exterior | Jugable | pasan | preguntas propias (agente aparte), cinemática, tema claro |
-| 2 Negociación y venta | Ejecutivo de ventas internacionales | Ficha y preguntas escritas; en construcción | — | todo el ciclo c–e |
+| 2 Negociación y venta | Ejecutivo de ventas internacionales | Construida con el kit; abierta solo en el build de pruebas (`stages.js`, OPEN=[]) | 24 propias pasan (logic 12 + UI 12) | voces grabándose; sabotaje ronda 1 (agente); cinemática; calificación con su rúbrica (agente aparte); abrir en producción |
 | 3 Empaque y cadena de frío | Coordinador de empaque y calidad | Próximamente | — | — |
 | 4 Documentos de exportación | Analista documental (integra nivel 1) | Próximamente | — | — |
 | 5 Reserva y transporte | Coordinador de logística (integra nivel 2) | Próximamente | — | — |
@@ -37,7 +37,11 @@ Las etapas 0 y 1 repiten mucho código. Para que 8 etapas tengan el mismo nivel 
 - `view.js` despacha por un registro de etapas en vez de `S.stg===0`.
 
 ## Siguiente paso
-1. ✔ Preguntas fijas en `docs/RUBRICA-ETAPAS.md` (etapas 0, 1 y 2), revisadas por agente aparte.
-   Huecos de continuidad que encontró y que la cadena debe resolver (sección 3): la ficha de la etapa 1 está escrita solo para EE. UU. aunque la etapa 0 puede elegir otro mercado; la etapa 1 no promete entregar cantidad, unidad, destino, comprador y fecha que la etapa 2 necesita; posible choque entre el 0 % de EE. UU. (etapa 0) y la advertencia de la sección 301 (etapa 1). En el código ambas etapas usan la misma empresa (Ruta Andina Export S.A.S.).
-2. Escribir el kit (`kit/stage.js`, `kit/desk.js`) y el registro en `view.js`, sin romper etapas 0 y 1 (correr `tests/chain`).
-3. Construir la etapa 2 con el kit siguiendo `docs/cadena/ETAPA-2-NEGOCIACION.md`.
+1. Voces de la etapa 2: 186 frases grabándose (`/tmp/kokoro2.log`); al terminar: `npm run build:test && node tools/voice/build-manifest.mjs` (0 pendientes).
+2. Leer `docs/sabotaje/ETAPA-2-RONDA-1.md` (agente aparte), arreglar cada falla con su prueba y anotarla en `docs/FALLAS.md`; repetir una ronda sin fallas nuevas.
+3. Cinemática de llegada para las etapas de la cadena (falta también en 0 y 1): hacer un kit de cinemática corto con el motor de `src/cinematics`, voz en español solo ahí, sin personaje del jugador.
+4. Calificar la etapa 2 con `docs/RUBRICA-ETAPAS.md` (agente aparte que busque razones para no dar 4); arreglar todo lo demostrable < 4.
+5. Cerrar la etapa 2: agregarla a OPEN en `src/chain/stages.js`, correr TODAS las pruebas, commit, push, actualizar el artefacto.
+6. Seguir con la etapa 3 (Empaque y cadena de frío): investigar, ficha, preguntas antes de programar (agente revisa), construir con el kit.
+
+Hecho en esta sesión: kit común (`src/chain/kit/`), registro de etapas en `view.js`, guía genérica, panel del profesor lee `d2`, escena `art/salesOffice.js`, etapa 2 completa con pruebas.

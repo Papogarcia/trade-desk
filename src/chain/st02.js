@@ -67,6 +67,7 @@ const CSS2=`<style>
 .kitRow{margin:8px 0}.kitRow>b{display:block;font-size:13px;margin-bottom:4px}
 .kitRow button{all:unset;cursor:pointer;display:block;margin:3px 0;padding:6px 9px;border-radius:6px;border:1px solid #c3ccd7;background:#fff;font:13.5px/1.35 Inter;color:#1b2430}
 .kitRow button.on{border-color:#1f6fd1;background:#eaf2fd;font-weight:600}
+@media(max-width:560px){.qsRow{grid-template-columns:minmax(0,1fr)}.qsRow .kIn{width:100%}.piGrid{grid-template-columns:minmax(0,1fr)}.piGrid dt{margin-top:6px}}
 .mailPrev{white-space:pre-wrap;background:#f6f8fb;border:1px solid #d3dae3;border-radius:6px;padding:10px;font:13.5px/1.45 Inter;color:#1b2430;margin-top:8px}
 </style>`;
 

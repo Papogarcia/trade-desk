@@ -1,7 +1,7 @@
 {
  "version": 1,
- "updated": "2026-12-25",
- "note": "file y dur se llenan con tools/voice/generate.mjs",
+ "updated": "2026-12-28",
+ "note": "Audios generados con Kokoro-82M (Apache 2.0) por tools/voice/kokoro_generate.py",
  "entries": [
   {
    "id": "2d23b755",
@@ -1462,6 +1462,105 @@
    "file": "voice/glossary/1be8cc64.mp3",
    "dur": 2.84,
    "provider": "kokoro"
+  },
+  {
+   "id": "3801d9af",
+   "who": "juan",
+   "text": "We received an RFQ for 300 boxes.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/3801d9af.mp3",
+   "dur": 3.41,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "3e58bf78",
+   "who": "juan",
+   "text": "Please find attached our quotation.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/3e58bf78.mp3",
+   "dur": 2.39,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "500a52e6",
+   "who": "juan",
+   "text": "Our target margin is 25%.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/500a52e6.mp3",
+   "dur": 2.92,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "a4684df4",
+   "who": "juan",
+   "text": "FCA Bogotá, El Dorado Airport, Incoterms 2020.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/a4684df4.mp3",
+   "dur": 4.93,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "0a4d86a1",
+   "who": "juan",
+   "text": "Our payment terms are 30% in advance.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/0a4d86a1.mp3",
+   "dur": 3.07,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "a738f9f9",
+   "who": "juan",
+   "text": "Thank you for your counter-offer.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/a738f9f9.mp3",
+   "dur": 1.96,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "27040396",
+   "who": "juan",
+   "text": "We will send the pro forma invoice today.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/27040396.mp3",
+   "dur": 2.77,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "0ec17964",
+   "who": "juan",
+   "text": "Our lead time is 10 days.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/0ec17964.mp3",
+   "dur": 1.92,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "3d3d875f",
+   "who": "juan",
+   "text": "Freight rates are subject to confirmation.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": "voice/glossary/3d3d875f.mp3",
+   "dur": 2.62,
+   "provider": "kokoro",
+   "voice": "am_michael"
   },
   {
    "id": "83ca737f",
@@ -7332,6 +7431,1787 @@
    "file": "voice/chain0-narr-en/25fb8de4.mp3",
    "dur": 0.94,
    "provider": "kokoro"
+  },
+  {
+   "id": "0af39d21",
+   "who": "juan",
+   "text": "Please find attached our quotation, valid for 30 days.",
+   "pack": "chain02-0",
+   "packTitle": "Chain · stage 2 sales · Your new job: selling abroad without losing money",
+   "file": "voice/chain02-0/0af39d21.mp3",
+   "dur": 4.01,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "364efed1",
+   "who": "juan",
+   "text": "As the goods travel by air, we quote FCA Bogotá instead of FOB.",
+   "pack": "chain02-1",
+   "packTitle": "Chain · stage 2 sales · Incoterms® 2020: the right rule and its place",
+   "file": "voice/chain02-1/364efed1.mp3",
+   "dur": 5.31,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "35712752",
+   "who": "juan",
+   "text": "We can offer 4% if you increase the advance payment to 50%.",
+   "pack": "chain02-2",
+   "packTitle": "Chain · stage 2 sales · Payment terms and the counter-offer",
+   "file": "voice/chain02-2/35712752.mp3",
+   "dur": 4.89,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "ad8fb589",
+   "who": "juan",
+   "text": "A buyer wrote asking for a quote.",
+   "pack": "chain02-tips",
+   "packTitle": "Chain · stage 2 sales · Juan",
+   "file": "voice/chain02-tips/ad8fb589.mp3",
+   "dur": 2.18,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "82eae801",
+   "who": "juan",
+   "text": "Read the RFQ in the mail: product, quantity, destination, how far we deliver and what they ask to pay.",
+   "pack": "chain02-tips",
+   "packTitle": "Chain · stage 2 sales · Juan",
+   "file": "voice/chain02-tips/82eae801.mp3",
+   "dur": 7.47,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "9ad32c69",
+   "who": "juan",
+   "text": "Choose the Incoterm and its place in the quote sheet.",
+   "pack": "chain02-tips",
+   "packTitle": "Chain · stage 2 sales · Juan",
+   "file": "voice/chain02-tips/9ad32c69.mp3",
+   "dur": 3.03,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "1495afc1",
+   "who": "juan",
+   "text": "Check the transport mode first: some rules are only for ships.",
+   "pack": "chain02-tips",
+   "packTitle": "Chain · stage 2 sales · Juan",
+   "file": "voice/chain02-tips/1495afc1.mp3",
+   "dur": 4.31,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "ca6a3c15",
+   "who": "juan",
+   "text": "Fill the cost sheet step by step: the product price with the margin, then the logistics on top.",
+   "pack": "chain02-tips",
+   "packTitle": "Chain · stage 2 sales · Juan",
+   "file": "voice/chain02-tips/ca6a3c15.mp3",
+   "dur": 6.55,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "5b00a659",
+   "who": "juan",
+   "text": "The forwarder's rate is on the phone notes.",
+   "pack": "chain02-tips",
+   "packTitle": "Chain · stage 2 sales · Juan",
+   "file": "voice/chain02-tips/5b00a659.mp3",
+   "dur": 2.54,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "50cd7257",
+   "who": "juan",
+   "text": "Open the buyer's credit file and the policy memo: which payment terms can this profile get for this amount?",
+   "pack": "chain02-tips",
+   "packTitle": "Chain · stage 2 sales · Juan",
+   "file": "voice/chain02-tips/50cd7257.mp3",
+   "dur": 7.02,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "2519b081",
+   "who": "juan",
+   "text": "The buyer answered with a discount request.",
+   "pack": "chain02-tips",
+   "packTitle": "Chain · stage 2 sales · Juan",
+   "file": "voice/chain02-tips/2519b081.mp3",
+   "dur": 2.47,
+   "provider": "kokoro",
+   "voice": "am_michael"
+  },
+  {
+   "id": "7c0fab5a",
+   "who": "juan",
+   "text": "Calculate the maximum discount that keeps the minimum margin, and decide.",
+   "pack": "chain02-tips",
+   "packTitle": "Chain · stage 2 sales · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "a00577a9",
+   "who": "juan",
+   "text": "Write the reply: your position with the figure, what you ask in return and the validity.",
+   "pack": "chain02-tips",
+   "packTitle": "Chain · stage 2 sales · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "f7a1d9b3",
+   "who": "juan",
+   "text": "Last: the pro forma invoice with exactly what was agreed, the validity and the payment term.",
+   "pack": "chain02-tips",
+   "packTitle": "Chain · stage 2 sales · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "0be41e8b",
+   "who": "juan",
+   "text": "All set: stamp and send the pro forma.",
+   "pack": "chain02-tips",
+   "packTitle": "Chain · stage 2 sales · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "6d745adc",
+   "who": "juan",
+   "text": "The RFQ is in your mail.",
+   "pack": "chain02-tips",
+   "packTitle": "Chain · stage 2 sales · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "62ec24b3",
+   "who": "juan",
+   "text": "Look for four things: product and quantity, destination, how far we deliver, and the payment they ask for.",
+   "pack": "chain02-tips",
+   "packTitle": "Chain · stage 2 sales · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "21322d18",
+   "who": "juan",
+   "text": "First the transport mode: air or sea.",
+   "pack": "chain02-tips",
+   "packTitle": "Chain · stage 2 sales · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "613c17f0",
+   "who": "juan",
+   "text": "FOB, CFR and CIF are for ships only.",
+   "pack": "chain02-tips",
+   "packTitle": "Chain · stage 2 sales · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "e6df02b8",
+   "who": "juan",
+   "text": "Then: price at origin is an F rule; freight paid is CPT or CFR; freight and insurance paid is CIP or CIF.",
+   "pack": "chain02-tips",
+   "packTitle": "Chain · stage 2 sales · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "860e51f1",
+   "who": "juan",
+   "text": "Product price = cost ÷ 0.75 for our 25% margin.",
+   "pack": "chain02-tips",
+   "packTitle": "Chain · stage 2 sales · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "4197dd07",
+   "who": "juan",
+   "text": "FCA adds the truck and the export costs.",
+   "pack": "chain02-tips",
+   "packTitle": "Chain · stage 2 sales · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "0d74c57b",
+   "who": "juan",
+   "text": "Freight: kilos by the chargeable weight times the rate, never below the minimum charge.",
+   "pack": "chain02-tips",
+   "packTitle": "Chain · stage 2 sales · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "8242af78",
+   "who": "juan",
+   "text": "Our memo has the matrix: new buyer, advance; late payer, collection or letter of credit; good payer, open account at 30 days with insurance.",
+   "pack": "chain02-tips",
+   "packTitle": "Chain · stage 2 sales · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "4b42815a",
+   "who": "juan",
+   "text": "Above USD 20,000 it gets stricter.",
+   "pack": "chain02-tips",
+   "packTitle": "Chain · stage 2 sales · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "ac81dfa4",
+   "who": "juan",
+   "text": "The floor is the price that still leaves 15% margin on the product: cost ÷ 0.85.",
+   "pack": "chain02-tips",
+   "packTitle": "Chain · stage 2 sales · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "b2f36c1c",
+   "who": "juan",
+   "text": "The room you have is the product price minus that floor, as a % of the total quote.",
+   "pack": "chain02-tips",
+   "packTitle": "Chain · stage 2 sales · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "148febd1",
+   "who": "juan",
+   "text": "Thank them, give your position with the figure, ask for something in return if you give anything, and set the validity: 30 days.",
+   "pack": "chain02-tips",
+   "packTitle": "Chain · stage 2 sales · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "5d446c85",
+   "who": "juan",
+   "text": "The pro forma carries the final price after the negotiation, not the first quote.",
+   "pack": "chain02-tips",
+   "packTitle": "Chain · stage 2 sales · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "3d5e93ec",
+   "who": "juan",
+   "text": "Unit price times quantity must give the total.",
+   "pack": "chain02-tips",
+   "packTitle": "Chain · stage 2 sales · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "199385a0",
+   "who": "juan",
+   "text": "Everything looks right.",
+   "pack": "chain02-tips",
+   "packTitle": "Chain · stage 2 sales · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "bb53ebbb",
+   "who": "juan",
+   "text": "Stamp it and send it.",
+   "pack": "chain02-tips",
+   "packTitle": "Chain · stage 2 sales · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "64695fc6",
+   "who": "juan",
+   "text": "Hello, I hope all is well in Colombia.",
+   "pack": "chain02-mail-en",
+   "packTitle": "Chain · stage 2 sales · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "11df121a",
+   "who": "juan",
+   "text": "We are Maple Market Foods Inc. We would like a quote for 250 boxes of 2.3 kg of fresh purple passion fruit (gulupa), shipment around Jan 21, 2027, destination Toronto (YYZ).",
+   "pack": "chain02-mail-en",
+   "packTitle": "Chain · stage 2 sales · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "39ce5bf5",
+   "who": "juan",
+   "text": "We need a price FOB Bogota; our forwarder will collect.",
+   "pack": "chain02-mail-en",
+   "packTitle": "Chain · stage 2 sales · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "d6806c3d",
+   "who": "juan",
+   "text": "Payment: we prefer open account at 30 days.",
+   "pack": "chain02-mail-en",
+   "packTitle": "Chain · stage 2 sales · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "931689d4",
+   "who": "juan",
+   "text": "Could you send us your best price, please?",
+   "pack": "chain02-mail-en",
+   "packTitle": "Chain · stage 2 sales · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "c6ac5608",
+   "who": "juan",
+   "text": "Best regards, Olivia Martin Maple Market Foods Inc.",
+   "pack": "chain02-mail-en",
+   "packTitle": "Chain · stage 2 sales · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "603d8ff4",
+   "who": "juan",
+   "text": "Hello again, Thank you for the quote of USD 3,812.67.",
+   "pack": "chain02-mail-en",
+   "packTitle": "Chain · stage 2 sales · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "0b2544cc",
+   "who": "juan",
+   "text": "We accept your offer if you give us 8% off the total.",
+   "pack": "chain02-mail-en",
+   "packTitle": "Chain · stage 2 sales · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "91d12a59",
+   "who": "juan",
+   "text": "Another supplier is offering us a lower price.",
+   "pack": "chain02-mail-en",
+   "packTitle": "Chain · stage 2 sales · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "731c71ab",
+   "who": "juan",
+   "text": "Looking forward to your reply.",
+   "pack": "chain02-mail-en",
+   "packTitle": "Chain · stage 2 sales · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "2565ba96",
+   "who": "juan",
+   "text": "Olivia Martin",
+   "pack": "chain02-mail-en",
+   "packTitle": "Chain · stage 2 sales · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "d4ebbcd7",
+   "who": "juan",
+   "text": "Dear Sirs, We are Thistle & Co. Imports Ltd. We would like a quote for 80 boxes (QB, 10 bunches of 25) of fresh cut roses, shipment around Jan 25, 2027, destination London Heathrow (LHR).",
+   "pack": "chain02-mail-en",
+   "packTitle": "Chain · stage 2 sales · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "829df860",
+   "who": "juan",
+   "text": "Please quote CIF London Heathrow (LHR), freight and insurance included.",
+   "pack": "chain02-mail-en",
+   "packTitle": "Chain · stage 2 sales · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "80f4c438",
+   "who": "juan",
+   "text": "Payment: we prefer open account at 60 days.",
+   "pack": "chain02-mail-en",
+   "packTitle": "Chain · stage 2 sales · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "aa5fa2c1",
+   "who": "juan",
+   "text": "Best regards, James Whitaker Thistle & Co. Imports Ltd",
+   "pack": "chain02-mail-en",
+   "packTitle": "Chain · stage 2 sales · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "79128b62",
+   "who": "juan",
+   "text": "Hello again, Thank you for the quote of USD 7,061.12.",
+   "pack": "chain02-mail-en",
+   "packTitle": "Chain · stage 2 sales · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "afd58a63",
+   "who": "juan",
+   "text": "We accept your offer if you give us 10% off the total.",
+   "pack": "chain02-mail-en",
+   "packTitle": "Chain · stage 2 sales · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "f9588b18",
+   "who": "juan",
+   "text": "James Whitaker",
+   "pack": "chain02-mail-en",
+   "packTitle": "Chain · stage 2 sales · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "2dade783",
+   "who": "juan",
+   "text": "As the goods travel by air, we quote under the right Incoterm® 2020 rule for air cargo instead of the sea rule you mentioned.",
+   "pack": "chain02-mail-en",
+   "packTitle": "Chain · stage 2 sales · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "bcc2c96f",
+   "who": "juan",
+   "text": "We confirm the Incoterm® 2020 rule you asked for.",
+   "pack": "chain02-mail-en",
+   "packTitle": "Chain · stage 2 sales · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "79fbb6dc",
+   "who": "juan",
+   "text": "We can accept the discount you ask for",
+   "pack": "chain02-mail-en",
+   "packTitle": "Chain · stage 2 sales · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "cb1bba61",
+   "who": "juan",
+   "text": "We cannot reach that discount, but we can offer a smaller one",
+   "pack": "chain02-mail-en",
+   "packTitle": "Chain · stage 2 sales · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "c1646e6e",
+   "who": "juan",
+   "text": "We are sorry: our price is already our best offer and we cannot give a discount",
+   "pack": "chain02-mail-en",
+   "packTitle": "Chain · stage 2 sales · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "26bdb6c2",
+   "who": "juan",
+   "text": "provided the advance payment is increased to 50%.",
+   "pack": "chain02-mail-en",
+   "packTitle": "Chain · stage 2 sales · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "7a352c49",
+   "who": "juan",
+   "text": "provided the order is increased by 20%.",
+   "pack": "chain02-mail-en",
+   "packTitle": "Chain · stage 2 sales · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "64560796",
+   "who": "juan",
+   "text": "with no further conditions.",
+   "pack": "chain02-mail-en",
+   "packTitle": "Chain · stage 2 sales · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "02bc08c0",
+   "who": "juan",
+   "text": "This offer is valid for 30 days.",
+   "pack": "chain02-mail-en",
+   "packTitle": "Chain · stage 2 sales · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "205673fe",
+   "who": "juan",
+   "text": "This offer is valid for 90 days.",
+   "pack": "chain02-mail-en",
+   "packTitle": "Chain · stage 2 sales · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "6c7ca3e7",
+   "who": "narrator",
+   "text": "Welcome to the sales desk.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "8c3cf83c",
+   "who": "narrator",
+   "text": "You are the new international sales executive.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "7897209f",
+   "who": "narrator",
+   "text": "Buyers ask for quotes; you answer with a price that wins the sale and keeps the margin.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "36b436bb",
+   "who": "narrator",
+   "text": "The policy memo (margins and payment terms), the Incoterms® 2020 card, the phone notes with today's rates, and the phone to call Juan.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "f16f6ef6",
+   "who": "narrator",
+   "text": "Read the RFQ.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "80b85082",
+   "who": "narrator",
+   "text": "Every case starts with the buyer's request for quotation.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "5fbba480",
+   "who": "narrator",
+   "text": "Your turn: Open the Mail and the buyer's RFQ.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "029dfcad",
+   "who": "narrator",
+   "text": "What you take from it.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "4c124478",
+   "who": "narrator",
+   "text": "250 boxes of gulupa by air to Toronto.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "97bc11f7",
+   "who": "narrator",
+   "text": "They ask for «FOB Bogotá» and want to collect with their own forwarder.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "3ad83727",
+   "who": "narrator",
+   "text": "The Incoterms card.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "411e717d",
+   "who": "narrator",
+   "text": "Blue rules are only for ships.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "b94b3905",
+   "who": "narrator",
+   "text": "This cargo flies.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "3b556926",
+   "who": "narrator",
+   "text": "Your turn: Open the Incoterms card on your desk.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "46936ab2",
+   "who": "narrator",
+   "text": "Choose the rule.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "4065ff4b",
+   "who": "narrator",
+   "text": "Price at origin, buyer collects, by air: Free Carrier.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "95a80d62",
+   "who": "narrator",
+   "text": "Your turn: In the Quote sheet, choose FCA.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "b5da3062",
+   "who": "narrator",
+   "text": "And its place.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "534f2fa1",
+   "who": "narrator",
+   "text": "In an F rule the place is where we hand over in Colombia: the airport.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "bf4d78ec",
+   "who": "narrator",
+   "text": "Your turn: Choose Bogotá, El Dorado Airport.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "a9ebfd95",
+   "who": "narrator",
+   "text": "Today's costs.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "41d79389",
+   "who": "narrator",
+   "text": "The truck to the airport and the customs agency with documents and inspection.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "5d0e3890",
+   "who": "narrator",
+   "text": "Your turn: Open the phone notes.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "73f497e9",
+   "who": "narrator",
+   "text": "Product price with the margin.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "41220ea3",
+   "who": "narrator",
+   "text": "Total cost 2,600.00 ÷ 0.75 = 3,466.67.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "0d311005",
+   "who": "narrator",
+   "text": "Your turn: Type it in the first line.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "46915c25",
+   "who": "narrator",
+   "text": "Up to the carrier.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "fa6abb2e",
+   "who": "narrator",
+   "text": "3,466.67 + truck 149.00 + export 197.00 = 3,812.67.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "0ba06efe",
+   "who": "narrator",
+   "text": "Your turn: Type the FCA price.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "84642cb6",
+   "who": "narrator",
+   "text": "Payment term.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "21d8061e",
+   "who": "narrator",
+   "text": "This buyer has paid on time for three years.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "f0e1e3b2",
+   "who": "narrator",
+   "text": "The policy allows open account at 30 days with credit insurance.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "48da9ab3",
+   "who": "narrator",
+   "text": "Your turn: In the Credit file, choose open account 30 days with insurance.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "f5784896",
+   "who": "narrator",
+   "text": "The counter-offer.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "ba4f23d9",
+   "who": "narrator",
+   "text": "They «accept» if you give 8% off.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "6d72da63",
+   "who": "narrator",
+   "text": "That is a counter-offer.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "fe2b1a9a",
+   "who": "narrator",
+   "text": "Your turn: Open the new mail.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "77046be5",
+   "who": "narrator",
+   "text": "How far can you go?.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "1765b8ee",
+   "who": "narrator",
+   "text": "Floor: 3,058.82.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "b20f30c0",
+   "who": "narrator",
+   "text": "(3,466.67 − 3,058.82) ÷ 3,812.67 = 10.6%.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "e95f2824",
+   "who": "narrator",
+   "text": "Your turn: Type the maximum discount in Negotiation.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "b29b38a4",
+   "who": "narrator",
+   "text": "8% is inside the room: you can give it, but ask for something in return.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "db833559",
+   "who": "narrator",
+   "text": "Your turn: Choose «Give the discount, in exchange for something».",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "592cf2f3",
+   "who": "narrator",
+   "text": "Your reply.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "3fc77cb8",
+   "who": "narrator",
+   "text": "Correct the Incoterm politely, give your position, ask for a bigger advance and set 30 days of validity.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "8879abde",
+   "who": "narrator",
+   "text": "Your turn: Choose one line in each part of the reply.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "37fa58c8",
+   "who": "narrator",
+   "text": "The pro forma invoice.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "f5824117",
+   "who": "narrator",
+   "text": "Final total after 8% off: 3,507.66; unit price 14.03.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "750f6b84",
+   "who": "narrator",
+   "text": "Valid 30 days, same payment term.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "b57d9765",
+   "who": "narrator",
+   "text": "Your turn: Fill the quantity, unit price, total, payment and validity.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "a4b9d467",
+   "who": "narrator",
+   "text": "Send it.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "71a25b39",
+   "who": "narrator",
+   "text": "Stamp and send the pro forma.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "1279ee47",
+   "who": "narrator",
+   "text": "You will see your score and why, with its source.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "35169fbb",
+   "who": "narrator",
+   "text": "RFQ.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "83b395d3",
+   "who": "narrator",
+   "text": "Request for quotation: the buyer asks for price and terms for a product, quantity and destination.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "eda2074f",
+   "who": "narrator",
+   "text": "Price ladder.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "2c7e54bf",
+   "who": "narrator",
+   "text": "EXW price with margin → + inland and export costs = FCA → + main freight = CPT → + insurance = CIP.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "f9d8abbc",
+   "who": "narrator",
+   "text": "Margin on price.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "fb1d8628",
+   "who": "narrator",
+   "text": "Price = cost ÷ (1 − margin).",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "b8aacd17",
+   "who": "narrator",
+   "text": "It is not the same as adding a % to the cost.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "8dcdcb14",
+   "who": "narrator",
+   "text": "Incoterms® 2020.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "6c0c09b5",
+   "who": "narrator",
+   "text": "ICC rules on who pays each cost and where the risk passes.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "15102a3c",
+   "who": "narrator",
+   "text": "Four are only for sea: FAS, FOB, CFR, CIF.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "74979c02",
+   "who": "narrator",
+   "text": "Chargeable weight.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "d41c7008",
+   "who": "narrator",
+   "text": "The higher of gross weight and volumetric weight (L × W × H in cm ÷ 6,000).",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "efc260df",
+   "who": "narrator",
+   "text": "Air freight is charged on it.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "5f7b3d27",
+   "who": "narrator",
+   "text": "Insurance in CIP.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "626506a2",
+   "who": "narrator",
+   "text": "Clauses (A), at least 110% of the price.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "c960a8ed",
+   "who": "narrator",
+   "text": "Premium = rate × 110% × CIP, so CIP = CPT ÷ (1 − 1.1 × rate).",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "04494b69",
+   "who": "narrator",
+   "text": "Payment terms.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "f24730ba",
+   "who": "narrator",
+   "text": "From safest to riskiest for the exporter: cash in advance, letter of credit, documentary collection, open account.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "1b54b94f",
+   "who": "narrator",
+   "text": "Counter-offer.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "5f6c5513",
+   "who": "narrator",
+   "text": "A reply that accepts but changes the terms is a rejection plus a new offer (CISG art.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "f11342dd",
+   "who": "narrator",
+   "text": "19).",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "bace5a51",
+   "who": "narrator",
+   "text": "Pro forma invoice.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "29a3b00d",
+   "who": "narrator",
+   "text": "The quote in invoice form, with validity.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "57c95e97",
+   "who": "narrator",
+   "text": "Once accepted it becomes the commercial invoice.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "489f30ff",
+   "who": "narrator",
+   "text": "Four things come out of the RFQ: product and quantity, destination and mode, how far we deliver, and the payment they want.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "160a315c",
+   "who": "narrator",
+   "text": "80 boxes (QB, 10 bunches of 25).",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "fbaf67f9",
+   "who": "narrator",
+   "text": "By air.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "0fe0c7f4",
+   "who": "narrator",
+   "text": "Asks CIF",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "19cad541",
+   "who": "narrator",
+   "text": "Choose the Incoterm and its place.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "2a0d39bf",
+   "who": "narrator",
+   "text": "The cargo flies, so sea rules do not fit.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "c4896c86",
+   "who": "narrator",
+   "text": "The buyer wants freight and insurance paid to our airport or port: that is CIP.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "10f7d0b1",
+   "who": "narrator",
+   "text": "CIP London Heathrow (LHR).",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "4232ea8e",
+   "who": "narrator",
+   "text": "CIF is for ships",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "df737f61",
+   "who": "narrator",
+   "text": "The margin is on the price: cost divided by one minus 25%.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "ad3d85df",
+   "who": "narrator",
+   "text": "3,320.00 ÷ 0.75 = 4,426.67",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "f777d306",
+   "who": "narrator",
+   "text": "Truck and export clearance go on top, at cost.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "f58ea3cf",
+   "who": "narrator",
+   "text": "4,426.67 + 143.00 + 210.00 = 4,779.67",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "ddfcdda4",
+   "who": "narrator",
+   "text": "Main freight.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "0adf4d20",
+   "who": "narrator",
+   "text": "Gross 760.00 kg against volume 473.20 kg: the airline charges the higher one.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "64073a37",
+   "who": "narrator",
+   "text": "Chargeable 760.00 kg × 2.96 = 2,249.60.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "9e76c5d0",
+   "who": "narrator",
+   "text": "Freight paid: 7,029.27",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "f0be0412",
+   "who": "narrator",
+   "text": "Insurance.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "7560fd08",
+   "who": "narrator",
+   "text": "The insured value is 110% of the final price, so the premium is calculated on the price that already includes it.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "11107e2f",
+   "who": "narrator",
+   "text": "7,029.27 ÷ (1 − 1.1 × 0.41%) = 7,061.12",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "41682db8",
+   "who": "narrator",
+   "text": "The policy matrix crosses the buyer profile with the amount of the order.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "df8e907c",
+   "who": "narrator",
+   "text": "New buyer, no history with us.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "8d37fabe",
+   "who": "narrator",
+   "text": "30% advance by wire",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "c566d655",
+   "who": "narrator",
+   "text": "Maximum discount.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "53aa9b32",
+   "who": "narrator",
+   "text": "The floor is the product price that still leaves 15% margin.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "67ededa0",
+   "who": "narrator",
+   "text": "The room is the distance to it, as a share of the total quoted.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "63e6e31f",
+   "who": "narrator",
+   "text": "Floor 3,905.88.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "288586c9",
+   "who": "narrator",
+   "text": "(4,426.67 − 3,905.88) ÷ 7,061.12 = 7.3%.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "d7b06737",
+   "who": "narrator",
+   "text": "They ask 10%",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "af498c7d",
+   "who": "narrator",
+   "text": "Decide and reply.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "c7c0b269",
+   "who": "narrator",
+   "text": "Their «we accept if» is a counter-offer.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "c55922dd",
+   "who": "narrator",
+   "text": "Never give something for nothing, and set the validity.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "edb09f8e",
+   "who": "narrator",
+   "text": "Above the room: offer 7.3% at most.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "e2b0911c",
+   "who": "narrator",
+   "text": "Valid 30 days",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "61d4efbd",
+   "who": "narrator",
+   "text": "The pro forma carries the final deal after the negotiation.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "7623e2f0",
+   "who": "narrator",
+   "text": "Once accepted, it becomes the commercial invoice of stage 4.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "d6307574",
+   "who": "narrator",
+   "text": "Total 6,545.66.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "af6315f3",
+   "who": "narrator",
+   "text": "Unit 81.82.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "c5f67996",
+   "who": "narrator",
+   "text": "Stage 2.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "b6442e7f",
+   "who": "narrator",
+   "text": "Negotiation and sale.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
   }
  ]
 }

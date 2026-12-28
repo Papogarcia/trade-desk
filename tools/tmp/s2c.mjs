@@ -1,0 +1,15 @@
+import {chromium} from '@playwright/test';
+const b=await chromium.launch();const mob=process.argv[2]==='m',light=process.argv[3]==='light';const p=await b.newPage(mob?{viewport:{width:390,height:844},hasTouch:true,isMobile:true}:{viewport:{width:1280,height:900}});const errs=[];p.on('pageerror',e=>errs.push(String(e).slice(0,200)));
+await p.addInitScript(l=>{if(l)localStorage.setItem('tradeDesk.theme','light');localStorage.setItem('tradeDesk.game',JSON.stringify({lang:'es',chainSim:'en',mute:true,music:false,storySeen:true,theme:l?'light':undefined,slots:[null,null],chain:{induct:'2026-12-01',s00:{induct:'2026-12-01'},s02:{induct:'2026-12-01',idx:4}}}))},light);
+await p.goto('http://localhost:5181/');await p.waitForFunction(()=>!!window.__td);await p.click('#press');await p.click('#chainBtn');await p.waitForTimeout(500);
+await p.click('.czSt[data-st="2"]');await p.click('#mPractice');await p.waitForTimeout(3300);
+const shot=async(n,fn)=>{await p.evaluate(fn);await p.waitForTimeout(350);await p.screenshot({path:`/tmp/s2v_${n}${mob?'_m':''}${light?'_l':''}.png`})};
+await shot('memo',()=>{const S=window.__td.chainState();S.ui.pane='desk';S.ui.doc='memo';window.__td.render()});
+await shot('notes',()=>{const S=window.__td.chainState();S.ui.doc='notes';window.__td.render()});
+await shot('book',()=>{const S=window.__td.chainState();S.ui.doc='book';window.__td.render()});
+await shot('credit',()=>{const S=window.__td.chainState(),a=window.__td.s02.perfect(S.c,'en');Object.assign(S.ans,a);S.ui.seen.rfq=1;S.ui.seen.counter=1;S.ui.pane='pc';S.ui.app='credit';window.__td.render()});
+await shot('sheet',()=>{const S=window.__td.chainState();S.ui.app='sheet';window.__td.render()});
+await shot('nego',()=>{const S=window.__td.chainState();S.ui.app='nego';window.__td.render()});
+await shot('pi',()=>{const S=window.__td.chainState();S.ui.app='pi';window.__td.render()});
+await p.evaluate(()=>{const S=window.__td.chainState();S.ans.term='FOB';S.ans.pay='oa90';S.ans.piPay='oa90';window.__td.render()});await p.click('#seal');await p.waitForTimeout(2600);await p.screenshot({path:`/tmp/s2v_result${mob?'_m':''}${light?'_l':''}.png`,fullPage:true});
+console.log(errs);await b.close();
