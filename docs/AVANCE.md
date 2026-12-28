@@ -37,12 +37,28 @@ Las etapas 0 y 1 repiten mucho código. Para que 8 etapas tengan el mismo nivel 
 - `view.js` despacha por un registro de etapas en vez de `S.stg===0`.
 
 ## Siguiente paso
-0. (28 dic., 02:10) Etapa 4 subida en 8911e43. Agentes en curso: evaluación etapa 3 (`docs/evaluacion/ETAPA-3-RONDA-1.md`), revisión de preguntas etapa 4 (`docs/evaluacion/ETAPA-4-REVISION-PREGUNTAS.md`), ronda 2 etapa 2 (espera permiso de WebFetch de Juan). Mientras tanto: investigar y escribir la ficha de la etapa 5 (`docs/cadena/ETAPA-5-RESERVA.md`).
-1. Leer `docs/evaluacion/ETAPA-2-RONDA-2.md` (agente aparte) y arreglar lo demostrable < 4. Pendientes ya conocidos de la ronda 1: cambio de tarifa a mitad del caso (pregunta 8), reacción del comprador a la respuesta (pregunta 6), redacción en inglés más libre (16).
-2. Sabotaje ronda 2 de la etapa 2 (agente aparte) sobre el código nuevo.
-3. Etapa 3: cuando el agente revise las preguntas (`docs/RUBRICA-ETAPAS.md`), evaluación y sabotaje con agentes aparte; revisar tema claro.
-4. Cerrar 2 y 3: agregarlas a OPEN en `src/chain/stages.js`, suite completa, commit, push y artefacto.
-5. Etapa 4 (Documentos), integrando el nivel 1 del modo historia sin romperlo.
+Estado al 28 dic. 2026, 09:30 (hora de Bogotá). Últimos commits: a2b3da5 (etapa 3), 5a79d97 (etapa 2), da2557b (etapa 4). Etapa 5: ficha y preguntas listas (fbb570e), código sin empezar.
+
+**Etapa 2 · pendientes de la ronda 2** (`docs/evaluacion/ETAPA-2-RONDA-2.md`, grupo A 3,22):
+- P8: cambio de tarifa durante el día y escalera que se recalcula sin borrar lo escrito.
+- P10: objetos del escritorio propios del cargo de ventas.
+- P11 y P15: proforma en inglés con fecha, bultos y notas en inglés; responder el *lead time*; «subject to final confirmation» en el correo del exportador.
+- P16 y P17: opciones de tono calificadas (una descortés) y que el estudiante escoja la razón de usar FCA.
+- G5: `floorOk` en el relevo y prueba de cadena con margen negativo.
+- G6: compradores por rubro (no «Harbor Lane Produce» comprando vestidos de baño); la solución marítima no debe decir «FOB es para barcos».
+- Menores: «en inglés» en el paso y la regla con todo en español; la «C» de la fuente pixel parece «O»; el cargo mínimo aéreo nunca aplica; dificultad progresiva.
+Luego: sabotaje ronda 2 (agente aparte, solo WebSearch) y cerrar (OPEN, suite completa, artefacto).
+
+**Etapa 3 · pendientes de la ronda 1** (`docs/evaluacion/ETAPA-3-RONDA-1.md`, grupo A 3,18):
+- Q13: en celular el encabezado tapa la bodega; letreros de la bodega según el idioma.
+- G5: lote de menos de 16 unidades (falla latente, ver DECISIONES); dificultad progresiva.
+- Ronda 2 de evaluación y sabotaje con agentes aparte.
+
+**Etapa 4:** preguntas revisadas y corregidas. Pendiente: subpartida de 10 dígitos en la DEX (pregunta 7, decisión en DECISIONES), campo de marcas en la factura, que el estudiante escriba la línea de corrección en inglés (pregunta 18 a grupo A), luego evaluación ronda 1 y sabotaje con agentes aparte.
+
+**Etapa 5:** construir según `docs/cadena/ETAPA-5-RESERVA.md` y sus preguntas (aéreo con peso cobrable y vuelos; marítimo con motonaves, cierres, contenedor seco o refrigerado y VGM método 2; confirmación con diferencias; plan del camión). Antes de programar: revisión de las preguntas por un agente aparte (solo WebSearch).
+
+Agentes: nunca usar WebFetch (bloquea esperando permiso); pedir informes en archivos nuevos y no editar documentos existentes.
 
 Hecho en esta sesión (28 dic.): arreglos de 24 fallas (docs/FALLAS.md), guardado a mitad de caso, protección de dos pestañas, movimiento reducido del sistema, etapa 3 completa en el build de pruebas.
 Antes: kit común (`src/chain/kit/`), registro de etapas en `view.js`, guía genérica, panel del profesor lee `d2`, escena `art/salesOffice.js`, etapa 2 completa con pruebas.
