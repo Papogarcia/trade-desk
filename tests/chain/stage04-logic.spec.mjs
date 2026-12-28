@@ -54,3 +54,12 @@ test('la declaración de exportación lleva el valor FOB en USD: en CPT y CIP el
   const fob=Math.round((c.pi.total-c.pi.freight-(c.pi.term==='CIP'?c.pi.premium:0))*100)/100;expect(Number(truth(c).dex.value)).toBeCloseTo(fob,2);
   if(c.errs.includes('dex.value'))expect(Number(c.wrong.dex.value)).not.toBeCloseTo(fob,1)}
  expect(n).toBeGreaterThan(5)});
+test('correcciones: subpartida por dígitos, lugar por el lugar, país en los dos idiomas; copiar el valor errado nunca vale',()=>{
+ expect(fixOk('0603.11','0603.12')).toBe(false);expect(fixOk('0603.11','060311')).toBe(true);expect(fixOk('0603.11','0603.11.00.00')).toBe(true);
+ expect(fixOk('Toronto (YYZ)','Toronto Pearson (YYZ)',null,'to')).toBe(true);expect(fixOk('Toronto (YYZ)','Toronto City (YTZ)',null,'to')).toBe(false);
+ expect(fixOk('United States','Estados Unidos',null,'country')).toBe(true);expect(fixOk('Rotterdam','Rotterdam (other terminal)','Rotterdam (other terminal)','to')).toBe(false)});
+test('el café va en sacos en el borrador; el aviso del colega solo sale si la cadena dejó blancos; el relevo lleva la factura del estudiante',()=>{
+ for(let i=0;i<200;i++){const c=genCase4(4400+i,i%7,'2027-01-15');if(c.product==='coffee')expect(truth(c).awb.goods).toMatch(/bags/)}
+ const c3=genCase3(31,1,'2027-01-13',{product:'gulupa'}),h3=grade3(c3,perfect3(c3)).handoff;h3.pi={total:2916,unitPrice:14.58,term:'FCA',placeTxt:'Bogotá, El Dorado Airport',pay:'cia',freight:0,premium:0,hs:'0810.90'};const c=genCase4(5,1,'2027-01-15',{from:h3});expect(c.patched).toBe(false);
+ const hb={...h3,totGross:null},cb=genCase4(5,1,'2027-01-15',{from:hb});expect(cb.patched).toBe(true);
+ const a=perfect4(c);expect(grade4(c,a).handoff.invNo).toBe(c.invNo);expect(grade4(c,{...a,invNo:'FV-1'}).handoff.invNo).toBe('FV-1')});

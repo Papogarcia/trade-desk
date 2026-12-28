@@ -10,8 +10,8 @@ export const COMPANY4={name:'Ruta Andina Export S.A.S.',nit:'901.482.337-5',city
 
 /* the right values of every field of both drafts, from the invoice and the packing list */
 export function truth(c){const p=PRODUCTS2[c.product],b=BUYERS2.find(x=>x.id===c.buyer),D=DESTS2[c.dest];
- return {awb:{shipper:COMPANY4.name,consignee:b.co,from:c.mode==='air'?'Bogotá (BOG)':c.portName,to:c.destPlace,pieces:String(c.pl.pallets),gross:String(c.pl.gross),goods:`${c.qty} ${p.box||PACK3[c.product].box?'boxes':'bags'} · ${p.name[0]}`},
-  dex:{exporter:`${COMPANY4.name} · NIT ${COMPANY4.nit}`,buyer:b.co,country:D.country[0],hs:c.pi.hs,qty:String(c.qty),net:String(c.pl.net),gross:String(c.pl.gross),invNo:c.invNo,value:fobOf(c).toFixed(2)}}}
+ return {awb:{shipper:COMPANY4.name,consignee:b.co,from:c.mode==='air'?'Bogotá (BOG)':c.portName,to:c.destPlace,pieces:String(c.pl.pallets),gross:String(c.pl.gross),goods:`${c.qty} ${p.box?'boxes':'bags'} · ${p.name[0]}`},
+  dex:{exporter:`${COMPANY4.name} · NIT ${COMPANY4.nit}`,buyer:b.co,country:D.country[0],hs:c.pi.hs,qty:String(c.qty),net:String(c.pl.net),gross:String(c.pl.gross),invNo:c.invNo,value:fobOf(c).toFixed(2),freight:(c.pi.term==='CPT'||c.pi.term==='CIP'?(c.pi.freight||0):0).toFixed(2),ins:(c.pi.term==='CIP'?(c.pi.premium||0):0).toFixed(2)}}}
 /* the DEX declares the FOB value in USD; freight and insurance go in their own boxes (form 600, boxes 108, 119, 120) */
 export const fobOf=c=>r2(c.pi.total-(c.pi.term==='CPT'||c.pi.term==='CIP'?(c.pi.freight||0):0)-(c.pi.term==='CIP'?(c.pi.premium||0):0));
 
@@ -40,10 +40,10 @@ export function genCase4(seed,idx,base,opt={}){const r=rng(seed*7907+idx*65537+1
    pl:{pallets:Number.isFinite(from.pallets)?from.pallets:null,net:Number.isFinite(from.totNet)?from.totNet:null,gross:Number.isFinite(from.totGross)?from.totGross:null,type:from.palletType},
    pi:{total:P.total,unitPrice:P.unitPrice,term:P.term||'FCA',place:P.placeTxt||'',pay:P.pay||'cia',freight:P.freight||0,premium:P.premium||0,hs:P.hs||PRODUCTS2[from.product].hs},fromChain:true};
   /* a chain shipment whose earlier stages left blanks gets the values a careful colleague would have written (noted on the desk) */
-  const c3=genCase3(seed,idx,base,{product:c.product,qty:c.qty,buyer:c.buyer}),pp=plan({...c3,pallet:c.pl.type||bestOffer(c3).type});
-  if(c.pl.pallets==null)c.pl.pallets=pp.pallets;if(c.pl.net==null)c.pl.net=pp.totNet;if(c.pl.gross==null)c.pl.gross=pp.totGross;
-  if(!Number.isFinite(c.pi.total)){const u=r2((PRODUCTS2[c.product].cost[0]+PRODUCTS2[c.product].cost[1])/2/0.72);c.pi.unitPrice=u;c.pi.total=r2(u*c.qty)}
-  if(!Number.isFinite(c.pi.unitPrice))c.pi.unitPrice=r2(c.pi.total/c.qty);c.patched=true}
+  const c3=genCase3(seed,idx,base,{product:c.product,qty:c.qty,buyer:c.buyer}),pp=plan({...c3,pallet:c.pl.type||bestOffer(c3).type});let gap=false;
+  if(c.pl.pallets==null){c.pl.pallets=pp.pallets;gap=true}if(c.pl.net==null){c.pl.net=pp.totNet;gap=true}if(c.pl.gross==null){c.pl.gross=pp.totGross;gap=true}
+  if(!Number.isFinite(c.pi.total)){gap=true;const u=r2((PRODUCTS2[c.product].cost[0]+PRODUCTS2[c.product].cost[1])/2/0.72);c.pi.unitPrice=u;c.pi.total=r2(u*c.qty)}
+  if(!Number.isFinite(c.pi.unitPrice))c.pi.unitPrice=r2(c.pi.total/c.qty);c.patched=gap}
  else{const c3=genCase3(seed,idx,base,{product:opt.product,buyer:opt.buyer,qty:opt.qty}),off=bestOffer(c3),pp=plan({...c3,pallet:off.type}),p=PRODUCTS2[c3.product];
   const term=opt.term||pick(['FCA','FCA','CPT','CIP']),unit0=r2((p.cost[0]+p.cost[1])/2/0.72*(0.95+r()*0.1));
   let unit=unit0;if(term!=='FCA')unit=r2(unit0*1.14);

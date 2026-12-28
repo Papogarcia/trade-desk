@@ -3,7 +3,7 @@
    perfil de crédito, pide una forma de pago y luego responde con una contraoferta de descuento.
    Tarifas, gastos y primas son estimados del juego, de orden realista. En modo cadena toma el envío de la etapa 1. */
 import {rng,addDays} from '../stage0/cases.js';
-import {PRODUCTS2,PROD_ORDER2,BUYERS2,DESTS2,ORIGIN_PLACES,POLICY2} from './data.js';
+import {PRODUCTS2,PROD_ORDER2,BUYERS2,DESTS2,ORIGIN_PLACES,POLICY2,buyerFits} from './data.js';
 
 const r2=n=>Math.round(n*100)/100;
 export const chargeable=(p,n)=>{const vol=p.box?p.box[0]*p.box[1]*p.box[2]/6000:0,g=p.kg*n,v=vol*n;return {gross:r2(g),vol:r2(v),kg:Math.ceil(Math.max(g,v)*2)/2}};
@@ -28,7 +28,7 @@ export function genCase2(seed,idx,base,opt={}){const r=rng(seed*7919+idx*31+17),
  /* stage 1 («Antes de exportar») keeps its old internal code 0 in its handoff */
  const from=opt.from&&opt.from.stage===0&&opt.from.product?opt.from:null;
  let product=opt.product||(from?(PRODUCTS2[from.product]?from.product:PRODUCTS2['fl_'+from.product]?'fl_'+from.product:'rose'):pick(PROD_ORDER2));const p=PRODUCTS2[product];
- let buyer=opt.buyer?BUYERS2.find(b=>b.id===opt.buyer):pick(BUYERS2.filter(b=>!b.chain));
+ let buyer=opt.buyer?BUYERS2.find(b=>b.id===opt.buyer):pick(BUYERS2.filter(b=>buyerFits(b,product)));
  /* the same buyer, boxes, date and order as stage 1 (all its buyers are in Miami) */
  if(from)buyer=BUYERS2.find(b=>b.co===from.buyerCo)||BUYERS2.find(b=>b.id==='b6');
  const dest=buyer.dest,mode=p.mode;

@@ -35,13 +35,15 @@ export const DESTS2={
  jp:{city:'Tokyo',air:'Tokyo Narita (NRT)',sea:'Yokohama',flag:'🇯🇵',country:P2('Japan','Japón')}};
 
 /* fictional buyers with fictional credit files */
+/* buyers by line of business: general importers buy anything; a flower wholesaler buys only flowers */
+export const buyerFits=(b,product)=>!b.chain&&(!b.flowers||product==='rose'||String(product).startsWith('fl_'));
 export const BUYERS2=[
- {id:'b1',co:'Harbor Lane Produce LLC',name:'Laura Bennett',dest:'us',style:'brief'},
- {id:'b2',co:'Maple Market Foods Inc.',name:'Olivia Martin',dest:'ca',style:'warm'},
+ {id:'b1',co:'Harbor Lane Imports LLC',name:'Laura Bennett',dest:'us',style:'brief'},
+ {id:'b2',co:'Maple Market Trading Inc.',name:'Olivia Martin',dest:'ca',style:'warm'},
  {id:'b3',co:'Thistle & Co. Imports Ltd',name:'James Whitaker',dest:'uk',style:'formal'},
  {id:'b4',co:'Tulip Gate Trading B.V.',name:'Sanne de Vries',dest:'nl',style:'direct'},
  {id:'b5',co:'Sakura Select K.K.',name:'Kenji Watanabe',dest:'jp',style:'formal'},
- {id:'b6',co:'Sunrise Blooms Wholesale LLC',name:'Megan Torres',dest:'us',style:'tough'},
+ {id:'b6',co:'Sunrise Blooms Wholesale LLC',name:'Megan Torres',dest:'us',style:'tough',flowers:true},
  /* the other Miami buyers of stage 1, so the chain keeps the same buyer */
  {id:'b7',co:'Coral Gables Floral Supply Inc.',name:'David Chen',dest:'us',style:'warm',chain:true},
  {id:'b8',co:'Bayfront Flower Imports LLC',name:'Ashley Brooks',dest:'us',style:'brief',chain:true},
@@ -85,7 +87,7 @@ export function termsOk(mode,want){
 export const RULE2={term:P2('Incoterm® 2020 for the transport mode','Incoterm® 2020 según el medio de transporte'),place:P2('Named place of the Incoterm','Lugar convenido del Incoterm'),exw:P2('Price with the target margin','Precio con el margen objetivo'),
  fca:P2('Costs up to the carrier','Costos hasta el transportista'),freight:P2('Main freight on chargeable weight','Flete principal sobre el peso cobrable'),ins:P2('Insurance in CIP and CIF','Seguro en CIP y CIF'),
  pay:P2('Payment term by buyer risk','Forma de pago según el riesgo del comprador'),counter:P2('Answer to the counter-offer','Respuesta a la contraoferta'),floor:P2('Minimum margin','Margen mínimo'),
- mail:P2('Negotiation email in English','Correo de negociación en inglés'),pi:P2('Pro forma invoice','Factura proforma'),valid:P2('Validity of the offer','Validez de la oferta')};
+ mail:P2('Negotiation email','Correo de negociación'),pi:P2('Pro forma invoice','Factura proforma'),valid:P2('Validity of the offer','Validez de la oferta')};
 export const WHY2={
  term:P2('FAS, FOB, CFR and CIF are rules for sea and inland waterway transport only. Air cargo is quoted in FCA, CPT or CIP, which work for any mode.','FAS, FOB, CFR y CIF son reglas solo para transporte marítimo y fluvial. La carga aérea se cotiza en FCA, CPT o CIP, que sirven para cualquier medio.'),
  place:P2('Every Incoterm needs a named place: in F rules it is the place of delivery in Colombia; in C rules it is the destination the freight is paid to. Without it, nobody knows who pays which leg.','Todo Incoterm necesita un lugar convenido: en las reglas F es el lugar de entrega en Colombia; en las reglas C es el destino hasta donde se paga el flete. Sin él, nadie sabe quién paga cada tramo.'),

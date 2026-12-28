@@ -1,6 +1,6 @@
 /* Cadena exportadora · Etapa 4 — calificación: factura comercial (40), prueba de origen (15) y revisión de los
    borradores de terceros con la corrección pedida (45). Cada error nombra su regla, su fuente y su consecuencia. */
-import {PRODUCTS2,DESC4,FRESH4,RULE_SRC4} from './data.js';
+import {PRODUCTS2,DESTS2,DESC4,FRESH4,RULE_SRC4} from './data.js';
 import {truth} from './cases.js';
 import {placeParse} from '../stage02/place.js';
 import {num,near} from '../kit/num.js';
@@ -10,7 +10,14 @@ const r2=n=>Math.round(n*100)/100;
 const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9.]+/g,' ').trim();
 export const fieldsOf=c=>[...Object.keys(truth(c).awb).map(f=>'awb.'+f),...Object.keys(truth(c).dex).map(f=>'dex.'+f)];
 /* does a typed correction say the right value? numbers by value, words by their content */
-export function fixOk(want,got){const a=num(want),b=num(got);if(Number.isFinite(a)&&/^[\d.,\s]+$/.test(String(want)))return Number.isFinite(b)&&Math.abs(a-b)<=0.011;
+/* a typed correction says the right value: subheadings by digits, places by the place, countries in either language,
+   numbers by value, words by content; copying the wrong value back is never right */
+export function fixOk(want,got,wrong,field){const g0=String(got??'').trim();if(!g0)return false;if(wrong!=null&&norm(g0)===norm(wrong))return false;
+ if(field==='hs'||/^\d{4}\.\d{2}/.test(String(want))){const w=String(want).replace(/\D/g,''),g=g0.replace(/\D/g,'');return g.length>=6&&(g===w||(g.startsWith(w)||w.startsWith(g))&&g.slice(0,6)===w.slice(0,6)&&g.length>=w.length)}
+ if(field==='to')return placeParse({mode:/\([A-Z]{3}\)/.test(String(want))?'air':'sea',destPlace:String(want)},g0)==='dest';
+ if(field==='country'){const D=Object.values(DESTS2).find(d=>d.country[0]===want);if(D&&D.country.some(x=>norm(x)===norm(g0)))return true}
+ return fixOk0(want,got)}
+function fixOk0(want,got){const a=num(want),b=num(got);if(Number.isFinite(a)&&/^[\d.,\s]+$/.test(String(want)))return Number.isFinite(b)&&Math.abs(a-b)<=0.011;
  const w=norm(want),g=norm(got);if(!g)return false;if(g===w)return true;const ws=w.split(' ').filter(x=>x.length>2&&!/^(inc|llc|ltd|the|and|nit)$/.test(x));return ws.length>0&&ws.every(x=>g.includes(x))}
 export const descOk=(c,d)=>{const t=String(d||'').toLowerCase(),words=t.trim().split(/\s+/).filter(Boolean);return words.length>=3&&(DESC4[c.product]||[]).every(re=>re.test(t))&&(!FRESH4(c.product)||/\b(fresh|cut)\b/.test(t))&&!/^[\d.\s]+$/.test(t)};
 export const portOk=(c,t)=>placeParse({mode:c.mode,destPlace:c.destPlace},t)==='dest';
@@ -40,13 +47,13 @@ export function grade4(c,a){const X=expected4(c),items=[],miss=new Set(),later=n
  add('origin','origin','origin',15,15,a.origin===X.origin,{got:a.origin});
  /* 3 · review of the third-party drafts: each real difference found (7) and corrected with the right value (4); false alarms cost */
  const flags=Object.keys(a.flags||{}).filter(k=>a.flags[k]),fx=a.fix||{};
- for(const k of X.errs){const [doc,fl]=k.split('.'),found=flags.includes(k),right=found&&fixOk(X.T[doc][fl],fx[k]);
+ for(const k of X.errs){const [doc,fl]=k.split('.'),found=flags.includes(k),right=found&&fixOk(X.T[doc][fl],fx[k],(c.wrong[doc]||{})[fl],fl);
   add('review','find:'+k,'review',7,7,found,{field:k,got:(c.wrong[doc]||{})[fl],want:X.T[doc][fl],src:k==='dex.value'?'dex':undefined});
   add('review','fix:'+k,'review',4,4,right,{field:k,got:fx[k],want:X.T[doc][fl],lat:null})}
  const fa=flags.filter(k=>!X.errs.includes(k)),room=45-11*X.errs.length,fpts=Math.max(0,room-Math.min(room,fa.length*Math.ceil(room/2)));
  if(room>0)add('review','alarms','alarm',room,room,!!a.sent&&fa.length===0,{partial:a.sent?fpts:0,got:fa});
  const score=Math.round(parts.inv+parts.origin+parts.review);
- const handoff={stage:4,product:c.product,qty:c.qty,dest:c.dest,destPlace:c.destPlace,buyer:c.buyer,mode:c.mode,ship:c.ship,po:c.po,invNo:c.invNo,
+ const handoff={stage:4,product:c.product,qty:c.qty,dest:c.dest,destPlace:c.destPlace,buyer:c.buyer,mode:c.mode,ship:c.ship,po:c.po,invNo:String(a.invNo||'').trim().toUpperCase()||c.invNo,invNoOk:String(a.invNo).trim().toUpperCase()===c.invNo,place:a.place,boxes:num(a.boxes),
   inv:{total:t,term:a.term,pay:a.pay,net:num(a.net),gross:num(a.gross),pallets:num(a.pallets),hs:a.hs,desc:a.desc},pl:c.pl,pi:c.pi,origin:a.origin,originOk:a.origin===X.origin,
   docsOk:!miss.has('inv')&&!miss.has('pl'),draftsOk:X.errs.every(k=>flags.includes(k)),falseAlarms:fa.length};
  return {score,max:100,parts,items,miss:[...miss],later:[...later],exp:X,handoff}}

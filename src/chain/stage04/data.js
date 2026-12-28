@@ -31,7 +31,7 @@ export const FRESH4=p=>/^(rose|gulupa|physalis)$/.test(p)||(p.startsWith('fl_')&
 export const AWB4=[['shipper',P2('Shipper','Exportador')],['consignee',P2('Consignee','Consignatario')],['from',P2('Airport / port of departure','Aeropuerto o puerto de salida')],['to',P2('Airport / port of destination','Aeropuerto o puerto de destino')],
  ['pieces',P2('Pieces (pallets)','Piezas (estibas)')],['gross',P2('Gross weight (kg)','Peso bruto (kg)')],['goods',P2('Nature and quantity of goods','Naturaleza y cantidad de la mercancía')]];
 export const DEX4=[['exporter',P2('Exporter and NIT','Exportador y NIT')],['buyer',P2('Buyer','Comprador')],['country',P2('Country of destination','País de destino')],['hs',P2('Subheading','Subpartida')],
- ['qty',P2('Quantity (commercial units)','Cantidad (unidades comerciales)')],['net',P2('Net weight (kg)','Peso neto (kg)')],['gross',P2('Gross weight (kg)','Peso bruto (kg)')],['invNo',P2('Invoice number','Número de factura')],['value',P2('FOB value (USD)','Valor FOB (USD)')]];
+ ['qty',P2('Quantity (commercial units)','Cantidad (unidades comerciales)')],['net',P2('Net weight (kg)','Peso neto (kg)')],['gross',P2('Gross weight (kg)','Peso bruto (kg)')],['invNo',P2('Invoice number','Número de factura')],['value',P2('FOB value (USD)','Valor FOB (USD)')],['freight',P2('Freight (USD)','Fletes (USD)')],['ins',P2('Insurance (USD)','Seguros (USD)')]];
 
 export const RULE4={
  inv:P2('The commercial invoice carries the deal of the pro forma: description, quantity, unit price, total, currency, Incoterm® with place and payment terms.','La factura comercial lleva el trato de la proforma: descripción, cantidad, precio unitario, total, moneda, Incoterm® con lugar y forma de pago.'),

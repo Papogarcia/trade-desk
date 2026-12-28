@@ -2,6 +2,7 @@
    agente de carga, las estibas que ofrece el proveedor (con sus marcas para revisar) y el informe del inspector. */
 import {PRODUCTS2,DESTS2,BUYERS2,PACK3,PALLETS3,MAXH3,AQLS3,DEFECTS3,boxOf,planFor} from './data.js';
 import {rng,addDays} from '../stage0/cases.js';
+import {buyerFits} from '../stage02/data.js';
 export const FIX3='2027-01-13';
 const r2=n=>Math.round(n*100)/100;
 
@@ -52,7 +53,7 @@ const ORDER=['rose','gulupa','physalis','cosmetic','coffee','candy','swim'];
 export function genCase3(seed,idx,base,opt={}){const r=rng(seed*7919+idx*104729+3),pick=a=>a[Math.floor(r()*a.length)];
  const from=opt.from&&opt.from.stage===2&&PRODUCTS2[opt.from.product]?opt.from:null;
  const product=opt.product||(from?from.product:pick(ORDER)),p=PRODUCTS2[product],k=PACK3[product];
- const bId=opt.buyer||(from?from.buyer:pick(BUYERS2.filter(b=>!b.chain)).id),buyer=BUYERS2.find(b=>b.id===bId)||BUYERS2[0],dest=from?from.dest:buyer.dest;
+ const bId=opt.buyer||(from?from.buyer:pick(BUYERS2.filter(b=>buyerFits(b,product))).id),buyer=BUYERS2.find(b=>b.id===bId)||BUYERS2[0],dest=from?from.dest:buyer.dest;
  const mode=p.mode;
  let qty=opt.qty||(from?from.qty:product==='coffee'?pick([250,275,300]):product==='candy'?pick([700,900,1100]):product==='rose'?pick([60,80,100,120]):product==='swim'||product==='cosmetic'?pick([30,40,50]):pick([200,250,300,400]));
  /* the inspection lot must fall in the plan table: the lot is the shipment, in inspection units */

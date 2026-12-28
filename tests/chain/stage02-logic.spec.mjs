@@ -122,7 +122,7 @@ test('FCA en nuestra planta: el precio no lleva el camión al puerto (ICC: entre
  a.fca=P.fca.toFixed(2);expect(grade2(c,a).items.find(x=>x.id==='fca').ok).toBe(false)});
 test('el lugar escrito: códigos y nombres en inglés o español; otro aeropuerto de la misma ciudad no sirve',()=>{
  const lhr={mode:'air',destPlace:'London Heathrow (LHR)'},mia={mode:'air',destPlace:'Miami (MIA)'},rtm={mode:'sea',destPlace:'Rotterdam'},nrt={mode:'air',destPlace:'Tokyo Narita (NRT)'};
- for(const [c,t,w] of [[lhr,'LHR','dest'],[lhr,'Londres Heathrow','dest'],[lhr,'London Gatwick','other'],[lhr,'LGW','other'],[mia,'Miami International (MIA)','dest'],[mia,'Opa-locka, Miami','other'],
+ for(const [c,t,w] of [[lhr,'LHR','dest'],[lhr,'Londres Heathrow','dest'],[lhr,'London Gatwick','other'],[lhr,'LGW','other'],[mia,'Miami International (MIA)','dest'],[mia,'Opa-locka, Miami','other'],[{mode:'air',destPlace:'Toronto (YYZ)'},'Toronto Pearson (YYZ)','dest'],[{mode:'air',destPlace:'Toronto (YYZ)'},'Toronto City (YTZ)','other'],
   [rtm,'Róterdam','dest'],[rtm,'Port of Rotterdam','dest'],[nrt,'Narita','dest'],[nrt,'Tokio Haneda','other'],[mia,'Bogotá, Aeropuerto El Dorado','bog'],[mia,'nuestra planta','farm'],[rtm,'Cartagena (Colombia)','ctg'],[mia,'','']])
   expect([t,placeParse(c,t)]).toEqual([t,w])});
 test('una concesión sin pedir nada a cambio no es la decisión correcta (política: ninguna concesión sin contrapartida)',()=>{
@@ -137,3 +137,9 @@ test('una proforma coherente con la cotización propia del estudiante no se cast
 test('contenedor: el café va en 20 pies y los caramelos en 40 pies, y no se pide más volumen del que cabe',()=>{
  for(let i=0;i<400;i++){const c=genCase2(1200+i,i%9+1,B);if(c.mode!=='sea')continue;const p=PRODUCTS2[c.product];
   if(c.product==='coffee')expect(c.ctr).toBe('20');else{expect(c.ctr).toBe('40');expect(p.box[0]*p.box[1]*p.box[2]/1e6*c.qty).toBeLessThanOrEqual(62)}}});
+
+test('cadena: conceder por encima del máximo rompe el margen mínimo y el relevo lo lleva (floorOk) con su consecuencia',()=>{
+ const c=findCase(c=>c.counter.kind==='above'),a=perfect2(c,'en');a.dec='accept';const g=grade2(c,a);expect(g.handoff.floorOk).toBe(false);expect(g.later).toContain('floor');
+ expect(grade2(c,perfect2(c,'en')).handoff.floorOk).toBe(true)});
+test('compradores por rubro: el mayorista de flores solo compra flores',()=>{
+ for(let i=0;i<400;i++){const c=genCase2(8000+i,i%5,'2027-01-10');if(c.buyer==='b6')expect(c.product==='rose'||c.product.startsWith('fl_')).toBe(true)}});

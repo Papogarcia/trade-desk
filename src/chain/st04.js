@@ -31,7 +31,8 @@ const B=c=>BUYERS2.find(b=>b.id===c.buyer);
 const PR=c=>PRODUCTS2[c.product];
 const usd=n=>Number.isFinite(n)?'USD '+money(n,LG()):'—';
 const kg=n=>Number.isFinite(n)?money(n,LG())+' kg':'—';
-const LB=(d,f)=>{const x=(d==='awb'?AWB4:DEX4).find(r=>r[0]===f);return x?T(x[1]):f};
+/* the labels of a draft are in the document's language */
+const LB=(d,f)=>{const x=(d==='awb'?AWB4:DEX4).find(r=>r[0]===f);return x?x[1][LG()==='es'?1:0]:f};
 const docName=c=>c.mode==='air'?P2('Draft air waybill','Borrador de guía aérea'):P2('Draft bill of lading','Borrador de conocimiento de embarque');
 
 /* ---------- checklist ---------- */

@@ -10,7 +10,7 @@ import {A} from '../audio/audio.js';
 import {render} from '../ui/router.js';
 import {sayBtn} from '../voice/speech.js';
 import {CHAIN_STAGES} from './stage0/data.js';
-import {fmtDate,fmtDateEs,addDays,rng} from './stage0/cases.js';
+import {fmtDate,fmtDateEs,addDays,rng,daysBetween} from './stage0/cases.js';
 import {PRODUCTS2,DESTS2,BUYERS2,PROFILES2,POLICY2,PAYMENTS2,PAY_ORDER2,TERMS2,SEA_ONLY,TERM_NAME,WANTS2,RULE2,WHY2,SRC2,RULE_SRC2,LATER2,termsOk,payOk} from './stage02/data.js';
 import {genCase2,tourCase2,demoCase2,prices,chargeable} from './stage02/cases.js';
 import {grade2,emptyAns2,expected2,perfect2,lines,agreed,MAX2,placeOk,prOf2,ownQuote,fixOk} from './stage02/grade.js';
@@ -42,14 +42,14 @@ function steps(S){const a=S.ans,u=S.ui,c=S.c,f=k=>Number.isFinite(num(a[k]));
   ['cost',P2('Cost sheet','Hoja de costos'),lines(c).every(([k])=>f(k))],
   ['pay',P2('Payment term','Forma de pago'),!!a.pay],
   ['counter',P2('Counter-offer','Contraoferta'),!!u.seen.counter&&f('maxD')&&!!a.dec&&(a.dec!=='partial'||f('offerD'))],
-  ['reply',P2('Reply in English','Respuesta en inglés'),!!(a.mail&&a.mail.pos&&a.mail.valid)],
+  ['reply',P2('Reply to the buyer','Respuesta al comprador'),!!(a.mail&&a.mail.pos&&a.mail.valid)],
   ['pi',P2('Pro forma invoice','Factura proforma'),f('piQty')&&f('piUnit')&&f('piTotal')&&!!a.piValid&&!!a.piPay]]}
 const NOW={read:P2('Open the <b>mail</b> on the computer and read the buyer\'s RFQ.','Abre el <b>correo</b> en el computador y lee el RFQ del comprador.'),
  term:P2('In the <b>Quote sheet</b>, choose the Incoterm® 2020 and its named place.','En la <b>Hoja de cotización</b>, escoge el Incoterm® 2020 y su lugar convenido.'),
  cost:P2('Fill the <b>price ladder</b> in the Quote sheet. Rates and costs are in the <b>phone notes</b>.','Llena la <b>escalera de precios</b> en la Hoja de cotización. Las tarifas y los costos están en las <b>notas del teléfono</b>.'),
  pay:P2('In the <b>Credit file</b>, choose the payment term the policy allows for this buyer.','En la <b>Ficha de crédito</b>, escoge la forma de pago que la política permite para este comprador.'),
  counter:P2('The buyer answered. Read the new <b>mail</b>, then use <b>Negotiation</b>: maximum discount and your decision.','El comprador respondió. Lee el nuevo <b>correo</b> y usa <b>Negociación</b>: descuento máximo y tu decisión.'),
- reply:P2('In <b>Negotiation</b>, build your reply in English.','En <b>Negociación</b>, arma tu respuesta en inglés.'),
+ reply:P2('In <b>Negotiation</b>, build your reply to the buyer.','En <b>Negociación</b>, arma tu respuesta al comprador.'),
  pi:P2('Fill the <b>Pro forma</b> with the final deal and send it.','Llena la <b>Proforma</b> con el trato final y envíala.')};
 
 /* ---------- styles ---------- */
@@ -164,21 +164,22 @@ function appNego(S){const c=S.c,a=S.ans,u=S.ui,es=elOf(S)==='es',k=es?1:0;
   ${row('cond',L('What you ask in return','Lo que pides a cambio'),['adv','vol','none'])}
   ${row('valid',L('Validity','Validez'),['30','90','none'])}
   <div class="mailPrev" id="mprev" lang="${es?'es':'en'}">${esc(mailText2(c,m,a,es?'es':'en').replace(/\[(Your name|Tu nombre)\]/,chainData().name||'$&'))||L('Choose your position to see the email.','Escoge tu posición para ver el correo.')}</div> ${m.pos&&!es?sayBtn(mailText2(c,m,a,'en')):''}</div></div>`}
-function appPi(S){const c=S.c,a=S.ans,b=B(c),p=PR(c),D=DESTS2[c.dest],dd=[15,30,45].map(n=>addDays(c.base,n));
- return `<div class="dkForm" style="padding:10px"><div class="piDoc"><div class="hd"><div><h4>${DX('PRO FORMA INVOICE','FACTURA PROFORMA')}</h4><small>${esc(COMPANY)} · NIT 901.482.337-5 · Bogotá, Colombia</small></div><div style="text-align:right"><small>No. PF-${esc(c.ref.slice(-3))} · ${fd(c.base)}</small></div></div>
+function appPi(S){const c=S.c,a=S.ans,b=B(c),p=PR(c),D=DESTS2[c.dest],dd=[15,30,45].map(n=>addDays(c.base,n)),dE=LG()==='es',fdD=ymd=>dE?fmtDateEs(ymd):fmtDate(ymd),tD=x=>x?x[dE?1:0]:'—';
+ return `<div class="dkForm" style="padding:10px"><div class="piDoc"><div class="hd"><div><h4>${DX('PRO FORMA INVOICE','FACTURA PROFORMA')}</h4><small>${esc(COMPANY)} · NIT 901.482.337-5 · Bogotá, Colombia</small></div><div style="text-align:right"><small>No. PF-${esc(c.ref.slice(-3))} · ${fdD(c.base)}</small></div></div>
  <dl class="piGrid">
   <dt>${DX('Buyer','Comprador')}</dt><dd>${esc(b.co)} · ${esc(D.city)}</dd>
   <dt>${DX('Goods','Mercancía')}</dt><dd>${DXp(p.name)} · HS ${esc(c.hs||p.hs)} · ${DX('Origin: Colombia','Origen: Colombia')}</dd>
-  <dt>${DX('Quantity','Cantidad')}</dt><dd><input class="kIn" id="in_piQty" data-k="piQty" inputmode="numeric" value="${esc(a.piQty)}" style="width:100px" ${S.demo?'readonly':''}> ${esc(T(p.unit))}</dd>
+  <dt>${DX('Quantity','Cantidad')}</dt><dd><input class="kIn" id="in_piQty" data-k="piQty" inputmode="numeric" value="${esc(a.piQty)}" style="width:100px" ${S.demo?'readonly':''}> ${esc(tD(p.unit))}</dd>
   <dt>${DX('Unit price (USD)','Precio unitario (USD)')}</dt><dd><input class="kIn" id="in_piUnit" data-k="piUnit" inputmode="decimal" value="${esc(a.piUnit)}" ${S.demo?'readonly':''}></dd>
   <dt>${DX('Total (USD)','Total (USD)')}</dt><dd><input class="kIn" id="in_piTotal" data-k="piTotal" inputmode="decimal" value="${esc(a.piTotal)}" ${S.demo?'readonly':''}></dd>
   <dt>Incoterm® 2020</dt><dd><b>${esc(a.term||'—')}</b> ${esc(a.placeTxt||(a.place?(placeOpts(c).find(x=>x[0]===a.place)||['',''])[1]:'—'))}, Incoterms® 2020 <small class="kNote">(${L('from the Quote sheet','de la Hoja de cotización')})</small></dd>
-  <dt>${DX('Payment terms','Forma de pago')}</dt><dd><select class="kSel" id="selPiPay" ${S.demo?'disabled':''}><option value="">—</option>${PAY_ORDER2.map(k=>`<option value="${k}" ${a.piPay===k?'selected':''}>${esc(T(PAYMENTS2[k]))}</option>`).join('')}</select></dd>
-  <dt>${DX('Packages and gross weight','Bultos y peso bruto')}</dt><dd>${c.qty} ${p.box?L('boxes','cajas'):L('bags','sacos')} · ${money(Math.round(c.qty*p.kg*100)/100,LG())} kg ${p.box?'· '+p.box.join(' × ')+' cm':''}</dd>
+  <dt>${DX('Payment terms','Forma de pago')}</dt><dd><select class="kSel" id="selPiPay" ${S.demo?'disabled':''}><option value="">—</option>${PAY_ORDER2.map(k=>`<option value="${k}" ${a.piPay===k?'selected':''}>${esc(tD(PAYMENTS2[k]))}</option>`).join('')}</select></dd>
+  <dt>${DX('Packages and gross weight','Bultos y peso bruto')}</dt><dd>${c.qty} ${p.box?(dE?'cajas':'boxes'):(dE?'sacos':'bags')} · ${money(Math.round(c.qty*p.kg*100)/100,LG())} kg ${p.box?'· '+p.box.join(' × ')+' cm':''}</dd>
   ${/CIP|CIF/.test(a.term||'')?`<dt>${DX('Insurance','Seguro')}</dt><dd>${a.term==='CIP'?DX('Institute Cargo Clauses (A), 110% of the invoice value','Cláusulas A del Instituto, 110 % del valor de la factura'):DX('Institute Cargo Clauses (C), 110% of the invoice value','Cláusulas C del Instituto, 110 % del valor de la factura')}</dd>`:''}
   <dt>${DX('Agreed condition','Condición pactada')}</dt><dd>${a.mail&&a.mail.cond&&a.mail.cond!=='none'&&a.dec!=='reject'?esc(T(({adv:P2('Discount granted against 50% of the order paid in advance; the balance as per the payment terms.','Descuento concedido contra el pago anticipado del 50 % del pedido; el saldo según la forma de pago.'),vol:P2('Discount granted against a second order of the same size within 60 days.','Descuento concedido contra un segundo pedido del mismo tamaño en 60 días.')})[a.mail.cond])):'—'} <small class="kNote">(${L('from your reply','de tu respuesta')})</small></dd>
-  <dt>${DX('Shipment','Despacho')}</dt><dd>${fd(c.ship)} · ${c.mode==='air'?DX('by air','por avión'):DX('by sea','por barco')}</dd>
-  <dt>${DX('Valid until','Válida hasta')}</dt><dd><select class="kSel" id="selPiValid" ${S.demo?'disabled':''}><option value="">— ${L('no validity','sin validez')} —</option>${dd.map(d=>`<option value="${d}" ${a.piValid===d?'selected':''}>${fd(d)}</option>`).join('')}</select></dd></dl>
+  <dt>${DX('Shipment','Despacho')}</dt><dd>${fdD(c.ship)} · ${c.mode==='air'?(dE?'por avión':'by air'):(dE?'por barco':'by sea')}</dd>
+  <dt>${DX('Lead time','Tiempo de entrega')}</dt><dd>${daysBetween(c.base,c.ship)} ${dE?'días desde la confirmación del pedido':'days from order confirmation'}${/CPT|CIP|CFR|CIF/.test(a.term||'')?(dE?' · Fletes sujetos a confirmación final al reservar.':' · Freight rates subject to final confirmation at booking.'):''}</dd>
+  <dt>${DX('Valid until','Válida hasta')}</dt><dd><select class="kSel" id="selPiValid" ${S.demo?'disabled':''}><option value="">— ${dE?'sin validez':'no validity'} —</option>${dd.map(d=>`<option value="${d}" ${a.piValid===d?'selected':''}>${fdD(d)}</option>`).join('')}</select></dd></dl>
  <p class="kNote" style="margin-top:10px">${DX('We certify that this pro forma invoice is true and correct. Country of origin of the goods: Colombia.','Certificamos que esta factura proforma es verdadera y correcta. País de origen de la mercancía: Colombia.')}</p></div></div>`}
 
 /* ---------- events ---------- */
@@ -202,7 +203,7 @@ const mn=(n,lg)=>money(n,lg);
 function demoSteps(c){const X=expected2(c),pa=perfect2(c,'en'),s=[],p=PR(c),need=lines(c).map(x=>x[0]);
  s.push({ph:'rfq',ti:P2('Read the RFQ','Leer el RFQ'),ui:{app:'mail',mail:'rfq',doc:null},seen:'rfq',tg:'.dkRead',src:'job',keys:[K(`${c.qty} ${p.unit[0]}`,`${c.qty} ${p.unit[1]}`),K(c.mode==='air'?'By air':'By sea',c.mode==='air'?'Por avión':'Por barco'),K(`Asks ${c.askTerm}`,`Pide ${c.askTerm}`)],
   t:P2('Four things come out of the RFQ: product and quantity, destination and mode, how far we deliver, and the payment they want.','Del RFQ salen cuatro cosas: producto y cantidad, destino y medio, hasta dónde entregamos y la forma de pago que quieren.')});
- s.push({ph:'term',ti:P2('Choose the Incoterm and its place','Escoger el Incoterm y su lugar'),ui:{app:'sheet'},fill:a=>{a.term=X.term;a.place=X.place},tg:'#selTerm',src:'icc',keys:[K(`${X.term} ${X.place==='dest'?c.destPlace:c.portName}`,`${X.term} ${X.place==='dest'?c.destPlace:c.portName}`),...(X.terms.includes(c.askTerm)?[]:[K(`${c.askTerm} is for ships`,`${c.askTerm} es para barcos`)])],
+ s.push({ph:'term',ti:P2('Choose the Incoterm and its place','Escoger el Incoterm y su lugar'),ui:{app:'sheet'},fill:a=>{a.term=X.term;a.place=X.place},tg:'#selTerm',src:'icc',keys:[K(`${X.term} ${X.place==='dest'?c.destPlace:c.portName}`,`${X.term} ${X.place==='dest'?c.destPlace:c.portName}`),...(X.terms.includes(c.askTerm)?[]:[c.mode==='sea'?K(`${c.askTerm}: not advised for containers (ICC)`,`${c.askTerm}: la ICC lo desaconseja con contenedores`):K(`${c.askTerm} is for ships`,`${c.askTerm} es para barcos`)])],
   t:c.mode==='air'?P2(`The cargo flies, so sea rules do not fit. The buyer wants ${T(WANTS2[c.want]).split(';')[0]}: that is ${X.term}.`,`La carga vuela, así que las reglas marítimas no sirven. El comprador quiere ${WANTS2[c.want][1].split(';')[0]}: eso es ${X.term}.`):P2(`Sea cargo: ${X.terms.join(' or ')} fit what the buyer asks. The place: ${X.place==='dest'?'the destination port':'our port of shipment'}.`,`Carga marítima: ${X.terms.join(' o ')} sirven para lo que pide el comprador. El lugar: ${X.place==='dest'?'el puerto de destino':'nuestro puerto de embarque'}.`)});
  s.push({ph:'cost',ti:P2('Product price with the margin','Precio del producto con el margen'),ui:{app:'sheet'},fill:a=>{a.exw=pa.exw},tg:'[data-line="exw"]',src:'policy',keys:[K(`${mn(X.cost,'en')} ÷ 0.75 = ${mn(X.exw,'en')}`,`${mn(X.cost,'es')} ÷ 0,75 = ${mn(X.exw,'es')}`)],t:P2('The margin is on the price: cost divided by one minus 25%.','El margen es sobre el precio: el costo dividido por uno menos 25 %.')});
  s.push({ph:'cost',ti:P2('Up to the carrier','Hasta el transportista'),ui:{app:'sheet'},fill:a=>{a.fca=pa.fca},tg:'[data-line="fca"]',src:'cost',keys:[K(`${mn(X.exw,'en')} + ${mn(c.inland,'en')} + ${mn(c.export,'en')} = ${mn(X.fca,'en')}`,`${mn(X.exw,'es')} + ${mn(c.inland,'es')} + ${mn(c.export,'es')} = ${mn(X.fca,'es')}`)],t:P2('Truck and export clearance go on top, at cost.','El camión y el despacho de exportación van encima, al costo.')});

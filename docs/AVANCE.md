@@ -12,7 +12,7 @@ Documentos de trabajo: `docs/VARA.md` (vara de calidad), `docs/RUBRICA.md` (41 p
 | 2 Negociación y venta | Ejecutivo de ventas internacionales | Construida; arreglos de evaluación ronda 1 y sabotaje ronda 1 hechos; ronda 2 de evaluación en curso; abierta solo en el build de pruebas | 21 lógica + 19 pantalla (escritorio y celular) | ronda 2 de evaluación; sabotaje ronda 2; abrir en producción |
 | 3 Empaque y cadena de frío | Coordinador de empaque y calidad | Ficha con fuentes, preguntas revisadas por agente y corregidas, escritorio, bodega, cinemática, voces; solo en el build de pruebas | 9 lógica + 14 pantalla | evaluación ronda 1 en curso (agente); sabotaje |
 | 4 Documentos de exportación | Analista documental (integra nivel 1) | Ficha con fuentes (F1–F4, O1–O6, E1–E2), preguntas en borrador, escritorio (correo, factura, prueba de origen, revisión de borradores, solicitud de corrección), oficina, cinemática, inducción de 12 pasos, guía; solo en el build de pruebas; commit 8911e43 | 7 lógica + 14 pantalla | revisión de preguntas (agente, en curso); evaluación; sabotaje; tema claro; voces grabándose |
-| 5 Reserva y transporte | Coordinador de logística (integra nivel 2) | Próximamente | — | — |
+| 5 Reserva y transporte | Coordinador de logística (integra la lógica del nivel 2) | Ficha con fuentes, preguntas revisadas por agente y corregidas, escritorio aéreo y marítimo (peso cobrable, VGM, refrigerado, quién reserva según el Incoterm, confirmación, camión), oficina, cinemática, inducción de 11 pasos, guía; solo en el build de pruebas (d9a698b) | 13 lógica + 14 pantalla | evaluación ronda 1; sabotaje; voces grabándose |
 | 6 Trámite aduanero | Auxiliar de agencia de aduanas | Próximamente | — | — |
 | 7 Embarque y documento de transporte | Operador de carga | Próximamente | — | — |
 | 8 Cobro y divisas | Analista de tesorería internacional | Próximamente | — | — |
@@ -37,7 +37,7 @@ Las etapas 0 y 1 repiten mucho código. Para que 8 etapas tengan el mismo nivel 
 - `view.js` despacha por un registro de etapas en vez de `S.stg===0`.
 
 ## Siguiente paso
-Estado al 28 dic. 2026, 09:30 (hora de Bogotá). Últimos commits: a2b3da5 (etapa 3), 5a79d97 (etapa 2), da2557b (etapa 4). Etapa 5: ficha y preguntas listas (fbb570e), código sin empezar.
+Estado al 28 dic. 2026, 09:30 (hora de Bogotá). Últimos commits: a2b3da5 (etapa 3), 5a79d97 (etapa 2), da2557b (etapa 4). Etapa 5 construida en el build de pruebas (d9a698b, 57105f8). Suite completa a las 13:30 UTC: 390 pasan, 2 fallaban (prueba vieja de etapa cerrada, ya corregida).
 
 **Etapa 2 · pendientes de la ronda 2** (`docs/evaluacion/ETAPA-2-RONDA-2.md`, grupo A 3,22):
 - P8: cambio de tarifa durante el día y escalera que se recalcula sin borrar lo escrito.
@@ -56,7 +56,9 @@ Luego: sabotaje ronda 2 (agente aparte, solo WebSearch) y cerrar (OPEN, suite co
 
 **Etapa 4:** preguntas revisadas y corregidas. Pendiente: subpartida de 10 dígitos en la DEX (pregunta 7, decisión en DECISIONES), campo de marcas en la factura, que el estudiante escriba la línea de corrección en inglés (pregunta 18 a grupo A), luego evaluación ronda 1 y sabotaje con agentes aparte.
 
-**Etapa 5:** construir según `docs/cadena/ETAPA-5-RESERVA.md` y sus preguntas (aéreo con peso cobrable y vuelos; marítimo con motonaves, cierres, contenedor seco o refrigerado y VGM método 2; confirmación con diferencias; plan del camión). Antes de programar: revisión de las preguntas por un agente aparte (solo WebSearch).
+**Etapa 5:** construida. Pendiente: evaluación ronda 1 y sabotaje con agentes aparte; que el estudiante escriba la línea de corrección en inglés (pregunta 18); prueba explícita de que el nivel 2 del modo historia no cambió.
+
+**Etapa 4:** evaluación ronda 1 en curso (agente, `docs/evaluacion/ETAPA-4-RONDA-1.md`). No correr Playwright mientras un agente lo corre: matar `tests/serve.mjs` tumba su servidor.
 
 Agentes: nunca usar WebFetch (bloquea esperando permiso); pedir informes en archivos nuevos y no editar documentos existentes.
 
