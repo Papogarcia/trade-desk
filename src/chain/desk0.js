@@ -533,6 +533,6 @@ function demoGo(S,d){clearTimeout(S.demo.tm);dismissVoice();if(d>0&&S.demo.i>=S.
 function demoAuto(S){clearTimeout(S.demo.tm);if(!S.demo.auto)return;S.demo.tm=setTimeout(()=>{if(!S.demo||!S.demo.auto)return;if(S.demo.i>=S.demo.n-1){S.demo.auto=false;render();return}demoGo(S,1)},store.RM?4000:8000)}
 if(typeof document!=='undefined'&&!window.__dkDemoKeys){window.__dkDemoKeys=1;document.addEventListener('keydown',e=>{const S=store.ch;if(!S||S.screen!=='desk'||document.querySelector('#layer .modal'))return;
  if(e.key==='Escape'&&(S.tour||S.demo)&&![...document.querySelectorAll('.dkPop,.dkArrive')].some(x=>x.offsetParent)){e.preventDefault();e.stopImmediatePropagation();const b=document.getElementById('czBk');if(b)b.click();return}
- if(!S.demo||S.stg===0)return;/* stage 0 has its own solution keys (desk00.js) */
+ if(!S.demo||S.stg!==1)return;/* stage 0 (desk00.js) and stages 2–9 (kit/desk.js) have their own solution keys */
  if(/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName||''))return;if(e.key==='ArrowRight'){e.preventDefault();S.demo.auto=false;demoGo(S,1)}else if(e.key==='ArrowLeft'){e.preventDefault();S.demo.auto=false;demoGo(S,-1)}},true)}
 function finishDemo(S){A.good();clearTimeout(S.demo&&S.demo.tm);clearSpot();S.demo=null;if(S.keep){S.g=S.keep.g;S.ans=S.keep.ans;S.ui=S.keep.ui;S.keep=null;S.screen='result'}else S.screen=S.demoFrom||'hub';render()}

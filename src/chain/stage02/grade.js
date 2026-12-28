@@ -25,7 +25,7 @@ export function grade2(c,a){const X=expected2(c),items=[],miss=new Set(),later=n
  /* 1 · Incoterm and place */
  const tOk=X.terms.includes(a.term);add('term','term','term',tOk?10:0,10,tOk,{got:a.term,want:X.terms});
  if(!tOk){if(c.mode==='air'&&SEA_ONLY.includes(a.term))later.add('seaTerm');else later.add('wrongTerm')}
- const pWant=placeOk(c,a.term||X.term),pOk=!!a.place&&a.place===pWant;add('term','place','place',pOk?5:0,5,pOk,{got:a.place,want:pWant});if(!pOk)later.add('noPlace');
+ const pWant=placeOk(c,X.term),pOk=!!a.place&&a.place===pWant;add('term','place','place',pOk?5:0,5,pOk,{got:a.place,want:pWant});if(!pOk)later.add('noPlace');
  /* 2 · cost sheet */
  const want={exw:X.exw,fca:X.fca,frt:X.freight,cpt:X.cpt,cip:X.cip};let low=false;
  for(const [k,pts] of lines(c)){const g=num(a[k]),ok=near(g,want[k],1);add('price',k,k==='exw'?'exw':k==='fca'?'fca':k==='frt'||k==='cpt'?'freight':'ins',ok?pts:0,pts,ok,{got:a[k],want:want[k]});

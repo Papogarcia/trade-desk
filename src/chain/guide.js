@@ -13,6 +13,8 @@ import {MAX0} from './stage0/grade.js';
 import {sayEn} from './desk0.js';
 import {guideCss,wireGuide} from '../ui/views/guide.js';
 import {guide00} from './guide00.js';
+import {kitGuide} from './kit/guide.js';
+import {STAGE_KITS} from './stages.js';
 const T=p=>p[ix()?1:0],P2=(en,es)=>[en,es];
 
 /* how to play: one card per topic */
@@ -48,7 +50,7 @@ const PLAY=[
 const plain=s=>String(s).replace(/<[^>]+>/g,'');
 /* same look as the Analyst's guide of levels 1 and 2 (ui/views/guide.js): title, a line, the button to review
    with Juan, the tabs, the search box and paper sections with cards */
-export function vGuide(){const S=store.ch,sg=CHAIN_STAGES[S.sel||0]||CHAIN_STAGES[0];if(!sg.ready)return soonGuide(S,sg);if(sg.n===0)return guide00(S,sg);
+export function vGuide(){const S=store.ch,sg=CHAIN_STAGES[S.sel||0]||CHAIN_STAGES[0];if(!sg.ready)return soonGuide(S,sg);if(sg.n===0)return guide00(S,sg);if(sg.n>=2&&STAGE_KITS[sg.n])return kitGuide(S,sg,STAGE_KITS[sg.n]);
  const sec=(id,title,body)=>`<section class="gs" id="g-${id}"><h2>${title}</h2>${body}</section>`,card=(t,b)=>`<div class="gc"><h3>${t}</h3>${b}</div>`;
  const tabs=[['play',L('How to play','Cómo se juega')],['steps',L('Step by step','Paso a paso')],['score',L('Scoring','Calificación')],['concepts',L('Concepts','Conceptos')],['rules',L('Rules of the job','Reglas del cargo')]];
  const byId=id=>PLAY.find(p=>p.id===id);

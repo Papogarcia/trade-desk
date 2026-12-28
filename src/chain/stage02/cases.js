@@ -19,8 +19,9 @@ export function prices(c){const p=PRODUCTS2[c.product],m=POLICY2.targetM/100,cos
  return {cost,exw,fca,freight,ch,cpt,cip,premium,insRate,quote,maxD:Math.floor(maxD*10)/10,floorPrice:r2(floorPrice)}}
 
 export function genCase2(seed,idx,base,opt={}){const r=rng(seed*7919+idx*31+17),pick=a=>a[Math.floor(r()*a.length)],between=(a,b)=>a+r()*(b-a);
- const from=opt.from&&opt.from.stage===1?opt.from:null;
- let product=opt.product||(from&&from.product?'rose':pick(PROD_ORDER2));const p=PRODUCTS2[product];
+ /* stage 1 («Antes de exportar») keeps its old internal code 0 in its handoff */
+ const from=opt.from&&opt.from.stage===0&&opt.from.product?opt.from:null;
+ let product=opt.product||(from?(PRODUCTS2[from.product]?from.product:'rose'):pick(PROD_ORDER2));const p=PRODUCTS2[product];
  let buyer=opt.buyer?BUYERS2.find(b=>b.id===opt.buyer):pick(BUYERS2);if(from)buyer=BUYERS2.find(b=>b.id==='b6');
  const dest=buyer.dest,mode=p.mode;
  const want=opt.want||(idx<1?'origin':pick(['origin','origin','freight','insured']));
@@ -30,7 +31,7 @@ export function genCase2(seed,idx,base,opt={}){const r=rng(seed*7919+idx*31+17),
  const inland=Math.round(mode==='air'?between(120,260):between(650,900));
  const exp=Math.round(mode==='air'?between(180,320):between(420,620));
  const rate=mode==='air'?Math.round(between(dest==='us'?1.55:dest==='jp'?4.2:2.6,dest==='us'?2.1:dest==='jp'?5.1:3.4)*100)/100:Math.round(between(1800,3400)/10)*10;
- const askTerm=mode==='air'&&want==='origin'&&r()<.75?'FOB':want==='origin'?(mode==='air'?'FCA':'FOB'):want==='freight'?(mode==='air'?'CFR':'CFR'):(mode==='air'?'CIF':'CIF');
+ const askTerm=opt.askTerm||(mode==='air'&&want==='origin'&&r()<.75?'FOB':want==='origin'?(mode==='air'?'FCA':'FOB'):want==='freight'?(mode==='air'?'CFR':'CFR'):(mode==='air'?'CIF':'CIF'));
  const askPay=pick(['oa60','oa90','oa30']);
  const seaPort=pick(ORIGIN_PLACES.sea);
  const c={ref:`RFQ-2027-${String(301+idx*7+Math.floor(r()*6)).padStart(3,'0')}`,base,product,buyer:buyer.id,dest,mode,want,profile,qty,costBox,inland,export:exp,rate,minCharge:mode==='air'?pick([85,95,110]):0,containers:mode==='sea'?1:0,
@@ -47,5 +48,5 @@ export function genCase2(seed,idx,base,opt={}){const r=rng(seed*7919+idx*31+17),
 
 /* fixed cases for the induction and for the class solution */
 export const FIX2='2027-01-11';
-export function tourCase2(){return genCase2(20270111,0,FIX2,{product:'gulupa',buyer:'b2',want:'origin',profile:'good',qty:250,costBox:10.4,counter:'inside'})}
+export function tourCase2(){return genCase2(20270111,0,FIX2,{product:'gulupa',buyer:'b2',want:'origin',profile:'good',qty:250,costBox:10.4,counter:'inside',askTerm:'FOB'})}
 export function demoCase2(){return genCase2(20270112,3,FIX2,{product:'rose',buyer:'b3',want:'insured',profile:'newb',qty:80,costBox:41.5,counter:'above'})}

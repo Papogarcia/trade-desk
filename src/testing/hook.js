@@ -1,6 +1,7 @@
 /* Gancho para las pruebas automáticas. Solo entra en el build de pruebas
    (npm run build:test, con VITE_TEST_HOOK=1); el build normal no lo incluye. */
 import {store} from '../core/store.js';
+import {expected2,perfect2,grade2} from '../chain/stage02/grade.js';
 import {blank,fixSlot,save,saveG} from '../core/state.js';
 import {newDay,quotaFor} from '../core/day.js';
 import {makeCase,genCase} from '../core/cases.js';
@@ -31,6 +32,6 @@ import {LESSONS2} from '../data/lessons2.js';
 import {quadOf as quadOf00,expected00,perfect00,grade00} from '../chain/stage00/grade.js';
 window.__td={
  get S(){return store.S},set S(v){store.S=v},get G(){return store.G},set G(v){store.G=v},get view(){return store.view},setView(v){store.view=v},
- chainState:()=>store.ch,s00:{quadOf:quadOf00,expected:expected00,perfect:perfect00,grade:grade00},forceWx:v=>{store.FORCE_WX=v},setSky:v=>{store.CINE_SKY=v},blank,fixSlot,newDay,makeCase,genCase,genBooking,flightIssues,decide,confirmBooking,endDay,applyBills,encodeSave,decodeSave,
+ chainState:()=>store.ch,s00:{quadOf:quadOf00,expected:expected00,perfect:perfect00,grade:grade00},s02:{expected:expected2,perfect:perfect2,grade:grade2},forceWx:v=>{store.FORCE_WX=v},setSky:v=>{store.CINE_SKY=v},blank,fixSlot,newDay,makeCase,genCase,genBooking,flightIssues,decide,confirmBooking,endDay,applyBills,encodeSave,decodeSave,
  CINE,gradeCase,gradeBooking,settleNight,SCHEMA_VERSION,migrateSlot,quotaFor,rankOf,pNum,EVENTS,BILL,go,render,save,saveG,drawAt:t=>{store.RM=true;drawScene(t)},get renderer(){return store.RENDERER},setClock(t){store.FIXED_TT=t},phaserState,playCinematic,cinematicIds,cinematicPlaying,voiceTexts:collectVoiceTexts,voices,pronounce,sentences,pickCue,styleFor,get cue(){return currentCue},lastVary,isDucked,ambientOn,SFX,A,startDemo,exitDemo,demoOn,summarize,REVIEW,lessonCounts:()=>[LESSONS.length,LESSONS2.length]
 };

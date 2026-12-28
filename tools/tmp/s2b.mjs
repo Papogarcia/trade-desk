@@ -1,0 +1,10 @@
+import {chromium} from '@playwright/test';
+const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:900}});const errs=[];p.on('pageerror',e=>errs.push(String(e.stack).slice(0,600)));
+await p.addInitScript(()=>localStorage.setItem('tradeDesk.game',JSON.stringify({lang:'es',chainSim:'en',mute:true,music:false,storySeen:true,slots:[null,null],chain:{induct:'2026-12-01',s00:{induct:'2026-12-01'},s02:{induct:'2026-12-01',idx:3}}})));
+await p.goto('http://localhost:5181/');await p.waitForFunction(()=>!!window.__td);await p.click('#press');await p.click('#chainBtn');await p.waitForTimeout(500);
+await p.click('.czSt[data-st="2"]');await p.click('#czLessons');await p.waitForTimeout(500);await p.screenshot({path:'/tmp/s2_guide.png'});console.log('guide h1',await p.locator('.gwrap h1').count());
+await p.click('#gBk').catch(()=>{});await p.waitForTimeout(300);
+await p.click('#mPractice');await p.waitForTimeout(3300);
+const r=await p.evaluate(()=>{const S=window.__td.chainState(),a=window.__td.s02.perfect(S.c,'en');Object.assign(S.ans,a);S.ans.term=S.c.mode==='air'?'FOB':'EXW';S.ui.seen.rfq=true;S.ui.seen.counter=true;window.__td.render();return {mode:S.c.mode,want:S.c.want,ready:document.getElementById('seal').disabled}});
+console.log(r,await p.evaluate(()=>[...document.querySelectorAll('.dkSteps span')].map(s=>s.className+':'+s.textContent)));await p.click('#seal').catch(e=>console.log('seal click',e.message.slice(0,80)));await p.waitForTimeout(2500);await p.screenshot({path:'/tmp/s2_res.png',fullPage:true});
+console.log(errs);await b.close();

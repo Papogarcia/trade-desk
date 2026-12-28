@@ -20,8 +20,8 @@ import {EL} from '../desk0.js';
 import {mountLive} from '../art/live.js';
 import {st,T,CSS,chainData} from '../view.js';
 
-export function resultCode(st2,name,c,g,when,secs,pr){const o={k:'tdc',v:2,st:st2,n:String(name||'').slice(0,40),sc:g.score,p:g.parts,m:g.miss,pr,d:when,s:secs|0};
- return 'TDC1-'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+export {resultCode} from './code.js';
+import {resultCode} from './code.js';
 
 export function makeStage(def){
  const key='s'+String(def.n).padStart(2,'0');
@@ -58,7 +58,7 @@ export function makeStage(def){
   saveG();setTimeout(()=>{o.remove();S.stamping=false;S.screen='result';render();window.scrollTo(0,0)},store.RM?350:1100)}
 
  /* ---------- result ---------- */
- function itemHTML(i,S){const ex=def.itemText?def.itemText(i,S):{};const title=ex.title||esc(T(def.RULE)[i.rule]);
+ function itemHTML(i,S){const ex=def.itemText?def.itemText(i,S):{};const title=ex.title||esc(T(def.RULE[i.rule]));
   return `<div class="z-item z-no"><h4>${title}</h4>${ex.what?`<p>${ex.what}</p>`:''}${ex.right?`<p>${ex.right}</p>`:''}<p>${esc(T(def.WHY[i.rule]))}</p><p class="z-src">${L('Source','Fuente')}: ${esc(T(def.SRC[def.RULE_SRC[i.rule]]))}</p></div>`}
  function vResult(){const S=st(),c=S.c,g=S.g,C=chainData(),D=data();
   const lab=g.score>=90?L('Excellent work','Excelente trabajo'):g.score>=70?L('Good, with details to fix','Bien, con detalles por corregir'):L('Needs practice','Hay que practicar más');
@@ -113,7 +113,7 @@ export function makeStage(def){
   return rules.map(rule=>def.reviewQ(rule,r)).filter(Boolean).map(x=>{const ord=x.o.map((_,j)=>j).sort(()=>r()-.5);return {...x,o:ord.map(j=>x.o[j]),a:ord.indexOf(x.a)}})}
  function startReview(){const S=st();S.stg=def.n;S.rv={qs:reviewQs(),i:0,pick:null,ok:0};S.screen='review';render()}
  function vReview(){const S=st(),R=S.rv;if(!R||!R.qs.length){S.screen='hub';render();return}const Q=R.qs[R.i],p=R.pick;
-  app.innerHTML=CSS+`<main class="cz"><div class="czTop"><button class="btn2 czBack" id="czBk">‹ ${L('Back','Volver')}</button><span class="z-sp"></span><span class="chip">${L('Review','Repaso')} ${R.i+1}/${R.qs.length} · ${esc(T(def.RULE)[Q.rule])}</span></div>
+  app.innerHTML=CSS+`<main class="cz"><div class="czTop"><button class="btn2 czBack" id="czBk">‹ ${L('Back','Volver')}</button><span class="z-sp"></span><span class="chip">${L('Review','Repaso')} ${R.i+1}/${R.qs.length} · ${esc(T(def.RULE[Q.rule]))}</span></div>
   <div class="czCard"><p style="font-weight:700;font-size:17px;margin-top:0">${esc(Q.q)}</p>${Q.o.map((o,j)=>`<button class="z-opt" data-o="${j}" style="width:100%;text-align:left" ${p!=null?'disabled':''}>${p!=null?(j===Q.a?'✓ ':j===p?'✗ ':''):''}${esc(o)}</button>`).join('')}
   ${p!=null?`<p><b>${p===Q.a?L('Correct: one less in your notebook.','Correcto: uno menos en tu cuaderno.'):L('Not yet: it stays in your notebook.','Todavía no: sigue en tu cuaderno.')}</b> ${esc(T(def.WHY[Q.rule]))}</p><p style="font-size:12.5px;color:var(--soft)">${L('Source','Fuente')}: ${esc(T(def.SRC[def.RULE_SRC[Q.rule]]))}</p><div style="text-align:right"><button class="btn" id="rvN">${R.i<R.qs.length-1?L('Next','Siguiente'):L('Finish','Terminar')}</button></div>`:''}</div></main>`;
   document.getElementById('czBk').onclick=()=>{A.select();S.screen='hub';render()};

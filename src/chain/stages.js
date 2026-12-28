@@ -1,3 +1,9 @@
-/* Registro de las etapas 2 a 9 hechas con el kit común. Una etapa entra aquí solo cuando está cerrada
-   (ficha, preguntas, construcción, pruebas y sabotaje); mientras tanto sigue en «Próximamente». */
-export const STAGE_KITS={};
+/* Registro de las etapas 2 a 9 hechas con el kit común. En el juego publicado una etapa se abre solo cuando está
+   cerrada (ficha, preguntas, construcción, pruebas y sabotaje): se agrega a OPEN. En el build de pruebas todas las
+   registradas se abren, para poder probarlas antes de cerrarlas. */
+import {CHAIN_STAGES} from './stage0/data.js';
+import {STAGE2} from './st02.js';
+export const STAGE_KITS={2:STAGE2};
+const OPEN=[];
+const TEST=typeof import.meta!=='undefined'&&import.meta.env&&import.meta.env.MODE==='test';
+for(const n of Object.keys(STAGE_KITS))CHAIN_STAGES[n].ready=OPEN.includes(+n)||!!TEST;

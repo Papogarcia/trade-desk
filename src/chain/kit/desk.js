@@ -106,7 +106,7 @@ export function makeDesk(def){
  function callJuan(S){A.phone();spend(S,3);const n=steps(S).find(x=>!x[2]);if(n)S.ui.hints++;const t=n?def.calls[n[0]]:def.calls.done;
   modal(`<h2>📞 Juan</h2><p style="text-align:left">${T(t||def.calls.done)} ${sayBtn(strip(T(t||def.calls.done)))}${sayEn(strip((t||def.calls.done)[0]))}</p>`,L('Thanks','Gracias'))}
  function rulesModal(){A.select();
-  modal(`<h2>${L('Rules of this stage','Reglas de esta etapa')}</h2><div style="text-align:left;max-height:60vh;overflow:auto">${def.rules.map(k=>`<p style="margin:.5em 0"><b>${esc(T(def.RULE)[k])}.</b> ${esc(T(def.WHY[k]))}<br><small style="color:var(--soft)">${L('Source','Fuente')}: ${esc(T(def.SRC[def.RULE_SRC[k]]))}</small></p>`).join('')}<p style="font-size:13px;color:var(--soft)">${T(def.rulesNote)}</p></div>`,L('Close','Cerrar'),null,null,{wide:true})}
+  modal(`<h2>${L('Rules of this stage','Reglas de esta etapa')}</h2><div style="text-align:left;max-height:60vh;overflow:auto">${def.rules.map(k=>`<p style="margin:.5em 0"><b>${esc(T(def.RULE[k]))}.</b> ${esc(T(def.WHY[k]))}<br><small style="color:var(--soft)">${L('Source','Fuente')}: ${esc(T(def.SRC[def.RULE_SRC[k]]))}</small></p>`).join('')}<p style="font-size:13px;color:var(--soft)">${T(def.rulesNote)}</p></div>`,L('Close','Cerrar'),null,null,{wide:true})}
  function helpModal(){A.select();modal(`<h2>${L('How this stage is played','Cómo se juega esta etapa')}</h2><div style="text-align:left">${T(def.help)}</div>`,L('Got it','Entendido'),null,null,{wide:true})}
 
  /* ---------- the solution, step by step (for class) ---------- */
