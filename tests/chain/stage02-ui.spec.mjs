@@ -1,7 +1,7 @@
 /* Cadena exportadora · etapa 2 (negociación y venta): recorridos reales en computador y en celular.
    Responde con pruebas la sección G de la etapa 2 en docs/RUBRICA-ETAPAS.md (G1, G5, G6 y parte de G2). */
 import {test,expect} from '@playwright/test';import {openGame} from '../helpers/game.mjs';
-const store=(s02={},sim='en',lang='es',extra={})=>({'tradeDesk.game':JSON.stringify({lang,chainSim:sim,mute:true,music:false,storySeen:true,slots:[null,null],chain:{induct:'2026-12-01',s00:{induct:'2026-12-01'},s02:{induct:'2026-12-01',...s02},...extra}})});
+const store=(s02={},sim='en',lang='es',extra={})=>({'tradeDesk.game':JSON.stringify({lang,chainSim:sim,mute:true,music:false,storySeen:true,slots:[null,null],chain:{induct:'2026-12-01',s00:{induct:'2026-12-01'},s02:{induct:'2026-12-01',cine:'2026-12-01',...s02},...extra}})});
 const tap=(page,mob)=>async sel=>{const el=page.locator(sel).first();if(mob)await el.tap();else await el.click()};
 const stepIs=async(page,n)=>expect(page.locator('#dkNarrBox .nCount')).toHaveText(new RegExp('(^| )'+n+'/'),{timeout:6000});
 async function openStage2(page,go){await go('#press');await go('#chainBtn');await expect(page.locator('.cz h1')).toBeVisible();await go('.czSt[data-st="2"]');await expect(page.locator('#mPractice')).toContainText(/etapa 2|stage 2/i)}
@@ -87,3 +87,15 @@ test('la guía del cargo de la etapa 2 tiene sus pestañas, la tabla de Incoterm
  const e=await openGame(page,{storage:store()});await openStage2(page,go);await go('#czLessons');
  await expect(page.locator('.gwrap h1')).toContainText(/ejecutivo de ventas internacionales/i);await expect(page.locator('.gnav a')).toHaveCount(6);
  await expect(page.locator('#g-data')).toContainText('ICC');await go('[data-les="1"]');await expect(page.locator('.z-lesson h2')).toContainText('Incoterms');expect(e).toEqual([])});
+
+test('la etapa 2 abre con su cinemática una sola vez (oficina de ventas, Juan en inglés, sin personaje del jugador) y se puede saltar',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob);
+ const st=store();const g=JSON.parse(st['tradeDesk.game']);delete g.chain.s02.cine;st['tradeDesk.game']=JSON.stringify(g);
+ const e=await openGame(page,{storage:st});await openStage2(page,go);await go('#mPractice');
+ await expect(page.locator('#cin')).toBeVisible();await expect(page.locator('#cinTxt')).toContainText(/empresa|company/i,{timeout:8000});
+ await go('#cinNext');await go('#cinNext');await go('#cinNext');await go('#cinNext');
+ await expect(page.locator('#cinWho')).toContainText(/Juan/,{timeout:8000});
+ await go('#cinSkip');await expect(page.locator('.dkTray').first()).toBeVisible({timeout:8000});
+ const C=await page.evaluate(()=>JSON.parse(localStorage.getItem('tradeDesk.game')).chain.s02);expect(C.cine).toBeTruthy();
+ /* the second case goes straight to the desk */
+ await page.reload();await page.waitForFunction(()=>!!window.__td);await openStage2(page,go);await go('#mPractice');
+ await expect(page.locator('.dkTray').first()).toBeVisible({timeout:8000});await expect(page.locator('#cinTxt')).toHaveCount(0);expect(e).toEqual([])});

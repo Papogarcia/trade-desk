@@ -19,7 +19,7 @@ import {narrationTexts00} from '../chain/tour00.js';
 import {tourCase00,demoCase00} from '../chain/stage00/cases.js';
 import {kit00} from '../chain/stage00/grade.js';
 import {INTERNAL00,EXTERNAL00} from '../chain/stage00/data.js';
-import {narrationTexts2,LESSONS2 as LESSONS_ST2,TIPS2,CALL2,rfqMail,counterMail} from '../chain/st02.js';
+import {narrationTexts2,LESSONS2 as LESSONS_ST2,TIPS2,CALL2,rfqMail,counterMail,CINE2} from '../chain/st02.js';
 import {GLOSS2,MAILKIT2} from '../chain/stage02/lessons.js';
 import {tourCase2,demoCase2} from '../chain/stage02/cases.js';
 export function collectVoiceTexts(){const out=[],seen=new Set();
@@ -57,6 +57,7 @@ export function collectVoiceTexts(){const out=[],seen=new Set();
  [...Object.values(TIPS2),...Object.values(CALL2)].forEach(t=>add('juan',t[0].replace(/<[^>]+>/g,''),'chain02-tips','Chain · stage 2 sales · Juan'));
  for(const c of [tourCase2(),demoCase2()]){add('juan',rfqMail(c,'en').replace(/\n+/g,' '),'chain02-mail-en','Chain · stage 2 sales · emails');add('juan',counterMail(c,'en').replace(/\n+/g,' '),'chain02-mail-en','Chain · stage 2 sales · emails')}
  for(const part of Object.values(MAILKIT2))for(const v of Object.values(part))if(v[0])add('juan',v[0],'chain02-mail-en','Chain · stage 2 sales · emails');
+ CINE2.scene.shots.forEach(sh=>(sh.lines||[]).forEach(l=>add(l.en?l.who:'narrator',l.t[0],'cine-chain2','Scene · chain2')));
  try{const N=narrationTexts2();N.en.forEach(t=>add('narrator',t,'chain02-narr-en','Chain · stage 2 sales · tutorials (English)'))}catch(e){console.warn(e)}
  Object.values(GLOSS2).forEach(g=>add('juan',g[1],'glossary','Glossary examples'));
  return out}

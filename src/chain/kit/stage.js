@@ -7,7 +7,7 @@ import {app,esc,today} from '../../core/util.js';
 import {L,ix} from '../../i18n/i18n.js';
 import {A} from '../../audio/audio.js';
 import {saveG} from '../../core/state.js';
-import {render} from '../../ui/router.js';
+import {render,go} from '../../ui/router.js';
 import {toast} from '../../ui/fx.js';
 import {modal} from '../../ui/modals.js';
 import {sayBtn} from '../../voice/speech.js';
@@ -18,6 +18,8 @@ import {rng} from '../stage0/cases.js';
 import {endTour} from '../tour0.js';
 import {EL} from '../desk0.js';
 import {mountLive} from '../art/live.js';
+import {CINE} from '../../cinematics/scenes.js';
+import {playCinematic} from '../../cinematics/player.js';
 import {st,T,CSS,chainData} from '../view.js';
 
 export {resultCode} from './code.js';
@@ -26,6 +28,8 @@ import {resultCode} from './code.js';
 export function makeStage(def){
  const key='s'+String(def.n).padStart(2,'0');
  for(const [k,v] of Object.entries(def.GLOSS||{}))if(!GLOSS[k])GLOSS[k]=v;
+ /* the arrival cinematic of the stage: plays once, the first time the student opens a case here */
+ if(def.cine)CINE[def.cine.id]=def.cine.scene;
  function data(){const C=chainData();const D=C[key]&&typeof C[key]==='object'?C[key]:(C[key]={});
   D.idx=D.idx|0;D.runs=Array.isArray(D.runs)?D.runs:[];D.nb=D.nb&&typeof D.nb==='object'?D.nb:{};D.best=D.best|0;D.induct=D.induct||'';D.lessons=!!D.lessons;D.badges=D.badges&&typeof D.badges==='object'?D.badges:{};return D}
 
@@ -33,7 +37,8 @@ export function makeStage(def){
   if((mode==='chain'||mode==='practice')&&!D.induct&&!S[flag]){S[flag]=true;A.select();
    modal(`<h2>${L('Your first day?','¿Es tu primer día?')}</h2><p style="text-align:left">${T(def.inductPitch)}</p>`,L('Start the induction','Hacer la inducción'),()=>start('tour'),L('I know the job','Ya conozco el puesto'));
    const no=document.getElementById('mNo');if(no)no.onclick=()=>{document.getElementById('layer').innerHTML='';start(mode)};return}
-  const base=today(),prev=chainData().lastHandoff||null;let c;
+  if(def.cine&&mode!=='demo'&&!D.cine&&!store.G.noCine){D.cine=today();saveG();playCinematic(def.cine.id,{onEnd:()=>{S.screen='hub';go('chain');start(mode)},back:'chain'});return}
+ const base=today(),prev=chainData().lastHandoff||null;let c;
   if(mode==='chain')c=def.genCase(20270101+D.runs.length,Math.max(1,D.runs.filter(r=>r.mode==='chain').length+1),base,{from:prev});
   else if(mode==='demo')c=def.demoCase();
   else if(mode==='tour')c=def.tourCase();
