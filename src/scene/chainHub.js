@@ -11,7 +11,8 @@
    aparecen charcos en lugares distintos cada vez, que se van secando. */
 import {LAMPS} from '../cinematics/art/relight.js';
 import {store} from '../core/store.js';
-import {B,BG,LG,dk,glow,hq,lt,shd,cone,wkr} from './hd.js';
+import {B,BG,LG,dk,glow,hq,lt,shd,cone,wkr,pen,sceneT} from './hd.js';
+import {forklift as forkArt,cow,dog,bird} from '../cinematics/art/actors.js';
 import {R,lerp,skyCol,setSky,skyCycle,mountains,cloud,weather,upmAt,hdPlane,WP} from './scene.js';
 const S=Math.sin,C2=Math.cos,fr=x=>x-Math.floor(x),cx=()=>store.cx,PI2=Math.PI*2;
 const hash=n=>{n=(n<<13)^n;return ((n*(n*n*15731+789221)+1376312589)&0x7fffffff)/0x7fffffff};
@@ -26,8 +27,7 @@ const CC=['#c8453a','#2f6da8','#3f8a55','#e08a2e','#8a8f96','#e9ecef','#7a4b8c',
 
 /* ---------- people: a little larger than life so they read, never larger than the trucks around them ---------- */
 function ppl(x,gy,pal,f,flip,o={}){const u=upmAt(gy),P=WP[pal]||WP.k0,crew=pal==='a'||pal==='b'||pal==='c';
- wkr(x,gy,Math.max(1.78*u*1.22,7/store.HU),{top:nt(o.top||P.c,.6),pants:nt(P.p,.6),skin:nt(P.s,.45),hair:P.h,helmet:crew?nt(P.h,.5):o.helmet||null,vest:crew?nt(P.v,.5):o.vest||null,cap:o.cap||null,walk:o.still?0:f*1.57,flip,arms:o.arms||null})}
-
+ wkr(x,gy,Math.max(1.78*u*1.22,7/store.HU),{top:nt(o.top||P.c,.6),pants:nt(P.p,.6),skin:nt(P.s,.45),hair:P.h,helmet:crew?nt(P.h,.5):o.helmet||null,vest:crew?nt(P.v,.5):o.vest||null,cap:o.cap||null,walk:o.still?0:f*1.57||.01,flip,arms:o.arms||null,seed:pal.charCodeAt(0)+pal.length})}
 /* ---------- vehicles at true scale ---------- */
 /* a shipping container from the side: corrugated walls, frame, corner castings, doors at one end */
 function cont(x,gy,L,h,col,doorsRight=true){const c=nt(col,.6),top=gy-h;
@@ -64,11 +64,7 @@ function pickup(x,gy,dir,col){const u=upmAt(gy),f=dir>0,L=5.3*u,xr=f?x-L/2:x+L/2
  for(const a of [1,4.2]){const wx=f?xr+a*u:xr-a*u,r=.38*u;ell('#141519',wx,gy-r,r,r);ell(nt('#9aa0a6',.4),wx,gy-r,r*.45,r*.45)}
  if(NN>.3)glow(f?xr+5.3*u:xr-5.3*u,gy-.9*u,2.4*u,'#fff3c4',.55*NN)}
 /* a small forklift carrying a pallet of export boxes */
-function forklift(x,gy,dir,lift,load=true){const u=upmAt(gy),f=dir>0,xr=f?x-1.6*u:x+1.6*u,P=(c,a,y,w,h)=>B(c,f?xr+a*u:xr-(a+w)*u,gy-(y+h)*u,w*u,h*u);shd(x,gy,2.2*u,.35*u,.35);
- const body=nt('#e7b12d');P(body,0,.35,2.2,1.05);P(dk(body,.2),0,.35,.5,1.05);P(nt('#2a2d33'),.4,1.4,.1,1.15);P(nt('#2a2d33'),1.5,1.4,.1,1.15);P(nt('#2a2d33'),.35,2.5,1.3,.12);
- P(nt('#3a3d44'),2.2,.2,.14,2.6);P(nt('#3a3d44'),2.34,.1+lift,1.15,.1);ppl(f?xr+1*u:xr-1*u,gy-.45*u,'k3',0,!f,{still:true});
- if(load){const by=.2+lift;P(nt('#8a6a42'),2.34,by,1.15,.14);for(let k=0;k<2;k++)for(let j=0;j<2;j++){P(nt(k%2?'#c4955a':'#cfa266'),2.36+j*.56,by+.14+k*.5,.54,.48);P(nt('#e8cf9c'),2.6+j*.56,by+.14+k*.5,.06,.48)}}
- for(const a of [.35,1.8]){const wx=f?xr+a*u:xr-a*u,r=.32*u;ell('#141519',wx,gy-r,r,r);ell(nt('#9aa0a6',.4),wx,gy-r,r*.4,r*.4)}}
+function forklift(x,gy,dir,lift,load=true){const u=upmAt(gy);shd(x,gy,2.2*u,.35*u,.35);forkArt(pen(),x,gy,Math.max(3.4*u,9),{f:dir,lift:Math.min(.9,lift*.45),load:load?'pallet':null,t:sceneT(),dist:x,color:nt('#e7b12d',.5),driver:{seed:9}})}
 /* a pallet stack of export boxes */
 function pallet(x,gy,u,rows=2,cols=3){B(nt('#8a6a42'),x,gy-.2*u,cols*.62*u,.2*u);for(let k=0;k<rows;k++)for(let j=0;j<cols;j++){const bx=x+j*.62*u,by=gy-.2*u-(k+1)*.5*u;B(nt(k%2?'#c4955a':'#cfa266'),bx+.02*u,by,.58*u,.48*u);B(nt('#e8cf9c'),bx+.26*u,by,.06*u,.48*u);B(nt('#9b7444'),bx+.02*u,by+.44*u,.58*u,.04*u)}}
 
@@ -185,6 +181,11 @@ function production(W,HZ,C,n,tt,L){const SS=L!==1,LL=L!==0;
    cx().save();cx().globalAlpha=.55*(1-v)*(v<.08?v/.08:1)*(1-n*.35);const g=cx().createRadialGradient(hq(px-r*.3),hq(py-r*.3),0,hq(px),hq(py),Math.max(1,hq(r)));g.addColorStop(0,n>.4?'#c9cbd6':'#ffffff');g.addColorStop(.6,n>.4?'#9a9cab':'#e8e9ee');g.addColorStop(1,'rgba(220,222,230,0)');cx().fillStyle=g;cx().beginPath();cx().arc(hq(px),hq(py),Math.max(1,hq(r)),0,PI2);cx().fill();cx().restore()}
   /* boxes riding the conveyor */
   const cy0=gy-sh-1.2*u2,cy1=top+1.4;for(let k=0;k<6;k++){const v=fr(tt/7+k/6),qx=sx2-.6+(bx+3-(sx2-.6))*v,qy=cy0+(cy1-cy0)*v;B(nt('#c4955a'),qx-.3,qy-.75,.6,.5)}}}
+/* the animals of the farm: cows and a horse grazing behind the plant's fence, hens' place taken by pigeons, the farm dog */
+function fauna(W,HZ,n,tt){const u=W*.3,p=pen(),herd=[[.165,54,'cow',1],[.265,56,'horse',-1],[.205,61,'cow',-1],[.06,62,'cow',1]];
+ for(const [fx,dy,kind,f] of herd){const gy=HZ+dy,h=2.1*upmAt(gy);shd(W*fx,gy,h*.6,h*.09,.3);cow(p,W*fx,gy,h,{t:tt+fx*40,kind,f,act:'graze',coat:n>.4?nt(kind==='horse'?'#8a5230':'#eee8de',.55):undefined})}
+ for(let i=0;i<5;i++)if(n<.5)bird(p,u*.3+i*3.2,HZ+59+(i%2),3,{t:tt,seed:i*3,f:i%2?1:-1});
+ const k=fr(tt/28),dx=W*.02+(k<.5?k*2:2-k*2)*u*.75,gy=HZ+63.5;dog(p,dx,gy,1.1*upmAt(gy),{t:tt,f:k<.5?1:-1,act:'trot',dist:dx,seed:4,breed:'lab'})}
 /* the moving part of the plant: forklift and staff, ordered by depth with the rest */
 function productionLive(W,HZ,tt,out){const {gy,x1,bx,dy}=plantGeo(W,HZ);
  /* a truck waiting at the dock, in front of the forklift's lane */
@@ -331,6 +332,8 @@ function front(W,H,n){const y1=H-9;BG([[0,nt('#5e8a4c',.7)],[1,nt('#3f6636',.7)]
  for(let i=0;i<14;i++){const x=hash(i*91)*W;ell(nt('#3a6236',.75),x,y1+2.6,2.6,1.6);ell(nt('#4f7d48',.75),x-.6,y1+1.9,1.6,1);ell(nt('#8a8f86',.6),x+3.4,y1+3.6,.8,.45)}
  for(let x=2;x<W;x+=9){B(nt('#8a6238',.6),x,y1-3.4,.7,3.6);B(nt('#a57a48',.6),x,y1-3.4,.25,3.6)}B(nt('#a57a48',.6),0,y1-3,W,.5);B(nt('#a57a48',.6),0,y1-1.6,W,.5)}
 
+/* pieces shared with the phone composition (scene/mobile.js) */
+export const HUB={cont,truck,pickup,pallet,tree,ppl,nt,sign,poly,ell,line,CC,setNight:v=>NN=v};
 /* ---------- random weather: long dry spells, sometimes drizzle or a downpour; puddles in new places ---------- */
 /* an integer hash that stays exact for large numbers (the weather plan and the puddles use big seeds) */
 const h2=n=>{n|=0;n=Math.imul(n^(n>>>16),0x45d9f3b);n=Math.imul(n^(n>>>16),0x45d9f3b);n^=n>>>16;return (n>>>0)/4294967296};
@@ -375,7 +378,7 @@ export function drawChainHub(tt){if(store.CINE_SKY!=null)setSky(store.CINE_SKY);
  for(const [k,f] of [['sky',()=>sky(W,H,HZ,C,n,tt)],['back',()=>cached('back',()=>{hills(W,HZ,C,n);plain(W,HZ,C,n);ground(W,H,HZ,C,n);fields(W,HZ,n);road(W,H,HZ,C,n,0,0)})],['tractor',()=>tractor(W,HZ,n,tt)],['puddles',()=>puddles(W,H,HZ,C,n,tt)],['mist',()=>mist(W,HZ,C,n,tt)],['sea',()=>sea(W,HZ,C,n,tt)],
   ['places',()=>cached('places',()=>{port(W,HZ,C,n,0,0);production(W,HZ,C,n,0,0);logistics(W,HZ,C,n,0,0);customs(W,HZ,C,n,0,0)})],
   ['port',()=>port(W,HZ,C,n,tt,1)],['production',()=>production(W,HZ,C,n,tt,1)],['logistics',()=>logistics(W,HZ,C,n,tt,1)],['customs',()=>customs(W,HZ,C,n,tt,1)],['road',()=>road(W,H,HZ,C,n,tt,1)],
-  ['live',live],['front',()=>cached('front',()=>front(W,H,n))],['weather',()=>weather(W,H,tt,n,C,HZ,HZ+17)]]){
+  ['fauna',()=>fauna(W,HZ,n,tt)],['live',live],['front',()=>cached('front',()=>front(W,H,n))],['weather',()=>weather(W,H,tt,n,C,HZ,HZ+17)]]){
   const t0=store.HUBPROF?performance.now():0;try{f()}catch(e){const c=cx();c.globalAlpha=1;c.globalCompositeOperation='source-over';c.setTransform(1,0,0,1,0,0);if(!FAILED[k]){FAILED[k]=1;console.warn('chain background, layer '+k+':',e)}}
   if(store.HUBPROF)store.HUBPROF[k]=(store.HUBPROF[k]||0)+performance.now()-t0}
  if(n>0){cx().save();cx().globalAlpha=.18*n;cx().fillStyle='#141a3a';cx().fillRect(0,0,store.SW,store.SH);cx().restore()}}

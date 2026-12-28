@@ -1,7 +1,8 @@
 /* scene/level1.js — separado de index.html V5.1 en la fase 1 (tools/migration/split.mjs). */
 import {store} from '../core/store.js';
 import {ease,skyCol} from './scene.js';
-import {B,BG,Bp,LG,T,cone,dk,fbox,glow,hq,mon,opr,shd,wkr} from './hd.js';
+import {B,BG,Bp,LG,T,cone,dk,fbox,glow,hq,mon,opr,pen,shd,wkr} from './hd.js';
+import {bird,cat,dog,forklift,palletJack} from '../cinematics/art/actors.js';
 /* ===== LEVEL 1: inside the export cargo terminal, from the acceptance counter ===== */
 
 /* detailed flower box for the belt, drawn once per product */
@@ -16,6 +17,11 @@ export function drawTerminal(W,H,tt){store.HU=H/150;const Wb=W/store.HU,C=skyCol
  BG([[0,'#7b8590'],[.6,'#949ea9'],[1,'#a3acb6']],0,16,Wb,FL-16);
  for(let x=0;x<Wb;x+=20){Bp('#87919c',x,16,1,hq(FL-16));Bp('#aab3bc',x+.7,16,1,hq(FL-16))}
  BG([[0,'#5e6672'],[1,'#4c535e']],0,FL-12,Wb,12);for(let x=0;x<Wb;x+=14){B('#f2b84b',x,FL-12,7,1.6);B('#1b1b1b',x+7,FL-12,7,1.6)}
+ /* services on the wall: cable tray, sprinkler pipe with drops, conduit, extinguishers, safety boards */
+ BG([[0,'#c0453a'],[1,'#7e2a24']],0,17.2,Wb,1.6);for(let x=22;x<Wb;x+=46){B('#8e2f28',x,17,2,2);B('#c9ced4',x+.6,18.8,.8,2)}
+ B('#3a4049',0,34,Wb,.7);for(let x=0;x<Wb;x+=4)B('#2b3038',x,34.7,1,1.2);B('#1b1f25',0,35.9,Wb,.5);
+ for(let x=0;x<Wb;x+=20)for(let y=20;y<FL-14;y+=18){B('#6c7580',x+2,y,.7,.7);B('#b9c2cb',x+2,y+.7,.7,.3)}
+ for(const k of [.415,.775]){const x=Wb*k;B('#59606c',x+2,36,.7,FL-62);shd(x+2,FL-13,5,1,.4);BG([[0,'#e0483a'],[1,'#8e2a22']],x,FL-28,4.4,13,false);B('#22262c',x+1.2,FL-31,2,3);B('#f4efe2',x+.8,FL-24,2.8,3);B('#d9dde3',x-1.4,FL-38,7.4,7);B('#c62828',x-.6,FL-37.2,5.8,5.4);B('#ffffff',x+1.6,FL-36.4,1.4,3.8)}
  /* lamps */
  for(let x=50;x<Wb;x+=140){B('#9aa0aa',x-1,14,2,4);BG([[0,'#d6dae0'],[1,'#7d828c']],x-8,18,16,3);B('#fffbe8',x-6,21,12,.8);cone(x,21,12,90,FL-21,'#fff6d8',.09);glow(x,21,14,'#fff4cc',.35)}
  /* backlit sign */
@@ -36,6 +42,8 @@ export function drawTerminal(W,H,tt){store.HU=H/150;const Wb=W/store.HU,C=skyCol
  /* floor: polished concrete with reflections */
  BG([[0,'#6f747d'],[1,'#8a8f98']],0,FL,Wb,150-FL);for(let x=50;x<Wb;x+=140)BG([[0,'rgba(255,250,230,.16)'],[1,'rgba(255,250,230,0)']],x-6,FL,12,30);
  B('#f2b84b',0,FL+6,Wb,.9);B('#f2b84b',0,FL+24,Wb,.9);
+ for(let x=12;x<Wb;x+=47){store.cx.globalAlpha=.16;B('#1b1d22',x,FL+9+(x%11),9,1.4);B('#1b1d22',x+2,FL+29,18,.6);store.cx.globalAlpha=1}
+ for(let x=0;x<Wb;x+=62)B('rgba(30,34,40,.28)',x,FL,.6,32);B('rgba(255,255,255,.16)',0,FL,Wb,.6);B('rgba(10,12,18,.35)',0,FL-1.2,Wb,1.4);
  /* floor scale with the weight of the current package */
  const SX=small?Wb*.42:Wb*.3;shd(SX,FL+5,32,3,.35);BG([[0,'#5d626c'],[1,'#3f434b']],SX-28,FL+1,56,5);B('#7a808b',SX-28,FL+1,56,.6);for(let k=0;k<6;k++)B('#4b4f58',SX-26+k*9.5,FL+3.5,6,.6);
  B('#2a2d33',SX+31,FL-44,2.6,46);BG([[0,'#2b2f36'],[1,'#121418']],SX+22,FL-58,34,16);B('#260808',SX+24,FL-56,30,10);
@@ -60,10 +68,8 @@ export function drawTerminal(W,H,tt){store.HU=H/150;const Wb=W/store.HU,C=skyCol
   BG([[0,'#9aa0aa'],[1,'#6f747d']],IZ+4,FL-14,30,3);B('#4b4f58',IZ+6,FL-11,1.5,12);B('#4b4f58',IZ+31,FL-11,1.5,12);fbox(IZ+10,FL-22,16,8,prod,7);B('#e9edf2',IZ+12,FL-26,4,3);
   const dp=(tt*.45)%4,dkk=dp<2?dp/2:2-dp/2,dx=IZ+iw*.5+dkk*iw*.38,df=dp>=2;
   wkr(dx+(df?16:-16),FL+14,36,{top:'#4f6b3e',pants:'#2f3a28',vest:'#c6e83a',txt:1,cap:'#2f4a2a',skin:'#b97d5a',walk:tt*6,flip:df});
-  const s2=df?-1:1,sn=Math.floor(tt*5)%2*.6,wag=Math.sin(tt*14)*1.2;shd(dx,FL+13.6,9,1.4,.35);
-  B('#6b4320',dx-7,FL+3,14,5);B('#2b1d10',dx-5,FL+3,9,2.2);B('#7a5230',dx-7,FL+7,2,6);B('#7a5230',dx-3,FL+7,2,6);B('#7a5230',dx+3,FL+7,2,6);B('#7a5230',dx+6,FL+7,2,6);
-  B('#7a5230',dx+s2*7-2.5,FL-1+sn,6,5);B('#2b1d10',dx+s2*7-1.5,FL-2+sn,2,2.6);B('#2b1d10',dx+s2*7+1,FL-2+sn,2,2.6);B('#1b1b1b',dx+s2*10.5-(s2<0?1:0),FL+1.4+sn,1.4,1.4);B('#5a3a20',dx-s2*8-1,FL+1+wag,2,4);
-  B('#c62828',dx+s2*4,FL+3,1,1.4);
+  const s2=df?-1:1,moving=dkk>.01&&dkk<.99;shd(dx,FL+14.6,11,1.6,.35);
+  dog(pen(),dx,FL+14,17,{t:tt,f:s2,act:moving?'sniff':'sit',dist:moving?dx:undefined,breed:'shepherd',harness:'#2f4266',leash:[dx-s2*16,FL-4],seed:2});
   if(E&&E.kind==='held'&&t<6&&Math.floor(tt*2)%2){B('#7f1d1d',IZ+iw*.08,FL-30,30,11);T('HELD',IZ+iw*.08+6,FL-27,'#ffffff')}}
  /* cold room with strip curtain, mist and the pallet build-up */
  const BU=small?Wb*.64:Wb*.79;B('#1b1b1b',BU-28,FL-84,small?44:78,9);T(small?'FRIO 3C':'CUARTO FRIO 2-4C',BU-26,FL-82.4,'#7fe0d6');
@@ -75,7 +81,7 @@ export function drawTerminal(W,H,tt){store.HU=H/150;const Wb=W/store.HU,C=skyCol
  if(!gone){const lv=carry?4:1+Math.floor(tt/2.2)%4;shd(px+9,FL+12,14,2,.35);BG([[0,'#a07a4a'],[1,'#7a5a34']],px-4,FL+8,26,3);for(let r=0;r<lv;r++)for(let c=0;c<2;c++)fbox(px-3+c*12,FL+8-(r+1)*7.6,11,7,prod,r*2+c);
   if(lv>=3){store.cx.globalAlpha=.18;BG([[0,'#ffffff'],[.5,'#cfe6f5'],[1,'#ffffff']],px-4,FL+8-lv*7.6-1,26,lv*7.6,false);store.cx.globalAlpha=1}}
  /* forklift */
- const fx=carry?px+34:BU+84+Math.sin(tt*.3)*6;fork(fx,FL+12,true,carry?6:0,tt);
+ const fx=carry?px+34:BU+84+Math.sin(tt*.3)*6;fork(fx,FL+12,true,carry?6:0,tt,carry?null:undefined);
  if(!carry&&!small){const ph=(tt*.8)%4,kk=ph<2?ph/2:2-ph/2;wkr(BU+40+kk*18,FL+14,30,{top:'#f07a2b',vest:'#f2d24b',helmet:'#f2f2f2',walk:kk>.02&&kk<.98?tt*7:0,flip:ph>=2})}
  /* open apron door with the aircraft outside */
  const AD=small?Wb*.87:Wb*.92,aw=Wb-AD-8,ah=FL-34;store.cx.save();store.cx.beginPath();store.cx.rect(hq(AD),hq(FL-ah),hq(aw),hq(ah));store.cx.clip();
@@ -83,14 +89,9 @@ export function drawTerminal(W,H,tt){store.HU=H/150;const Wb=W/store.HU,C=skyCol
  const pxo=E&&E.kind==='go'&&t>5?AD+4+(t-5)*40:AD+4;BG([[0,'#ffffff'],[1,'#c9ced6']],pxo,FL-34,aw*1.8,13);for(let k=0;k<6;k++)B('#2b3d52',pxo+6+k*5,FL-30,2.4,2.4);B('#e0577a',pxo+4,FL-26,aw*1.8,1.4);
  BG([[0,'#d7dbe2'],[1,'#9aa3ad']],pxo+10,FL-22,12,4);B('#3a3f4a',pxo+12,FL-14,6,3);store.cx.restore();
  B('#2a2e36',AD-4,FL-ah-4,aw+8,4);B('#2a2e36',AD-4,FL-ah,4,ah);
+ /* the warehouse cat on a box by the docks and a sparrow that slipped in through the open door */
+ if(!small){const cx0=Wb*.215;fbox(cx0-6,FL-7,12,8,'pompons',2);cat(pen(),cx0,FL-7.4,9,{t:tt,seed:3});bird(pen(),AD-9,FL+8,4,{t:tt,seed:5,f:-1});
+  shd(Wb*.565,FL+2,9,1.4,.3);palletJack(pen(),Wb*.565,FL+2,13,{t:tt,load:'pallet',seed:4})}
  /* atmosphere */
  if(n>.4){store.cx.globalAlpha=.12;B('#000020',0,0,Wb,FL);store.cx.globalAlpha=1}}
-export function fork(x,gy,flip,lift,tt){const s=flip?-1:1;shd(x,gy,18,2,.4);
- const P=(c,a,b,w,h)=>B(c,s>0?x+a:x-a-w,gy+b,w,h);
- P('#1b1b1b',-10,-4,6,4);P('#1b1b1b',6,-4,6,4);P('#555',-8.6,-2.6,3,1.4);P('#555',7.4,-2.6,3,1.4);
- store.cx.fillStyle=LG(x,gy-16,x,gy-3,[[0,'#f6c64a'],[1,'#c98d1f']]);store.cx.fillRect(hq(s>0?x-12:x-12),hq(gy-14),hq(24),hq(10));
- P('#3a3a3a',-12,-18,3,5);P('#2b2b2b',-9,-27,1.2,13);P('#2b2b2b',5,-27,1.2,13);P('#2b2b2b',-9,-27,15.2,1.2);
- P('#d9a320',-12,-15,20,1);P('#2b3d52',-6,-22,8,7);
- P('#5a5a5a',12,-30-lift,2,26);P('#7a7a7a',14,-30-lift,1,26);P('#9aa0aa',12,-5-lift,12,1.4)
- wkrHead(s>0?x-2:x+2,gy-21,s)}
-export function wkrHead(x,y,s){B('#c98d6a',x-2.4,y-5,4.8,5);B('#f2d24b',x-3,y-6.4,6,2.4);B('#f07a2b',x-3.4,y,6.8,4)}
+export function fork(x,gy,flip,lift,tt,load){shd(x,gy,20,2.4,.4);forklift(pen(),x,gy,34,{t:tt,f:flip?-1:1,lift:lift?.32:.06,load:load===undefined?(lift?'pallet':null):load,dist:x,driver:{seed:5},beacon:true})}

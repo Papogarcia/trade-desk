@@ -18,7 +18,7 @@ void main(){vec2 p=vec2(v.x,1.-v.y)*R;vec3 s=tx(p),al=pow(s,vec3(2.2));float l0=
  /* relief taken from the drawing: small edges, and the wider shape from the blurred copy */
  float gx=lu(tx(p+e))-lu(tx(p-e)),gy=lu(tx(p+e.yx))-lu(tx(p-e.yx)),bx=lu(sm(p+e*4.))-lu(sm(p-e*4.)),by=lu(sm(p+e.yx*4.))-lu(sm(p-e.yx*4.));
  float gr=(ns(p/P*.9)-.5)*.5+(ns(p/P*.23+9.)-.5);
- vec3 n=normalize(vec3(-(gx*.8+bx*1.1)*BUMP,-(gy*.8+by*1.1)*BUMP,1.));
+ vec3 n=normalize(vec3(-(gx*.8+bx*.6)*BUMP,-(gy*.8+by*.6)*BUMP,1.));
  float sky=step(p.y,HZ);
  /* corners: darker than what surrounds them */
  float ao=0.;for(int i=0;i<6;i++){float a=float(i)*1.047+.4;vec2 d=vec2(cos(a),sin(a));ao+=max(0.,lu(tx(p+d*P*3.))-l0-.05)+max(0.,lu(sm(p+d*P*9.))-l0-.04)*.7;}ao=clamp(1.-ao*.16,.72,1.);
@@ -33,7 +33,7 @@ void main(){vec2 p=vec2(v.x,1.-v.y)*R;vec3 s=tx(p),al=pow(s,vec3(2.2));float l0=
  /* polished or wet floor */
  if(FR>0.&&p.y>FL){float dy=p.y-FL;vec2 q=vec2(p.x+(ns(vec2(p.x*.06/P,p.y*.4/P+T*.2))-.5)*P*4.,FL-dy*1.2);vec3 rr=pow(sm(q),vec3(2.2))*.6+pow(tx(q),vec3(2.2))*.4;float pud=mix(1.,smoothstep(.42,.62,fbm(p/P*vec2(.012,.05))),.55);float dc=max(length(s-GC.rgb),length(sm(p)-GC.rgb)*.8);float k=FR*(GC.a>0.?1.-smoothstep(.12,.24,dc):1.)*pud*(1.-dy/max(1.,R.y-FL)*.5);c=c*(1.-.3*k)+rr*k*.6*(.35+smoothstep(.12,.75,lu(rr))*1.1);}
  /* glow of what shines, and rays that come from the sun */
- vec3 bl=vec3(0.);for(int i=0;i<12;i++){float a=float(i)*2.399,r=P*(2.5+float(i)*2.4);vec3 b=sm(p+vec2(cos(a),sin(a))*r);bl+=b*smoothstep(.62,1.,lu(b))*(1.-float(i)*.06);}c+=pow(bl/12.,vec3(1.6))*BLM;
+ vec3 bl=vec3(0.);for(int i=0;i<12;i++){float a=float(i)*2.399,r=P*(2.5+float(i)*2.4);vec3 b=sm(p+vec2(cos(a),sin(a))*r);bl+=b*smoothstep(.74,1.,lu(b))*(1.-float(i)*.06);}c+=pow(bl/12.,vec3(1.6))*BLM;
  if(RAY>0.){vec2 sp=vec2(R.x*(.5+SUN.x*.55),HZ*.18),d=(p-sp)/14.;vec3 ry=vec3(0.);float w=1.;vec2 q=p;for(int i=0;i<14;i++){q-=d*.85;vec3 b=sm(q);ry+=b*smoothstep(.6,.95,lu(b))*w*step(q.y,HZ);w*=.93;}c+=SC*ry/14.*RAY*(.7+.3*ns(p/P*.02+T*.05));}
  c+=hz;
  /* fog that drifts, thicker near the horizon and the ground */

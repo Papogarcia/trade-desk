@@ -5,6 +5,8 @@ import {stage} from '../core/util.js';
 import {SHIFT_SECS} from '../core/settings.js';
 import {R,WP,drawB,drawScene,ease,ptext,sizeStage,skyCol,truckImg} from './scene.js';
 import {B,BG,Bp,T,cone,dk,glow,hq,lt,mon,opr,scrLines,shd,wkr} from './hd.js';
+import {cat} from '../cinematics/art/actors.js';
+import {pen} from './hd.js';
 /* ===== LEVEL 2: air cargo operations control room, upper floor ===== */
 export function drawControlRoom(W,H,tt){store.HU=H/150;const Wb=W/store.HU,C=skyCol(),n=C.n,cur=store.S&&store.S.cur,small=Wb<520;
  const gm=cur?6*60+Math.floor(cur.time/SHIFT_SECS*720):6*60+Math.floor(tt/2)%720,hh2=m=>String(Math.floor(((m%1440)+1440)%1440/60)).padStart(2,'0')+String(((m%60)+60)%60).padStart(2,'0');
@@ -13,13 +15,16 @@ export function drawControlRoom(W,H,tt){store.HU=H/150;const Wb=W/store.HU,C=sky
  for(let x=24;x<Wb;x+=64){B('#dfe9ef',x,9,26,1.6);glow(x+13,11,20,'#cfe6ff',.18);cone(x+13,11,26,50,40,'#cfe6ff',.05)}
  /* back wall: acoustic slats */
  BG([[0,'#1c2733'],[1,'#141c25']],0,12,Wb,96);for(let x=0;x<Wb;x+=5)Bp('#22303d',x,12,1,hq(96));
+ /* cable tray, conduits and acoustic panels with their screws */
+ B('#2b3643',0,12,Wb,2.2);B('#3d4b5c',0,12,Wb,.6);for(let x=6;x<Wb;x+=11)B('#141c25',x,13,2,1.2);
+ for(let x=2.5;x<Wb;x+=25)for(let y=18;y<96;y+=19){B('#3a4a5c',x,y,.8,.8);B('#0d1319',x,y+.8,.8,.4)}
  /* window with blinds: apron from above */
  const WX0=8,WX1=small?Wb*.21:Wb*.2,WY0=18,WY1=100,ww=WX1-WX0,wh=WY1-WY0;
  store.cx.save();store.cx.beginPath();store.cx.rect(hq(WX0),hq(WY0),hq(ww),hq(wh));store.cx.clip();
  BG([[0,C.a],[1,C.b]],WX0,WY0,ww,40);for(let x=WX0;x<WX1;x+=1.5){const m=9+Math.sin(x*.08)*5+Math.sin(x*.21)*2;B(C.m2,x,WY0+40-m,1.6,m)}
  B(C.g,WX0,WY0+40,ww,5);BG([[0,'#55545c'],[1,'#3f3e46']],WX0,WY0+45,ww,9);for(let x=WX0+2;x<WX1;x+=12)B('#f0f0f0',x,WY0+49,6,.8);
  BG([[0,C.ap],[1,dk(C.ap,.2)]],WX0,WY0+54,ww,wh-54);for(let x=WX0;x<WX1;x+=14)B('#f2b84b',x,WY0+70,8,.8);
- const ppx=WX0+ww*.58,ppy=WY0+68;shd(ppx+2,ppy+3,30,4,.3);BG([[0,'#ffffff'],[1,'#cfd4db']],ppx-30,ppy-2.4,60,5);B('#d7dbe2',ppx-6,ppy-18,9,34);B('#c3c9d1',ppx+20,ppy-7,6,14);B('#e0577a',ppx+24,ppy-6,3,12);B('#9aa3ad',ppx-22,ppy-.6,3,1.4);B('#7a828c',ppx-3,ppy-13,3,4);B('#7a828c',ppx-3,ppy+10,3,4);
+ const ppx=WX0+ww*.58,ppy=WY0+52;shd(ppx+2,ppy+3,30,4,.3);BG([[0,'#ffffff'],[1,'#cfd4db']],ppx-30,ppy-2.4,60,5);B('#d7dbe2',ppx-6,ppy-18,9,34);B('#c3c9d1',ppx+20,ppy-7,6,14);B('#e0577a',ppx+24,ppy-6,3,12);B('#9aa3ad',ppx-22,ppy-.6,3,1.4);B('#7a828c',ppx-3,ppy-13,3,4);B('#7a828c',ppx-3,ppy+10,3,4);
  const tg=(tt*9)%(ww+50)-25;B('#f2b84b',WX0+tg,WY0+80,6,3.4);for(let d=1;d<=3;d++){B('#b8bcc4',WX0+tg-d*9.5,WY0+80,8.5,3.4);B('#e9e6dc',WX0+tg-d*9.5+1,WY0+78.6,6.5,1.6)}
  if(n>.2)for(let x=WX0+3;x<WX1;x+=9)glow(x,WY0+45,2,'#ffe08a',.6);
  store.cx.globalAlpha=.55;for(let y=WY0;y<WY0+26;y+=3)B('#c9d1da',WX0,y,ww,1.6);store.cx.globalAlpha=1;
@@ -63,6 +68,8 @@ export function drawControlRoom(W,H,tt){store.HU=H/150;const Wb=W/store.HU,C=sky
  const nc=['#f7e27a','#f7b7c8','#a8e0b8','#f7e27a','#9fd0f0','#f7b7c8','#a8e0b8','#f7e27a'];for(let i=0;i<8;i++){const c=i%3,r=Math.floor(i/3);const nx=BX0+4+c*cw,ny=38+r*12+(i%2);shd(nx+6,ny+9,6,1,.2);B(nc[i],nx,ny,Math.min(cw-5,13),9);B(dk(nc[i],.15),nx,ny,Math.min(cw-5,13),1.4);B(dk(nc[i],.4),nx+2,ny+4,8,.6);B(dk(nc[i],.4),nx+2,ny+6,6,.6);B('#c62828',nx+5,ny-1,2,2)}
  /* consoles */
  BG([[0,'#0f151c'],[1,'#0a0f14']],0,100,Wb,50);
+ for(let k=0;k<12;k++){const x=Wb*k/11;store.cx.strokeStyle='rgba(120,150,180,.09)';store.cx.lineWidth=1;store.cx.beginPath();store.cx.moveTo(hq(x),hq(112));store.cx.lineTo(hq(Wb/2+(x-Wb/2)*1.5),hq(150));store.cx.stroke()}
+ for(let y=118;y<150;y+=(y-108)*.5)B('rgba(120,150,180,.09)',0,y,Wb,.4);B('rgba(0,0,0,.45)',0,99,Wb,2);B('#2a3848',0,101,Wb,.5);
  const desk=(x0,x1,ops)=>{shd((x0+x1)/2,126,(x1-x0)*.55,4,.5);
   const m=Math.max(2,Math.min(6,Math.floor((x1-x0)/40))),mw=(x1-x0-8)/m-5;for(let i=0;i<m;i++){const mx=x0+4+i*(mw+5);mon(mx,84,mw,22,scrLines({t:tt+i}),tt)}
   BG([[0,'#4a5664'],[1,'#2b3540']],x0,111,x1-x0,4);B('#6a7888',x0,111,x1-x0,.6);BG([[0,'#222c36'],[1,'#141b22']],x0+2,115,x1-x0-4,30);B('#2c3846',x0+2,115,x1-x0-4,.8);
@@ -74,7 +81,8 @@ export function drawControlRoom(W,H,tt){store.HU=H/150;const Wb=W/store.HU,C=sky
  /* supervisor walking with a tablet */
  if(!small){const sp2=(tt*.06)%1,sx3=Wb*.47+Math.sin(sp2*Math.PI*2)*Wb*.06,fl3=Math.cos(sp2*Math.PI*2)<0;wkr(sx3,126,40,{top:'#e8e8e8',pants:'#2a2d35',hair:'#2b1d17',skin:'#c98d6a',walk:tt*6,flip:fl3});B('#1b1b1b',sx3+(fl3?-9:5),126-26,4,6);B('#7fc6e8',sx3+(fl3?-8.4:5.6),126-25.4,2.8,4.4)}
  /* plant in the corner */
- if(!small){const pX=Wb*.5,pY=100;B('#3a3f48',pX-4,pY-6,8,7);for(let k=0;k<7;k++){const a=k/6*Math.PI;B('#3e8a4a',pX+Math.cos(a)*5-1,pY-8-Math.sin(a)*6,2.4,4)}}
+ if(!small){const pX=Wb*.557,pY=111;B('#3a3f48',pX-4,pY-6,8,7);for(let k=0;k<7;k++){const a=k/6*Math.PI;B('#3e8a4a',pX+Math.cos(a)*5-1,pY-8-Math.sin(a)*6,2.4,4)}}
+ if(!small)cat(pen(),Wb*.535,128,10,{t:tt,seed:8});
  /* screen glow over the room, darker at night */
  if(n>.3){store.cx.globalAlpha=(n-.3)*.3;B('#050c18',0,0,Wb,100);store.cx.globalAlpha=1}}
 
@@ -108,7 +116,7 @@ export function drawOpsDesk(W,H,tt){const t=store.SE?tt-store.SE.t0:99;
  mon(8,46);mon(W-56,46);
  R('#1b1b1b',W*.62,H-10,10,4);R('#333',W*.62+1,H-12,8,2);R('#e0577a',W*.75,H-11,4,4);R('#cfcfcf',W*.75+1,H-13,1,2)}
 store.lastFrame=0;
-export function loop(now){requestAnimationFrame(loop);if(store.RENDERER==='phaser'||store.RM||stage.classList.contains('off')||document.hidden)return;if(now-store.lastFrame<(/\b(title|chainhub)\b/.test(stage.className)?50:33))return;store.lastFrame=now;try{drawScene(now/1000)}catch(e){if(!store.drawWarned){store.drawWarned=1;console.warn('scene draw failed:',e)}}}
+export function loop(now){requestAnimationFrame(loop);if(store.RENDERER==='phaser'||store.RM||stage.classList.contains('off')||document.hidden)return;if(now-store.lastFrame<(store.NOLUX?40:15))return;store.lastFrame=now;try{drawScene(now/1000)}catch(e){if(!store.drawWarned){store.drawWarned=1;console.warn('scene draw failed:',e)}}}
 /* the game's own setting wins; when the player never chose, follow the system's «reduce motion» */
 store.RM=store.G.motion===false||(store.G.motion==null&&typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches);document.documentElement.classList.toggle('calm',store.RM);
 requestAnimationFrame(loop);

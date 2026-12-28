@@ -2,6 +2,7 @@
 import {store} from '../core/store.js';
 import {lerp,ptext} from './scene.js';
 import {lamp,relightOn} from '../cinematics/art/relight.js';
+import {hdPen,worker} from '../cinematics/art/actors.js';
 /* ===== V5.1 HD scenes: shared helpers (base units: the stage is 150 units tall) ===== */
 store.HU=1;export const hq=v=>Math.round(v*store.HU);
 export function B(c,x,y,w,h){store.cx.fillStyle=c;const X=hq(x),Y=hq(y);store.cx.fillRect(X,Y,Math.max(1,hq(x+w)-X),Math.max(1,hq(y+h)-Y))}
@@ -36,26 +37,19 @@ export function fbox(x,y,w,h,prod,seed){const top=Math.max(2,h*.28),cb='#c89a5f'
   T('COLOMBIA',x+w*.14,y+h*.78,'#5a3e22');B('#3e7fb8',x+w*.88+.4,y+h*.62,1.6,h*.24);B('#3e7fb8',x+w*.88,y+h*.82,2.4,2.4);B('#ffffff',x+w*.88+.6,y+h*.66,.6,h*.14);
   for(let k=0;k<3;k++){B(dk('#c89a5f',.5),x+w*(.3+k*.06),y+h*.06,1.6,1.6)}}}
 }
-/* standing worker: gy = feet, h = height in units */
-export function wkr(x,gy,h,o){const u=h/40,ph=o.walk||0,sw=Math.sin(ph)*2.2*u,fl=o.flip?-1:1;
- shd(x,gy,7*u,1.6*u,.4);
- const pants=o.pants||'#2c3550',top=o.top||'#3e7fb8',sk=o.skin||'#c98d6a';
- B(dk(pants,.15),x-3.4*u-sw*.5,gy-15*u,3*u,14*u);B(pants,x+.4*u+sw*.5,gy-15*u,3*u,14*u);
- B('#1b1b1b',x-3.8*u-sw*.5,gy-1.8*u,4*u,1.8*u);B('#1b1b1b',x+.2*u+sw*.5,gy-1.8*u,4*u,1.8*u);
- BG([[0,lt(top,.12)],[1,dk(top,.25)]],x-5.5*u,gy-28*u,11*u,14*u,false);
- if(o.vest){B(o.vest,x-5.5*u,gy-27*u,11*u,12*u);B('#d9dde3',x-5.5*u,gy-22*u,11*u,1.2*u);B('#d9dde3',x-5.5*u,gy-18.5*u,11*u,1.2*u);if(o.txt)B('#1b1b1b',x-3*u,gy-25.5*u,6*u,1.4*u)}
- B(dk(pants,.3),x-5.5*u,gy-15.5*u,11*u,1.5*u);
- if(o.arms==='up'){[-1,1].forEach(d=>{B(top,x+d*6.4*u-1.2*u,gy-40*u,2.4*u,13*u);B(sk,x+d*6.4*u-1.2*u,gy-42*u,2.4*u,2*u);B('#ff5a2b',x+d*6.4*u-2.4*u,gy-47*u,4.8*u,5*u);B('#ffd0c0',x+d*6.4*u-1.4*u,gy-46*u,2.8*u,1*u)})}
- else if(o.arms==='side'){[-1,1].forEach(d=>{B(top,d<0?x-15*u:x+5*u,gy-27*u,10*u,2.4*u);B(sk,d<0?x-17*u:x+15*u,gy-27*u,2*u,2.4*u);B('#ff5a2b',d<0?x-22*u:x+17*u,gy-30*u,5*u,5*u)})}
- else{B(dk(top,.2),x-7.6*u,gy-27*u,2.4*u,11*u);B(sk,x-7.6*u,gy-16.4*u,2.4*u,2*u);
- B(top,x+5.2*u,gy-27*u,2.4*u,o.carry?7*u:11*u);B(sk,x+5.2*u,gy-(o.carry?20.4:16.4)*u,2.4*u,2*u)}
- B(dk(sk,.15),x-1.2*u,gy-30*u,2.4*u,2.4*u);
- B(sk,x-3.2*u,gy-37*u,6.4*u,7.2*u);B(lt(sk,.15),x-2.6*u,gy-36*u,2*u,3*u);
- B('#1b1b1b',x+(fl>0?.6:-1.6)*u,gy-34*u,1*u,1*u);B(dk(sk,.3),x+(fl>0?1.8:-2.8)*u,gy-32*u,1*u,.6*u);
- if(o.helmet){B(o.helmet,x-3.8*u,gy-39*u,7.6*u,3*u);B(lt(o.helmet,.35),x-2.6*u,gy-38.6*u,2.4*u,1*u);B(o.helmet,x-4.6*u,gy-36.4*u,9.2*u,.8*u)}
- else if(o.cap){B(o.cap,x-3.4*u,gy-39*u,6.8*u,2.8*u);B(dk(o.cap,.2),x+(fl>0?2:-5.2)*u,gy-36.6*u,3.2*u,.9*u)}
- else{B(o.hair||'#2b1d14',x-3.4*u,gy-38.2*u,6.8*u,2.6*u);B(o.hair||'#2b1d14',x+(fl>0?-3.4:2.2)*u,gy-36*u,1.2*u,3*u)}
- if(o.carry)fbox(x+(fl>0?2:-12)*u,gy-24*u,10*u,6*u,o.carry,3)}
+/* a Pen of the shared character library over whatever canvas is being drawn (one per canvas and scale) */
+const PENS=new WeakMap();
+export function pen(){const c=store.cx;let p=PENS.get(c);if(!p||p.hq!==store.HU){p=hdPen();PENS.set(c,p)}return p}
+export const sceneT=()=>store.lastT||0;
+const BOXC={roses:'#c89a5f',carnations:'#d6b27e',pompons:'#c9a06a',hydrangeas:'#b88d55'};
+/* standing worker: gy = feet, h = height in units. Drawn with the shared library (cinematics/art/actors.js);
+   walk is a phase in radians (one stride every 2π), so the planted foot follows the speed of the caller */
+export function wkr(x,gy,h,o){const hh=h*1.02,ph=o.walk||0,up=o.arms==='up'||o.arms==='side',moving=!up&&ph!==0;
+ const seed=o.seed??(parseInt((o.top||'#3e7fb8').slice(1,3),16)+parseInt((o.skin||'#c98d6a').slice(3,5),16))%23;
+ shd(x,gy,hh*.17,hh*.04,.4);
+ worker(pen(),x,gy,hh,{t:sceneT(),seed,f:o.flip?-1:1,act:o.act||(up?'signal':o.carry?'carry':moving?'walk':'idle'),dist:moving?ph/(Math.PI*2)*14*hh/28:undefined,
+  top:o.top||'#3e7fb8',pants:o.pants||'#2c3550',skin:o.skin,hair:o.hair,vest:o.vest||null,helmet:o.helmet||null,cap:o.cap||null,outfit:o.outfit||(o.vest||o.helmet?'warehouse':'office'),
+  boxCol:BOXC[o.carry]})}
 /* a seated operator seen from behind with a headset */
 export function opr(x,gy,h,o,tt){const u=h/30,sk=o.skin||'#c98d6a',top=o.top||'#3e7fb8',hair=o.hair||'#2b1d14',ty=Math.sin(tt*9+x)*.35*u;
  shd(x,gy,10*u,1.6*u,.45);

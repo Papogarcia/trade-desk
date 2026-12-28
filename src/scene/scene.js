@@ -5,11 +5,12 @@ import {setRain} from '../audio/sfx.js';
 import {$,stage} from '../core/util.js';
 import {A} from '../audio/audio.js';
 import {EXPORTERS} from '../data/trade.js';
-import {B,BG,LG,cone,dk,fbox,glow,hq,lt,shd,wkr} from './hd.js';
+import {B,BG,LG,cone,dk,fbox,glow,hq,lt,pen,shd,wkr} from './hd.js';
 import {drawTerminal} from './level1.js';
 import {drawBooth,drawControlRoom,drawOpsDesk} from './level2.js';
-import {setPan} from './pan.js';
 import {drawChainHub,hubWx} from './chainHub.js';
+import {drawOutdoorMob,drawTerminalMob,drawControlMob,drawHubMob} from './mobile.js';
+import {tug,bird} from '../cinematics/art/actors.js';
 import {relight,relightOn,lampsStart} from '../cinematics/art/relight.js';
 /* ================= scene (pixel canvas) ================= */
 stage.innerHTML='<canvas id="scv"></canvas>';
@@ -18,12 +19,10 @@ store.SW=0;store.SH=0;store.skyT=.45;store.MT=null;store.lastHT=0;store.RS=1;sto
 export const mkC=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');fn(g);return c};
 export const pmap=(rows,pal)=>mkC(Math.max(...rows.map(r=>r.length)),rows.length,g=>rows.forEach((r,y)=>[...r].forEach((ch,x)=>{if(pal[ch]){g.fillStyle=pal[ch];g.fillRect(x,y,1,1)}})));
 export function sizeStage(){const r=stage.getBoundingClientRect();if(r.width<2||r.height<2)return false;
- const shift=stage.classList.contains('shift');store.RSo=shift?1:Math.max(1,Math.min(r.height/150,r.width/300));let w=Math.round(r.width);const h=Math.round(r.height);
- /* a tall screen: the place fills most of it and is wider than the screen (scene/pan.js moves the view) */
- if(!shift&&r.width/300<r.height/150*.8){store.RSo=Math.max(store.RSo,r.height*(r.height>r.width*1.15?.62:.92)/150);w=Math.max(w,Math.round(330*store.RSo))}
- /* the terminal of the levels, on a phone: also wider than the screen */
- if(shift&&r.width<r.height*2.4)w=Math.round(r.height*2.9);
- setPan(w,Math.round(r.width));
+ const shift=stage.classList.contains('shift'),w=Math.round(r.width),h=Math.round(r.height);
+ /* a phone held upright gets its own composition (scene/mobile.js) instead of a cut and enlarged desktop one */
+ store.MOB=shift?w<h*2.4:w/300<h/150*.8&&h>w*1.02;
+ store.RSo=shift?1:store.MOB?h*(h>w*1.4?.62:.84)/150:Math.max(1,Math.min(h/150,w/300));
  if(w!==store.SW||h!==store.SH){store.SW=w;store.SH=h;cv.width=w;cv.height=h;store.cx.imageSmoothingEnabled=false;store.MT=null}return true}
 addEventListener('resize',()=>{if(!stage.classList.contains('off'))sizeStage()});
 export function setSky(t){store.skyT=Math.max(-.2,Math.min(1,t))}
@@ -95,15 +94,16 @@ for(let x=0;x<=W;x++){const r=x/W,peak=Math.exp(-(((r-.68)/.13)**2))*12+Math.exp
 /* the light of each place, over the finished picture (cinematics/art/relight.js) */
 function lightStage(tt,where){if(!relightOn())return;const C=skyCol(),n=C.n,h=cv.height,w=wx(tt),gold=Math.max(0,1-Math.abs(store.skyT-.9)/.25,1-Math.abs(store.skyT)/.2),wet=w.wet||0,u=h/150;
  const sunCol=lerp(lerp('#fff3dc','#ffb870',gold),'#8fa6e0',n),out={px:Math.max(1,u*.5),t:tt,day:1-n,sun:[store.skyT<.5?-.6:.6,-.7,.75],sunCol,sunK:lerpN(1.15,.55,n),fogCol:lerp(C.b,'#56648c',n*.7),lampK:lerpN(.4,1.7,n),bump:2.1,clouds:(1-n)*(.55+.4*(w.r||0)),contrast:.42};
- if(where==='hub')relight(cv,{...out,wetGround:.83,horizon:h-84*u,floor:h-62*u,reflect:.08+wet*.75,fog:.13+wet*.14+n*.2,rays:(1-n)*(1-(w.r||0))*.5,bloom:lerpN(.35,1.1,n)});
+ if(store.MOB&&(where==='hub'||where==='out'))relight(cv,{...out,wetGround:.86,horizon:h*.715,floor:h*.84,reflect:.08+wet*.6,fog:.1+wet*.14+n*.18,rays:(1-n)*(1-(w.r||0))*.4,bloom:lerpN(.35,1.1,n)});
+ else if(where==='hub')relight(cv,{...out,wetGround:.83,horizon:h-84*u,floor:h-62*u,reflect:.08+wet*.75,fog:.13+wet*.14+n*.2,rays:(1-n)*(1-(w.r||0))*.5,bloom:lerpN(.35,1.1,n)});
  else if(where==='out')relight(cv,{...out,wetGround:.79,horizon:h-62*u,floor:h-44*u,reflect:.14+wet*.75,fog:.12+wet*.14+n*.18,rays:(1-n)*(1-(w.r||0))*.5,bloom:lerpN(.35,1.1,n)});
  else if(where==='ops')relight(cv,{...out,sun:[0,-.8,.7],sunK:.7,lampK:1.1,clouds:0,floor:h*.86,reflect:.35,fog:.12,horizon:h*.6,ground:.5,bloom:1,fogCol:'#5f86a8'});
  else relight(cv,{...out,sunK:.8,lampK:lerpN(.8,1.5,n),clouds:0,floor:h*118/150,reflect:.4+wet*.2,fog:.13,horizon:h*.55,ground:.35,bloom:.8})}
 const lerpN=(a,b,k)=>a+(b-a)*k;
-export function drawScene(tt){if(!sizeStage())return;lampsStart();store.RS=1;store.HDO=false;
- if(stage.classList.contains('shift')&&stage.classList.contains('ops')){drawControlRoom(store.SW,store.SH,tt);lightStage(tt,'ops');return}
- if(stage.classList.contains('shift')){drawTerminal(store.SW,store.SH,tt);drawBooth(store.SW,store.SH,tt);lightStage(tt,'shift');return}
- store.RS=store.RSo;store.HU=store.RS;store.HDO=true;let where='out';try{if(stage.classList.contains('chainhub')&&store.view==='chain'){store.WXFN=hubWx;drawChainHub(tt);where='hub'}else{store.WXFN=null;drawOutdoor(tt)}}finally{store.RS=1;store.HDO=false}lightStage(tt,where)}
+export function drawScene(tt){if(!sizeStage())return;lampsStart();store.RS=1;store.HDO=false;store.lastT=tt;
+ if(stage.classList.contains('shift')&&stage.classList.contains('ops')){(store.MOB?drawControlMob:drawControlRoom)(store.SW,store.SH,tt);lightStage(tt,'ops');return}
+ if(stage.classList.contains('shift')){(store.MOB?drawTerminalMob:drawTerminal)(store.SW,store.SH,tt);drawBooth(store.SW,store.SH,tt);lightStage(tt,'shift');return}
+ store.RS=store.RSo;store.HU=store.RS;store.HDO=true;let where='out';try{if(stage.classList.contains('chainhub')&&store.view==='chain'){store.WXFN=hubWx;(store.MOB?drawHubMob:drawChainHub)(tt);where='hub'}else{store.WXFN=null;(store.MOB?drawOutdoorMob:drawOutdoor)(tt)}}finally{store.RS=1;store.HDO=false}lightStage(tt,where)}
 store.HDO=false;store.OH=150;store.SKYCYC=false;
 /* outside the shifts the airport runs its own 5-minute day: short dawn and day, long night (flower flights leave mostly at night) */
 store.SKYP=0;export function skyCycle(tt){const p=tt%300;store.SKYP=p;return p<140?1:p<175?-.2+.2*(p-140)/35:p<205?.2*(p-175)/30:p<255?.2+.55*(p-205)/50:.75+.25*(p-255)/45}
@@ -194,7 +194,7 @@ export function stand2(W,H,tt,n){const gy=H-38,s=dsAt(gy),x=W*.7,LN=gy+4,dx=x+11
  store.cx.strokeStyle='#777';store.cx.lineWidth=Math.max(1,store.HU*.5);store.cx.beginPath();store.cx.moveTo(hq(dx-5*s),hq(LN-4));store.cx.lineTo(hq(dx+5*s),hq(top));store.cx.moveTo(hq(dx+5*s),hq(LN-4));store.cx.lineTo(hq(dx-5*s),hq(top));store.cx.stroke();
  B('#e3a32b',dx-lw/2,top-1.2,lw,1.3);if(k<.6&&k>.1)hdULD(12,dx-(k>.4?(k-.4)/.2*6*s:0),top-1.2,upmAt(LN)*3.2/14*.9);
  if(n>.3)cone(dx,top-2,2,14,8,'#fff6c8',.1);
- const tf=vehF(tugImg(),LN+2);drawB(tugImg(),dx-26*s,LN+2,0);for(let i=0;i<2;i++){const ddx=dx-26*s-(18+i*17)*tf;drawB(dollyImg(),ddx,LN+2,0);hdULD(12,ddx,LN+2-2.6*tf,upmAt(LN+2)*3.2/14)}
+ const tf=vehF(tugImg(),LN+2);tugHD(dx-26*s,LN+2,1,tt,tf);for(let i=0;i<2;i++){const ddx=dx-26*s-(18+i*17)*tf;drawB(dollyImg(),ddx,LN+2,0);hdULD(12,ddx,LN+2-2.6*tf,upmAt(LN+2)*3.2/14)}
  person(dx+lw/2+2,LN,'a','n',0,true);person(dx-lw/2-3,LN+1,'b','n',Math.floor(tt*6)%4,false)}
 /* follow-me car guiding the freighter to the stand, then leaving */
 export function followMe(W,H,hp,t,tt,n){let x=null,gy=null;if(t>=13&&t<21){x=hp.x-26*hp.s;gy=hp.gy+1}else if(t>=21&&t<25){const k=ease((t-21)/4);x=hp.sx-26*dsAt(hp.std)-k*(W*.3);gy=hp.std+1}
@@ -236,7 +236,7 @@ export function weather(W,H,tt,n,C,HZ,AP0){const w=wx(tt),r=w.r;if(!store.RM)set
  if(fog>0){store.cx.save();store.cx.globalAlpha=.35*fog;BG([[0,'rgba(255,255,255,0)'],[.5,lerp('#e9edf2',C.b,.4)],[1,'rgba(255,255,255,0)']],0,HZ-18,W,AP0-HZ+30);store.cx.restore()}
  /* wet sheen on the ground while it is wet */
  if(w.wet>0){store.cx.save();store.cx.globalAlpha=.14*w.wet;B('#1a2030',0,AP0,W,H-AP0);store.cx.restore();
-  [[W*.3,AP0+8],[W*.555,AP0+8]].forEach(([x,y])=>{store.cx.save();store.cx.globalCompositeOperation='lighter';store.cx.globalAlpha=(.12+.25*n)*w.wet;store.cx.fillStyle=LG(0,y,0,H,[[0,'#fff1c8'],[1,'rgba(0,0,0,0)']]);store.cx.fillRect(hq(x-1.8),hq(y),hq(3.6),hq(H-y));store.cx.restore()})}
+  if(!store.MOB&&!relightOn())[[W*.3,AP0+8],[W*.555,AP0+8]].forEach(([x,y])=>{store.cx.save();store.cx.globalCompositeOperation='lighter';store.cx.globalAlpha=(.12+.25*n)*w.wet;store.cx.fillStyle=LG(0,y,0,H,[[0,'#fff1c8'],[1,'rgba(0,0,0,0)']]);store.cx.fillRect(hq(x-1.8),hq(y),hq(3.6),hq(H-y));store.cx.restore()})}
  if(r<=0)return;
  store.cx.save();store.cx.globalAlpha=.25*r;BG([[0,'#3a4250'],[1,'rgba(40,46,56,0)']],0,0,W,H*.6);store.cx.restore();
  if(store.NATIVE_FX)return; /* con Phaser, la lluvia, las salpicaduras y los rayos los dibuja Phaser */
@@ -416,9 +416,13 @@ export function drawOutdoor(tt){if(store.CINE_SKY!=null)setSky(store.CINE_SKY);e
  if(tk&&tk.v==='s')reeferSide(tk.x,tk.gy,tk.dir,n,tt,false);
  /* night lights */
  if(n>.2){store.cx.globalAlpha=.12*n;[W*.3,W*.555].forEach(mx=>{store.cx.fillStyle='#ffe9a8';store.cx.beginPath();store.cx.moveTo(mx*store.RS,(AP0+8-25*upmAt(AP0+8))*store.RS);store.cx.lineTo((mx-40)*store.RS,RD*store.RS);store.cx.lineTo((mx+40)*store.RS,RD*store.RS);store.cx.fill()});store.cx.globalAlpha=1}
+ /* pigeons on the grass strip */
+ if(n<.5)for(let i=0;i<4;i++)bird(pen(),W*(.3+i*.035)+Math.sin(i*7)*4,RW1+4+i%2*1.4,3.2,{t:tt,seed:i,f:i%2?1:-1});
  weather(W,H,tt,n,C,HZ,AP0);
 }
 
+/* the tug of the shared library, at the same size the old sprite had */
+export function tugHD(x,gy,dir,tt,f){tug(pen(),x,gy,11*f,{f:dir<0?-1:1,carts:0,dist:x,t:tt,seed:3})}
 /* HD freighter drawn in the sprite's own 152x42 frame */
 export function hdPlane(x,gy,s,tail,gear,door,ang,nose){const pvx=hq(x+85*s),pvy=hq(gy);store.cx.save();store.cx.translate(pvx,pvy);if(ang)store.cx.rotate(ang);
  const NT=store.HDO?skyCol().n*.3:0,D=c=>NT&&typeof c==='string'&&c[0]==='#'?lerp(c,'#20203a',NT):c;tail=D(tail);
@@ -481,7 +485,7 @@ export function groundOps(t,W,H,tt,hp){const sx=hp.sx,std=hp.std,S=dsAt(std),LN=
  /* pallet on a dolly train or loader */
  const pal=(x,gy,imp)=>{if(imp){shd(x,gy,5,.8,.3);BG([[0,'#c9ccd3'],[1,'#8a8e99']],x-3.2,gy-6,6.4,6);B('#6b6f78',x-3.2,gy-6,6.4,.5);B('#3e7fb8',x-2.4,gy-4,2.2,1.6);B('#e9edf2',x+.4,gy-3.4,1.8,1)}else hdULD(12,x,gy,upmAt(gy)*3.2/14)};
  /* train: tug + dollies; dir 1 = moving right */
- const train=(tx,dir,loads,imp,gy)=>{const f=vehF(SC.tug,gy);drawB(tugImg(),tx,gy,dir<0);bea(tx,gy-6.4*f);head(tx+dir*7*f,gy-2.2*f,dir);
+ const train=(tx,dir,loads,imp,gy)=>{const f=vehF(SC.tug,gy);tugHD(tx,gy,dir,tt,f);bea(tx,gy-6.4*f);head(tx+dir*7*f,gy-2.2*f,dir);
   for(let i=0;i<loads.length;i++){const dx=tx-dir*(18+i*17)*f;drawB(dollyImg(),dx,gy,0);if(loads[i])pal(dx,gy-2.6*f,imp)}};
  /* timings */
  const at=(a,b)=>t>=a&&t<b,k01=(a,b)=>ease(cl01((t-a)/(b-a)));
