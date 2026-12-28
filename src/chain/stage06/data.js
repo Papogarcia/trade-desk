@@ -3,8 +3,12 @@
    cierre, acta de la inspección simultánea y aviso al comprador. Fuentes y fecha: docs/cadena/ETAPA-6-ADUANA.md. */
 import {PRODUCTS2,DESTS2,BUYERS2} from '../stage02/data.js';
 import {prod5} from '../stage05/data.js';
+import {PRODUCTS0} from '../stage0/data.js';
 export {PRODUCTS2,DESTS2,BUYERS2,prod5};
 const P2=(en,es)=>[en,es];
+
+/* the right subheading of each product: the ten national digits for the flowers of stage 1, else the HS digits of the game */
+export const hsOf6=id=>{const f=PRODUCTS0.find(p=>p.id===String(id).replace(/^fl_/,''));return f?f.code:(PRODUCTS2[id]||prod5(id)||{}).hs||''};
 
 /* the supporting documents of the file; which ones a product needs (vegetal: ICA phytosanitary; coffee: also FNC) */
 export const DOCS6={

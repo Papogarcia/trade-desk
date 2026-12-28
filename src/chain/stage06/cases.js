@@ -1,7 +1,7 @@
 /* Cadena exportadora · Etapa 6 — casos: el envío que llega de la etapa 5 (o uno de práctica armado con las etapas 4 y 5),
    el expediente con sus permisos, la selectividad, las citas de inspección contra la hora límite del transportador
    y los hallazgos sembrados del acta. Las horas se cuentan desde la medianoche del día base de la etapa 5. */
-import {prod5,docsFor,PRODUCTS2,DESTS2,BUYERS2,SCALE_TOL6} from './data.js';
+import {hsOf6,prod5,docsFor,PRODUCTS2,DESTS2,BUYERS2,SCALE_TOL6} from './data.js';
 import {genCase5} from '../stage05/cases.js';
 import {perfect5,grade5} from '../stage05/grade.js';
 import {rng} from '../stage0/cases.js';
@@ -69,7 +69,7 @@ export function genCase6(seed,idx,base,opt={}){const r=rng(seed*7919+idx*104729+
  const inh=Array.isArray(opt.inherit)?opt.inherit:[];/* less than the hour of margin: the terminal takes longer to receive the cargo (game estimate) */
  const mar=c.cut-c.arrive;c.tight=fromChain&&mar>=-1e-9&&mar<1-1e-9;c.recv=c.arrive+(c.tight?(c.mode==='air'?2.5:12):0);
  if(inh.includes('ponal')){c.sel='phys';c.noPolice=true}
- const P=prod5(c.product);c.hsReal=P.hs&&six(c.doc.hs)!==six(P.hs)?P.hs:null;
+ const hs0=hsOf6(c.product),full=digits(c.doc.hs).length===10&&digits(hs0).length===10;c.hsReal=hs0&&(six(c.doc.hs)!==six(hs0)||full&&!hsSame(c.doc.hs,hs0))?hs0:null;
  /* the next departure, when this one is lost (game estimate: a day by air, a week by sea) */
  c.next=c.dep+(c.mode==='air'?24:168);
  c.rel=c.dep-RELEASE6[c.mode];c.now=Math.floor(Math.min(c.arrive,c.cut)-(c.mode==='air'?3:20));
@@ -82,7 +82,7 @@ export function genCase6(seed,idx,base,opt={}){const r=rng(seed*7919+idx*104729+
  if(c.need.includes('fito'))c.permits.fito=`CFE-${yy}-${String(100000+Math.floor(r()*899999))}`;
  if(c.need.includes('fnc'))c.permits.fnc=`FNC-AE-${String(10000+Math.floor(r()*89999))}`;
  c.extraDocs=['origin'];if((c.product==='cosmetic'||c.product==='candy')&&r()<.7)c.extraDocs.push('cvl');
- c.polAsk=r()<.5?'open':'reg';c.regNo=`PONAL-${String(3000+Math.floor(r()*6999))}`;
+ c.polAsk=r()<.5||c.noPolice?'open':'reg';c.regNo=`PONAL-${String(3000+Math.floor(r()*6999))}`;
  c.originNo=`CO-${yy}-${String(20000+Math.floor(r()*79999))}`;c.cvlNo=`INV-CVL-${String(1000+Math.floor(r()*8999))}`;
  c.saeNo=`SAE-${String(c.base).slice(0,4)}-${String(600000000+Math.floor(r()*99999999))}`;
  /* what the inspection can find besides the agency's own mistakes */

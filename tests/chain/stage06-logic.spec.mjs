@@ -130,7 +130,7 @@ test('FALLAS 63: lo heredado cambia el caso y siempre hay un camino a 100',()=>{
   const t=mk(['truck'],{arrive:h.opt.cut-.5});expect(t.tight).toBe(true);expect(t.recv).toBeGreaterThan(t.arrive);for(const s of t.slots)if(slotOk6(t,s))expect(s.t).toBeGreaterThanOrEqual(t.recv);expect(mk(['truck'],{arrive:h.opt.cut-8}).tight).toBe(false);
   const d=mk(['pl'],{doc4:{...(h.doc4||{}),inv:{...((h.doc4||{}).inv||{}),gross:h.pl.gross+30}}});expect(d.doc.gross).toBe(h.pl.gross);expect(d.invDiff.gross).toBe(h.pl.gross+30);
   const w=perfect6(d);expect(item(grade6(d,{...w,sae:{...w.sae,gross:String(h.pl.gross+30)}}),'gross').ok).toBe(false);
-  const s=mk(['hs'],{doc4:{...(h.doc4||{}),pi:{...((h.doc4||{}).pi||{}),hs:'9999.99'},inv:null}});expect(s.hsReal).toBeTruthy();if(s.sel!=='auto'){expect(rowsOf6(s,perfect6(s)).hs.act).toBe('fix');expect(grade6(s,perfect6(s)).handoff.hs).toBe(s.hsReal)}
+  const s=mk(['hs'],{doc4:{...(h.doc4||{}),pi:{...((h.doc4||{}).pi||{}),hs:'9999.99'},inv:null}});expect(s.hsReal).toBeTruthy();{const p=perfect6(s),b={...p,sae:{...p.sae,hs:s.doc.hs}},g=grade6(s,b);expect(item(g,'hs').ok).toBe(false);expect(g.later).toContain('sae');if(s.sel!=='auto')expect(rowsOf6(s,b).hs.act).toBe('fix');expect(grade6(s,p).handoff.hs).toBe(s.hsReal)}
   for(const c of [a,b,t,d,s]){expect(grade6(c,perfect6(c)).score).toBe(100);expect(grade6(c,emptyAns6()).score).toBe(0)}}});
 test('FALLAS 63: tipo de declaración, modo y lugar de embarque se califican contra la reserva; la casilla devuelta vale la mitad',()=>{
  many(200,c=>{const a=perfect6(c),w=o=>grade6(c,{...a,sae:{...a.sae,...o}});expect(bookingBad6(c,a)).toEqual([]);
@@ -172,3 +172,15 @@ test('ronda 2: unidades en palabras se aceptan, el texto en casillas de cifras n
  many(100,c=>{const a=perfect6(c),w=o=>({...a,sae:{...a.sae,...o}});expect(grade6(c,w({gross:c.doc.gross+' kilos',fob:c.fob.toFixed(2)+' dólares',qty:c.doc.qty+' tallos'})).score).toBe(100);expect(saeComplete6(c,w({net:'abc'}))).toBe(false);
   expect(grade6(c,w({type:'prov'})).later).toEqual(['type']);expect(grade6(c,w({mode:'road'})).later).toEqual(['mode'])});
  expect(countryOk6({...tourCase6(),dest:'us'},'the United States')).toBe(true)});
+
+/* evaluación ronda 3 (FALLAS 68) */
+import {hsOf6} from '../../src/chain/stage06/data.js';import {PRODUCTS0} from '../../src/chain/stage0/data.js';
+test('ronda 3: la subpartida equivocada de la etapa 1 se detecta aunque comparta los seis dígitos, también en embarque automático',()=>{
+ for(const P of PRODUCTS0)for(const sel of ['auto','doc','phys']){const id=P.id==='rose'?'rose':'fl_'+P.id,c5=genCase5(8800,1,'2027-01-18'),h={...grade5(c5,perfect5(c5)).handoff,product:id,mode:'air',port:'bog'};
+  const mk=hs=>genCase6(5,1,FIX6,{sel,inherit:['hs'],from:{...h,doc4:{...(h.doc4||{}),pi:{...((h.doc4||{}).pi||{}),hs},inv:null}}});
+  expect(hsOf6(id)).toBe(P.code);const ok=mk(P.code);expect(ok.hsReal).toBe(null);expect(inheritText6({k:'hs'},ok)[1]).toContain('ya trae la correcta');expect(mk(P.code.slice(0,7)).hsReal).toBe(null);
+  const c=mk(P.trap);expect(c.hsReal).toBe(P.code);const p=perfect6(c),g=grade6(c,{...p,sae:{...p.sae,hs:P.trap}});expect(grade6(c,p).score).toBe(100);expect(item(g,'hs').ok).toBe(false);expect(g.later).toContain('sae')}});
+test('ronda 3: sin inscripción no se pide mostrarla, el embarque automático en otra aduana no dice «autorizado» y la siguiente salida trae su motivo',()=>{
+ for(let i=0;i<200;i++)expect(genCase6(i,2,FIX6,{inherit:['ponal']}).polAsk).toBe('open');
+ many(600,c=>{if(c.sel==='auto')expect(selMail6(c,'es',true)).toMatch(/NO queda autorizado/);else if(anyOk6(c)&&!c.noPolice&&!c.delay){const a={...perfect6(c),slot:'roll'};a.notice={...a.notice,status:'inspection',etd:'next'};expect(noticeText6(c,a,'es')).toContain('se dejó para antes')}});
+ const c=genCase6(3,1,FIX6,{}),a=perfect6(c);expect(item(grade6(c,{...a,sae:{...a.sae,gross:'6x20'}}),'gross').ok).toBe(false)});

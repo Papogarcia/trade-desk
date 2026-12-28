@@ -8,7 +8,7 @@ export const MAX6={docs:20,sae:30,insp:30,notice:20};
 export const ROWS6=['pkgs','gross','hs','fob'];
 export const emptyAns6=()=>({docs:{},docsSent:false,sae:{},saeSent:false,slot:'',slotSent:false,act:{},val:{},ent:{},recSent:false,notice:{},noticeSent:false});
 /* a figure with its unit in words is fine: 620 kilos, 60 tallos, 3373.85 dólares */
-const numU=v=>num(String(v??'').replace(/[a-záéíóúñ]+\.?/gi,'').trim());
+const numU=v=>num(String(v??'').trim().replace(/^[a-záéíóúñ]+\.?\s*/i,'').replace(/\s*[a-záéíóúñ]+\.?(\s+[a-záéíóúñ]+\.?)*$/i,''));
 const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const noThe=s=>s.replace(/^(the|los|las) /,'');
 const code=s=>String(s??'').toUpperCase().replace(/[^A-Z0-9]/g,'');
@@ -69,7 +69,7 @@ export function grade6(c,a){const X=expected6(c,a),items=[],miss=new Set(),later
  /* a box the system sent back keeps part of its points once corrected */const rej=a.saeRej||[],bk=(id,rule,pts,want)=>{const right=rs&&q[id]===want,back=rej.includes(id);add('sae',id,rule,pts,right&&!back,{got:q[id],want,back:right&&back,lat:right&&back?'booking':id==='office'?'office':'mode',partial:right&&back?Math.floor(pts/2):0})};
  add('sae','type','booking',2,rs&&q.type==='single',{got:q.type,want:'single',lat:'type'});
  bk('office','office',3,c.port);bk('mode','booking',1,c.mode);bk('place','booking',2,c.port);
- add('sae','hs','sae',3,rs&&(hsSame(q.hs,c.doc.hs)||!!c.hsReal&&hsSame(q.hs,c.hsReal)),{got:q.hs,want:c.doc.hs});
+ add('sae','hs','sae',3,rs&&hsSame(q.hs,c.hsReal||c.doc.hs),{got:q.hs,want:c.hsReal||c.doc.hs});
  add('sae','qty','sae',2,rs&&numU(q.qty)===c.doc.qty,{got:q.qty,want:c.doc.qty});
  add('sae','pkgs','sae',2,rs&&numU(q.pkgs)===c.doc.pallets,{got:q.pkgs,want:c.doc.pallets});
  add('sae','net','sae',2,rs&&near(numU(q.net),c.doc.net,.5),{got:q.net,want:c.doc.net});
@@ -97,7 +97,7 @@ export function grade6(c,a){const X=expected6(c,a),items=[],miss=new Set(),later
  const avail=hasInsp6(c)?100:70,raw=Object.values(parts).reduce((s,v)=>s+v,0),score=Math.round(raw*100/avail);
  const st=X.status||'inspection',s=slotOf6(c,a);
  const handoff={stage:6,product:c.product,qty:c.qty,dest:c.dest,destPlace:c.destPlace,buyer:c.buyer,mode:c.mode,po:c.po,invNo:c.invNo,term:c.term,bkNo:c.bkNo,base:c.base,port:c.port,portName:c.h&&c.h.portName,
-  pl:{pallets:c.doc.pallets,net:c.doc.net,gross:fixedOr(c,a,'gross',c.doc.gross)},opt:c.h&&c.h.opt||null,doc4:c.h&&c.h.doc4||null,shc:c.h&&c.h.shc,buyerFwd:c.h&&c.h.buyerFwd,equip:c.h&&c.h.equip,ctrNo:c.h&&c.h.ctrNo,seal:c.h&&c.h.seal,phys:c.sel==='phys',hs:hsFinal(c,a),saeNo:c.saeNo,sel:c.sel,status:st,cleared:st==='cleared',held:st==='held',
+  pl:{pallets:c.doc.pallets,net:c.doc.net,gross:fixedOr(c,a,'gross',c.doc.gross)},opt:c.h&&c.h.opt||null,doc4:doc4Out(c),shc:c.h&&c.h.shc,buyerFwd:c.h&&c.h.buyerFwd,equip:c.h&&c.h.equip,ctrNo:c.h&&c.h.ctrNo,seal:c.h&&c.h.seal,phys:c.sel==='phys',hs:hsFinal(c,a),saeNo:c.saeNo,sel:c.sel,status:st,cleared:st==='cleared',held:st==='held',
   rolled:missed6(c)||!!blocked6(c,a)||(hasInsp6(c)&&(!s||s.roll||!slotOk6(c,s))),arrive:c.arrive,vgm:c.h&&c.h.vgm,
   /* the record's supported corrections go on with the shipment */
   grossFinal:fixedOr(c,a,'gross',c.doc.gross),fobDecl:fixedOr(c,a,'fob',numU(q.fob)),fob:c.fob,fobOk:near(fixedOr(c,a,'fob',numU(q.fob)),c.fob,1),docsOk:need.every(k=>D[k])&&extra.length===0,saeOk:!miss.has('sae')&&!miss.has('office')};
@@ -107,8 +107,10 @@ export function grade6(c,a){const X=expected6(c,a),items=[],miss=new Set(),later
 const fixedOr=(c,a,k,v)=>{if(!a.recSent||a.act[k]!=='fix')return v;const x=numU((a.val||{})[k]);return Number.isFinite(x)?x:v};
 /* the subheading that goes on: the one corrected in the record, else the one declared */
 const hsFinal=(c,a)=>{const v=a.recSent&&a.act.hs==='fix'?(a.val||{}).hs:(a.sae||{}).hs;return c.hsReal&&hsSame(v,c.hsReal)?c.hsReal:c.doc.hs};
+/* an invoice that was reissued goes on with its right total */
+const doc4Out=c=>{const d=c.h&&c.h.doc4;if(!d)return null;return c.doc.fixTotal!=null&&d.inv?{...d,inv:{...d.inv,total:c.doc.total}}:d};
 export function perfect6(c){const a=emptyAns6();a.docs=Object.fromEntries(c.need.map(k=>[k,true]));a.docsSent=true;
- const d=c.doc;a.sae={type:'single',office:c.port,mode:c.mode,place:c.port,hs:d.hs,qty:String(d.qty),pkgs:String(d.pallets),net:String(d.net),gross:String(d.gross),country:DESTS2[c.dest].country[0],fob:c.fob.toFixed(2),
+ const d=c.doc;a.sae={type:'single',office:c.port,mode:c.mode,place:c.port,hs:c.hsReal||d.hs,qty:String(d.qty),pkgs:String(d.pallets),net:String(d.net),gross:String(d.gross),country:DESTS2[c.dest].country[0],fob:c.fob.toFixed(2),
   freight:freightIn6(c.term)?d.freight.toFixed(2):'',ins:insIn6(c.term)?d.ins.toFixed(2):''};for(const k of ['fito','fnc'])if(c.need.includes(k))a.sae[k]=c.permits[k];a.saeSent=true;
  if(hasInsp6(c)){const ok=c.slots.find(s=>slotOk6(c,s));a.slot=ok?ok.id:'roll';a.slotSent=true;const R=rowsOf6(c,a);
   for(const k of ROWS6){a.act[k]=R[k].act;if(R[k].act==='fix')a.val[k]=String(R[k].val)}if(c.sel==='phys')a.ent={...entsFor(c.product,c.polAsk)};a.recSent=true}

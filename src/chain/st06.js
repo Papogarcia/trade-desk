@@ -10,7 +10,7 @@ import {render} from '../ui/router.js';
 import {sayBtn} from '../voice/speech.js';
 import {CHAIN_STAGES} from './stage0/data.js';
 import {fmtDate,fmtDateEs} from './stage0/cases.js';
-import {PRODUCTS2,prod5,DOCS6,DOC_ORDER6,OFFICES6,OFFICE_ORDER6,ACTIONS6,ACT_ORDER6,INSP_ROWS6,STATUS6,STATUS_ORDER6,TYPES6,TYPE_ORDER6,MODES6,MODE_ORDER6,PLACES6,PLACE_ORDER6,ENTS6,ENT_ORDER6,REPLIES6,REPLY_ORDER6,ETD6,ETD_ORDER6,SCALE_TOL6,RULE6,WHY6,SRC6,RULE_SRC6,LATER6,DESTS2,BUYERS2} from './stage06/data.js';
+import {PRODUCTS2,hsOf6,prod5,DOCS6,DOC_ORDER6,OFFICES6,OFFICE_ORDER6,ACTIONS6,ACT_ORDER6,INSP_ROWS6,STATUS6,STATUS_ORDER6,TYPES6,TYPE_ORDER6,MODES6,MODE_ORDER6,PLACES6,PLACE_ORDER6,ENTS6,ENT_ORDER6,REPLIES6,REPLY_ORDER6,ETD6,ETD_ORDER6,SCALE_TOL6,RULE6,WHY6,SRC6,RULE_SRC6,LATER6,DESTS2,BUYERS2} from './stage06/data.js';
 import {genCase6,tourCase6,demoCase6,slotOk6,slotFault6,anyOk6,recv6,INSP6,COMPANY6,freightIn6,insIn6} from './stage06/cases.js';
 import {whenOf} from './stage05/cases.js';
 import {grade6,emptyAns6,expected6,perfect6,MAX6,prOf6,rowsOf6,slotOf6,hasInsp6,realStatus6,saeComplete6,permitKeys6,ROWS6,bookingBad6,blocked6} from './stage06/grade.js';
@@ -107,7 +107,7 @@ function viewRules(S){const c=S.c;
   <tr><td>${L('Invoice and packing list','Factura y lista de empaque')}</td><td>${L('if weights or packages differ, declare the packing list: it comes from the scale','si los pesos o bultos no coinciden, declara los de la lista de empaque: salen de la báscula')}</td></tr>
   <tr><td>${L('Simultaneous inspection','Inspección simultánea')}</td><td>${L('it can be requested only if the exporter is registered in the anti-narcotics police module of the VUCE','solo se puede pedir si el exportador está inscrito en el módulo de la Policía Antinarcóticos de la VUCE')}</td></tr>
   <tr><td>${L('Scale variation','Variación de báscula')}</td><td>${L(`up to ${SCALE_TOL6}% against the packing list is normal`,`hasta ${SCALE_TOL6} % frente a la lista de empaque es normal`)}</td></tr>
-  <tr><td>${L('Subheadings we handle','Subpartidas que manejamos')}</td><td>${Object.keys(PRODUCTS2).map(k=>`${esc(T(PRODUCTS2[k].name))}: <b>${esc(PRODUCTS2[k].hs)}</b>`).join('<br>')}</td></tr>
+  <tr><td>${L('Subheadings we handle','Subpartidas que manejamos')}</td><td>${Object.keys(PRODUCTS2).map(k=>`${esc(T(PRODUCTS2[k].name))}: <b>${esc(hsOf6(k))}</b>`).join('<br>')}</td></tr>
   <tr><td>FOB</td><td>${L('invoice total minus freight and insurance (CPT, CIP); each one in its own box','total de la factura menos flete y seguro (CPT, CIP); cada uno en su casilla')}</td></tr></table>
   <p style="font-size:12px;color:#6b5e48;margin:6px 0 0">${L('All times in Bogotá time.','Todas las horas en hora de Bogotá.')} ${esc(T(SRC6.game))}</p></div></div>`}
 
@@ -161,6 +161,7 @@ const recReady=S=>ROWS6.every(k=>S.ans.act[k])&&(S.c.sel!=='phys'||ENT_ORDER6.ev
 function appInsp(S){const c=S.c,a=S.ans,al=store.G.lang==='es'?1:0,ro=S.demo?'disabled':'';
  if(!a.saeSent)return `<div class="dkForm" style="padding:10px"><p class="dkHint">${L('File the SAE first: the system decides the inspection.','Presenta primero la SAE: el sistema decide la inspección.')}</p></div>`;
  const [col,lab]=SELC[c.sel],head=`<p><span class="selBadge" style="background:${col}">${esc(T(lab))}</span> · ${esc(c.saeNo)}</p>`;
+ if(!hasInsp6(c)&&blocked6(c,a)==='office')return `<div class="dkForm" style="padding:10px"><div class="ngBox">${head}<p class="kWarn">${L('No inspection, but the shipment is not authorised: the request is with another customs office. Withdraw it and correct it.','Sin inspección, pero el embarque no está autorizado: la solicitud quedó ante otra aduana. Retírala y corrígela.')}</p><button class="btn2" data-app-go="sae">${L('Open the SAE','Abrir la SAE')} ›</button></div></div>`;
  if(!hasInsp6(c))return `<div class="dkForm" style="padding:10px"><div class="ngBox">${head}<p>${L('No inspection: the shipment is authorised. Tell the buyer in <b>Buyer notice</b>.','Sin inspección: el embarque queda autorizado. Avísale al comprador en <b>Aviso al comprador</b>.')}</p></div></div>`;
  const info=`<p class="kNote"><b>${L(`SAE filed: ${W(c,c.now)}.`,`SAE presentada: ${W(c,c.now)}.`)}</b> ${L(`Truck at the terminal: ${W(c,c.arrive)}${recv6(c)>c.arrive?` (ready for inspection ${W(c,recv6(c))})`:''} · reception cut-off: ${W(c,c.cut)} · carrier release time: ${W(c,c.rel)} · an inspection takes ${INSP6[c.mode]} h.`,`Camión en la terminal: ${W(c,c.arrive)}${recv6(c)>c.arrive?` (lista para inspección ${W(c,recv6(c))})`:''} · cierre de recepción: ${W(c,c.cut)} · hora límite del transportador: ${W(c,c.rel)} · una inspección toma ${INSP6[c.mode]} h.`)}</p>`;
  const place=c.sel==='phys'?L('inspection bay at the terminal','muelle de inspección de la terminal'):L('documentary review (online)','revisión documental (en línea)');
@@ -193,7 +194,7 @@ function wire(S,refresh){const a=S.ans,u=S.ui;
  document.querySelectorAll('[data-app-go]').forEach(b=>b.onclick=()=>{u.app=b.dataset.appGo;u.seen['app:'+u.app]=true;A.tick();render()});
  document.querySelectorAll('[data-doc]').forEach(el=>el.onchange=()=>{if(a.slotSent)return;a.docs={...(a.docs||{}),[el.dataset.doc]:el.checked};a.docsSent=false;if(a.saeSent)resetFromSae(a);A.tick();render()});
  const sd=document.getElementById('sendDocs');if(sd)sd.onclick=()=>{a.docsSent=true;spend(S,3);A.tick();render()};
- document.querySelectorAll('[data-sa]').forEach(el=>{const h=()=>{a.sae={...(a.sae||{}),[el.dataset.sa]:el.value};const b=document.getElementById('sendSae');if(b)b.disabled=!saeComplete6(S.c,a);refresh()};if(el.tagName==='SELECT')el.onchange=()=>{h();A.tick();render()};else el.oninput=h});
+ document.querySelectorAll('[data-sa]').forEach(el=>{const h=()=>{a.sae={...(a.sae||{}),[el.dataset.sa]:el.value};if((a.saeBad||[]).includes(el.dataset.sa))a.saeBad=[];const b=document.getElementById('sendSae');if(b)b.disabled=!saeComplete6(S.c,a);refresh()};if(el.tagName==='SELECT')el.onchange=()=>{h();A.tick();render()};else el.oninput=h});
  const ss=document.getElementById('sendSae');if(ss)ss.onclick=()=>{if(a.saeSent)return;
   /* the simulated system sends the request back once when a box does not match the booking; the second time it goes in as written */
   const bad=bookingBad6(S.c,a);if(bad.length&&(S.tour||!a.saeTry)){a.saeBad=bad;if(!S.tour){a.saeTry=1;a.saeRej=bad}spend(S,6);A.bad();render();const w=document.getElementById('saeBad');if(w)w.scrollIntoView({block:'center'});return}
@@ -316,7 +317,7 @@ stage=makeStage({n:6,desk,genCase:genCase6,tourCase:tourCase6,demoCase:demoCase6
  slam:P2('CLEARANCE CLOSED','DESPACHO CERRADO'),allRight:P2('Everything is right: supports, SAE, inspection and notice.','Todo está bien: soportes, SAE, inspección y aviso.'),
  inductPitch:P2('In the <b>induction</b> Juan shows you the job on a real shipment: the supports, the SAE, the inspection and the notice to the buyer. You do every step yourself (about 10 minutes).','En la <b>inducción</b> Juan te muestra el puesto sobre un envío real: los soportes, la SAE, la inspección y el aviso al comprador. Tú haces cada paso (unos 10 minutos).'),
  summary:S=>S.c.saeNo,
- handoffHTML:h=>`<p style="margin:6px 0">SAE <b>${esc(h.saeNo)}</b> · ${esc(T(STATUS6[h.status]||STATUS6.inspection))} · FOB ${usd(h.fobDecl)} ${h.fobOk?'':L('(to check)','(por revisar)')}</p>`,
+ handoffHTML:h=>`<p style="margin:6px 0"><b>${esc(h.saeNo)}</b> · ${esc(T(STATUS6[h.status]||STATUS6.inspection))} · FOB ${usd(h.fobDecl)} ${h.fobOk?'':L('(to check)','(por revisar)')}</p>`,
  BADGES:{clean:['Clean file','Expediente limpio','The right supports, nothing extra','Los soportes correctos, nada de más','docs'],declarant:['Sharp declarant','Declarante fino','Every box of the SAE right','Cada casilla de la SAE correcta','sae'],cool:['Cool head','Cabeza fría','The inspection handled well','La inspección bien manejada','insp']},
  badgeTests:{clean:g=>g.parts.docs===MAX6.docs,declarant:g=>g.parts.sae===MAX6.sae,cool:g=>g.avail===100&&g.parts.insp===MAX6.insp},badgeNoun:P2('customs','Aduana'),css:CSS6,guide:GUIDE6,cine:CINE6});
 
