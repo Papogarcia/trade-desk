@@ -27,7 +27,7 @@ test('primer día de la etapa 5: la inducción explica el puesto, el estudiante 
  await stepIs(page,9);await go('[data-app="review"]');for(const k of c.confErr)await go(`[data-flag="${k}"]`);for(const k of c.confErr)await fill(page,`input[data-fix="${k}"]`,p.fix[k]);await go('#sendAmend');
  await stepIs(page,10);await go('[data-app="truck"]');await doTruck(page,p);
  await stepIs(page,11);await go('#tSeal');await expect(page.locator('.z-score .z-big')).toHaveText('100',{timeout:6000});
- const C=await page.evaluate(()=>JSON.parse(localStorage.getItem('tradeDesk.game')).chain);expect(C.s05.induct).toBeTruthy();expect(Object.keys(C.s05.badges||{})).toEqual([]);expect(e).toEqual([])});
+ const C=await page.evaluate(()=>JSON.parse(localStorage.getItem('tradeDesk.game')).chain);expect(C.s05.induct).toBeTruthy();expect(Object.keys(C.s05.badges||{})).toEqual([]);expect(await page.evaluate(()=>window.__guideBad||[])).toEqual([]);expect(e).toEqual([])});
 
 test('práctica de la etapa 5: un caso marítimo refrigerado completo sin la VGM pierde ese punto y explica la regla con su fuente',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob),P=pane(page,mob);
  const e=await openGame(page,{storage:store({idx:2})});await open5(page,go);await go('#mDemo');await expect(page.locator('#dkNarrBox .nCount')).toBeVisible();await go('#dQuit');

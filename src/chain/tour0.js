@@ -91,9 +91,10 @@ export function tourLine(S,st){const w=val(S,st.what);return [`${st.ti[0]}. ${w[
 const val=(S,x)=>typeof x==='function'?x(S):x;
 /* the same engine runs the induction of any stage: cfg can bring its own steps, concepts, seal and labels */
 const LIST=S=>S.tour&&S.tour.steps||TOUR;
-export function startTour(S,cfg){S.tour={i:0,ck:null,...(cfg||{})};enter(S)}
+export function startTour(S,cfg){S.tour={i:0,ck:null,base:TOUR,...(cfg||{})};enter(S)}
 function enter(S){const st=LIST(S)[S.tour.i];stop(S);S.tour.ck=null;S.tour.ok=false;S.tour.hold=false;if(st.pane)S.ui.pane=st.pane;if(st.enter)st.enter(S);/* already done when the step opens: more time, to read it */S.tour.pre=!!(st.done&&st.done(S))}
-function go(S,d){const n=S.tour.i+d;if(n<0||n>=LIST(S).length)return;dismissVoice();S.tour.i=n;enter(S);A.paper();render()}
+function go(S,d){const n=S.tour.i+d;if(n<0||n>=LIST(S).length)return;/* the tests read this: steps that ended without ever showing where to look */
+ if(d>0&&store.TOUR_WAIT){const no=S.tour.lit!==S.tour.i,cv=S.tour.covI===S.tour.i&&S.tour.cov>.5;if(no||cv)(window.__guideBad=window.__guideBad||[]).push((S.stg??1)+':'+(S.tour.i+1)+(no?' sin luz':' tapado'))}dismissVoice();S.tour.i=n;enter(S);A.paper();render()}
 export function endTour(S){if(S.tour)stop(S);S.tour=null;clearSpot();dismissVoice()}
 /* leave the induction at any moment: back to the chain menu (it can be done again from «First day») */
 export function quitTour(S){A.select();if(document.querySelector('#layer .modal'))return;

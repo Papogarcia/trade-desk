@@ -25,7 +25,7 @@ test('primer día de la etapa 4: la inducción explica el puesto, el estudiante 
  await stepIs(page,10);await go('[data-app="review"]');for(const k of c.errs)await go(`[data-flag="${k}"]`);
  await stepIs(page,11);await go('[data-app="send"]');for(const k of c.errs)await fill(page,`input[data-fix="${k}"]`,p.fix[k]);await go('#sendFix');
  await stepIs(page,12);await go('#tSeal');await expect(page.locator('.z-score .z-big')).toHaveText('100',{timeout:6000});
- const C=await page.evaluate(()=>JSON.parse(localStorage.getItem('tradeDesk.game')).chain);expect(C.s04.induct).toBeTruthy();expect(Object.keys(C.s04.badges||{})).toEqual([]);expect(e).toEqual([])});
+ const C=await page.evaluate(()=>JSON.parse(localStorage.getItem('tradeDesk.game')).chain);expect(C.s04.induct).toBeTruthy();expect(Object.keys(C.s04.badges||{})).toEqual([]);expect(await page.evaluate(()=>window.__guideBad||[])).toEqual([]);expect(e).toEqual([])});
 
 test('práctica de la etapa 4: total de la primera cotización y una diferencia sin ver; cada error con regla, fuente y consecuencia',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob),P=pane(page,mob);
  const e=await openGame(page,{storage:store({idx:3})});await open4(page,go);await go('#mPractice');await expect(page.locator('.dkScene canvas')).toBeVisible();

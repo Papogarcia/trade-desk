@@ -57,7 +57,7 @@ test('primer día: la inducción explica cada parte, el estudiante hace cada pas
  await expect(page.locator('.z-score .z-big')).toHaveText('100',{timeout:6000});await expect(page.locator('#dkNarrBox')).toHaveCount(0);
  const C=await page.evaluate(()=>JSON.parse(localStorage.getItem('tradeDesk.game')).chain);expect(C.induct).toBeTruthy();expect(C.idx).toBe(1);expect(C.runs.length).toBe(1);
  await page.reload();await page.waitForFunction(()=>!!window.__td);await openChain(page,go);await expect(page.locator('.czStats')).toContainText('100');
- expect(e).toEqual([])});
+ expect(await page.evaluate(()=>window.__guideBad||[])).toEqual([]);expect(e).toEqual([])});
 
 test('el manual del cargo: tres lecciones con pregunta, y el caso guiado de práctica',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob);
  const e=await openGame(page,{storage:store()});await openChain(page,go);

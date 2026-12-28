@@ -33,7 +33,7 @@ test('primer día de la etapa 0: la inducción explica cada parte, el estudiante
  await stepIs(page,16);await go('#tSeal');
  await expect(page.locator('.z-score .z-big')).toHaveText('100',{timeout:6000});await expect(page.locator('#dkNarrBox')).toHaveCount(0);
  const C=await page.evaluate(()=>JSON.parse(localStorage.getItem('tradeDesk.game')).chain);expect(C.s00.induct).toBeTruthy();expect(C.s00.runs.length).toBe(1);expect(C.runs.length).toBe(0);
- expect(e).toEqual([])});
+ expect(await page.evaluate(()=>window.__guideBad||[])).toEqual([]);expect(e).toEqual([])});
 
 test('práctica de la etapa 0: caso completo con errores, cada error trae su regla y su fuente, la solución y el repaso',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob),P=pane(page,mob);
  const e=await openGame(page,{storage:store({idx:2})});await openChain(page,go);

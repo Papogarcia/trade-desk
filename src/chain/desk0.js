@@ -522,6 +522,11 @@ function pointAt(S,box){if(!S.tour||!box)return box;const free=innerHeight*.45;i
  if(act&&act!==box&&box.contains(act)&&act.matches(FIELD)&&!act.disabled&&!act.readOnly)return wrap(act);
  const next=[...box.querySelectorAll(FIELD)].find(f=>!f.disabled&&!f.readOnly&&!String(f.value||'').trim()&&!f.dataset.opt&&!/vac[ií]o|empty|opcional|optional/i.test(f.placeholder||'')&&shown(f));if(next)return wrap(next);
  const btn=[...box.querySelectorAll('button[id^=send]')].find(b=>!b.disabled&&!b.classList.contains('on')&&shown(b));return btn||box}
+/* the thing to look at is not on screen (another tab, another panel): the light shows the way back to it */
+function wayTo(S){const st=(S.tour.steps||S.tour.base||[])[S.tour.i],at=S.tour.at||{},w=at[S.tour.i]||at[S.tour.i-1]||null,one=q=>[...document.querySelectorAll(q)].filter(shown).slice(0,1);
+ if(st&&st.pane&&S.ui.pane!==st.pane){const b=one(`.dkSwitch [data-pane="${st.pane}"]`);if(b.length)return b}if(!w)return [];
+ if(w.app&&S.ui.app!==w.app){const b=one(`.dkApp[data-app="${w.app}"]`);if(b.length)return b}if(w.mail&&S.ui.mail!==w.mail){const b=one(`.dkMail[data-mail="${w.mail}"],#mBack`);if(b.length)return b}
+ if(w.doc&&S.ui.doc!==w.doc){const b=one(`.dkObj[data-obj="${w.doc}"]`);if(b.length)return b}return []}
 export function spotOn(S,sel,html,wireFn){const tok=++spotTok;let hole=document.getElementById('dkHole');if(!hole){hole=document.createElement('div');hole.id='dkHole';hole.setAttribute('aria-hidden','true')}
  if(!hole.isConnected)document.body.appendChild(hole);let nb=document.getElementById('dkNarrBox');if(!nb){nb=document.createElement('div');nb.id='dkNarrBox';document.body.appendChild(nb)}nb.innerHTML=NCSS+html;if(wireFn)wireFn(S);
  const nar=nb.querySelector('.dkNarr'),find=()=>sel?[...document.querySelectorAll(sel)].filter(shown):[],step=S.tour?'t'+S.tour.i:'d'+(S.demo?S.demo.i:0),key=step+'|'+sel;
@@ -537,15 +542,15 @@ export function spotOn(S,sel,html,wireFn){const tok=++spotTok;let hole=document.
   e.scrollIntoView({block:'nearest',inline:'nearest'});const r=e.getBoundingClientRect(),[y0,y1]=free();if(r.top<y0||r.bottom>y1)window.scrollBy({top:r.height>y1-y0?r.top-y0:(r.top+r.bottom)/2-(y0+y1)/2,behavior:'auto'});
   /* still covered: the guide goes to the other side by itself */
   if(nar&&!GUIDE.hand){const q=e.getBoundingClientRect(),n=nar.getBoundingClientRect(),over=Math.min(q.bottom,n.bottom)-Math.max(q.top,n.top);if(over>Math.min(q.height,120)*.4&&q.height<innerHeight*.6){GUIDE.top=!GUIDE.top;nar.classList.toggle('top',GUIDE.top)}}};
- if(els.length&&key!==brought){brought=key;bring(pointAt(S,els[0]))}
+ if(els.length&&key!==brought){brought=key;if(!els[0].closest('#dkNarrBox'))bring(pointAt(S,els[0]))}
  let look=0,cur=null;
  const place=now=>{if(tok!==spotTok)return;if(!((S.demo||S.tour)&&S.screen==='desk')){clearSpot();return}
-  if(now-look>120||!els.length||!els[0].isConnected){look=now;els=find()}
+  if(now-look>120||!els.length||!els[0].isConnected){look=now;els=find();if(S.tour){if(els.length)S.tour.at={...(S.tour.at||{}),[S.tour.i]:{app:S.ui.app,doc:S.ui.doc,mail:S.ui.mail}};else els=wayTo(S)}}
   const one=els.length?pointAt(S,els[0]):null,list=one&&one!==els[0]?[one]:els,rs=list.map(seenRect).filter(r=>r.ok);
   if(one&&one!==cur){const first=cur===null;cur=one;if(!first&&document.activeElement!==one&&!one.contains(document.activeElement)&&!seenRect(one).ok)one.scrollIntoView({block:'nearest'})}
   if(!rs.length||document.querySelector('#layer .modal')){hole.style.display='none';requestAnimationFrame(place);return}
   const x0=Math.max(4,Math.min(...rs.map(r=>r.left))-7),y0=Math.max(4,Math.min(...rs.map(r=>r.top))-7),x1=Math.min(innerWidth-4,Math.max(...rs.map(r=>r.right))+7),y1=Math.min(innerHeight-4,Math.max(...rs.map(r=>r.bottom))+7);
-  if(x1-x0<6||y1-y0<6)hole.style.display='none';else Object.assign(hole.style,{display:'block',left:x0+'px',top:y0+'px',width:(x1-x0)+'px',height:(y1-y0)+'px'});requestAnimationFrame(place)};
+  if(x1-x0<6||y1-y0<6)hole.style.display='none';else{if(S.tour){S.tour.lit=S.tour.i;if(store.TOUR_WAIT&&nar&&!els[0].closest('#dkNarrBox')){/* tests: least part of the light the guide has covered in this step */const n=nar.getBoundingClientRect(),c=Math.max(0,Math.min(y1,n.bottom)-Math.max(y0,n.top))/(y1-y0);S.tour.cov=S.tour.covI===S.tour.i?Math.min(S.tour.cov,c):c;S.tour.covI=S.tour.i}}Object.assign(hole.style,{display:'block',left:x0+'px',top:y0+'px',width:(x1-x0)+'px',height:(y1-y0)+'px'})}requestAnimationFrame(place)};
  requestAnimationFrame(place)}
 if(typeof document!=='undefined'&&!window.__dkLock){window.__dkLock=1;
  /* the box being filled is never left under the guide */

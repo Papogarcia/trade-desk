@@ -38,7 +38,7 @@ test('primer día de la etapa 2: la inducción explica el puesto, el estudiante 
  /* guided: no badges, no best score, and the teacher code says it was the induction */
  expect(Object.keys(C.s02.badges||{})).toEqual([]);expect(C.s02.best|0).toBe(0);
  const code=await page.locator('#rcode').textContent();const o=JSON.parse(Buffer.from(code.trim().slice(5).replace(/-/g,'+').replace(/_/g,'/'),'base64').toString('utf8'));expect(o.md).toBe('tour');
- expect(e).toEqual([])});
+ expect(await page.evaluate(()=>window.__guideBad||[])).toEqual([]);expect(e).toEqual([])});
 
 test('práctica de la etapa 2: caso completo con errores; cada error trae su regla, su fuente y su consecuencia; solución y repaso',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob),P=pane(page,mob);
  const e=await openGame(page,{storage:store({idx:3})});await openStage2(page,go);

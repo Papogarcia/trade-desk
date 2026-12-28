@@ -28,7 +28,7 @@ test('primer día de la etapa 6: la inducción explica el puesto, el estudiante 
  await stepIs(page,8);for(const k of ['pkgs','gross','hs','fob'])await page.locator(`[data-act="${k}"]`).selectOption(p.act[k]);await doEnt(page,p);await go('#sendRec');
  await stepIs(page,9);await go('[data-app="notice"]');await doNotice(page,go,p);
  await stepIs(page,10);await go('#tSeal');await expect(page.locator('.z-score .z-big')).toHaveText('100',{timeout:6000});
- const C=await page.evaluate(()=>JSON.parse(localStorage.getItem('tradeDesk.game')).chain);expect(C.s06.induct).toBeTruthy();expect(Object.keys(C.s06.badges||{})).toEqual([]);expect(e).toEqual([])});
+ const C=await page.evaluate(()=>JSON.parse(localStorage.getItem('tradeDesk.game')).chain);expect(C.s06.induct).toBeTruthy();expect(Object.keys(C.s06.badges||{})).toEqual([]);expect(await page.evaluate(()=>window.__guideBad||[])).toEqual([]);expect(e).toEqual([])});
 
 test('práctica de la etapa 6: declarar el total como FOB y adjuntar el certificado de origen restan y se explican con su fuente y su consecuencia',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob),P=pane(page,mob);
  const e=await openGame(page,{storage:store({idx:2})});await open6(page,go);
