@@ -1629,9 +1629,9 @@
    "text": "Port of entry: Miami (MIA).",
    "pack": "glossary",
    "packTitle": "Glossary examples",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/glossary/cb5eaf86.mp3",
+   "dur": 2.67,
+   "provider": "kokoro"
   },
   {
    "id": "006d2f54",
@@ -1639,9 +1639,9 @@
    "text": "The proof of origin is on the invoice.",
    "pack": "glossary",
    "packTitle": "Glossary examples",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/glossary/006d2f54.mp3",
+   "dur": 2.71,
+   "provider": "kokoro"
   },
   {
    "id": "647d524d",
@@ -1649,9 +1649,9 @@
    "text": "Please send the draft air waybill.",
    "pack": "glossary",
    "packTitle": "Glossary examples",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/glossary/647d524d.mp3",
+   "dur": 2.15,
+   "provider": "kokoro"
   },
   {
    "id": "202b55da",
@@ -1659,9 +1659,9 @@
    "text": "Please amend the consignee.",
    "pack": "glossary",
    "packTitle": "Glossary examples",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/glossary/202b55da.mp3",
+   "dur": 1.9,
+   "provider": "kokoro"
   },
   {
    "id": "bf053589",
@@ -1669,9 +1669,9 @@
    "text": "We are not an approved exporter.",
    "pack": "glossary",
    "packTitle": "Glossary examples",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/glossary/bf053589.mp3",
+   "dur": 2.26,
+   "provider": "kokoro"
   },
   {
    "id": "83ca737f",
@@ -2469,9 +2469,9 @@
    "text": "The goods are packed and waiting.",
    "pack": "cine-chain4",
    "packTitle": "Scene · chain4",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/cine-chain4/c2136303.mp3",
+   "dur": 1.51,
+   "provider": "kokoro"
   },
   {
    "id": "9becf7cc",
@@ -2479,9 +2479,9 @@
    "text": "Without their papers they do not move a metre.",
    "pack": "cine-chain4",
    "packTitle": "Scene · chain4",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/cine-chain4/9becf7cc.mp3",
+   "dur": 2.52,
+   "provider": "kokoro"
   },
   {
    "id": "8685187f",
@@ -2489,9 +2489,9 @@
    "text": "One wrong digit on a draft and the cargo waits at the terminal, or the bank refuses to pay.",
    "pack": "cine-chain4",
    "packTitle": "Scene · chain4",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/cine-chain4/8685187f.mp3",
+   "dur": 5.78,
+   "provider": "kokoro"
   },
   {
    "id": "ca08c7d6",
@@ -2499,9 +2499,9 @@
    "text": "Our invoice and packing list are the truth.",
    "pack": "cine-chain4",
    "packTitle": "Scene · chain4",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/cine-chain4/ca08c7d6.mp3",
+   "dur": 2.62,
+   "provider": "kokoro"
   },
   {
    "id": "244b5ee8",
@@ -2509,9 +2509,9 @@
    "text": "Every other paper must match them.",
    "pack": "cine-chain4",
    "packTitle": "Scene · chain4",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/cine-chain4/244b5ee8.mp3",
+   "dur": 2.22,
+   "provider": "kokoro"
   },
   {
    "id": "34dabdea",
@@ -7894,33 +7894,33 @@
    "provider": "kokoro"
   },
   {
-   "id": "21322d18",
+   "id": "be71d168",
    "who": "juan",
-   "text": "First the transport mode: air or sea.",
+   "text": "First the transport mode.",
    "pack": "chain02-tips",
    "packTitle": "Chain · stage 2 sales · Juan",
-   "file": "voice/chain02-tips/21322d18.mp3",
-   "dur": 2.67,
+   "file": "voice/chain02-tips/be71d168.mp3",
+   "dur": 1.73,
    "provider": "kokoro"
   },
   {
-   "id": "613c17f0",
+   "id": "a9df1572",
    "who": "juan",
-   "text": "FOB, CFR and CIF are for ships only.",
+   "text": "FOB, CFR and CIF are for ships only, and the ICC advises against them for containers.",
    "pack": "chain02-tips",
    "packTitle": "Chain · stage 2 sales · Juan",
-   "file": "voice/chain02-tips/613c17f0.mp3",
-   "dur": 4.05,
+   "file": "voice/chain02-tips/a9df1572.mp3",
+   "dur": 8.13,
    "provider": "kokoro"
   },
   {
-   "id": "e6df02b8",
+   "id": "ddb5e320",
    "who": "juan",
-   "text": "Then: price at origin is an F rule; freight paid is CPT or CFR; freight and insurance paid is CIP or CIF.",
+   "text": "So by air or in a container: price at origin is FCA; freight paid is CPT; freight and insurance paid is CIP.",
    "pack": "chain02-tips",
    "packTitle": "Chain · stage 2 sales · Juan",
-   "file": "voice/chain02-tips/e6df02b8.mp3",
-   "dur": 10.09,
+   "file": "voice/chain02-tips/ddb5e320.mp3",
+   "dur": 9.73,
    "provider": "kokoro"
   },
   {
@@ -9634,13 +9634,13 @@
    "provider": "kokoro"
   },
   {
-   "id": "815ea520",
+   "id": "2434be6b",
    "who": "juan",
-   "text": "Wood needs the full ISPM 15 mark: IPPC symbol, CO, producer code, HT or MB.",
+   "text": "Wood needs the full ISPM 15 mark: IPPC symbol, CO, producer code, HT, MB, DH or SF.",
    "pack": "chain03-tips",
    "packTitle": "Chain · stage 3 packing · Juan",
-   "file": "voice/chain03-tips/815ea520.mp3",
-   "dur": 6.59,
+   "file": "voice/chain03-tips/2434be6b.mp3",
+   "dur": 7.91,
    "provider": "kokoro"
   },
   {
@@ -9804,13 +9804,23 @@
    "provider": "kokoro"
   },
   {
-   "id": "def6289b",
+   "id": "09bc8a67",
    "who": "juan",
-   "text": "Hi, For order PO-2027-411 (200 boxes of 12 clamshells of fresh cape gooseberry (uchuva) with husk), these are our packing instructions: • Buyer's mark: TULIP/NL • Destination: Amsterdam Schiphol (AMS) • Order number on every carton, and \"package 1 of N\" • Gross and net weight in kg, dimensions in cm • Country of origin • Do not write the contents on the carton • Pallets: ISPM 15 if wooden Keep refrigerated and place a temperature logger in the load.",
+   "text": "Hi, For order PO-2027-411 (200 boxes of 12 clamshells of fresh cape gooseberry (uchuva) with husk), these are our packing instructions.",
    "pack": "chain03-mail-en",
    "packTitle": "Chain · stage 3 packing · emails",
-   "file": "voice/chain03-mail-en/def6289b.mp3",
-   "dur": 37.86,
+   "file": "voice/chain03-mail-en/09bc8a67.mp3",
+   "dur": 13.82,
+   "provider": "kokoro"
+  },
+  {
+   "id": "0d5d8182",
+   "who": "juan",
+   "text": "Shipping marks on every carton: • Buyer's mark: TULIP/NL • Destination: Amsterdam Schiphol (AMS) • Order number on every carton, and \"package 1 of N\" • Gross and net weight in kg, dimensions in cm • Country of origin • Do not write the contents on the carton • Pallets: ISPM 15 if wooden Keep refrigerated and place a temperature logger in the load.",
+   "pack": "chain03-mail-en",
+   "packTitle": "Chain · stage 3 packing · emails",
+   "file": "voice/chain03-mail-en/0d5d8182.mp3",
+   "dur": 25.11,
    "provider": "kokoro"
   },
   {
@@ -9874,13 +9884,23 @@
    "provider": "kokoro"
   },
   {
-   "id": "91ad3791",
+   "id": "d8078b17",
    "who": "juan",
-   "text": "Hi, For order PO-2027-416 (40 cartons of 24 sets of natural soap bars and creams (gift sets)), these are our packing instructions: • Buyer's mark: HARBOR/US • Destination: Miami (MIA) • Order number on every carton, and \"package 1 of N\" • Gross and net weight in kg, dimensions in cm • Country of origin • Do not write the contents on the carton • Pallets: ISPM 15 if wooden Quality: sampling inspection, level II, AQL 2.5 for major defects.",
+   "text": "Hi, For order PO-2027-416 (40 cartons of 24 sets of natural soap bars and creams (gift sets)), these are our packing instructions.",
    "pack": "chain03-mail-en",
    "packTitle": "Chain · stage 3 packing · emails",
-   "file": "voice/chain03-mail-en/91ad3791.mp3",
-   "dur": 38.65,
+   "file": "voice/chain03-mail-en/d8078b17.mp3",
+   "dur": 13.85,
+   "provider": "kokoro"
+  },
+  {
+   "id": "fcc19e72",
+   "who": "juan",
+   "text": "Shipping marks on every carton: • Buyer's mark: HARBOR/US • Destination: Miami (MIA) • Order number on every carton, and \"package 1 of N\" • Gross and net weight in kg, dimensions in cm • Country of origin • Do not write the contents on the carton • Pallets: ISPM 15 if wooden Quality: sampling inspection, level II, AQL 2.5 for major defects.",
+   "pack": "chain03-mail-en",
+   "packTitle": "Chain · stage 3 packing · emails",
+   "file": "voice/chain03-mail-en/fcc19e72.mp3",
+   "dur": 26.18,
    "provider": "kokoro"
   },
   {
@@ -10054,13 +10074,13 @@
    "provider": "kokoro"
   },
   {
-   "id": "5efb1121",
+   "id": "f29e4e26",
    "who": "narrator",
-   "text": "One wooden pallet is cheap but its mark fails: the treatment code (ht or mb) is missing.",
+   "text": "One wooden pallet is cheap but its mark fails: the treatment code (ht, mb, dh or sf) is missing.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": "voice/chain03-narr-en/5efb1121.mp3",
-   "dur": 6.19,
+   "file": "voice/chain03-narr-en/f29e4e26.mp3",
+   "dur": 7.34,
    "provider": "kokoro"
   },
   {
@@ -10464,13 +10484,13 @@
    "provider": "kokoro"
   },
   {
-   "id": "36d24654",
+   "id": "67802521",
    "who": "narrator",
-   "text": "Tell the buyer it passed and ships.",
+   "text": "Tell the buyer it passed and ships, with 7 defective units and Ac 7.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": "voice/chain03-narr-en/36d24654.mp3",
-   "dur": 1.73,
+   "file": "voice/chain03-narr-en/67802521.mp3",
+   "dur": 4.65,
    "provider": "kokoro"
   },
   {
@@ -10539,9 +10559,9 @@
    "text": "IPPC symbol + ISO country code + producer code + treatment code (HT, MB, DH, SF).",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/8f162820.mp3",
+   "dur": 7.72,
+   "provider": "kokoro"
   },
   {
    "id": "31a98a75",
@@ -10869,9 +10889,9 @@
    "text": "Please find attached the commercial invoice and the packing list.",
    "pack": "chain04-0",
    "packTitle": "Chain · stage 4 documents · Your new job: the papers travel with the goods",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-0/d74651f1.mp3",
+   "dur": 3.86,
+   "provider": "kokoro"
   },
   {
    "id": "2fcc98f7",
@@ -10879,9 +10899,9 @@
    "text": "The goods qualify as originating under the agreement.",
    "pack": "chain04-1",
    "packTitle": "Chain · stage 4 documents · The proof of origin",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-1/2fcc98f7.mp3",
+   "dur": 3.5,
+   "provider": "kokoro"
   },
   {
    "id": "38f220b6",
@@ -10889,9 +10909,9 @@
    "text": "Please amend the gross weight to 370 kg before issuing the final air waybill.",
    "pack": "chain04-2",
    "packTitle": "Chain · stage 4 documents · Checking other people's papers",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-2/38f220b6.mp3",
+   "dur": 6.46,
+   "provider": "kokoro"
   },
   {
    "id": "793a838f",
@@ -10899,9 +10919,9 @@
    "text": "Read the mails: the forwarder's and the customs agency's drafts are waiting.",
    "pack": "chain04-tips",
    "packTitle": "Chain · stage 4 documents · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-tips/793a838f.mp3",
+   "dur": 4.89,
+   "provider": "kokoro"
   },
   {
    "id": "b5a1ecd9",
@@ -10909,9 +10929,9 @@
    "text": "Fill the commercial invoice from the pro forma and the packing list on your desk.",
    "pack": "chain04-tips",
    "packTitle": "Chain · stage 4 documents · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-tips/b5a1ecd9.mp3",
+   "dur": 4.91,
+   "provider": "kokoro"
   },
   {
    "id": "8902c366",
@@ -10919,9 +10939,9 @@
    "text": "Choose the proof of origin with the agreements table and the value in euros.",
    "pack": "chain04-tips",
    "packTitle": "Chain · stage 4 documents · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-tips/8902c366.mp3",
+   "dur": 4.93,
+   "provider": "kokoro"
   },
   {
    "id": "10883d7f",
@@ -10929,9 +10949,9 @@
    "text": "In Draft review, tap every value that does not match and write the right one.",
    "pack": "chain04-tips",
    "packTitle": "Chain · stage 4 documents · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-tips/10883d7f.mp3",
+   "dur": 4.91,
+   "provider": "kokoro"
   },
   {
    "id": "dfc9d7dd",
@@ -10939,9 +10959,9 @@
    "text": "Send the correction request.",
    "pack": "chain04-tips",
    "packTitle": "Chain · stage 4 documents · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-tips/dfc9d7dd.mp3",
+   "dur": 1.81,
+   "provider": "kokoro"
   },
   {
    "id": "6c07e3c2",
@@ -10949,9 +10969,9 @@
    "text": "All set: stamp and hand over the documents.",
    "pack": "chain04-tips",
    "packTitle": "Chain · stage 4 documents · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-tips/6c07e3c2.mp3",
+   "dur": 3.03,
+   "provider": "kokoro"
   },
   {
    "id": "fc06215d",
@@ -10959,9 +10979,9 @@
    "text": "Two drafts arrived: the forwarder's and the customs agency's. Do the invoice first; then check them against it.",
    "pack": "chain04-tips",
    "packTitle": "Chain · stage 4 documents · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-tips/fc06215d.mp3",
+   "dur": 7.34,
+   "provider": "kokoro"
   },
   {
    "id": "0a3c202a",
@@ -10969,9 +10989,9 @@
    "text": "Copy the deal from the pro forma, not the first quote.",
    "pack": "chain04-tips",
    "packTitle": "Chain · stage 4 documents · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-tips/0a3c202a.mp3",
+   "dur": 3.63,
+   "provider": "kokoro"
   },
   {
    "id": "8e17f1e6",
@@ -10979,9 +10999,9 @@
    "text": "Packages and weights come from the packing list.",
    "pack": "chain04-tips",
    "packTitle": "Chain · stage 4 documents · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-tips/8e17f1e6.mp3",
+   "dur": 2.71,
+   "provider": "kokoro"
   },
   {
    "id": "e05c3890",
@@ -10989,9 +11009,9 @@
    "text": "In CPT or CIP, freight and insurance go apart.",
    "pack": "chain04-tips",
    "packTitle": "Chain · stage 4 documents · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-tips/e05c3890.mp3",
+   "dur": 4.16,
+   "provider": "kokoro"
   },
   {
    "id": "33e4c344",
@@ -10999,9 +11019,9 @@
    "text": "United States: our own certification.",
    "pack": "chain04-tips",
    "packTitle": "Chain · stage 4 documents · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-tips/33e4c344.mp3",
+   "dur": 2.92,
+   "provider": "kokoro"
   },
   {
    "id": "41483a74",
@@ -11009,9 +11029,9 @@
    "text": "Canada: BSF459.",
    "pack": "chain04-tips",
    "packTitle": "Chain · stage 4 documents · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-tips/41483a74.mp3",
+   "dur": 3.01,
+   "provider": "kokoro"
   },
   {
    "id": "48d833f3",
@@ -11019,19 +11039,19 @@
    "text": "Europe or the UK: up to 6,000 euros on the invoice, above that EUR.1.",
    "pack": "chain04-tips",
    "packTitle": "Chain · stage 4 documents · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-tips/48d833f3.mp3",
+   "dur": 5.76,
+   "provider": "kokoro"
   },
   {
-   "id": "10c2bd1d",
+   "id": "7e4d4cad",
    "who": "juan",
-   "text": "Japan: nothing preferential.",
+   "text": "Japan: the GSP certificate from DIAN.",
    "pack": "chain04-tips",
    "packTitle": "Chain · stage 4 documents · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-tips/7e4d4cad.mp3",
+   "dur": 3.18,
+   "provider": "kokoro"
   },
   {
    "id": "b030be22",
@@ -11039,9 +11059,9 @@
    "text": "Go field by field.",
    "pack": "chain04-tips",
    "packTitle": "Chain · stage 4 documents · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-tips/b030be22.mp3",
+   "dur": 1.54,
+   "provider": "kokoro"
   },
   {
    "id": "e80751a7",
@@ -11049,9 +11069,9 @@
    "text": "Weights with swapped digits, an extra pallet, another airport, the net copied from the gross: those are the usual ones.",
    "pack": "chain04-tips",
    "packTitle": "Chain · stage 4 documents · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-tips/e80751a7.mp3",
+   "dur": 7.74,
+   "provider": "kokoro"
   },
   {
    "id": "9457c746",
@@ -11059,9 +11079,9 @@
    "text": "For each difference, the right value.",
    "pack": "chain04-tips",
    "packTitle": "Chain · stage 4 documents · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-tips/9457c746.mp3",
+   "dur": 2.26,
+   "provider": "kokoro"
   },
   {
    "id": "66cb0b66",
@@ -11069,9 +11089,9 @@
    "text": "Then send.",
    "pack": "chain04-tips",
    "packTitle": "Chain · stage 4 documents · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-tips/66cb0b66.mp3",
+   "dur": 1.07,
+   "provider": "kokoro"
   },
   {
    "id": "23855eb9",
@@ -11079,9 +11099,9 @@
    "text": "Stamp it.",
    "pack": "chain04-tips",
    "packTitle": "Chain · stage 4 documents · Juan",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-tips/23855eb9.mp3",
+   "dur": 0.96,
+   "provider": "kokoro"
   },
   {
    "id": "8862f298",
@@ -11089,9 +11109,9 @@
    "text": "Good morning, Attached is the draft air waybill for order PO-2027-412.",
    "pack": "chain04-mail-en",
    "packTitle": "Chain · stage 4 documents · emails",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-mail-en/8862f298.mp3",
+   "dur": 7.83,
+   "provider": "kokoro"
   },
   {
    "id": "ece4bd90",
@@ -11099,9 +11119,9 @@
    "text": "Please check it and confirm before 3 p.m. so we can issue the final one.",
    "pack": "chain04-mail-en",
    "packTitle": "Chain · stage 4 documents · emails",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-mail-en/ece4bd90.mp3",
+   "dur": 5.53,
+   "provider": "kokoro"
   },
   {
    "id": "78685350",
@@ -11109,9 +11129,9 @@
    "text": "Regards, Andrea Gómez Carga Andina Logística",
    "pack": "chain04-mail-en",
    "packTitle": "Chain · stage 4 documents · emails",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-mail-en/78685350.mp3",
+   "dur": 3.65,
+   "provider": "kokoro"
   },
   {
    "id": "9b381a14",
@@ -11119,9 +11139,9 @@
    "text": "Good morning, Please find the draft export declaration for order PO-2027-412 with the data we have.",
    "pack": "chain04-mail-en",
    "packTitle": "Chain · stage 4 documents · emails",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-mail-en/9b381a14.mp3",
+   "dur": 9.9,
+   "provider": "kokoro"
   },
   {
    "id": "20d93e67",
@@ -11129,9 +11149,9 @@
    "text": "Please confirm or correct it.",
    "pack": "chain04-mail-en",
    "packTitle": "Chain · stage 4 documents · emails",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-mail-en/20d93e67.mp3",
+   "dur": 2.03,
+   "provider": "kokoro"
   },
   {
    "id": "efecaa14",
@@ -11139,9 +11159,9 @@
    "text": "Best regards, Mauricio Peña Altiplano Customs Agency",
    "pack": "chain04-mail-en",
    "packTitle": "Chain · stage 4 documents · emails",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-mail-en/efecaa14.mp3",
+   "dur": 4.5,
+   "provider": "kokoro"
   },
   {
    "id": "286ce8d4",
@@ -11149,9 +11169,9 @@
    "text": "Good morning, Attached is the draft air waybill for order PO-2027-416.",
    "pack": "chain04-mail-en",
    "packTitle": "Chain · stage 4 documents · emails",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-mail-en/286ce8d4.mp3",
+   "dur": 7.87,
+   "provider": "kokoro"
   },
   {
    "id": "7de42328",
@@ -11159,9 +11179,9 @@
    "text": "Good morning, Please find the draft export declaration for order PO-2027-416 with the data we have.",
    "pack": "chain04-mail-en",
    "packTitle": "Chain · stage 4 documents · emails",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-mail-en/7de42328.mp3",
+   "dur": 10.18,
+   "provider": "kokoro"
   },
   {
    "id": "20d3621e",
@@ -11169,9 +11189,9 @@
    "text": "Welcome to the documents office.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/20d3621e.mp3",
+   "dur": 1.92,
+   "provider": "kokoro"
   },
   {
    "id": "c8db6f3c",
@@ -11179,9 +11199,9 @@
    "text": "You are the new export documentation analyst.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/c8db6f3c.mp3",
+   "dur": 2.69,
+   "provider": "kokoro"
   },
   {
    "id": "6c5f7441",
@@ -11189,9 +11209,9 @@
    "text": "The goods are packed; their papers start here.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/6c5f7441.mp3",
+   "dur": 2.26,
+   "provider": "kokoro"
   },
   {
    "id": "364f2de9",
@@ -11199,9 +11219,9 @@
    "text": "The pro forma.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/364f2de9.mp3",
+   "dur": 0.96,
+   "provider": "kokoro"
   },
   {
    "id": "2ef93d26",
@@ -11209,9 +11229,9 @@
    "text": "The deal the buyer accepted.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/2ef93d26.mp3",
+   "dur": 1.51,
+   "provider": "kokoro"
   },
   {
    "id": "680c6bc0",
@@ -11219,9 +11239,9 @@
    "text": "The invoice copies it.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/680c6bc0.mp3",
+   "dur": 1.24,
+   "provider": "kokoro"
   },
   {
    "id": "d98d1994",
@@ -11229,9 +11249,9 @@
    "text": "Your turn: Open the pro forma on your desk.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/d98d1994.mp3",
+   "dur": 2.67,
+   "provider": "kokoro"
   },
   {
    "id": "daece8b2",
@@ -11239,9 +11259,9 @@
    "text": "The drafts arrived.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/daece8b2.mp3",
+   "dur": 1.02,
+   "provider": "kokoro"
   },
   {
    "id": "443b867e",
@@ -11249,9 +11269,9 @@
    "text": "The forwarder and the customs agency want you to confirm their drafts.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/443b867e.mp3",
+   "dur": 4.16,
+   "provider": "kokoro"
   },
   {
    "id": "489672b3",
@@ -11259,9 +11279,9 @@
    "text": "Your turn: Open both mails.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/489672b3.mp3",
+   "dur": 1.94,
+   "provider": "kokoro"
   },
   {
    "id": "4f46dc56",
@@ -11269,9 +11289,9 @@
    "text": "Invoice number and port.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/4f46dc56.mp3",
+   "dur": 1.37,
+   "provider": "kokoro"
   },
   {
    "id": "dd311396",
@@ -11279,9 +11299,9 @@
    "text": "The last invoice was FV-2027-0420: this one is FV-2027-0421.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/dd311396.mp3",
+   "dur": 9.96,
+   "provider": "kokoro"
   },
   {
    "id": "d50d5c87",
@@ -11289,9 +11309,9 @@
    "text": "Port of entry: London Heathrow (LHR).",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/d50d5c87.mp3",
+   "dur": 2.67,
+   "provider": "kokoro"
   },
   {
    "id": "9e0f9487",
@@ -11299,9 +11319,9 @@
    "text": "Your turn: Type the invoice number and the port of entry.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/9e0f9487.mp3",
+   "dur": 3.43,
+   "provider": "kokoro"
   },
   {
    "id": "c436eb92",
@@ -11309,9 +11329,9 @@
    "text": "Description and HS.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/c436eb92.mp3",
+   "dur": 1.37,
+   "provider": "kokoro"
   },
   {
    "id": "2c07c295",
@@ -11319,9 +11339,9 @@
    "text": "A clear description in English, like «Natural soap bars and creams, gift sets», and HS 3401.11.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/2c07c295.mp3",
+   "dur": 8.94,
+   "provider": "kokoro"
   },
   {
    "id": "5ae48b7a",
@@ -11329,9 +11349,9 @@
    "text": "Your turn: Type the description and the HS.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/5ae48b7a.mp3",
+   "dur": 2.77,
+   "provider": "kokoro"
   },
   {
    "id": "8aa22993",
@@ -11339,9 +11359,9 @@
    "text": "The deal.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/8aa22993.mp3",
+   "dur": 0.66,
+   "provider": "kokoro"
   },
   {
    "id": "7105248c",
@@ -11349,9 +11369,9 @@
    "text": "40 × 148.46 = 5938.4, CIP London Heathrow (LHR), same payment terms.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/7105248c.mp3",
+   "dur": 11.03,
+   "provider": "kokoro"
   },
   {
    "id": "7d858dfb",
@@ -11359,9 +11379,9 @@
    "text": "Your turn: Fill quantity, unit price, total, Incoterm with its place and payment terms.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/7d858dfb.mp3",
+   "dur": 5.59,
+   "provider": "kokoro"
   },
   {
    "id": "9085922a",
@@ -11369,9 +11389,9 @@
    "text": "The packing list.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/9085922a.mp3",
+   "dur": 1,
+   "provider": "kokoro"
   },
   {
    "id": "b7b1a9f3",
@@ -11379,9 +11399,9 @@
    "text": "Packages and weights come from here, as they were weighed.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/b7b1a9f3.mp3",
+   "dur": 2.97,
+   "provider": "kokoro"
   },
   {
    "id": "6c2c8e76",
@@ -11389,9 +11409,9 @@
    "text": "Your turn: Open the packing list.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/6c2c8e76.mp3",
+   "dur": 2.01,
+   "provider": "kokoro"
   },
   {
    "id": "abb9a972",
@@ -11399,19 +11419,19 @@
    "text": "Packages, weights, freight and insurance.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/abb9a972.mp3",
+   "dur": 2.43,
+   "provider": "kokoro"
   },
   {
-   "id": "9f07ce91",
+   "id": "9836949b",
    "who": "narrator",
-   "text": "2 pallets, 40 boxes, net 284, gross 370.",
+   "text": "2 pallets, 40 boxes, net 284, gross 350.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/9836949b.mp3",
+   "dur": 4.86,
+   "provider": "kokoro"
   },
   {
    "id": "cc8c558d",
@@ -11419,9 +11439,9 @@
    "text": "CIP: freight 910.02 and insurance 26.72 apart.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/cc8c558d.mp3",
+   "dur": 6.85,
+   "provider": "kokoro"
   },
   {
    "id": "d032d097",
@@ -11429,9 +11449,9 @@
    "text": "Your turn: Fill packages, weights, freight and insurance.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/d032d097.mp3",
+   "dur": 3.33,
+   "provider": "kokoro"
   },
   {
    "id": "aadbc836",
@@ -11439,19 +11459,19 @@
    "text": "The proof of origin.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/aadbc836.mp3",
+   "dur": 1.32,
+   "provider": "kokoro"
   },
   {
-   "id": "407b9b7c",
+   "id": "bee038df",
    "who": "narrator",
-   "text": "London, EUR 5421.76: up to EUR 6,000 the origin goes as a declaration on the invoice.",
+   "text": "London, EUR 4566.52: up to EUR 6,000 the origin goes as a declaration on the invoice.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/bee038df.mp3",
+   "dur": 8.94,
+   "provider": "kokoro"
   },
   {
    "id": "11a34ca1",
@@ -11459,9 +11479,9 @@
    "text": "Your turn: Choose the invoice declaration.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/11a34ca1.mp3",
+   "dur": 2.62,
+   "provider": "kokoro"
   },
   {
    "id": "ed2e3145",
@@ -11469,9 +11489,9 @@
    "text": "Review the drafts.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/ed2e3145.mp3",
+   "dur": 1.02,
+   "provider": "kokoro"
   },
   {
    "id": "52d92b9e",
@@ -11479,9 +11499,9 @@
    "text": "Two values do not match: Invoice number and Net weight (kg).",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/52d92b9e.mp3",
+   "dur": 3.93,
+   "provider": "kokoro"
   },
   {
    "id": "d11d7897",
@@ -11489,9 +11509,9 @@
    "text": "Find them.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/d11d7897.mp3",
+   "dur": 0.79,
+   "provider": "kokoro"
   },
   {
    "id": "f1e4f362",
@@ -11499,9 +11519,9 @@
    "text": "Your turn: Tap the two values that do not match.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/f1e4f362.mp3",
+   "dur": 2.88,
+   "provider": "kokoro"
   },
   {
    "id": "6c033331",
@@ -11509,9 +11529,9 @@
    "text": "The right values.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/6c033331.mp3",
+   "dur": 1,
+   "provider": "kokoro"
   },
   {
    "id": "c2e4b3ac",
@@ -11519,9 +11539,9 @@
    "text": "Invoice number: FV-2027-0421 · Net weight (kg): 284 Your turn: Type each right value and send the request.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/c2e4b3ac.mp3",
+   "dur": 11.31,
+   "provider": "kokoro"
   },
   {
    "id": "ab0a1491",
@@ -11529,9 +11549,9 @@
    "text": "Hand them over.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/ab0a1491.mp3",
+   "dur": 0.94,
+   "provider": "kokoro"
   },
   {
    "id": "2a003408",
@@ -11539,9 +11559,9 @@
    "text": "Stamp and hand over the documents.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/2a003408.mp3",
+   "dur": 2.05,
+   "provider": "kokoro"
   },
   {
    "id": "50458475",
@@ -11549,9 +11569,9 @@
    "text": "Commercial invoice.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/50458475.mp3",
+   "dur": 1.07,
+   "provider": "kokoro"
   },
   {
    "id": "430f284e",
@@ -11559,9 +11579,9 @@
    "text": "The pro forma made final: number, date, port of entry, marks, packages and weights added.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/430f284e.mp3",
+   "dur": 5.89,
+   "provider": "kokoro"
   },
   {
    "id": "06062af2",
@@ -11569,9 +11589,9 @@
    "text": "Freight and insurance apart.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/06062af2.mp3",
+   "dur": 1.79,
+   "provider": "kokoro"
   },
   {
    "id": "f783bb3e",
@@ -11579,9 +11599,9 @@
    "text": "In CPT and CIP the invoice shows freight and insurance separately from the goods.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/f783bb3e.mp3",
+   "dur": 5.61,
+   "provider": "kokoro"
   },
   {
    "id": "0ad02a73",
@@ -11589,19 +11609,19 @@
    "text": "Proof of origin.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/0ad02a73.mp3",
+   "dur": 1.15,
+   "provider": "kokoro"
   },
   {
-   "id": "bdbe8b61",
+   "id": "8531bbd3",
    "who": "narrator",
-   "text": "US self-certification, Canada BSF459, EU and UK invoice declaration up to EUR 6,000, none for Japan.",
+   "text": "US self-certification, Canada BSF459, EU and UK invoice declaration up to EUR 6,000, GSP certificate (DIAN) for Japan.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/8531bbd3.mp3",
+   "dur": 12.12,
+   "provider": "kokoro"
   },
   {
    "id": "8af103cd",
@@ -11609,9 +11629,9 @@
    "text": "Draft review.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/8af103cd.mp3",
+   "dur": 0.85,
+   "provider": "kokoro"
   },
   {
    "id": "8f0d8fed",
@@ -11619,9 +11639,9 @@
    "text": "Field by field against the invoice and the packing list; flag the real differences and give the right value.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/8f0d8fed.mp3",
+   "dur": 6.29,
+   "provider": "kokoro"
   },
   {
    "id": "afc987ec",
@@ -11629,9 +11649,9 @@
    "text": "Before they are final, they must match our invoice and packing list.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/afc987ec.mp3",
+   "dur": 3.65,
+   "provider": "kokoro"
   },
   {
    "id": "c799c6fc",
@@ -11639,9 +11659,9 @@
    "text": "The deal is copied from the final pro forma, not from the first quote.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/c799c6fc.mp3",
+   "dur": 4.07,
+   "provider": "kokoro"
   },
   {
    "id": "694c08bf",
@@ -11649,9 +11669,9 @@
    "text": "Packages and weights come from the packing list; in CPT or CIP freight and insurance go apart.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/694c08bf.mp3",
+   "dur": 6.93,
+   "provider": "kokoro"
   },
   {
    "id": "046ebf7b",
@@ -11659,9 +11679,9 @@
    "text": "Destination first, then the value in euros for Europe and the UK.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/046ebf7b.mp3",
+   "dur": 4.16,
+   "provider": "kokoro"
   },
   {
    "id": "79135484",
@@ -11669,9 +11689,9 @@
    "text": "Each marked value differs from our invoice or packing list.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/79135484.mp3",
+   "dur": 3.43,
+   "provider": "kokoro"
   },
   {
    "id": "e808274f",
@@ -11679,9 +11699,9 @@
    "text": "Everything else matches.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/e808274f.mp3",
+   "dur": 1.3,
+   "provider": "kokoro"
   },
   {
    "id": "93047ac9",
@@ -11689,9 +11709,9 @@
    "text": "A clear request names the field and the right value.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain04-narr-en/93047ac9.mp3",
+   "dur": 3.01,
+   "provider": "kokoro"
   },
   {
    "id": "898e9c6f",
@@ -11699,9 +11719,9 @@
    "text": "Consignee: Harbor Lane Produce LLC.",
    "pack": "glossary",
    "packTitle": "Glossary examples",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/glossary/898e9c6f.mp3",
+   "dur": 2.86,
+   "provider": "kokoro"
   }
  ]
 }
