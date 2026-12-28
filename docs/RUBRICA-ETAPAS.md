@@ -305,3 +305,41 @@ G5. Se puede terminar la etapa jugando todo bien, todo mal o al azar sin quedar 
 G6. Inducción, guía del coordinador de logística, solución con los números del caso, práctica variada (aérea y marítima, seca y refrigerada), guardado a mitad del caso y código del profesor funcionan; transportadores, motonaves, itinerarios, tarifas, taras y tiempos aparecen como ficticios o estimados del juego; el nivel 2 del modo historia sigue igual.
 G7. En cada caso hay al menos una salida válida, cada opción trampa falla por una razón visible en la tabla, la confirmación trae 1 o 2 diferencias reales que no coinciden por azar con lo pedido, y en 2.000 casos jugar todo bien da 100 y dejar todo vacío da 0.
 G8. Las reglas que la etapa da como hechos (método 2 de la VGM y la Resolución 0004 de 2016 de la DIMAR, peso cobrable 1:6.000, consigna según la carga, quién reserva según el Incoterm®) coinciden con la fuente fechada que cita la guía.
+
+## Etapa 6 · Trámite aduanero (auxiliar de agencia de aduanas)
+Borrador escrito el 28 dic. 2026 a partir de `docs/cadena/ETAPA-6-ADUANA.md`, antes de programar. Falta la revisión por un agente aparte.
+
+### Contenido
+1. El estudiante arma la solicitud de autorización de embarque (SAE) con la subpartida, la cantidad, los pesos, el valor FOB en USD, los fletes y seguros aparte, el país de destino y la aduana de salida, tomados de la factura y de la reserva, y la etapa marca cada dato que no cuadre.
+2. Antes de presentar la SAE, el estudiante verifica que estén los documentos soporte (factura, documento de transporte o reserva, mandato de la agencia) y los vistos buenos que pide el producto, y la etapa no acepta una SAE sin el visto bueno exigido.
+3. Cuando el sistema de la DIAN selecciona inspección documental o física, el estudiante compara lo declarado con los documentos y con lo encontrado, y resuelve cada diferencia con el dato correcto.
+4. La etapa enseña que, autorizado el embarque, embarcada la mercancía y certificado el embarque por el transportador, la SAE se convierte en declaración de exportación (DEX).
+5. El valor FOB declarado coincide con la factura y es la base del reintegro de divisas de la etapa 8.
+
+### Motivación
+6. Sacar el embarque autorizado sin retrasos, o resolver bien una inspección física, da la sensación de haber llegado a tiempo al cierre.
+7. Ver que los errores de las etapas 4 y 5 aparecen en la inspección hace sentir que el envío es uno solo.
+
+### Usabilidad
+8. La SAE se llena al lado de la factura y la lista de empaque (cambiando de panel en celular) sin perder lo escrito.
+9. El resultado de la selectividad (automática, documental o física) se ve claro y dice qué hacer después.
+
+### Apariencia
+10. El escritorio se reconoce como una agencia de aduanas (expedientes, sello, pantalla del sistema de la DIAN simulado sin logos reales) y se distingue de la oficina de logística.
+11. La SAE y el acta de inspección se ven como formularios reales, con sus casillas numeradas y sin marcas oficiales copiadas.
+
+### Aprendizaje
+12. Después de jugar, el estudiante nombra en orden los pasos de una exportación en Colombia: vistos buenos, SAE, selectividad, inspección si aplica, embarque, certificación y DEX.
+13. Después de jugar, el estudiante sabe qué visto bueno pide cada tipo de producto del juego y por qué se tramita antes de la SAE.
+
+### Inglés
+14. Los correos con el agente de carga y el comprador usan el lenguaje real (customs clearance, export declaration, inspection, release, phytosanitary certificate, cleared for shipment).
+15. El estudiante avisa en inglés al comprador el estado del despacho aduanero (autorizado, en inspección o retenido) con el dato que corresponde.
+
+### G · Funcionalidad esperada (se responde con pruebas ejecutadas)
+G1. Las tareas se hacen y no solo se leen: revisar los documentos soporte, llenar la SAE, atender la inspección y seguir el embarque hasta la DEX.
+G2. Recibe de las etapas 4 y 5 la factura, la lista de empaque, la prueba de origen, la reserva, la VGM y la hora en terminal, con sus errores; entrega a las etapas 7 y 8 el embarque autorizado o retenido, los números de SAE y DEX y el valor FOB.
+G3. Cada error posible (dato de la SAE distinto de la factura, visto bueno faltante, diferencia de inspección mal resuelta, aduana o lugar equivocados) se detecta, se explica con su fuente y deja su consecuencia en la etapa 7, 8 o 9.
+G4. Se acepta lo equivalente (subpartida con o sin puntos, coma o punto, pesos con la tolerancia dicha) y se rechaza lo incorrecto.
+G5. Se puede terminar la etapa jugando todo bien, todo mal o al azar sin quedar bloqueado; la cadena sigue con el error a cuestas.
+G6. Inducción, guía del auxiliar de aduanas, solución con los números del caso, práctica variada (las tres selectividades), guardado a mitad del caso y código del profesor funcionan; la agencia y los números de trámite son ficticios.
