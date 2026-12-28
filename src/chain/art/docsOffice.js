@@ -3,7 +3,7 @@
    cliente, corcho con la ruta del envío, reloj de péndulo, mesa de sellos, impresora que saca hojas, gente armando
    expedientes y, al frente, el escritorio con lámpara de banquero y el juego de documentos. La luz la calcula
    lux.js. Clientes y lugares ficticios. */
-import {dk,lt,mix,hash,fr,wall,floor,ySort,desk,chair,monitor,keyboard,mug,papers,iso,person,plant} from './props.js';
+import {dk,lt,mix,hash,fr,wall,floor,ySort,desk,chair,monitor,keyboard,mug,papers,iso,person,plant,isMob,deskM,zoom} from './props.js';
 import {roomLight,hourOf} from './lux.js';
 import {shuttle,cat} from '../../cinematics/art/actors.js';
 const S=Math.sin,FL=60;
@@ -135,7 +135,34 @@ function studentDesk(p,L,dx,dw,t){const wood='#5a2f1c',top=89-18,n=L.n;
   const fx=dx+dw*(n?.8:.82);['#c98f3a','#7f9fb8','#b5603c','#d9c58a'].forEach((c,i)=>{iso(p,fx+(i%2),top+.6-i*1.9,12,1.7,6,c,{edge:false});p.r(fx+(i%2)+5,top+.6-i*1.9-1.7,.9,1.7,'#8a2b23')});
   mug(p,dx+dw*(n?.94:.95),top+1,t,'#f1e5c4')})}
 
-export function drawDocsOffice(p,{W,H=90,t=0,now=null}){const L=lay(W),{day,gold}=hourOf(now),rain=rainAt(t),n=L.n;
+/* ---------- phone: rain at the old window, the wooden archive, the banker's lamp on the desk, one clerk with a file ---------- */
+const mob=W=>{const dw=Math.max(40,Math.min(72,W*.5));return {win:[W*.075,16,W*.24,35],cab:[W*.39,15,Math.max(28,W*.34),49],dw,dx:Math.max(17,W*.17)}};
+function archiveM(p,[x,y,w,h],t){const wood='#5c3420',bottom=y+h;
+ p.mat(.36,.4,0,()=>{iso(p,x,bottom,w,h,6,wood);p.r(x-1.4,y-2,w+2.8,2.6,'#7a4a2c');p.r(x-1.4,y-2,w+2.8,.7,'#b57a48');p.r(x,bottom-3,w,3,'#3f2214');
+  const cols=w>40?3:2,rows=4,dw=(w-2)/cols,dh=(h-5)/rows,open=Math.floor(t/5)%cols;
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const o=r===0&&c===open?2.4:0,a=x+1+c*dw-o,b=y+1.6+r*dh+o*.6;
+   if(o){p.r(a+2.4,b-2,dw-1,dh,'#2a160c');for(let k=0;k<4;k++)p.r(a+2+k*(dw-4)/4,b-3+(k%2),(dw-4)/4-.6,4,['#e9c46a','#f4efe2','#8ecae6','#f4a261'][k])}
+   p.r(a+.6,b+.6,dw-1.2,dh-1.2,o?'#80502e':'#6e3f26');p.r(a+.6,b+.6,dw-1.2,.8,'#a86c40');p.r(a+.6,b+dh-1.4,dw-1.2,.8,'#3f2214');
+   p.r(a+dw*.27,b+2.4,dw*.46,3.4,'#c9a24a');p.r(a+dw*.27+.7,b+3,dw*.46-1.4,2.2,['#f1e5c4','#e3f0fb','#fff2b8'][(r+c)%3]);p.r(a+dw*.35,b+dh-3.4,dw*.3,1.4,'#e0bd63')}});
+ p.mat(.38,.25,0,()=>{for(let i=0;i<3;i++){const bx=x+2+i*8;iso(p,bx,y-2,6,6+(i%2)*2,3,['#8a3b30','#2f4f7a','#2f5d46'][i])}})}
+function drawDocsOfficeMobile(p,{W,H=90,t=0,now=null}){const L=mob(W),{day,gold}=hourOf(now),rain=Math.max(.75,rainAt(t)),{win,dx,dw}=L;
+ wall(p,W,FL,'#8f9a7a',{seam:0,low:'#4e2c1c',lowH:12,rail:'#7a4a2c'});floor(p,W,FL,H,'#8a4a30',{kind:'tile',gl:.6});
+ balcony(p,win,t,day,gold,rain,win[0]-4,win[2]+8,false);
+ beams(p,W);
+ archiveM(p,L.cab,t);
+ /* a second lamp of the old house, on the wall */
+ p.mat(.4,.5,0,()=>zoom(p,W*.87,19,1.3,()=>sconce(p,W*.87,19)));
+ p.mat(.23,.1,0,()=>{p.poly([[dx-6,76],[dx+dw+16,76],[dx+dw+30,90],[dx-18,90]],'#6e2430');p.poly([[dx-2,78],[dx+dw+14,78],[dx+dw+24,88],[dx-12,88]],'#8e3540')});
+ ySort(p,[
+  {x:W*.86,y:W<100?89.5:80,w:16,draw:()=>person(p,W*.86,W<100?89.5:80,t,{i:2,sc:1.42,top:'#6a2f3a',pants:'#2c2a3a',act:'check',long:true,f:-1})},
+  deskM(p,{x:dx,w:dw,col:'#5a2f1c',t,head:'#5a2f1c',title:'AWB',at:.7,sw:Math.min(32,dw-16),sh:20,body:(x,y,w,h)=>{const k=Math.floor(t)%4;for(let i=0;i<3;i++){const ry=y+1.6+i*4;p.r(x+2,ry,w*.6,2,'#a89a7c');p.r(x+w-7,ry-.4,4,3,i<k?'#2f9d55':'#d9a441')}},
+   extra:(top)=>{const lx=dx+Math.max(11,dw*.17);zoom(p,lx,top,1.6*Math.min(1,dw/48),()=>banker(p,lx,top));zoom(p,dx+dw*.24,top+1,1.25,()=>docSheet(p,dx+dw*.24-6,top+1,12,'#1f4f8f',t))}})
+ ],FL,H)}
+const lampsM=W=>[{x:W*.27,y:58,r:46,k:1.15,z:1,always:1},{x:W*.55,y:11,r:70,k:.65},{x:W*.87,y:23,r:44,k:.85,always:1},{x:W*.68,y:56,r:30,k:.4,z:1,col:'#fff0d0',always:1}];
+function lookDocsOfficeMobile({W,t,now}){const L=mob(W),{day}=hourOf(now),rain=rainAt(t),k=roomLight(now,{side:-1,win:L.win,floor:FL,warm:'#ffbe72',lamps:lampsM(W).map(l=>({...l,k:l.k*(1+.035*S(t*9+l.x))})),reflect:.55,fog:.18});k.amb*=.88;k.sunK*=1-.4*rain*day;return k}
+
+export function drawDocsOffice(p,{W,H=90,t=0,now=null}){if(isMob(W))return drawDocsOfficeMobile(p,{W,H,t,now});
+ const L=lay(W),{day,gold}=hourOf(now),rain=rainAt(t),n=L.n;
  /* whitewashed thick wall painted in old green, dark wooden wainscot */
  wall(p,W,FL,'#8f9a7a',{seam:0,low:'#4e2c1c',lowH:14,rail:'#7a4a2c'});
  p.mat(.07,.05,0,()=>{for(let i=0;i<W/9;i++){const x=hash(i*61)*W,y=12+hash(i*67)*28;p.alpha(.3,()=>{p.ell(x,y,3+hash(i)*5,1.4,hash(i*3)>.5?'#a6b090':'#7c8668')})}
@@ -177,6 +204,7 @@ export function drawDocsOffice(p,{W,H=90,t=0,now=null}){const L=lay(W),{day,gold
 
 const lamps=W=>{if(W<260)return[{x:W*.12+9,y:61,r:44,k:1.15,z:1,always:1},{x:W*.5,y:12,r:64,k:.7},{x:W*.84,y:14,r:56,k:.6},{x:W*.62,y:58,r:28,k:.4,col:'#fff0d0',z:1,always:1}];
  return[{x:W*.359,y:61,r:58,k:1.15,z:1,always:1},{x:W*.315,y:26,r:40,k:.9,always:1},{x:W*.5,y:12,r:74,k:.65},{x:W*.69,y:13,r:72,k:.7},{x:W*.9,y:44,r:52,k:.85,z:.95,always:1},{x:W*.17,y:12,r:52,k:.3}]};
-export function lookDocsOffice({W,t,now}){const L=lay(W),rain=rainAt(t),{day}=hourOf(now),k=roomLight(now,{side:-1,win:[L.wins[0][0],L.wins[0][1],L.wins[1][0]+L.wins[1][2]-L.wins[0][0],L.wins[0][3]],floor:FL,warm:'#ffbe72',lamps:lamps(W).map(l=>({...l,k:l.k*(1+.035*S(t*9+l.x))})),reflect:.55,fog:.2});
+export function lookDocsOffice({W,t,now}){if(isMob(W))return lookDocsOfficeMobile({W,t,now});
+ const L=lay(W),rain=rainAt(t),{day}=hourOf(now),k=roomLight(now,{side:-1,win:[L.wins[0][0],L.wins[0][1],L.wins[1][0]+L.wins[1][2]-L.wins[0][0],L.wins[0][3]],floor:FL,warm:'#ffbe72',lamps:lamps(W).map(l=>({...l,k:l.k*(1+.035*S(t*9+l.x))})),reflect:.55,fog:.2});
  /* a shaded old house: less daylight, more lamp */
  k.amb*=.86;k.sunK*=1-.4*rain*day;return k}

@@ -82,3 +82,16 @@ export function cooler(p,x,y,t){iso(p,x,y,7,15,5,'#e4e8ec');p.r(x+1,y-11,5,3,'#c
    Extra options (dist, from, k, lift, seed, outfit…) pass straight through. */
 export function person(p,x,y,t,{i=0,act='stand',sc=1,long=false,...o}={}){worker(p,x,y,26*sc,{t,seed:i,act,long,...o})}
 export {dk,lt,mix,hash,fr};
+
+/* ---------- phone compositions (their own, not the wide room cut down) ---------- */
+export const isMob=W=>W<260;
+/* the same pieces, bigger and never stretched: fn draws as usual, scaled around (x,y) */
+export function zoom(p,x,y,k,fn){const c=p.c;c.save();c.translate(x,y);c.scale(k,k);c.translate(-x,-y);try{fn()}finally{c.restore()}}
+/* the front desk of a phone: one large screen with one legible title, keyboard and mug. extra(top) adds the trade's object */
+export function deskM(p,{x,w,col,t,head='#1f4f8f',title,body,sw=36,sh=21,at=.5,extra=null}){
+ return {x:x+w/2,y:89,w,z:.8,gl:.5,sh:.4,draw:()=>{desk(p,x,89,w,{h:18,d:18,col,drawers:false});
+  p.mat(.86,.5,0,()=>{const mx=Math.max(x+1,Math.min(x+w-sw,x+w*at-sw/2)),top=71,k=Math.min(1,w/48);/* a narrow desk (the enlarged view) gets a smaller screen */
+   zoom(p,mx+sw/2,top,k,()=>monitor(p,mx,top-1.4,sw,sh,(a,b,W,H)=>{p.r(a,b,W,H,'#f5f6f2');p.r(a,b,W,6.4,head);p.text(title,a+W/2,b+.9,'#ffffff',Math.min(4.6,W*1.5/Math.max(6,title.length)),undefined,'center');body(a,b+6.4,W,H-6.4)}));
+   zoom(p,mx+sw*.5,top+2,1.2,()=>keyboard(p,mx+sw*.5-9,top+2,18));
+   if(extra)extra(top,mx);
+   if(x+w-mx-sw>7)zoom(p,mx+sw+2,top,1.3,()=>mug(p,mx+sw+2,top,t))})}}}

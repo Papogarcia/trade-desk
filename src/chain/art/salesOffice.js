@@ -2,7 +2,7 @@
    techo sobre Bogotá y los cerros, mapamundi con rutas, cuatro relojes con la hora real, tablero con la escalera de
    precios, videollamada con un comprador, muestrario de lo que se exporta (flores, frutas, café, cosméticos, dulces),
    compañeros de ventas y, al frente, el escritorio de cotizar. La luz la calcula lux.js. */
-import {dk,lt,mix,hash,fr,wall,floor,ySort,shadow,desk,chair,monitor,keyboard,mug,papers,lampDesk,clock,plant,iso,person} from './props.js';
+import {dk,lt,mix,hash,fr,wall,floor,ySort,shadow,desk,chair,monitor,keyboard,mug,papers,lampDesk,clock,plant,iso,person,isMob,deskM,zoom} from './props.js';
 import {roomLight,hourOf} from './lux.js';
 import {shuttle} from '../../cinematics/art/actors.js';
 const S=Math.sin,FL=60;
@@ -134,7 +134,25 @@ function studentDesk(p,L,dx,dw,t){const oak='#a4713f',top=89-18;
   globe(p,dx+dw*.9,top-.6,t);
   if(!L.n){/* the sample that is about to be shipped, and the calculator */iso(p,dx+dw*.83,top+1,8,5,4,'#2f5d46');p.r(dx+dw*.83+2,top-3,4,2.4,'#f4ead2');iso(p,dx+dw*.69,top+1.4,6,1,4,'#e8e4da');for(let i=0;i<6;i++)p.r(dx+dw*.69+1+(i%3)*1.7,top-.4-Math.floor(i/3)*.9,.9,.5,i===5?'#b8372d':'#59606c')}})}
 
-export function drawSalesOffice(p,{W,H=90,t=0,now=null}){const L=lay(W),{day,gold}=hourOf(now),n=L.n,[wx,wy,ww,wh]=L.win;
+/* ---------- phone: the window on the hills, the big map of routes, one seller on the phone, the quote on the desk ---------- */
+const mob=W=>{const dw=Math.max(36,Math.min(62,W*.43));return {win:[W*.055,13,W*.49,41],map:[W*.63,16,W*.31,27],dw,dx:Math.max(18,W*.27)}};
+function drawSalesOfficeMobile(p,{W,H=90,t=0,now=null}){const L=mob(W),{day,gold}=hourOf(now),[mx,my,mw,mh]=L.map,{dx,dw}=L;
+ wall(p,W,FL,'#eadfcb',{seam:0,rail:'#6e4a2c'});floor(p,W,FL,H,'#a98a68',{kind:'stone',gl:.82});
+ p.mat(.08,.1,0,()=>{p.r(mx-6,0,W-mx+6,FL-2,'#b05f3f');p.r(mx-6,0,.8,FL-2,'#7d3f29');for(let i=0;i<60;i++)p.r(mx-5+hash(i*7)*(W-mx+3),hash(i*13)*(FL-6),1+hash(i)*2,.5,i%2?'#bd6d4a':'#a35537')});
+ curtainWall(p,L.win,t,day,gold);
+ worldMap(p,L.map,t);
+ p.mat(.5,.3,0,()=>pendant(p,W*.6,11));
+ ySort(p,[
+  {x:W*.09,y:70,w:14,draw:()=>plant(p,Math.max(8,W*.075),70,t,{h:30,pot:'#e8e2d4'})},
+  {x:W*.85,y:W<100?89.5:80,w:16,draw:()=>person(p,W*.85,W<100?89.5:80,t,{i:1,sc:1.42,top:'#2f7d72',act:'phone',long:true,f:-1})},
+  deskM(p,{x:dx,w:dw,col:'#a4713f',t,head:'#b4552f',title:'USD',at:.46,sw:Math.min(36,dw-4),body:(x,y,w,h)=>{const hl=Math.floor(t/2)%4;['#2f7d47','#1f6fd1','#6b3d8a','#b8372d'].forEach((c,i)=>{const bw=(w-6)/4,bh=4+i*2.6;p.r(x+3+i*bw,y+h-1.4-bh,bw-1.4,bh,i===hl?lt(c,.25):c);p.r(x+3+i*bw,y+h-1.4-bh,bw-1.4,.8,lt(c,.5))})},
+   extra:(top,m)=>{const sx=Math.max(dx+6,m-7);zoom(p,sx,top,1.4,()=>globe(p,sx,top,t))}})
+ ],FL,H)}
+const lampsM=W=>[{x:W*.6,y:12,r:70,k:.8},{x:W*.47,y:54,r:40,k:.85,z:1,col:'#dfeaff',always:1},{x:W*.82,y:14,r:56,k:.6},{x:W*.2,y:50,r:36,k:.4,always:1}];
+function lookSalesOfficeMobile({W,t,now}){const L=mob(W),{day}=hourOf(now),k=roomLight(now,{side:-1,win:L.win,floor:FL,warm:'#ffc98a',lamps:lampsM(W),reflect:.75,fog:.12});k.amb*=1.02;k.sunK*=.6+.4*(1-day);return k}
+
+export function drawSalesOffice(p,{W,H=90,t=0,now=null}){if(isMob(W))return drawSalesOfficeMobile(p,{W,H,t,now});
+ const L=lay(W),{day,gold}=hourOf(now),n=L.n,[wx,wy,ww,wh]=L.win;
  wall(p,W,FL,'#eadfcb',{seam:0,rail:'#6e4a2c'});
  floor(p,W,FL,H,'#a98a68',{kind:'stone',gl:.82});
  p.mat(.23,.8,0,()=>{for(let i=0;i<6;i++)p.alpha(.5,()=>p.r(0,FL+i*i*.9+2,W,.35,'#80664a'))});
@@ -175,5 +193,6 @@ export function drawSalesOffice(p,{W,H=90,t=0,now=null}){const L=lay(W),{day,gol
 
 const lamps=W=>W<260?[{x:W*.62,y:11,r:62,k:.8},{x:W*.2,y:55,r:34,k:.9,z:1,always:1},{x:W*.87,y:50,r:30,k:.55,always:1},{x:W*.86,y:26,r:36,k:.45,col:'#bfe0ff',always:1}]:
  [{x:W*.19,y:14,r:74,k:.8},{x:W*.56,y:14,r:96,k:.9},{x:W*.79,y:14,r:56,k:.6},{x:W*.355,y:55,r:40,k:1,z:1,always:1},{x:W*.87,y:47,r:40,k:.65,always:1},{x:W*.89,y:28,r:46,k:.5,col:'#bfe0ff',always:1}];
-export function lookSalesOffice({W,t,now}){const L=lay(W),{day}=hourOf(now),k=roomLight(now,{side:-1,win:L.win,floor:FL,warm:'#ffc98a',lamps:lamps(W).map(l=>({...l,k:l.k*(1+.02*S(t*8+l.x))})),reflect:.75,fog:.14});
+export function lookSalesOffice({W,t,now}){if(isMob(W))return lookSalesOfficeMobile({W,t,now});
+ const L=lay(W),{day}=hourOf(now),k=roomLight(now,{side:-1,win:L.win,floor:FL,warm:'#ffc98a',lamps:lamps(W).map(l=>({...l,k:l.k*(1+.02*S(t*8+l.x))})),reflect:.75,fog:.14});
  k.amb*=1.02;k.sunK*=.6+.4*(1-day);return k}

@@ -2,7 +2,7 @@
    mueven contenedores, barco, avión que despega), tablero grande de salidas, mapa retroiluminado de rutas aéreas y
    marítimas, relojes de tres ciudades, servidores, radios, consolas con compañeros y, al frente, la mesa con dos
    pantallas y un contenedor a escala. Azules y luz de pantallas; la calcula lux.js. Sin marcas reales. */
-import {dk,lt,mix,hash,fr,floor,ySort,iso,chair,keyboard,monitor,mug,papers,lampDesk,clock,plant,person,desk} from './props.js';
+import {dk,lt,mix,hash,fr,floor,ySort,iso,chair,keyboard,monitor,mug,papers,lampDesk,clock,plant,person,desk,isMob,deskM,zoom} from './props.js';
 import {roomLight,hourOf} from './lux.js';
 import {crane,truck,shuttle} from '../../cinematics/art/actors.js';
 import {store} from '../../core/store.js';
@@ -94,7 +94,28 @@ const lamps=(W,L)=>L.n
  ?[{x:W*.5,y:50,r:48,k:.75,z:.95,col:'#8fd4ff',always:1},{x:L.bx+L.bw/2,y:32,r:50,k:.7,z:.5,col:'#ffd08a',always:1},{x:W*.55,y:6,r:80,k:.6,col:'#cfe4ff'},{x:W*.2,y:56,r:34,k:.8,z:1,col:'#ffd9a0',always:1}]
  :[{x:W*.48,y:52,r:60,k:.8,z:.95,col:'#7fd0ff',always:1},{x:L.bx+L.bw/2,y:32,r:55,k:.6,z:.5,col:'#ffcf8a',always:1},{x:W*.87,y:30,r:55,k:.75,z:.5,col:'#5fd8ff',always:1},{x:W*.09,y:42,r:40,k:.8,z:.55,col:'#4dffb0',always:1},{x:W*.34,y:57,r:38,k:.85,z:1,col:'#ffd9a0',always:1},{x:W*.6,y:4,r:110,k:.55,col:'#cfe4ff'}];
 
-export function drawLogisticsOffice(p,{W,H=90,t=0,now=null}){const L=lay(W),{n,wx,ww,bx,bw}=L,{day}=hourOf(now),wy=15,wh=36;
+/* ---------- phone: the window on the port (cranes, ship, plane), one coordinator on the radio, the desk ---------- */
+const mob=W=>{const dw=Math.max(36,Math.min(62,W*.43));return {wx:W*.05,ww:W*.88,wy:14,wh:39,dw,dx:W<100?W*.18:Math.max(22,Math.min(W*.42,W-dw-10))}};
+function drawLogisticsOfficeMobile(p,{W,H=90,t=0,now=null}){const L=mob(W),{wx,ww,wy,wh,dx,dw}=L,{day}=hourOf(now);
+ p.mat(.05,.12,0,()=>{p.grad(0,0,W,FL,[[0,'#17233c'],[.5,'#2b3d60'],[1,'#213050']])});
+ p.mat(.2,.3,0,()=>{p.r(0,0,W,8,'#111a2e');p.r(0,FL-6,W,6,'#141e34');p.r(0,FL-6,W,.6,'#43587e')});
+ p.mat(.22,.3,1,()=>{p.r(0,8.4,W,1,'#5fc8ff');p.r(0,FL-1.8,W,.8,'#2a8fd8')});
+ p.mat(.03,.5,.12+day*.2,()=>p.clip(wx,wy,ww,wh,()=>port(p,wx,wy,ww,wh,t,day,true)));
+ p.mat(.03,.9,0,()=>p.alpha(.1,()=>{for(const k of [.14,.62])p.poly([[wx+ww*k,wy],[wx+ww*(k+.1),wy],[wx+ww*(k-.04),wy+wh],[wx+ww*(k-.14),wy+wh]],'#ffffff')}));
+ p.mat(.24,.55,0,()=>{p.r(wx-2.4,wy-2.4,ww+4.8,2.4,'#566788');p.r(wx-2.4,wy+wh,ww+4.8,2.4,'#44557a');for(const k of [0,.5,1])p.r(wx+ww*k-(k===0?2:k===1?0:1),wy,2,wh,'#4a5b80');p.r(wx-4,wy+wh+2.4,ww+8,2,'#8296b8')});
+ floor(p,W,FL,H,'#34456a',{kind:'tile',gl:.75});
+ p.mat(.23,.6,.8,()=>{for(const k of [-.4,.4])p.poly([[W/2+W*k,FL],[W/2+W*k+.8,FL],[W/2+W*k*1.7+1.6,H],[W/2+W*k*1.7,H]],'#38b8f0')});
+ const px=W<100?W*.85:Math.max(19,W*.19),py=W<100?89.5:80;
+ ySort(p,[
+  {x:px,y:py,w:16,draw:()=>{person(p,px,py,t,{i:2,sc:1.42,top:'#4a78b0',pants:'#1c2438',act:'phone',long:true});zoom(p,px,py,1.42,()=>headset(p,px,py))}},
+  deskM(p,{x:dx,w:dw,col:'#2b3752',t,head:'#1c5ba0',title:es()?'CORTE':'CUT-OFF',at:.45,sw:Math.min(36,dw-4),body:(x,y,w,h)=>{for(let i=0;i<3;i++){const ry=y+2+i*4.2;p.r(x+2,ry+1,w-4,.8,'#b9c8da');p.r(x+2+i*w*.14,ry,w*.45,2.8,['#2a8fd8','#3fbf74','#e6a23a'][i])}p.r(x+w*.82,y+1,1,h-2,'#e0483c');p.r(x+2+fr(t/12)*(w-4),y+1,.7,h-2,'#1c2438')},
+   extra:(top,m)=>{const bx=m+Math.min(36,dw-4)+2;if(dx+dw-bx>12){iso(p,bx,top+1,13,7,6,'#c0442f');for(let i=0;i<5;i++)p.r(bx+1.4+i*2.4,top-5,1,5.4,'#9c3424')}}})
+ ],FL,H)}
+const lampsM=W=>[{x:W*.5,y:8,r:90,k:.55,col:'#cfe4ff'},{x:W*.6,y:54,r:46,k:.85,z:.95,col:'#8fd4ff',always:1},{x:W*.14,y:48,r:46,k:.8,z:.9,col:'#ffd9a0',always:1},{x:W*.9,y:40,r:44,k:.5,z:.5,col:'#ffcf8a',always:1}];
+function lookLogisticsOfficeMobile({W,t,now}){const L=mob(W),k=roomLight(now,{side:-1,win:[L.wx,L.wy,L.ww,L.wh],floor:FL,lamps:lampsM(W),reflect:.75,fog:.16});return {...k,ambient:mix(k.ambient,'#7f9ce0',.45),amb:k.amb*.95,sunK:k.sunK*.75}}
+
+export function drawLogisticsOffice(p,{W,H=90,t=0,now=null}){if(isMob(W))return drawLogisticsOfficeMobile(p,{W,H,t,now});
+ const L=lay(W),{n,wx,ww,bx,bw}=L,{day}=hourOf(now),wy=15,wh=36;
  /* acoustic panels, ribs and a light line under the ceiling */
  p.mat(.05,.12,0,()=>{p.grad(0,0,W,FL,[[0,'#17233c'],[.5,'#2b3d60'],[1,'#213050']]);for(let x=0;x<W;x+=13){p.r(x,9,12,FL-15,x%26?'#2d4066':'#283a5e');p.r(x+12,9,1,FL-15,'#16223a');for(let y=12;y<FL-8;y+=3.2)for(let k=1.5;k<11;k+=2.6)if(hash(x*5+y*31+k)>.5)p.r(x+k,y,.6,.6,'#1d2b48')}});
  p.mat(.2,.3,0,()=>{p.r(0,0,W,8,'#111a2e');for(let x=6;x<W;x+=34){p.r(x,2,22,3,'#1d2942');for(let k=0;k<6;k++)p.r(x+2+k*3.4,2.6,2,1.8,'#0b101e')}p.r(0,FL-6,W,6,'#141e34');p.r(0,FL-6,W,.6,'#43587e')});
@@ -131,5 +152,6 @@ export function drawLogisticsOffice(p,{W,H=90,t=0,now=null}){const L=lay(W),{n,w
  ],FL,H);
  if(!n)p.mat(.92,.25,0,()=>chair(p,dx-9,91,'#1f2940'))}
 
-export function lookLogisticsOffice({W,t,now}){const L=lay(W),{day}=hourOf(now),k=roomLight(now,{side:-1,win:[L.wx,15,L.ww,36],floor:FL,lamps:lamps(W,L).map(l=>({...l,k:l.k*(1+(l.always?0:.02*S(t*8+l.x)))})),reflect:.75,fog:.2});
+export function lookLogisticsOffice({W,t,now}){if(isMob(W))return lookLogisticsOfficeMobile({W,t,now});
+ const L=lay(W),{day}=hourOf(now),k=roomLight(now,{side:-1,win:[L.wx,15,L.ww,36],floor:FL,lamps:lamps(W,L).map(l=>({...l,k:l.k*(1+(l.always?0:.02*S(t*8+l.x)))})),reflect:.75,fog:.2});
  return {...k,ambient:mix(k.ambient,'#7f9ce0',.45),amb:k.amb*.92,sunK:k.sunK*.75}}

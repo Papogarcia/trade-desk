@@ -2,7 +2,7 @@
    fríos con cortina de tiras y vaho, estantería, muelle con camión refrigerado, estibas en isométrico, zunchadora,
    báscula de piso con pantalla, mesa de inspección con lámpara, montacargas que va y viene y, al frente, la mesa del
    coordinador. La luz la calcula lux.js. Nada lleva marcas reales. */
-import {dk,lt,mix,hash,fr,floor,ySort,iso,crate,palletLoad,keyboard,monitor,mug,papers,lampDesk,clock,person} from './props.js';
+import {dk,lt,mix,hash,fr,floor,ySort,iso,crate,palletLoad,keyboard,monitor,mug,papers,lampDesk,clock,person,isMob,deskM,zoom} from './props.js';
 import {roomLight,hourOf} from './lux.js';
 import {forklift,palletJack,drive,shuttle} from '../../cinematics/art/actors.js';
 import {store} from '../../core/store.js';
@@ -39,7 +39,7 @@ function coldRoom(p,x,w,t,label,temp,kind){const y=30,h=FL-y;
  p.mat(.3,.6,0,()=>{p.r(x-1.2,y-1.4,w+2.4,1.8,'#8d99a5');p.r(x-1.2,y,1.2,h,'#8d99a5');p.r(x+w,y,1.2,h,'#6f7b87')});
  /* sign and digital thermometer */
  p.mat(.3,.5,.25,()=>{p.r(x,y-11.5,w,4.6,'#1f4e79');p.text(label,x+w/2,y-11.2,'#ffffff',Math.min(3.8,w/7),undefined,'center')});
- p.mat(.32,.8,.55,()=>{p.r(x+w*.16,y-6.4,w*.68,4.8,'#0d1b12');p.text(temp,x+w/2,y-6,Math.floor(t*2)%2?'#6dff9c':'#46d877',3.8,undefined,'center')});
+ p.mat(.32,.8,.55,()=>{p.r(x+w*.16,y-6.4,w*.68,4.8,'#0d1b12');p.text(temp,x+w/2,y-6,Math.floor(t*2)%2?'#6dff9c':'#46d877',3.8,"'Jersey 20','IBM Plex Mono',monospace",'center')});
  p.mat(.3,.5,.9,()=>p.r(x+w*.88,y-5,1.2,1.2,'#8fe8ff'))}
 function vapor(p,x,w,t){for(let i=0;i<12;i++){const v=fr(t/6+hash(i*13+x)),px=x+hash(i*29+x)*w+S(t*.6+i)*2+(v-.5)*5;p.alpha((1-v)*.22,()=>p.ell(px,FL-.5+v*5-S(v*3)*2.5,2+v*4,.8+v*1.4,'#e8f7ff'))}}
 
@@ -112,7 +112,27 @@ const lamps=(W,L)=>L.n
  ?[{x:L.c1+L.cw,y:47,r:46,k:1,z:.5,col:'#7fd4ff',always:1},{x:W*.54,y:13,r:70,k:.85},{x:W*.3,y:56,r:36,k:.9,z:1,col:'#ffd9a0',always:1}]
  :[{x:L.c1+L.cw*.6,y:48,r:50,k:1.1,z:.5,col:'#7fd4ff',always:1},{x:L.c2+L.cw*.4,y:48,r:50,k:1,z:.5,col:'#8fffd8',always:1},{x:W*.4,y:14,r:80,k:.85},{x:W*.66,y:14,r:80,k:.85},{x:W*.35,y:56,r:40,k:.9,z:1,col:'#ffd9a0',always:1},{x:L.dk+L.dw*.5,y:30,r:52,k:.7,col:'#fff1d0'}];
 
-export function drawPackHouse(p,{W,H=90,t=0,now=null}){const L=lay(W),{n}=L,{day}=hourOf(now);
+/* ---------- phone: one bright cold room, the forklift with its pallet, one checker, the packing desk ---------- */
+const mob=W=>{const dw=Math.max(34,Math.min(52,W*.36));return {cx:W*.075,cw:Math.max(22,W*.3),dw,dx:Math.max(17,W*.14),sky:[W*.5,9,W*.18,8]}};
+function drawPackHouseMobile(p,{W,H=90,t=0,now=null}){const L=mob(W),{cx,cw,dx,dw}=L,{day}=hourOf(now),k=1.1;
+ shell(p,W,t,day,L);
+ floor(p,W,FL,H,'#868d93',{kind:'concrete',gl:.66});
+ p.mat(.23,.55,0,()=>{p.r(0,64.6,W,1,'#e5b323');for(let x=cx;x<cx+cw;x+=4)p.r(x,61,2,2,'#e5b323')});
+ zoom(p,cx,FL,k,()=>coldRoom(p,cx,cw/k,t,es()?'FLORES':'FLOWERS','0.5°C',0));
+ const F=drive(t,{a:W*.66,b:W*.71,speed:5});
+ ySort(p,[
+  {x:W*.66,y:65,w:30,draw:()=>palletLoad(p,W*.5,65,{cols:2,rows:3,w:9,h:7,d:11,wrap:true})},
+  {x:F.x,y:76,w:40,draw:()=>forklift(p,F.x,76,37,{t,dist:F.dist,lift:F.lift,load:F.loaded?'pallet':null,brake:F.brake})},
+  {x:W*.91,y:W<100?89.5:85,w:15,draw:()=>person(p,W*.91,W<100?89.5:85,t,{i:1,sc:1.42,top:'#2f6f8a',act:'check',vest:'#f2a12c',helmet:'#f4f4f4',long:true,f:-1})},
+  deskM(p,{x:dx,w:dw,col:'#8f9aa5',t,head:'#1f6f54',title:es()?'EMPAQUE':'PACKING',at:.55,sw:Math.min(36,dw-4),body:(x,y,w,h)=>{const on=Math.floor(t)%9;for(let i=0;i<8;i++)p.r(x+3+(i%4)*(w-6)/4,y+1.4+Math.floor(i/4)*6.4,(w-6)/4-1.2,5.4,i<=on?'#3fae62':'#c3ced8')},
+   extra:(top,m)=>{if(m-dx>8)zoom(p,dx+3,top,1.3,()=>crate(p,dx+3,top,7,5.6,4,'#d9b27a'))}})
+ ],FL,H);
+ p.mat(.3,0,0,()=>vapor(p,cx,cw,t))}
+const lampsM=W=>{const L=mob(W);return [{x:L.cx+L.cw*.5,y:44,r:52,k:1.15,z:.5,col:'#7fd4ff',always:1},{x:W*.58,y:12,r:80,k:.85},{x:W*.82,y:36,r:46,k:.6,col:'#ffd9a0'},{x:W*.34,y:56,r:34,k:.7,z:1,col:'#ffd9a0',always:1}]};
+function lookPackHouseMobile({W,t,now}){const L=mob(W),k=roomLight(now,{side:1,win:L.sky,floor:FL,lamps:lampsM(W),reflect:.6,fog:.22,warm:'#fff0cc'});return {...k,ambient:mix(k.ambient,'#c4d4e0',.25*hourOf(now).day)}}
+
+export function drawPackHouse(p,{W,H=90,t=0,now=null}){if(isMob(W))return drawPackHouseMobile(p,{W,H,t,now});
+ const L=lay(W),{n}=L,{day}=hourOf(now);
  shell(p,W,t,day,L);
  floor(p,W,FL,H,'#868d93',{kind:'concrete',gl:.62});
  /* painted safety lanes, joints and drain */
@@ -161,5 +181,6 @@ export function drawPackHouse(p,{W,H=90,t=0,now=null}){const L=lay(W),{n}=L,{day
  ],FL,H);
  p.mat(.3,0,0,()=>{vapor(p,L.c1,L.cw,t);vapor(p,L.c2,L.cw,t+2.7)})}
 
-export function lookPackHouse({W,t,now}){const L=lay(W),k=roomLight(now,{side:1,win:L.sky,floor:FL,lamps:lamps(W,L).map(l=>({...l,k:l.k*(1+(l.always?0:.025*S(t*9+l.x)))})),reflect:.6,fog:.26,warm:'#fff0cc'});
+export function lookPackHouse({W,t,now}){if(isMob(W))return lookPackHouseMobile({W,t,now});
+ const L=lay(W),k=roomLight(now,{side:1,win:L.sky,floor:FL,lamps:lamps(W,L).map(l=>({...l,k:l.k*(1+(l.always?0:.025*S(t*9+l.x)))})),reflect:.6,fog:.26,warm:'#fff0cc'});
  return {...k,ambient:mix(k.ambient,'#c4d4e0',.25*hourOf(now).day)}}

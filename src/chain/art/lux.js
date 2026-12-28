@@ -107,7 +107,7 @@ export function hourOf(now){const d=now||new Date(),h=d.getHours()+d.getMinutes(
 const lerp=(a,b,k)=>a+(b-a)*k,mixc=(a,b,k)=>{const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),x=p(a),y=p(b);return '#'+x.map((v,i)=>Math.round(lerp(v,y[i],k)).toString(16).padStart(2,'0')).join('')};
 /* the usual sun, sky and lamps for a room with a window on the left (side=-1) or on the right (side=1) */
 export function roomLight(now,{side=-1,win=null,floor=70,lamps=[],reflect=.5,fog=.22,warm='#ffcf8f'}={}){const {day,gold}=hourOf(now);
- return {floor,reflect,fog:fog*(1+gold*.5),amb:lerp(.36,.52,day),ambient:mixc(mixc('#6f7fb8','#cfdcf2',day),'#f0cfae',gold*.45),sun:[side*.75,-.75,.85],sunCol:mixc(mixc('#8fa6e0','#fff3dc',day),'#ffb060',gold*.75),sunK:lerp(.34,1.5,day),day:Math.max(.12,day),win,
+ return {floor,reflect,fog:fog*(1+gold*.5),amb:lerp(.47,.54,day),ambient:mixc(mixc('#6f7fb8','#cfdcf2',day),'#f0cfae',gold*.45),sun:[side*.75,-.75,.85],sunCol:mixc(mixc('#8fa6e0','#fff3dc',day),'#ffb060',gold*.75),sunK:lerp(.34,1.5,day),day:Math.max(.12,day),win,
   lights:lamps.map(l=>({col:warm,z:.85,...l,k:(l.k??1)*lerp(1.95,l.always?1:.55,day)}))}}
 
 /* a lit copy of a scene for the cinematics (they move the camera over it) */

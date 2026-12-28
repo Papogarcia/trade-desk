@@ -2,7 +2,7 @@
    muros encalados, zócalo verde, vigas de madera y piso de baldosa de barro. El ventanal mira a las naves de plástico
    con sus camas de flores, la neblina y los cerros. Muestras en baldes, botas, sombrero, mapa de la finca, carpetas,
    cafetera y, al frente, el escritorio de madera. La luz la calcula lux.js. Nada lleva marcas reales. */
-import {dk,lt,mix,hash,fr,floor,ySort,iso,desk,chair,monitor,rowsUI,keyboard,mug,papers,lampDesk,clock,plant,shelf,cork,pinned,bin,person,crate} from './props.js';
+import {dk,lt,mix,hash,fr,floor,ySort,iso,desk,chair,monitor,rowsUI,keyboard,mug,papers,lampDesk,clock,plant,shelf,cork,pinned,bin,person,crate,isMob,deskM,zoom} from './props.js';
 import {roomLight,hourOf} from './lux.js';
 import {shuttle,dog,farmTractor} from '../../cinematics/art/actors.js';
 import {store} from '../../core/store.js';
@@ -145,7 +145,30 @@ function studentDesk(p,L,dx,dw,t,now){const wood='#8a5630',top=71,{day}=hourOf(n
    p.r(dx+dw*.81,top-8,3,7,'#22262c');p.r(dx+dw*.81+.5,top-11,.6,3,'#17191d');p.r(dx+dw*.81+.6,top-6.6,1.8,1.6,'#7fd08a')}});
  if(day<.5)p.mat(.9,.3,1,()=>p.r(dx+dw*.05+3.6,top-13.4,5.8,1,'#fff0c0'))}
 
-export function drawFarmOffice(p,{W,H=90,t=0,now=null}){const L=lay(W),{n}=L,{day,gold}=hourOf(now);
+/* ---------- phone: the window on the greenhouses, big buckets of flowers, one grower with a bunch, the desk ---------- */
+const mob=W=>{const dw=Math.max(34,Math.min(54,W*.37));return {n:true,wx:W*.1,ww:W*.66,wy:15,wh:37,dw,dx:Math.max(24,Math.min(W*.37,W-dw-34))}};
+function drawFarmOfficeMobile(p,{W,H=90,t=0,now=null}){const L=mob(W),{wx,ww,dx,dw}=L,{day,gold}=hourOf(now);
+ house(p,W,day);tiles(p,W,H);bigWindow(p,L,t,day,gold);
+ const lx=W*.87;p.mat(.5,.45,0,()=>zoom(p,lx,11,1.25,()=>{p.r(lx-.2,11,.4,4,'#2a241c');p.poly([[lx-2,14.6],[lx+2,14.6],[lx+7,19],[lx-7,19]],'#2f5d46');p.r(lx-7,19,14,1,'#f4efe2');p.mat(null,.4,1,()=>p.ell(lx,20.6,3.4,1.4,'#ffe6ad'))}));
+ p.mat(.4,.15,0,()=>zoom(p,W*.89,38,1.5,()=>sombrero(p,W*.89,38)));
+ p.mat(.228,.55,0,()=>p.alpha(.55,()=>p.poly([[wx,FL],[wx+ww,FL],[wx+ww+22,H],[wx+18,H]],mix('#7a4a40','#d69a70',day))));
+ const big=(x,y,c,s,body)=>({x,y,w:16,draw:()=>zoom(p,x,y,1.45,()=>bucket(p,x,y,t,c,s,body))}),gx=W*.88;
+ ySort(p,[
+  big(Math.max(11,W*.1),71,'#c8203f',1),
+  big(Math.max(23,W*.25),76,'#f2b23a',3,'#9aa4ae'),
+  W>110&&big(W*.34,69,'#e86a8a',2),
+  /* the grower comes in from the greenhouse with a fresh bunch */
+  {x:gx,y:W<100?89.5:81,w:16,draw:()=>{const gy=W<100?89.5:81;person(p,gx,gy,t,{i:3,sc:1.42,top:'#c2571d',pants:'#27304a',outfit:'farm',act:'check',f:-1,box:false});
+    const bx=gx-9,by=gy-21+S(t*1.6)*.4;for(let i=0;i<8;i++){const a=bx-5+(i%4)*3,b=by-8+Math.floor(i/4)*3;p.r(a+.8,b,.8,10,'#3f7a3f');p.ell(a+1,b,2.1,1.9,i%2?'#e86a8a':'#c8203f')}p.poly([[bx-5,by],[bx+7,by-1],[bx+2,by+9]],'#d6e8ec')}},
+  deskM(p,{x:dx,w:dw,col:'#8a5630',t,head:'#1f4f8f',title:'VUCE',at:.5,sw:Math.min(36,dw-4),body:(x,y,w,h)=>{const k=Math.floor(t)%3;for(let i=0;i<3;i++){const ry=y+1.6+i*4.3;p.ell(x+4,ry+1.4,1.8,1.6,PETAL[i]);p.r(x+8,ry+.2,w*.45,2.6,i===k?'#1f6fd1':'#b9c4cf');p.r(x+w-6,ry+.2,3.4,2.6,i<=k?'#2f7d47':'#d9a441')}}})
+ ],FL,H);
+ p.mat(.05,0,0,()=>p.alpha(.05+.04*gold,()=>{for(let i=0;i<5;i++)p.ell(wx+fr(i*.2+t/90)*ww,FL+1+S(i*3)*1.2,9,1.2,'#e8f2f6')}))}
+const lampsM=W=>[{x:W*.87,y:23,r:56,k:.65,ceil:1},{x:W*.55,y:55,r:38,k:.9,z:1,col:'#dfeaff',always:1},{x:W*.18,y:50,r:42,k:.6,z:.8,col:'#ffd9a0',always:1},{x:W*.43,y:34,r:100,k:.3,col:'#cfe4ff',always:1}];
+function lookFarmOfficeMobile({W,t,now}){const L=mob(W),{day,gold}=hourOf(now),k=roomLight(now,{side:-1,win:[L.wx,L.wy,L.ww,L.wh],floor:FL,warm:'#ffcb8a',lamps:lampsM(W),reflect:.45,fog:.2});
+ return {...k,ambient:mix(k.ambient,'#bcd4ee',.4*day*(1-gold)),sunCol:mix(k.sunCol,'#e4f0ff',.45*day*(1-gold)),sunK:k.sunK*.82}}
+
+export function drawFarmOffice(p,{W,H=90,t=0,now=null}){if(isMob(W))return drawFarmOfficeMobile(p,{W,H,t,now});
+ const L=lay(W),{n}=L,{day,gold}=hourOf(now);
  house(p,W,day);tiles(p,W,H);bigWindow(p,L,t,day,gold);
  /* hanging enamel lamps and ferns under the beams */
  lamps(W).filter(l=>l.ceil).forEach(l=>p.mat(.5,.45,0,()=>{p.r(l.x-.2,11,.4,4,'#2a241c');p.poly([[l.x-2,14.6],[l.x+2,14.6],[l.x+7,19],[l.x-7,19]],'#2f5d46');p.r(l.x-7,19,14,1,'#f4efe2');p.r(l.x-3,15.6,1.2,2.6,'#57a06a');p.mat(null,.4,1,()=>p.ell(l.x,20.6,3.4,1.4,'#ffe6ad'))}));
@@ -202,7 +225,8 @@ export function drawFarmOffice(p,{W,H=90,t=0,now=null}){const L=lay(W),{n}=L,{da
 const lamps=W=>W<260
  ?[{x:W*.7,y:20,r:70,k:.55,ceil:1},{x:W*.26,y:56,r:36,k:.85,z:1,always:1},{x:W*.86,y:36,r:34,k:.45,col:'#ffd9a0'},{x:W*.35,y:40,r:60,k:.35,col:'#cfe4ff',always:1}]
  :[{x:W*.14,y:20,r:66,k:.6,ceil:1},{x:W*.755,y:19,r:80,k:.6,ceil:1},{x:W*.355,y:56,r:40,k:.95,z:1,always:1},{x:W*.93,y:42,r:52,k:.5,col:'#ffd9a0'},{x:W*.43,y:34,r:110,k:.3,col:'#cfe4ff',always:1},{x:W*.6,y:56,r:30,k:.45,z:1,col:'#bfe0ff',always:1}];
-export function lookFarmOffice({W,t,now}){const L=lay(W),{day,gold}=hourOf(now);
+export function lookFarmOffice({W,t,now}){if(isMob(W))return lookFarmOfficeMobile({W,t,now});
+ const L=lay(W),{day,gold}=hourOf(now);
  const k=roomLight(now,{side:-1,win:[L.wx,L.wy,L.ww,L.wh],floor:FL,warm:'#ffcb8a',lamps:lamps(W).map(l=>({...l,k:l.k*(1+(l.always?0:.02*S(t*8+l.x)))})),reflect:.45,fog:.24});
  /* the cold light of a morning on the Sabana */
  return {...k,ambient:mix(k.ambient,'#bcd4ee',.4*day*(1-gold)),sunCol:mix(k.sunCol,'#e4f0ff',.45*day*(1-gold)),sunK:k.sunK*.82}}

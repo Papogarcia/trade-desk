@@ -1,7 +1,7 @@
 /* La terminal de carga aérea ficticia (Etapa 7): bodega de acero oscuro con el portón abierto a la plataforma, un avión
    carguero que recibe ULD por el elevador, estibas con malla, cuarto frío, banda de rayos X, montacargas, balizas y, al
    frente, el puesto de trabajo del agente de carga. De día y de noche. La luz la calcula lux.js. Sin marcas reales. */
-import {dk,lt,mix,hash,fr,floor,ySort,iso,crate,keyboard,monitor,rowsUI,mug,papers,lampDesk,clock,person} from './props.js';
+import {dk,lt,mix,hash,fr,floor,ySort,iso,crate,keyboard,monitor,rowsUI,mug,papers,lampDesk,clock,person,isMob,deskM,zoom} from './props.js';
 import {roomLight,hourOf} from './lux.js';
 import {forklift,highLoader,tug,drive,shuttle} from '../../cinematics/art/actors.js';
 import {store} from '../../core/store.js';
@@ -28,7 +28,7 @@ function beacon(p,x,y,t,ph=0){const a=t*5+ph,on=S(a)>0;p.r(x-1,y,2.4,1,'#22262c'
  if(on)p.alpha(.14,()=>p.poly([[x,y-1],[x+C(a)*16,y-4+S(a)*2],[x+C(a)*16,y+3+S(a)*2]],'#ffc24d'))}
 
 /* ---------- the apron seen through the big door ---------- */
-function apron(p,x,y,w,h,t,day,gold,n){
+function apron(p,x,y,w,h,t,day,gold,n,close=false){
  const gy=y+h*.5;
  p.grad(x,y,w,h*.52,[[0,mix('#070c22','#5f9ad0',day)],[1,mix(mix('#2a2450','#d7eaf4',day),'#f4a96a',gold*.8)]]);
  if(day<.45)for(let i=0;i<40;i++)p.mat(null,.1,.8,()=>p.px(x+hash(i*17)*w,y+hash(i*41)*h*.42,i%5?'#cfd8ff':'#ffffff'));
@@ -45,7 +45,7 @@ function apron(p,x,y,w,h,t,day,gold,n){
  p.grad(x,gy,w,y+h-gy,[[0,mix('#232838','#a9b0b4',day)],[1,mix('#151926','#8a9096',day)]]);
  for(let i=0;i<9;i++)p.poly([[x+w*i/9+8,gy],[x+w*i/9+8.6,gy],[x+w*i/9-4,y+h],[x+w*i/9-5,y+h]],mix('#0e111c','#7a8086',day));
  p.r(x,gy+h*.3,w,1,'#e5b323');p.r(x,gy+h*.05,w,.6,mix('#5a5a50','#e9eef0',day));
- freighter(p,x+w*(n?.02:.04),y+h*.01,w*(n?1.02:.92),h*.73,t,day,n)}
+ if(close)freighter(p,x+w*.02,y-h*.14,w*1.5,h*1.07,t,day,false);else freighter(p,x+w*(n?.02:.04),y+h*.01,w*(n?1.02:.92),h*.73,t,day,n)}
 
 /* a twin freighter, nose to the left, main cargo door raised, and the loader that lifts the units */
 function freighter(p,x,y,w,h,t,day,n){
@@ -140,7 +140,27 @@ const lamps=(W,day)=>{const L=lay(W);const a=L.n
  ?[{x:W*.5,y:12,r:64,k:.6,col:'#dfeaff'},{x:L.cx+L.cw*.4,y:40,r:34,k:.8,z:.5,col:'#7fd4ff',always:1},{x:L.dx+L.dw*.1,y:57,r:36,k:.95,z:1,col:'#ffd29a',always:1},{x:W*.87,y:34,r:44,k:.7,col:'#ffcf8f'},{x:W*.5,y:46,r:52,k:.5,z:.4,col:'#ffb45a'},{x:L.dx+L.dw*.55,y:56,r:28,k:.45,z:1,col:'#bfe0ff',always:1}]
  :[{x:W*.12,y:13,r:74,k:.65,col:'#dfeaff'},{x:L.cx+L.cw*.4,y:40,r:44,k:.9,z:.5,col:'#7fd4ff',always:1},{x:L.dx+L.dw*.07,y:57,r:42,k:1,z:1,col:'#ffd29a',always:1},{x:W*.79,y:14,r:92,k:.85,col:'#ffcf8f'},{x:L.dx+L.dw*.5,y:44,r:96,k:.55,z:.35,col:'#ffb45a'},{x:L.dx+L.dw*.55,y:55,r:34,k:.5,z:1,col:'#bfe0ff',always:1}];return a};
 
-export function drawCargoTerminal(p,{W,H=90,t=0,now=null}){const L=lay(W),{n}=L,{day,gold}=hourOf(now),D=doorBox(W,L),dy=17;
+/* ---------- phone: the nose of the freighter in the big door, one large ULD, one loadmaster, the desk ---------- */
+const mob=W=>{const dw=Math.max(34,Math.min(58,W*.4));return {door:{x:W*.07,w:W*.77},dw,dx:Math.max(22,Math.min(W*.37,W-dw-32))}};
+function drawCargoTerminalMobile(p,{W,H=90,t=0,now=null}){const L=mob(W),D=L.door,{dx,dw}=L,{day,gold}=hourOf(now),dy=16;
+ shell(p,W);
+ p.mat(.45,.4,0,()=>{const x=W*.92;p.r(x-.3,10,.6,7,'#14161c');p.poly([[x-3,17],[x+3,17],[x+6,21],[x-6,21]],'#8d99a6');p.mat(null,.4,1,()=>p.r(x-5,21,10,1.4,'#fff4d8'))});
+ floor(p,W,FL,H,'#4d5866',{kind:'concrete',gl:.78});
+ p.mat(.03,.3,.14+(1-day)*.04,()=>p.clip(D.x,dy,D.w,FL-dy,()=>apron(p,D.x,dy,D.w,FL-dy,t,day,gold,false,true)));
+ doorFrame(p,D.x,dy,D.w,t,day);beaconAt(p,D.x-2,dy+9,t);beaconAt(p,D.x+D.w+2,dy+9,t+1);
+ p.mat(.228,.75,0,()=>{p.alpha(.55,()=>p.poly([[D.x,FL],[D.x+D.w,FL],[D.x+D.w+26,H],[D.x-12,H]],mix('#5a4a42','#9aa6ae',day)));p.r(0,66.5,W,1,'#e5b323')});
+ const ux=Math.max(3,W*.045),px=W*.89;
+ ySort(p,[
+  {x:ux+16,y:74,w:32,draw:()=>zoom(p,ux,74,1.4,()=>uld(p,ux,74,19,17,10,'#b9c5d0','AKE'))},
+  {x:px,y:W<100?89.5:82,w:16,draw:()=>person(p,px,W<100?89.5:82,t,{i:1,sc:1.42,top:'#2f6f8a',act:'scan',f:-1,vest:'#f2a12c',helmet:'#f4f4f4',long:true})},
+  deskM(p,{x:dx,w:dw,col:'#7d8a98',t,head:'#146c74',title:es()?'GUÍA AÉREA':'AIR WAYBILL',at:.5,sw:Math.min(38,dw-4),body:(x,y,w,h)=>{const k=Math.floor(t)%4;p.r(x+w*.2,y+5,w*.6,2.4,'#59606c');p.poly([[x+w*.42,y+5],[x+w*.54,y+5],[x+w*.36,y+1]],'#59606c');p.poly([[x+w*.42,y+7.4],[x+w*.54,y+7.4],[x+w*.36,y+11.4]],'#59606c');for(let i=0;i<4;i++)p.r(x+3+i*(w-6)/4,y+h-3,(w-6)/4-1,2,i<=k?'#3fae62':'#c3ced8')}})
+ ],FL,H)}
+const lampsM=W=>[{x:W*.92,y:22,r:70,k:.75,col:'#ffcf8f'},{x:W*.45,y:44,r:80,k:.6,z:.35,col:'#ffb45a'},{x:W*.55,y:54,r:36,k:.7,z:1,col:'#bfe0ff',always:1},{x:W*.16,y:40,r:46,k:.8,z:.8,col:'#dfeaff',always:1}];
+function lookCargoTerminalMobile({W,t,now}){const L=mob(W),{day}=hourOf(now),D=L.door,k=roomLight(now,{side:-1,win:[D.x,16,D.w,44],floor:FL,warm:'#ffcf8f',lamps:lampsM(W),reflect:.8,fog:.18});
+ return {...k,ambient:mix(k.ambient,day<.5?'#5a78c8':'#c4d8ec',.3),sunK:k.sunK*.75}}
+
+export function drawCargoTerminal(p,{W,H=90,t=0,now=null}){if(isMob(W))return drawCargoTerminalMobile(p,{W,H,t,now});
+ const L=lay(W),{n}=L,{day,gold}=hourOf(now),D=doorBox(W,L),dy=17;
  shell(p,W);
  /* high-bay lamps */
  (n?[W*.12,W*.87]:[W*.09,W*.72,W*.92]).forEach(x=>p.mat(.45,.4,0,()=>{p.r(x-.3,10,.6,3,'#14161c');p.poly([[x-3,13],[x+3,13],[x+6,16.4],[x-6,16.4]],'#8d99a6');p.mat(null,.4,1,()=>p.r(x-5,16.4,10,1.2,'#fff4d8'))}));
@@ -180,6 +200,7 @@ export function drawCargoTerminal(p,{W,H=90,t=0,now=null}){const L=lay(W),{n}=L,
  ],FL,H)}
 function beaconAt(p,x,y,t){p.mat(.34,.4,0,()=>beacon(p,x,y,t))}
 
-export function lookCargoTerminal({W,t,now}){const L=lay(W),{day,gold}=hourOf(now),D=doorBox(W,L);
+export function lookCargoTerminal({W,t,now}){if(isMob(W))return lookCargoTerminalMobile({W,t,now});
+ const L=lay(W),{day,gold}=hourOf(now),D=doorBox(W,L);
  const k=roomLight(now,{side:-1,win:[D.x,17,D.w,43],floor:FL,warm:'#ffcf8f',lamps:lamps(W).map(l=>({...l,k:l.k*(1+(l.always?0:.02*S(t*9+l.x)))})),reflect:.8,fog:.2});
  return {...k,ambient:mix(k.ambient,day<.5?'#5a78c8':'#c4d8ec',.3),sunK:k.sunK*.75}}
