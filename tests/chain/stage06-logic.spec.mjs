@@ -1,0 +1,90 @@
+/* Cadena exportadora · etapa 6 (trámite aduanero): reglas, casos y calificación sin pantalla (sección G de la etapa 6). */
+import {test,expect} from '@playwright/test';
+import {genCase6,tourCase6,demoCase6,slotOk6,anyOk6,hsSame,fobOf6,FIX6} from '../../src/chain/stage06/cases.js';
+import {grade6,perfect6,emptyAns6,expected6,rowsOf6,realStatus6,saeComplete6,countryOk6,valOk6,ROWS6} from '../../src/chain/stage06/grade.js';
+import {RULE6,WHY6,SRC6,RULE_SRC6,LATER6,docsFor,DOC_ORDER6} from '../../src/chain/stage06/data.js';
+import {genCase5} from '../../src/chain/stage05/cases.js';
+import {grade5,perfect5} from '../../src/chain/stage05/grade.js';
+const many=(n,f,o={})=>{for(let i=0;i<n;i++)f(genCase6(5000+i,i%5,FIX6,o),i)};
+const item=(g,id)=>g.items.find(i=>i.id===id);
+
+test('cada regla tiene su por qué y su fuente fechada; cada consecuencia explota en una etapa posterior',()=>{
+ for(const k of Object.keys(RULE6)){expect(WHY6[k]).toBeTruthy();expect(SRC6[RULE_SRC6[k]]).toBeTruthy();expect(SRC6[RULE_SRC6[k]][1]).toMatch(/2026|ficticio|estimado/)}
+ for(const x of Object.values(LATER6)){expect(x.st).toBeGreaterThan(6);expect(x.st).toBeLessThanOrEqual(9)}
+ expect(SRC6.dian[1]).toMatch(/art\. 347 del Decreto 1165 de 2019/)});
+
+test('2.000 casos: todo bien da 100, todo vacío da 0, con las tres selectividades, todos los productos y los dos modos',()=>{
+ const sel=new Set(),prod=new Set(),mode=new Set(),st=new Set();many(2000,c=>{sel.add(c.sel);prod.add(c.product);mode.add(c.mode);const p=perfect6(c);st.add(p.notice.status);
+  expect(grade6(c,p).score).toBe(100);expect(grade6(c,emptyAns6()).score).toBe(0)});
+ expect([...sel].sort()).toEqual(['auto','doc','phys']);for(const k of ['rose','gulupa','physalis','cosmetic','coffee','candy','swim','avocado'])expect(prod.has(k)).toBe(true);
+ expect(mode.size).toBe(2);expect([...st].sort()).toEqual(['cleared','held','inspection'])});
+
+test('permisos por producto: fitosanitario para lo vegetal, además la Federación para el café, nada para jabones, dulces y vestidos de baño',()=>{
+ expect(docsFor('rose')).toEqual(['inv','mandate','fito']);expect(docsFor('coffee')).toEqual(['inv','mandate','fito','fnc']);expect(docsFor('avocado')).toContain('fito');
+ for(const k of ['cosmetic','candy','swim'])expect(docsFor(k)).toEqual(['inv','mandate']);
+ many(200,c=>{const a=perfect6(c);/* a missing permit and an extra one are both caught */
+  if(c.need.includes('fito')){const b={...a,docs:{...a.docs,fito:false}},g=grade6(c,b);expect(item(g,'doc:fito').ok).toBe(false);expect(g.later).toContain('docs')}
+  const b={...a,docs:{...a.docs,invima:true}},g=grade6(c,b);expect(item(g,'clean').ok).toBe(false);expect(g.later).toContain('extra');
+  const o={...a,docs:{...a.docs,origin:true}};expect(item(grade6(c,o),'clean').ok).toBe(false)})});
+
+test('el expediente sin cerrar no cuenta; la SAE incompleta no se puede presentar',()=>{
+ many(100,c=>{const a=perfect6(c);expect(grade6(c,{...a,docsSent:false}).parts.docs).toBe(0);
+  expect(saeComplete6(c,a)).toBe(true);const b={...a,sae:{...a.sae,gross:''}};expect(saeComplete6(c,b)).toBe(false);expect(grade6(c,b).parts.sae).toBe(0)})});
+
+test('la aduana es la del puerto de la reserva; la subpartida se acepta con o sin puntos; el país en los dos idiomas',()=>{
+ many(200,c=>{const a=perfect6(c);const other=['bog','ctg','bun'].find(k=>k!==c.port);expect(item(grade6(c,{...a,sae:{...a.sae,office:other}}),'office').ok).toBe(false);
+  expect(item(grade6(c,{...a,sae:{...a.sae,hs:c.doc.hs.replace(/\./g,'')}}),'hs').ok).toBe(true);
+  const wrong=c.doc.hs.replace(/\d(?=\D*$)/,d=>String((+d+1)%10));expect(item(grade6(c,{...a,sae:{...a.sae,hs:wrong}}),'hs').ok).toBe(false);
+  expect(countryOk6(c,{us:'Estados Unidos',ca:'Canadá',uk:'reino unido',nl:'Países Bajos',jp:'JAPÓN'}[c.dest])).toBe(true);expect(countryOk6(c,'Colombia')).toBe(false)});
+ expect(hsSame('0901.11','090111')).toBe(true);expect(hsSame('0804.40.00.00','0804.40')).toBe(true);expect(hsSame('0901.11','0901.12')).toBe(false)});
+
+test('valor FOB: en CPT y CIP el total menos flete y seguro; declarar el total como FOB se rechaza y pasa a la etapa 8',()=>{
+ let seen=0;many(400,c=>{expect(c.fob).toBeCloseTo(fobOf6(c.doc),2);const a=perfect6(c);if(c.term==='FCA'){expect(c.fob).toBeCloseTo(c.doc.total,2);return}seen++;
+  const b={...a,sae:{...a.sae,fob:String(c.doc.total)}},g=grade6(c,b);expect(item(g,'fob').ok).toBe(false);expect(g.later).toContain('fob');expect(g.handoff.fobOk).toBe(false);expect(g.handoff.fobDecl).toBeCloseTo(c.doc.total,2);
+  const f={...a,sae:{...a.sae,freight:''}};expect(saeComplete6(c,f)).toBe(false)});expect(seen).toBeGreaterThan(100)});
+
+test('cita de inspección: la física no antes de que llegue el camión, ninguna termina después de la hora límite, y si ninguna sirve se pide la siguiente salida',()=>{
+ let none=0,early=0,late=0;many(1500,c=>{if(c.sel==='auto')return;const a=perfect6(c);
+  for(const s of c.slots){if(s.roll)continue;if(c.sel==='phys'&&s.t<c.arrive){early++;expect(slotOk6(c,s)).toBe(false)}if(s.t+(c.mode==='air'?1:2)>c.rel){late++;expect(slotOk6(c,s)).toBe(false)}}
+  if(!anyOk6(c)){none++;expect(a.slot).toBe('roll');const g=grade6(c,a);expect(g.handoff.rolled).toBe(true);expect(a.notice.status).toBe(c.seeds.pkgs&&c.seeds.pkgs.k==='extra'?'held':'inspection')}
+  else{const bad=c.slots.find(s=>!s.roll&&!slotOk6(c,s));if(bad){const g=grade6(c,{...a,slot:bad.id});expect(item(g,'slot').ok).toBe(false);expect(g.later).toContain('slot')}
+   expect(item(grade6(c,{...a,slot:'roll'}),'slot').ok).toBe(false)}});
+ expect(none).toBeGreaterThan(10);expect(early).toBeGreaterThan(50);expect(late).toBeGreaterThan(50)});
+
+test('acta: variación de báscula conforme, repeso soportado se corrige con su valor, mercancía sin explicación se retiene',()=>{
+ const kinds=new Set();many(1500,c=>{if(c.sel!=='phys')return;const a=perfect6(c),R=rowsOf6(c,a);
+  for(const k of ROWS6){const r=R[k];if(r.seed)kinds.add(r.seed);
+   if(r.seed==='var'){expect(r.act).toBe('ok');expect(Math.abs(r.found-c.doc.gross)/c.doc.gross).toBeLessThanOrEqual(0.01)}
+   if(r.seed==='ticket'){expect(r.act).toBe('fix');expect(r.val).toBe(r.found);const g=grade6(c,{...a,val:{...a.val,[k]:String(c.doc.gross)}});expect(item(g,'val:'+k).ok).toBe(false)}
+   if(r.seed==='extra'){expect(r.act).toBe('hold');expect(realStatus6(c,a)).toBe('held');const g=grade6(c,{...a,act:{...a.act,[k]:'ok'}});expect(item(g,'act:'+k).ok).toBe(false);expect(g.later).toContain('insp')}}});
+ expect([...kinds].sort()).toEqual(['extra','ticket','var'])});
+
+test('un error propio en la SAE aparece en el acta como diferencia que se corrige con el dato de los documentos',()=>{
+ many(800,c=>{if(c.sel==='auto')return;const a=perfect6(c);if(c.seeds.pkgs)return;const b={...a,sae:{...a.sae,pkgs:String(c.doc.pallets+2)}};const R=rowsOf6(c,b);
+  expect(R.pkgs.act).toBe('fix');expect(R.pkgs.val).toBe(c.doc.pallets);expect(valOk6('pkgs',R.pkgs.val,String(c.doc.pallets))).toBe(true);expect(valOk6('pkgs',R.pkgs.val,String(c.doc.pallets+2))).toBe(false)})});
+
+test('aviso al comprador: el estado real con el número de la SAE (sin importar mayúsculas ni guiones); el estado equivocado pasa a la etapa 9',()=>{
+ many(300,c=>{const a=perfect6(c),g=grade6(c,{...a,notice:{...a.notice,saeNo:a.notice.saeNo.toLowerCase().replace(/-/g,' ')}});expect(item(g,'saeNo').ok).toBe(true);
+  const other=['cleared','inspection','held'].find(s=>s!==a.notice.status),h=grade6(c,{...a,notice:{...a.notice,status:other}});expect(item(h,'status').ok).toBe(false);expect(h.later).toContain('notice')})});
+
+test('embarque automático: sin inspección y el puntaje se lleva a 100 sobre 70',()=>{
+ many(400,c=>{if(c.sel!=='auto')return;const a=perfect6(c),g=grade6(c,a);expect(g.avail).toBe(70);expect(g.parts.insp).toBe(0);expect(g.score).toBe(100);expect(realStatus6(c,a)).toBe('cleared');
+  const b={...a,notice:{...a.notice,saeNo:''}},h=grade6(c,b);expect(h.score).toBe(Math.round((70-8)*100/70))})});
+
+test('modo cadena: recibe de la etapa 5 la reserva, el puerto, la llegada del camión y la factura de la etapa 4; un camión tarde obliga a la siguiente salida',()=>{
+ for(let i=0;i<60;i++){const c5=genCase5(9000+i,i%4,'2027-01-18'),a5=perfect5(c5),h=grade5(c5,a5).handoff;const c=genCase6(1,0,FIX6,{from:h});
+  expect(c.fromChain).toBe(true);expect(c.product).toBe(h.product);expect(c.port).toBe(h.port);expect(c.bkNo).toBe(h.bkNo);expect(c.cut).toBe(h.opt.cut);expect(c.arrive).toBe(h.arrive);expect(c.doc.gross).toBe(h.pl.gross);
+  const late={...h,arrive:h.opt.cut+2},d=genCase6(1,0,FIX6,{from:late,sel:'phys'});expect(anyOk6(d)).toBe(false);expect(perfect6(d).slot).toBe('roll');
+  const g=grade6(c,perfect6(c));expect(g.handoff.stage).toBe(6);expect(g.handoff.saeNo).toBe(c.saeNo);expect(g.handoff.fobDecl).toBeCloseTo(c.fob,2)}});
+
+test('práctica guiada: la inducción es rosas por avión con inspección física y la solución es café con repeso y una caja sin explicación',()=>{
+ const t=tourCase6();expect(t.product).toBe('rose');expect(t.mode).toBe('air');expect(t.sel).toBe('phys');expect(anyOk6(t)).toBe(true);expect(grade6(t,perfect6(t)).score).toBe(100);
+ const d=demoCase6();expect(d.product).toBe('coffee');expect(d.sel).toBe('phys');expect(d.seeds.gross.k).toBe('ticket');expect(d.seeds.pkgs.k).toBe('extra');expect(perfect6(d).notice.status).toBe('held');
+ for(const k of DOC_ORDER6)expect(typeof k).toBe('string')});
+
+test('jugar al azar nunca rompe la calificación ni la cadena',()=>{
+ const r=(()=>{let s=7;return ()=>(s=(s*16807)%2147483647)/2147483647})(),pick=a=>a[Math.floor(r()*a.length)];
+ many(600,c=>{const a=emptyAns6();for(const k of DOC_ORDER6)a.docs[k]=r()<.5;a.docsSent=r()<.8;
+  a.sae={office:pick(['bog','ctg','bun','']),hs:pick([c.doc.hs,'1234.56','']),qty:String(pick([c.doc.qty,1,''])),pkgs:String(pick([c.doc.pallets,0])),net:pick(['x',String(c.doc.net)]),gross:String(c.doc.gross),country:pick(['Japan','Colombia','']),fob:pick([String(c.fob),String(c.doc.total),'abc']),freight:pick(['','12']),ins:pick(['','3']),fito:pick(['',c.permits.fito||'X'])};
+  a.saeSent=r()<.8;a.slot=pick(c.slots).id;a.slotSent=r()<.8;for(const k of ROWS6){a.act[k]=pick(['ok','fix','hold','']);a.val[k]=pick(['','1','abc'])}a.recSent=r()<.8;a.notice={status:pick(['cleared','held','inspection','']),saeNo:pick([c.saeNo,'',' x'])};a.noticeSent=r()<.8;
+  const g=grade6(c,a);expect(g.score).toBeGreaterThanOrEqual(0);expect(g.score).toBeLessThanOrEqual(100);expect(Number.isFinite(g.score)).toBe(true);expect(g.handoff.stage).toBe(6);expect(expected6(c,a)).toBeTruthy()})});

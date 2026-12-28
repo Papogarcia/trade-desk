@@ -149,7 +149,7 @@ test('la ruta cambia la etapa del menú y la guía es la del cargo',async({page}
  await go('#czLessons');await expect(page.locator('.gwrap h1')).toHaveText('Guía del analista de inteligencia de mercados');await expect(page.locator('.gwrap')).not.toContainText('Guía de la cadena');await go('#gBk');
  await go('.czSt[data-st="1"]');await expect(page.locator('#mPractice')).toContainText('Practicar la etapa 1');await expect(page.locator('#mPractice')).toBeEnabled();
  await go('#czLessons');await expect(page.locator('.gwrap h1')).toHaveText('Guía del asistente de comercio exterior');await go('#gBk');
- /* a stage that is not built yet stays closed (stages 2 to 5 are open in the test build since they were built) */
- await go('.czSt[data-st="6"]');await expect(page.locator('#mPractice')).toContainText('Practicar la etapa 6');await expect(page.locator('#mPractice')).toBeDisabled();await expect(page.locator('#mTour')).toBeDisabled();
- await go('#czLessons');await expect(page.locator('.gwrap h1')).toHaveText('Guía del auxiliar de agencia de aduanas');await go('#gBk');
+ /* a stage that is not built yet stays closed (stages 2 to 6 are open in the test build since they were built) */
+ await go('.czSt[data-st="7"]');await expect(page.locator('#mPractice')).toContainText('Practicar la etapa 7');await expect(page.locator('#mPractice')).toBeDisabled();await expect(page.locator('#mTour')).toBeDisabled();
+ await go('#czLessons');await expect(page.locator('.gwrap h1')).toHaveText('Guía del operador de carga');await go('#gBk');
  await go('.czSt[data-st="0"]');await expect(page.locator('#mPractice')).toContainText('Practicar la etapa 0');await expect(page.locator('#mPractice')).toBeEnabled()});

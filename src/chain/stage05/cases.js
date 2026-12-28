@@ -65,14 +65,19 @@ export function genCase5(seed,idx,base,opt={}){const r=rng(seed*7927+idx*99991+1
  if(opt.product==='avocado'||(!from&&!opt.product&&wantSea&&r()<.4)){
   const qty=opt.qty||pick([1440,1680,1920]),per=96,pallets=Math.ceil(qty/per),B=BUYERS2.find(x=>x.id===(opt.buyer||pick(['b1','b4'])))||BUYERS2[0];
   c={product:'avocado',qty,buyer:B.id,dest:B.dest,po:`PO-2027-${String(520+idx).padStart(3,'0')}`,invNo:`FV-2027-${String(610+idx).padStart(4,'0')}`,
-   pl:{pallets,net:r1(qty*4),gross:r1(qty*4.6+pallets*25)},palH:pick([200,210,220]),term:pick(['FCA','CPT','CIP']),fromChain:false}}
+   pl:{pallets,net:r1(qty*4),gross:r1(qty*4.6+pallets*25)},palH:pick([200,210,220]),term:pick(['FCA','CPT','CIP']),fromChain:false};
+  /* the invoice of a practice avocado order (price per box: game estimate) */
+  const unit=pick([26.5,28,29.5,31]),total=r2(unit*qty);c.doc4={pi:{unitPrice:unit,total,hs:'0804.40.00.00',term:c.term,freight:0,premium:0},inv:null}}
  else{const c4=genCase4(seed+5,idx,base,{product:opt.product||(from?from.product:pick(wantSea?['coffee','candy']:ORDER_AIR)),buyer:opt.buyer,qty:opt.qty,from:opt.from4||null});
   const src=from||{product:c4.product,qty:c4.qty,buyer:c4.buyer,dest:c4.dest,po:c4.po,invNo:c4.invNo,pl:c4.pl,ship:c4.ship};
   c={product:src.product,qty:src.qty,buyer:src.buyer,dest:src.dest,po:src.po||c4.po,invNo:src.invNo||c4.invNo,pl:{pallets:num0(src.inv&&src.inv.pallets,src.pl&&src.pl.pallets,c4.pl.pallets),net:num0(src.inv&&src.inv.net,src.pl&&src.pl.net,c4.pl.net),gross:num0(src.inv&&src.inv.gross,src.pl&&src.pl.gross,c4.pl.gross)},
-   palH:pick([140,150,160,170]),term:(from&&(from.pi&&from.pi.term||from.inv&&from.inv.term))||c4.pi.term||'FCA',fromChain:!!from};
+   palH:pick([140,150,160,170]),term:(from&&(from.pi&&from.pi.term||from.inv&&from.inv.term))||c4.pi.term||'FCA',fromChain:!!from,
+   doc4:from?{pi:from.pi||null,inv:from.inv||null,originOk:from.originOk,draftsOk:from.draftsOk}:{pi:c4.pi,inv:null}};
   if(from&&from.palH)c.palH=from.palH}
  /* who books the main carriage: C and D rules, the seller (us); E and F rules, the buyer (its nominated forwarder) */
- c.term=String(c.term||'FCA').toUpperCase();c.weBook=/^[CD]/.test(c.term);c.buyerFwd=!c.weBook?pick(['Northline Freight','Harbor Gate Logistics','Bluewater Forwarding']):null;
+ c.term=String(c.term||'FCA').toUpperCase();
+ /* freight and insurance of the avocado invoice follow the term of the case */
+ if(c.product==='avocado'&&c.doc4&&c.doc4.pi){const p=c.doc4.pi;p.term=c.term;p.freight=c.term!=='FCA'?r2(p.total*pick([.07,.09,.11])):0;p.premium=c.term==='CIP'?r2(p.total*0.0045):0;if(c.term!=='FCA')p.total=r2(p.total+p.freight+p.premium)}c.weBook=/^[CD]/.test(c.term);c.buyerFwd=!c.weBook?pick(['Northline Freight','Harbor Gate Logistics','Bluewater Forwarding']):null;
  const P=prod5(c.product);c.mode=P.mode;c.base=base;c.ref=c.po;c.diff=opt.diff!=null?opt.diff:Math.min(3,idx);
  c.destPlace=c.mode==='air'?DESTS2[c.dest].air:DESTS2[c.dest].sea;c.pal=[120,100,c.palH];
  c.port=c.mode==='air'?'bog':(opt.port||(c.dest==='jp'?'bun':'ctg'));c.portName=c.mode==='air'?'Bogotá, El Dorado (BOG)':c.port==='ctg'?'Cartagena':'Buenaventura';
