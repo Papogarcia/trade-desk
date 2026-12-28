@@ -221,43 +221,47 @@ G6. Inducción, guía del coordinador de empaque y calidad, solución con los n�
 - Ver «Revisión del 28 dic. 2026 (agente)» en la ficha: las preguntas 4 a 6 y G2 tocan hallazgos del código (fuente de la uchuva citada para otras flores, hoja de frío sin esas flores, plantas de rosa en el cuarto de la gulupa, relevo sin temperatura fijada ni marcas).
 
 ## Etapa 4 · Documentos (analista documental de exportaciones)
-Borrador escrito el 28 dic. 2026 a partir de `docs/cadena/ETAPA-4-DOCUMENTOS.md`, antes de programar.
+Borrador escrito el 28 dic. 2026 antes de programar; revisado el mismo día por un agente aparte (`docs/evaluacion/ETAPA-4-REVISION-PREGUNTAS.md`) y corregido. Revisión interna, no validación por expertos.
 
 ### Contenido
-1. La factura comercial trae los datos que exige 19 CFR 141.86 para EE. UU. (puerto de entrada, descripción, cantidad, precio unitario y total, moneda) y la etapa marca la falta de cada uno.
-2. Cuando el precio es CPT o CIP, la factura separa el flete y el seguro del valor de la mercancía.
-3. La prueba de origen cambia con el destino: autocertificación APC para EE. UU., BSF459 para Canadá, declaración en factura hasta 6.000 euros para la UE y el Reino Unido, y ninguna preferencial para Japón.
-4. Los bultos y pesos de la factura son los de la lista de empaque de la etapa 3, no los que se calcularían de nuevo.
+1. La factura comercial pide al estudiante los datos de 19 CFR 141.86(a) que el juego le deja (puerto de entrada, descripción detallada, cantidad, precio unitario, total y cargos de flete y seguro) y marca como error cada uno que falte; los que el juego fija (vendedor, comprador, moneda, país de origen) aparecen impresos.
+2. Cuando el precio es CPT o CIP, la factura muestra el flete y, en CIP, el seguro como partes del total, y mercancía + flete + seguro da el total de la proforma; en FCA esos campos no se exigen.
+3. La prueba de origen que el juego da por correcta cambia con el destino y coincide con la fuente que cita: certificación del exportador del APC para EE. UU., BSF459 para Canadá, declaración en factura para la UE y el Reino Unido si el valor de la mercancía convertido a euros con la tasa del día es de 6.000 o menos (EUR.1 por encima), y certificado SGP de la DIAN para Japón.
+4. Los bultos (estibas y cajas) y los pesos neto y bruto son los mismos en la factura, en la lista de empaque de la etapa 3, en el borrador de la guía o del conocimiento de embarque y en el borrador de la declaración de exportación, y el juego marca cualquier diferencia.
+5. (C1) El precio unitario, el total, el Incoterm® 2020 con su lugar y la forma de pago de la factura son los de la proforma final aceptada en la etapa 2, no los de la primera cotización, y el total es igual a cantidad × precio unitario.
+6. (C2) En el borrador de la declaración de exportación, el valor que se revisa es el valor FOB en USD (en CPT o CIP, el total menos el flete y el seguro), con el flete y el seguro en sus casillas aparte (formulario 600 de la DIAN).
+7. (C3) La subpartida de la factura corresponde a la descripción del producto, y la del borrador de la declaración es la subpartida arancelaria colombiana de 10 dígitos cuyos primeros 6 coinciden. *Hoy el juego muestra 6 dígitos: pendiente.*
 
 ### Motivación
-5. Encontrar en el borrador de la guía o de la declaración la diferencia que haría retener la carga da la sensación de haberla salvado.
-6. Ver que la proforma de la etapa 2 y la lista de empaque de la etapa 3 reaparecen como base de la factura hace sentir que el envío es uno solo.
+8. Encontrar en el borrador de la guía o de la declaración la diferencia que haría retener la carga da la sensación de haberla salvado.
+9. Ver que la proforma de la etapa 2 y la lista de empaque de la etapa 3 reaparecen como base de la factura hace sentir que el envío es uno solo.
 
 ### Usabilidad
-7. Se puede poner al lado la proforma o la lista de empaque mientras se llena la factura, en computador y en celular, sin perder lo escrito.
-8. En la revisión de borradores, tocar un valor lo marca y tocarlo otra vez lo desmarca, con el conteo visible.
+10. Mientras llena la factura, el estudiante puede consultar la proforma y la lista de empaque (al lado en computador, cambiando de panel en celular) y vuelve a la factura sin perder lo escrito.
+11. En la revisión de borradores, tocar un valor lo marca y tocarlo otra vez lo desmarca, con el conteo visible.
 
 ### Apariencia
-9. La factura comercial se ve como un documento real de exportación (encabezado, partes, tabla de mercancía, totales, firma) sin marcas de empresas reales.
-10. El escritorio se reconoce como una oficina de documentos (archivador, carpetas del envío, sellos) y se distingue de la oficina de ventas y de la bodega.
+12. La factura comercial se ve como un documento real de exportación: encabezado con el exportador y su NIT, comprador, tabla de mercancía, totales, Incoterm® con lugar, país de origen y declaración de veracidad.
+13. El escritorio se reconoce como una oficina de documentos (archivador, carpetas del envío, sellos) y se distingue de la oficina de ventas y de la bodega.
 
 ### Aprendizaje
-11. Después de jugar, el estudiante puede decir qué datos de la proforma pasan a la factura y cuáles se agregan (número, fecha, puerto de llegada, marcas, bultos, pesos).
-12. Después de jugar, el estudiante puede escoger la prueba de origen correcta para un destino y un valor dados.
-13. Después de jugar, el estudiante revisa un documento de un tercero contra la factura y la lista de empaque, dato por dato.
+14. Después de jugar, el estudiante puede decir qué datos de la proforma pasan sin cambio a la factura (comprador, descripción, cantidad, precio, total, Incoterm® con lugar, forma de pago) y cuáles se agregan (número consecutivo, puerto de entrada, bultos y pesos de la lista de empaque).
+15. Después de jugar, el estudiante puede escoger la prueba de origen correcta para un destino y un valor en dólares dados, convirtiendo a euros cuando el destino es la UE o el Reino Unido.
 
 ### Inglés
-14. Los correos del agente de carga y de la agencia de aduanas usan el lenguaje real (draft AWB, shipper, consignee, notify party, pieces, gross weight, please confirm).
-15. El estudiante describe la mercancía en inglés en la factura con una descripción comercial clara (no solo la subpartida).
-16. El estudiante pide en inglés la corrección de un borrador, nombrando el dato y el valor correcto.
+16. Los correos del agente de carga y de la agencia de aduanas, y los campos de los borradores, usan el lenguaje real del oficio: draft air waybill o bill of lading, draft export declaration, shipper, consignee, pieces, gross weight, please confirm, amend.
+17. El estudiante describe la mercancía en inglés en la factura con una descripción comercial clara (qué es y, si es perecedero, que es fresco o cortado), no solo la subpartida.
+18. Después de jugar, el estudiante puede escribir en inglés, sin plantilla, una solicitud de corrección que nombre el documento, el dato y el valor correcto (grupo B mientras el juego redacte el correo).
 
 ### G · Funcionalidad esperada (se responde con pruebas ejecutadas)
-G1. Las tareas del cargo se hacen y no solo se leen: llenar la factura, escoger la prueba de origen y marcar las diferencias de los borradores.
-G2. Recibe de la etapa 2 la proforma y de la etapa 3 la lista de empaque, y entrega a las etapas 5, 6 y 8 la factura, la lista y la prueba de origen.
-G3. Cada error posible (dato faltante o distinto de la proforma, pesos distintos de la lista de empaque, flete y seguro sin separar, prueba de origen equivocada o innecesaria, diferencia no vista o falsa alarma en un borrador) se detecta, se explica con su fuente y deja su consecuencia en la etapa 5, 6, 7, 8 o 9.
-G4. Toda respuesta correcta se acepta (formatos de fecha, coma o punto, descripciones equivalentes) y toda incorrecta se rechaza.
-G5. Se puede terminar la etapa jugando todo bien, todo mal o al azar sin quedar bloqueado, y la cadena sigue con el error a cuestas.
-G6. Inducción, guía del analista documental, solución con los números del caso, práctica variada, guardado a mitad del caso y código del profesor funcionan; el nivel 1 del modo historia sigue funcionando igual.
+G1. Las tareas del cargo se hacen y no solo se leen: llenar la factura, escoger la prueba de origen, marcar las diferencias de los dos borradores, escribir el valor correcto de cada una y enviar la solicitud de corrección, o la confirmación si no hay diferencias.
+G2. Recibe de la etapa 2 comprador, producto, subpartida, cantidad, precio unitario, total, Incoterm® con lugar, flete, seguro, forma de pago y pedido, y de la etapa 3 estibas, pesos y tipo de estiba, con los errores que traen; los datos en blanco los completa un colega y se avisa en el escritorio. Entrega a las etapas 5, 6 y 8 el número de factura, el total, el Incoterm®, la forma de pago, los bultos, los pesos, la subpartida, la descripción, la prueba de origen y el estado de los borradores.
+G3. Cada error posible (número de factura no consecutivo; puerto ausente o de otra terminal; descripción vaga; subpartida, cantidad, precio, total, Incoterm®, lugar o forma de pago distintos de la proforma final; bultos o pesos distintos de la lista; flete o seguro sin separar; prueba de origen equivocada, incluido el límite de 6.000 euros; diferencia no vista; corrección con un valor errado; falsa alarma) se detecta, se explica con su fuente y deja su consecuencia en la etapa 5, 6, 7, 8 o 9.
+G4. Se acepta lo equivalente (coma o punto; pesos con ±0,5 kg; subpartida con o sin punto, de 6 a 10 dígitos que empiecen igual; lugar escrito de formas equivalentes; correcciones sin importar mayúsculas ni tildes; en FCA, flete y seguro vacíos o en 0) y se rechaza lo incorrecto (total de la primera cotización, neto igual al bruto, otra terminal de la misma ciudad).
+G5. Se puede terminar la etapa jugando todo bien, todo mal o al azar sin quedar bloqueado, con cualquier producto de la etapa 2 y cualquier flor de la etapa 1, los cinco destinos y envíos de la cadena con campos en blanco; la cadena sigue con el error a cuestas.
+G6. Inducción, guía del analista documental, solución con los números del caso, práctica variada, guardado a mitad del caso y código del profesor funcionan; la tasa, la numeración de facturas y las empresas aparecen como ficticias o estimadas del juego; el nivel 1 del modo historia sigue igual.
+G7. En cada caso hay 2 o 3 diferencias reales sembradas en los borradores, ninguna coincide por azar con el valor correcto, y en 2.000 casos jugar todo bien da 100 y dejar todo vacío da 0.
+G8. La prueba de origen correcta de cada destino coincide con la tabla de acuerdos del escritorio y con la fuente fechada que cita.
 
 ## Etapa 5 · Reserva y transporte (coordinador de logística de exportaciones)
 Borrador escrito el 28 dic. 2026 a partir de `docs/cadena/ETAPA-5-RESERVA.md`, antes de programar.

@@ -17,12 +17,12 @@ test('cada regla tiene su por qué y su fuente fechada; cada consecuencia explot
 
 test('la prueba de origen depende del destino y del valor en euros',()=>{
  expect(originFor('us',99999)).toBe('apc');expect(originFor('ca',10)).toBe('bsf459');expect(originFor('nl',6000)).toBe('invDecl');expect(originFor('nl',6000.01)).toBe('eur1');
- expect(originFor('uk',5999)).toBe('invDecl');expect(originFor('uk',7000)).toBe('eur1');expect(originFor('jp',1000)).toBe('none')});
+ expect(originFor('uk',5999)).toBe('invDecl');expect(originFor('uk',7000)).toBe('eur1');expect(originFor('jp',1000)).toBe('gsp')});
 
 test('2.000 casos: todo bien da 100, todo vacío da 0, siempre hay 2 o 3 diferencias reales sembradas y todas las pruebas de origen salen',()=>{
  const org=new Set();for(let i=0;i<2000;i++){const c=genCase4(300+i,i%9,B);org.add(c.origin);expect(grade4(c,perfect4(c)).score).toBe(100);expect(grade4(c,emptyAns4()).score).toBe(0);
   expect(c.errs.length).toBeGreaterThanOrEqual(2);expect(c.errs.length).toBeLessThanOrEqual(3);const T=truth(c);for(const k of c.errs){const [d,f]=k.split('.');expect(c.wrong[d][f]).not.toBe(T[d][f])}}
- expect([...org].sort()).toEqual(['apc','bsf459','eur1','invDecl','none'])});
+ expect([...org].sort()).toEqual(['apc','bsf459','eur1','gsp','invDecl'])});
 
 test('cada error se detecta y deja su consecuencia: proforma vieja, pesos, flete sin separar, origen, diferencia no vista y falsa alarma',()=>{
  const c=tourCase4(),err=(mod,id,lat)=>{const a=perfect4(c);mod(a);const g=grade4(c,a);expect(item(g,id).ok).toBe(false);if(lat)expect(g.later).toContain(lat);expect(g.score).toBeLessThan(100)};
@@ -49,3 +49,8 @@ test('un solo envío: etapa 2 → 3 → 4 con la misma flor, cajas, comprador, p
  const c4=genCase4(20270101,1,B,{from:g3.handoff});expect(c4.product).toBe('fl_carn');expect(c4.qty).toBe(24);expect(c4.buyer).toBe('b9');expect(c4.po).toBe('PO-25555');
  expect(c4.pi.total).toBeCloseTo(g2.handoff.total,2);expect(c4.pi.term).toBe(g2.handoff.term);expect(c4.pl.pallets).toBe(g3.handoff.pallets);expect(c4.pl.gross).toBeCloseTo(g3.handoff.totGross,2);expect(c4.origin).toBe('apc');
  const g4=grade4(c4,perfect4(c4));expect(g4.score).toBe(100);expect(descOk(c4,'Fresh standard carnations, 24 boxes')).toBe(true);expect(descOk(c4,'Flowers')).toBe(false)});
+test('la declaración de exportación lleva el valor FOB en USD: en CPT y CIP el flete y el seguro van aparte (formulario 600 de la DIAN)',()=>{
+ let n=0;for(let i=0;i<300&&n<20;i++){const c=genCase4(9100+i,i%7,'2027-01-15');if(c.pi.term==='FCA')continue;n++;
+  const fob=Math.round((c.pi.total-c.pi.freight-(c.pi.term==='CIP'?c.pi.premium:0))*100)/100;expect(Number(truth(c).dex.value)).toBeCloseTo(fob,2);
+  if(c.errs.includes('dex.value'))expect(Number(c.wrong.dex.value)).not.toBeCloseTo(fob,1)}
+ expect(n).toBeGreaterThan(5)});

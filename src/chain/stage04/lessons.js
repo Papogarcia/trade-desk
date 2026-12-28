@@ -18,10 +18,10 @@ export const LESSONS4=[
  {t:P2('The proof of origin','La prueba de origen'),sub:P2('Same goods, different paper by destination','La misma mercancía, distinto papel según el destino'),
   body:[['A trade agreement lowers the duty only if the buyer proves the origin. Each agreement has its own proof.',
          'To the <b>United States</b> (Trade Promotion Agreement): a certification made by the exporter, without DIAN. To <b>Canada</b>: the BSF459 certificate, signed by the exporter. To the <b>EU</b> and the <b>UK</b>: an origin declaration on the invoice up to EUR 6,000; above that, an EUR.1 through DIAN unless you are an approved exporter.',
-         'To <b>Japan</b> there is no agreement in force (the negotiation was reactivated in August 2026): no preferential proof.'],
+         'To <b>Japan</b> there is no agreement in force (the negotiation was reactivated in August 2026), but Colombia is a beneficiary of Japan\'s <b>GSP</b>: the proof is the GSP certificate issued by DIAN.'],
         ['Un acuerdo comercial baja el arancel solo si el comprador prueba el origen. Cada acuerdo tiene su prueba.',
          'A <b>Estados Unidos</b> (Acuerdo de Promoción Comercial): una certificación hecha por el exportador, sin la DIAN. A <b>Canadá</b>: el certificado BSF459, firmado por el exportador. A la <b>UE</b> y al <b>Reino Unido</b>: una declaración de origen en la factura hasta 6.000 euros; por encima, un EUR.1 a través de la DIAN, salvo que seas exportador autorizado.',
-         'A <b>Japón</b> no hay acuerdo vigente (la negociación se reactivó en agosto de 2026): no hay prueba preferencial.']],
+         'A <b>Japón</b> no hay acuerdo vigente (la negociación se reactivó en agosto de 2026), pero Colombia es beneficiaria del <b>SGP</b> de Japón: la prueba es el certificado SGP que expide la DIAN.']],
   phrase:'The goods qualify as originating under the agreement.',
   q:P2('An order to Amsterdam for EUR 5,400. We are not an approved exporter. Which proof?','Un pedido a Ámsterdam por 5.400 euros. No somos exportador autorizado. ¿Qué prueba?'),opts:[['Origin declaration on the invoice','EUR.1 certificate','None'],['Declaración de origen en la factura','Certificado EUR.1','Ninguna']],a:0,
   why:P2('Up to EUR 6,000 any exporter can make the declaration on the invoice.','Hasta 6.000 euros cualquier exportador puede hacer la declaración en la factura.'),terms:['proof of origin','trade agreement','approved exporter'],src:'origin'},
@@ -39,7 +39,7 @@ export const LESSONS4=[
 export const CONCEPTS4={
  inv:['Commercial invoice','Factura comercial','The pro forma made final: number, date, port of entry, marks, packages and weights added.','La proforma hecha definitiva: con número, fecha, puerto de llegada, marcas, bultos y pesos.'],
  split:['Freight and insurance apart','Flete y seguro aparte','In CPT and CIP the invoice shows freight and insurance separately from the goods.','En CPT y CIP la factura muestra el flete y el seguro aparte de la mercancía.'],
- origin:['Proof of origin','Prueba de origen','US self-certification, Canada BSF459, EU and UK invoice declaration up to EUR 6,000, none for Japan.','EE. UU. autocertificación, Canadá BSF459, UE y Reino Unido declaración en factura hasta 6.000 euros, Japón ninguna.'],
+ origin:['Proof of origin','Prueba de origen','US self-certification, Canada BSF459, EU and UK invoice declaration up to EUR 6,000, GSP certificate (DIAN) for Japan.','EE. UU. autocertificación, Canadá BSF459, UE y Reino Unido declaración en factura hasta 6.000 euros, Japón certificado SGP (DIAN).'],
  review:['Draft review','Revisión de borradores','Field by field against the invoice and the packing list; flag the real differences and give the right value.','Dato por dato contra la factura y la lista de empaque; marca las diferencias reales y da el valor correcto.']};
 
 export const GLOSS4={
@@ -61,7 +61,7 @@ export const TIPS4={
 export const CALL4={
  read:P2('Two drafts arrived: the forwarder\'s and the customs agency\'s. Do the invoice first; then check them against it.','Llegaron dos borradores: el del agente y el de la agencia. Haz primero la factura; luego revísalos contra ella.'),
  inv:P2('Copy the deal from the pro forma, not the first quote. Packages and weights come from the packing list. In CPT or CIP, freight and insurance go apart.','Copia el trato de la proforma, no la primera cotización. Bultos y pesos salen de la lista de empaque. En CPT o CIP, el flete y el seguro van aparte.'),
- origin:P2('United States: our own certification. Canada: BSF459. Europe or the UK: up to 6,000 euros on the invoice, above that EUR.1. Japan: nothing preferential.','Estados Unidos: nuestra propia certificación. Canadá: BSF459. Europa o Reino Unido: hasta 6.000 euros en la factura, por encima EUR.1. Japón: nada preferencial.'),
+ origin:P2('United States: our own certification. Canada: BSF459. Europe or the UK: up to 6,000 euros on the invoice, above that EUR.1. Japan: the GSP certificate from DIAN.','Estados Unidos: nuestra propia certificación. Canadá: BSF459. Europa o Reino Unido: hasta 6.000 euros en la factura, por encima EUR.1. Japón: el certificado SGP de la DIAN.'),
  review:P2('Go field by field. Weights with swapped digits, an extra pallet, another airport, the net copied from the gross: those are the usual ones.','Ve dato por dato. Pesos con dígitos cambiados, una estiba de más, otro aeropuerto, el neto copiado del bruto: esos son los de siempre.'),
  send:P2('For each difference, the right value. Then send.','Para cada diferencia, el valor correcto. Luego envía.'),
  done:P2('Everything looks right. Stamp it.','Todo se ve bien. Séllalo.')};

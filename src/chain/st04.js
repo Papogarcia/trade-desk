@@ -12,7 +12,7 @@ import {CHAIN_STAGES} from './stage0/data.js';
 import {fmtDate,fmtDateEs} from './stage0/cases.js';
 import {PAYMENTS2,PAY_ORDER2} from './stage02/data.js';
 import {PRODUCTS2,DESTS2,BUYERS2,ORIGIN4,ORIGIN_ORDER4,AGREE4,AWB4,DEX4,RULE4,WHY4,SRC4,RULE_SRC4,LATER4,FRESH4} from './stage04/data.js';
-import {genCase4,tourCase4,demoCase4,truth,COMPANY4} from './stage04/cases.js';
+import {genCase4,tourCase4,demoCase4,truth,COMPANY4,fobOf} from './stage04/cases.js';
 import {grade4,emptyAns4,expected4,perfect4,MAX4,prOf4,fixOk,descOk,portOk,termPlaceOk} from './stage04/grade.js';
 import {LESSONS4,CONCEPTS4,GLOSS4,TIPS4,CALL4,fwdMail,agencyMail,fixMailText} from './stage04/lessons.js';
 import {makeDesk,DX,DXp,LG,elOf,spend,num,money} from './kit/desk.js';
@@ -98,7 +98,7 @@ function viewAgree(S){const c=S.c;
   <tr><td>${L('Canada','Canadá')}</td><td>${esc(T(AGREE4.ca))}</td><td>BSF459</td></tr>
   <tr><td>${L('EU (Netherlands)','UE (Países Bajos)')}</td><td>${esc(T(AGREE4.nl))}</td><td>${L('≤ EUR 6,000: invoice declaration · above: EUR.1 or approved exporter','≤ 6.000 euros: declaración en factura · más: EUR.1 o exportador autorizado')}</td></tr>
   <tr><td>${L('United Kingdom','Reino Unido')}</td><td>${esc(T(AGREE4.uk))}</td><td>${L('Same as the EU','Igual que la UE')}</td></tr>
-  <tr><td>${L('Japan','Japón')}</td><td>${esc(T(AGREE4.jp))}</td><td>${L('None preferential','Ninguna preferencial')}</td></tr></table>
+  <tr><td>${L('Japan','Japón')}</td><td>${esc(T(AGREE4.jp))}</td><td>${L('GSP certificate issued by DIAN','Certificado SGP expedido por la DIAN')}</td></tr></table>
   <p style="margin:8px 0 0">${DX(`Ruta Andina Export is not an approved exporter. Today's rate: USD 1 = EUR ${c.rate}.`,`Ruta Andina Export no es exportador autorizado. Tasa de hoy: USD 1 = EUR ${String(c.rate).replace('.',',')}.`)}</p>
   <p style="font-size:12px;color:#6b5e48;margin:6px 0 0">${L('Sources','Fuentes')}: ${esc(T(SRC4.origin))} · ${esc(T(SRC4.game))}</p></div></div>`}
 
@@ -132,7 +132,7 @@ function appInv(S){const c=S.c,a=S.ans,b=B(c),ro=S.demo?'readonly':'',i=(k,ph,w)
  <p class="kNote" style="margin-top:8px">${DX('We certify that this invoice is true and correct.','Certificamos que esta factura es verdadera y correcta.')}</p></div></div>`}
 function appOrigin(S){const c=S.c,a=S.ans;
  return `<div class="dkForm" style="padding:10px"><div class="ngBox"><b>${L('Which proof of origin goes with this shipment?','¿Qué prueba de origen va con este envío?')}</b>
-  <p class="kNote">${L(`Destination: ${DESTS2[c.dest].country[0]}. Invoice total: ${usd(c.pi.total)}. The agreements table and today's rate are on your desk.`,`Destino: ${DESTS2[c.dest].country[1]}. Total de la factura: ${usd(c.pi.total)}. La tabla de acuerdos y la tasa de hoy están en tu escritorio.`)}</p>
+  <p class="kNote">${L(`Destination: ${DESTS2[c.dest].country[0]}. Invoice total: ${usd(c.pi.total)}${fobOf(c)<c.pi.total-0.5?` (goods without freight and insurance: ${usd(fobOf(c))})`:''}. The agreements table and today's rate are on your desk.`,`Destino: ${DESTS2[c.dest].country[1]}. Total de la factura: ${usd(c.pi.total)}${fobOf(c)<c.pi.total-0.5?` (mercancía sin flete ni seguro: ${usd(fobOf(c))})`:''}. La tabla de acuerdos y la tasa de hoy están en tu escritorio.`)}</p>
   <div class="org">${ORIGIN_ORDER4.map(k=>`<label class="${a.origin===k?'on':''}"><input type="radio" name="org" value="${k}" ${a.origin===k?'checked':''} ${S.demo?'disabled':''}><span>${esc(T(ORIGIN4[k]))}</span></label>`).join('')}</div></div></div>`}
 function draftHTML(S,doc){const c=S.c,T0=truth(c),a=S.ans,rows=doc==='awb'?AWB4:DEX4,shown=(f)=>((c.wrong[doc]||{})[f]??T0[doc][f]);
  return `<div class="draft"><h5>${esc(doc==='awb'?T(docName(c)):L('Draft export declaration','Borrador de declaración de exportación'))}</h5>
@@ -248,7 +248,7 @@ function reviewQ(rule,r){const Q={inv:{q:L('Which total goes on the invoice afte
   desc:{q:L('Which description is clear enough?','¿Qué descripción es suficientemente clara?'),o:['Fresh cut roses, 80 boxes','Flowers','0603.11'],a:0},
   pl:{q:L('Where do the invoice weights come from?','¿De dónde salen los pesos de la factura?'),o:[L('The packing list','La lista de empaque'),L('The pro forma','La proforma'),L('An estimate','Un cálculo aproximado')],a:0},
   split:{q:L('A CIP invoice should show…','Una factura CIP debe mostrar…'),o:[L('Freight and insurance apart from the goods','El flete y el seguro aparte de la mercancía'),L('Only the total','Solo el total'),L('No price','Ningún precio')],a:0},
-  origin:{q:L('Shipment to Tokyo. Proof of origin?','Envío a Tokio. ¿Prueba de origen?'),o:[L('None preferential','Ninguna preferencial'),'EUR.1','BSF459'],a:0},
+  origin:{q:L('Shipment to Tokyo. Proof of origin?','Envío a Tokio. ¿Prueba de origen?'),o:[L('GSP certificate (DIAN)','Certificado SGP (DIAN)'),'EUR.1','BSF459'],a:0},
   review:{q:L('Draft says 730 kg; packing list says 370 kg. You…','El borrador dice 730 kg; la lista de empaque, 370 kg. Tú…'),o:[L('Ask to amend it to 370 kg','Pides corregir a 370 kg'),L('Accept it','Lo aceptas'),L('Change the packing list','Cambias la lista de empaque')],a:0},
   alarm:{q:L('Why avoid false alarms?','¿Por qué evitar falsas alarmas?'),o:[L('Each request costs a day','Cada solicitud cuesta un día'),L('They are illegal','Son ilegales'),L('They change the price','Cambian el precio')],a:0}}[rule];return Q?{rule,...Q}:null}
 stage=makeStage({n:4,desk,genCase:genCase4,tourCase:tourCase4,demoCase:demoCase4,emptyAns:emptyAns4,grade:grade4,startTour:startTour4,MAX:MAX4,

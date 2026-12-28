@@ -11,7 +11,9 @@ export const COMPANY4={name:'Ruta Andina Export S.A.S.',nit:'901.482.337-5',city
 /* the right values of every field of both drafts, from the invoice and the packing list */
 export function truth(c){const p=PRODUCTS2[c.product],b=BUYERS2.find(x=>x.id===c.buyer),D=DESTS2[c.dest];
  return {awb:{shipper:COMPANY4.name,consignee:b.co,from:c.mode==='air'?'Bogotá (BOG)':c.portName,to:c.destPlace,pieces:String(c.pl.pallets),gross:String(c.pl.gross),goods:`${c.qty} ${p.box||PACK3[c.product].box?'boxes':'bags'} · ${p.name[0]}`},
-  dex:{exporter:`${COMPANY4.name} · NIT ${COMPANY4.nit}`,buyer:b.co,country:D.country[0],hs:c.pi.hs,qty:String(c.qty),net:String(c.pl.net),gross:String(c.pl.gross),invNo:c.invNo,value:c.pi.total.toFixed(2)}}}
+  dex:{exporter:`${COMPANY4.name} · NIT ${COMPANY4.nit}`,buyer:b.co,country:D.country[0],hs:c.pi.hs,qty:String(c.qty),net:String(c.pl.net),gross:String(c.pl.gross),invNo:c.invNo,value:fobOf(c).toFixed(2)}}}
+/* the DEX declares the FOB value in USD; freight and insurance go in their own boxes (form 600, boxes 108, 119, 120) */
+export const fobOf=c=>r2(c.pi.total-(c.pi.term==='CPT'||c.pi.term==='CIP'?(c.pi.freight||0):0)-(c.pi.term==='CIP'?(c.pi.premium||0):0));
 
 /* plausible mistakes a forwarder or an agency makes when typing a draft */
 function seedErrors(r,c,T){const pick=a=>a[Math.floor(r()*a.length)],other=BUYERS2.filter(b=>b.id!==c.buyer&&!b.chain),swap=s=>{const d=s.replace(/\D/g,'');if(d.length<2)return String(Number(s)+1);const i=Math.floor(r()*(d.length-1));return s.replace(d,d.slice(0,i)+d[i+1]+d[i]+d.slice(i+2))};
@@ -20,7 +22,7 @@ function seedErrors(r,c,T){const pick=a=>a[Math.floor(r()*a.length)],other=BUYER
   ['awb','pieces',()=>String(Number(T.awb.pieces)+1)],
   ['awb','consignee',()=>pick(other).co],
   ['awb','to',()=>({'Miami (MIA)':'Fort Lauderdale (FLL)','London Heathrow (LHR)':'London Gatwick (LGW)','Tokyo Narita (NRT)':'Tokyo Haneda (HND)','Amsterdam Schiphol (AMS)':'Rotterdam The Hague (RTM)','Toronto (YYZ)':'Toronto City (YTZ)'}[T.awb.to]||T.awb.to+' (other terminal)')],
-  ['dex','value',()=>(c.pi.listTotal&&Math.abs(c.pi.listTotal-c.pi.total)>1?c.pi.listTotal:r2(c.pi.total*1.05)).toFixed(2)],
+  ['dex','value',()=>(fobOf(c)<c.pi.total-1?c.pi.total:c.pi.listTotal&&Math.abs(c.pi.listTotal-c.pi.total)>1?c.pi.listTotal:r2(c.pi.total*1.05)).toFixed(2)],
   ['dex','net',()=>T.dex.gross],
   ['dex','hs',()=>c.pi.hs.slice(0,5)+String((Number(c.pi.hs.slice(5,6))+1)%10)+c.pi.hs.slice(6)],
   ['dex','invNo',()=>c.prevInv],
@@ -52,7 +54,7 @@ export function genCase4(seed,idx,base,opt={}){const r=rng(seed*7907+idx*65537+1
   if(r()<.4)c.pi.listTotal=r2(c.pi.total/(1-pick([.03,.04,.05])))}
  const p=PRODUCTS2[c.product];
  c.portName=c.mode==='air'?'Bogotá (BOG)':'Cartagena (Colombia)';c.base=base;c.ref=c.po;
- c.rate=Math.round((0.89+r()*0.06)*1000)/1000;c.eur=r2(c.pi.total*c.rate);
+ c.rate=Math.round((0.89+r()*0.06)*1000)/1000;c.eur=r2(fobOf(c)*c.rate);
  c.prevInv=`FV-2027-${String(400+Math.floor(r()*80)+idx).padStart(4,'0')}`;c.invNo=c.prevInv.replace(/\d+$/,d=>String(Number(d)+1).padStart(4,'0'));
  c.nErr=opt.nErr||null;
  const T=truth(c),S=seedErrors(r,c,T);c.wrong=S.wrong;c.errs=S.errs;c.origin=originFor(c.dest,c.eur);

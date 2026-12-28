@@ -41,7 +41,7 @@ export function grade4(c,a){const X=expected4(c),items=[],miss=new Set(),later=n
  /* 3 · review of the third-party drafts: each real difference found (7) and corrected with the right value (4); false alarms cost */
  const flags=Object.keys(a.flags||{}).filter(k=>a.flags[k]),fx=a.fix||{};
  for(const k of X.errs){const [doc,fl]=k.split('.'),found=flags.includes(k),right=found&&fixOk(X.T[doc][fl],fx[k]);
-  add('review','find:'+k,'review',7,7,found,{field:k,got:(c.wrong[doc]||{})[fl],want:X.T[doc][fl]});
+  add('review','find:'+k,'review',7,7,found,{field:k,got:(c.wrong[doc]||{})[fl],want:X.T[doc][fl],src:k==='dex.value'?'dex':undefined});
   add('review','fix:'+k,'review',4,4,right,{field:k,got:fx[k],want:X.T[doc][fl],lat:null})}
  const fa=flags.filter(k=>!X.errs.includes(k)),room=45-11*X.errs.length,fpts=Math.max(0,room-Math.min(room,fa.length*Math.ceil(room/2)));
  if(room>0)add('review','alarms','alarm',room,room,!!a.sent&&fa.length===0,{partial:a.sent?fpts:0,got:fa});

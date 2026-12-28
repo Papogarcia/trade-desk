@@ -8,7 +8,7 @@
 ## Un día normal
 - Recibe la proforma aceptada (etapa 2) y la lista de empaque (etapa 3).
 - Hace la **factura comercial**: los mismos datos de la proforma, más el número y la fecha, el puerto o aeropuerto de llegada, las marcas, los bultos y los pesos de la lista de empaque, y el flete y el seguro por separado cuando el precio los incluye.
-- Decide la **prueba de origen** según el destino y el acuerdo comercial: certificación de origen del Acuerdo de Promoción Comercial con EE. UU. (autocertificación), declaración de origen en factura con la UE o el Reino Unido cuando el envío vale 6.000 euros o menos (más arriba, EUR.1 o exportador autorizado), certificado de origen del TLC Canadá–Colombia (formulario BSF459 de la CBSA, lo firma el exportador, O6), y ninguna prueba preferencial para Japón (no hay acuerdo comercial vigente).
+- Decide la **prueba de origen** según el destino y el acuerdo comercial: certificación de origen del Acuerdo de Promoción Comercial con EE. UU. (autocertificación), declaración de origen en factura con la UE o el Reino Unido cuando el envío vale 6.000 euros o menos (más arriba, EUR.1 o exportador autorizado), certificado de origen del TLC Canadá–Colombia (formulario BSF459 de la CBSA, lo firma el exportador, O6), y para Japón el certificado de origen del SGP japonés que expide la DIAN (no hay acuerdo comercial vigente, pero Colombia está en la lista de beneficiarios del SGP de Japón, fuente O7; el juego supone que el producto está cubierto: pendiente de validación).
 - **Revisa** los borradores que llegan del agente de carga (guía aérea o conocimiento de embarque) y de la agencia de aduanas contra la factura y la lista de empaque, y pide corregir lo que no cuadra antes del embarque. Es el mismo trabajo del nivel 1 del modo historia (la caseta), ahora con el envío propio.
 
 ## Qué recibe (de las etapas 2 y 3)
@@ -31,7 +31,7 @@ El juego de documentos: factura comercial, lista de empaque, prueba de origen y 
 | Sin puerto de llegada o descripción vaga | Etapa 9: la aduana de destino retiene o pide información. |
 | Flete y seguro no separados en un CIP | Etapa 9: la aduana de destino puede calcular el valor con su propio criterio. |
 | Sin prueba de origen (o la equivocada) | Etapa 9: el comprador paga el arancel pleno en vez del preferencial. |
-| Pedir prueba de origen preferencial para Japón | Pérdida de tiempo: no hay acuerdo vigente. |
+| No pedir el certificado SGP para Japón | Etapa 9: el comprador paga el arancel general en vez del SGP. |
 | No ver una diferencia en el borrador de la guía | Etapa 7: la carga viaja con un documento que no cuadra y se retiene. |
 
 ## Mecánica (decidida antes de programar)
@@ -54,4 +54,5 @@ El nivel 1 (la caseta) sigue igual en el modo historia. En la cadena, su mecanis
 | E1 | elempleo.com, «Analista de exportaciones – compras / comercio exterior»: elaboración y revisión de documentos de exportación (facturas comerciales, listas de empaque, certificados de origen, documentos aduaneros). https://www.elempleo.com/co/ofertas-trabajo/auxiliar-1886707088 | Cargo |
 | E2 | magneto365, «Auxiliar de Comercio Exterior (Exportaciones e Incoterms)», publicada el 15 jul. 2026: elaborar y revisar la documentación de exportación y los documentos de transporte. https://www.magneto365.com/co/empleos/auxiliar-de-comercio-exterior-exportaciones-e-incoterms-hibrido-envigado-996403 | Cargo |
 | O6 | CBSA, «BSF459 – Certificate of Origin – Canada-Colombia Free Trade Agreement» y tabla de pruebas de origen por acuerdo (lo certifica el exportador). https://www.cbsa-asfc.gc.ca/import/origin-origine-eng.html | Canadá |
+| O7 | MOFA de Japón, «List of GSP beneficiaries» (Colombia incluida). https://www.mofa.go.jp/policy/economy/gsp/benef.pdf · DIAN, certificados de origen del Sistema General de Preferencias (código 250). https://www.dian.gov.co/Prensa/Paginas/NG-Procedimiento-para-la-emision-de-Certificados-de-origen-Fisicos-para-exportadores.aspx | Japón (SGP) |
 | O5 | MinCIT, «Colombia y Japón acuerdan reactivar negociación del Acuerdo de Asociación Económica», 27 ago. 2026 (no está vigente). https://www.mincit.gov.co/prensa/noticias/comercio/colombia-y-japon-reactivan-negociacion-epa | Japón |
