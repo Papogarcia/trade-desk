@@ -22,6 +22,9 @@ import {INTERNAL00,EXTERNAL00} from '../chain/stage00/data.js';
 import {narrationTexts2,LESSONS2 as LESSONS_ST2,TIPS2,CALL2,rfqMail,counterMail,CINE2} from '../chain/st02.js';
 import {GLOSS2,MAILKIT2} from '../chain/stage02/lessons.js';
 import {tourCase2,demoCase2} from '../chain/stage02/cases.js';
+import {narrationTexts3,LESSONS3,TIPS3,CALL3,buyerMail,forwarderMail,CINE3} from '../chain/st03.js';
+import {GLOSS3,MAILKIT3} from '../chain/stage03/lessons.js';
+import {tourCase3,demoCase3} from '../chain/stage03/cases.js';
 export function collectVoiceTexts(){const out=[],seen=new Set();
  const add=(who,text,pack,packTitle)=>{if(!text||/\{who\}/.test(text))return;if(/\{name\}/.test(text))add(who,String(text).replace(/\{name\}/g,'analyst'),pack,packTitle);text=stripName(String(text),'{name}');if(/\{name\}/.test(text))return;for(const s of sentences(String(text).replace(/^"|"$/g,''))){const id=voiceId(who,s);if(seen.has(id))continue;seen.add(id);out.push({id,who,text:s,pack,packTitle})}};
  LESSONS.forEach((l,i)=>{const t=`Level 1 · ${l.t[0]}`;add('juan',l.phrase,`lesson1-${i}`,t);(QPOOL[i]||[]).forEach(q=>add('juan',q.q[0],`lesson1-${i}`,t))});
@@ -60,6 +63,14 @@ export function collectVoiceTexts(){const out=[],seen=new Set();
  CINE2.scene.shots.forEach(sh=>(sh.lines||[]).forEach(l=>add(l.en?l.who:'narrator',l.t[0],'cine-chain2','Scene · chain2')));
  try{const N=narrationTexts2();N.en.forEach(t=>add('narrator',t,'chain02-narr-en','Chain · stage 2 sales · tutorials (English)'))}catch(e){console.warn(e)}
  Object.values(GLOSS2).forEach(g=>add('juan',g[1],'glossary','Glossary examples'));
+ /* stage 3 · packing and cold chain */
+ LESSONS3.forEach((l,i)=>add('juan',l.phrase,`chain03-${i}`,`Chain · stage 3 packing · ${l.t[0]}`));
+ [...Object.values(TIPS3),...Object.values(CALL3)].forEach(t=>add('juan',t[0].replace(/<[^>]+>/g,''),'chain03-tips','Chain · stage 3 packing · Juan'));
+ for(const c of [tourCase3(),demoCase3()]){add('juan',buyerMail(c,'en').replace(/\n+/g,' '),'chain03-mail-en','Chain · stage 3 packing · emails');add('juan',forwarderMail(c,'en').replace(/\n+/g,' '),'chain03-mail-en','Chain · stage 3 packing · emails')}
+ for(const part of Object.values(MAILKIT3))for(const v of Object.values(part))if(v[0])add('juan',v[0],'chain03-mail-en','Chain · stage 3 packing · emails');
+ CINE3.scene.shots.forEach(sh=>(sh.lines||[]).forEach(l=>add(l.en?l.who:'narrator',l.t[0],'cine-chain3','Scene · chain3')));
+ try{const N=narrationTexts3();N.en.forEach(t=>add('narrator',t,'chain03-narr-en','Chain · stage 3 packing · tutorials (English)'))}catch(e){console.warn(e)}
+ Object.values(GLOSS3).forEach(g=>add('juan',g[1],'glossary','Glossary examples'));
  return out}
 const FIXED=['This is the ORDER SUMMARY.','It is the truth: it is always right.','Now the PACKING LIST.',"There's the error!",'Tap that value to flag it in red.','Good!','Flag the total too.',
  'You found the problems. Now drag the red REJECTED stamp onto any paper (or tap it, then tap a paper). With errors, never approve.',

@@ -8,7 +8,7 @@ const sw=async p=>{const x=await page.$(`.dkSwitch [data-pane=${p}]`);if(x&&awai
 const acts={3:async()=>{await sw('pc');await page.click('.dkApp[data-app=mail]');await page.click('.dkMail[data-mail=rfq]')},
  5:async()=>{await sw('desk');await page.click('.dkObj[data-obj=book]')},
  6:async()=>{await sw('pc');await page.click('.dkApp[data-app=sheet]');await page.selectOption('#selTerm','FCA')},
- 7:async()=>{await page.selectOption('#selPlace','bog')},
+ 7:async()=>{await page.fill('#selPlace','Bogotá, El Dorado Airport')},
  8:async()=>{await sw('desk');await page.click('.dkObj[data-obj=notes]')},
  9:async()=>{await sw('pc');await page.click('.dkApp[data-app=sheet]');await page.fill('#in_exw',P.exw)},
  10:async()=>{await page.fill('#in_fca',P.fca)},
@@ -16,7 +16,7 @@ const acts={3:async()=>{await sw('pc');await page.click('.dkApp[data-app=mail]')
  12:async()=>{await page.click('.dkApp[data-app=mail]');await page.click('.dkMail[data-mail=counter]')},
  13:async()=>{await page.click('.dkApp[data-app=nego]');await page.fill('#in_maxD',P.maxD)},
  14:async()=>{await page.check('input[name=dec][value=grant]')},
- 15:async()=>{for(const k of ['term:fix','pos:grant','cond:adv','valid:30']){await page.click(`[data-km="${k}"]`);await page.waitForTimeout(300)}},
+ 15:async()=>{if(await page.$('#in_tMode')){await page.fill('#in_tMode','air');await page.fill('#in_tRule','FCA');await page.fill('#in_tAsk',P.mail.tAsk||'FOB')}for(const k of ['term:fix','pos:grant','cond:adv','valid:30']){{const e=await page.$(`[data-km="${k}"]`);if(e)await e.click()}await page.waitForTimeout(300)}},
  16:async()=>{await page.click('.dkApp[data-app=pi]');await page.fill('#in_piQty',P.piQty);await page.fill('#in_piUnit',P.piUnit);await page.fill('#in_piTotal',P.piTotal);await page.selectOption('#selPiPay',P.piPay);await page.selectOption('#selPiValid',P.piValid)},
  17:async()=>{await page.click('#tSeal')}};
 const done=new Set();const texts={};
