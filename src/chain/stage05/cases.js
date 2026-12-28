@@ -1,7 +1,7 @@
 /* Cadena exportadora · Etapa 5 — casos: el envío que llega de la etapa 4 (o uno de práctica), las salidas posibles
    (vuelos o motonaves, con trampas visibles en la tabla), la confirmación del transportador con diferencias sembradas
    y los datos del contenedor. Las horas se cuentan desde la medianoche del día del caso (hora de Bogotá). */
-import {prod5,temp5,vent5,needsCold5,TARE5,AIRLINES5,LINES5,VESSELS5,TRANSIT_AIR5,TRANSIT_SEA5,DRIVE5,DEPOT5,STUFF5,FREE5,DESTS2,BUYERS2} from './data.js';
+import {prod5,temp5,vent5,needsCold5,TARE5,AIRLINES5,LINES5,VESSELS5,TRANSIT_AIR5,TRANSIT_SEA5,DRIVE5,DEPOT5,STUFF5,FREE5,MARGIN5,DESTS2,BUYERS2} from './data.js';
 import {genCase4} from '../stage04/cases.js';
 import {rng,addDays,fmtDate,fmtDateEs} from '../stage0/cases.js';
 const ch5=x=>Math.ceil(x*2-1e-9)/2; /* IATA: rounded up to the next 0.5 kg (same rule as core/util ch5) */
@@ -24,7 +24,7 @@ function airOptions(r,c,diff){const pick=a=>a[Math.floor(r()*a.length)],ch=charg
  const ready=c.ready,drive=c.drive,deadline=c.deadline,base=pick([1.85,1.95,2.05,2.15,2.3]);
  const cars=AIRLINES5.slice().sort(()=>r()-.5);let ci=0;
  const mk=(dep,o)=>{const a=cars[ci++%cars.length],cutH=o.cutH||pick([4,5,6]);return {id:'',code:a[0]+(100+Math.floor(r()*800)),car:a[1],dep,arr:dep+tr+(o.via?3:0),via:o.via||'',cutH,cut:dep-cutH,cap:Math.round(o.cap),cold:o.cold!==false,rate:r2(o.rate),min:150,fault:o.fault||null}};
- const win=cutH=>[Math.ceil((ready+drive+cutH+0.5)*2)/2,deadline-tr];
+ const win=cutH=>[Math.ceil((ready+drive+MARGIN5+cutH+0.5)*2)/2,deadline-tr];
  const inWin=cutH=>{const [lo,hi]=win(cutH);return lo+Math.floor(r()*Math.max(1,(hi-lo)*2+1))/2};
  const L=[];let cutH=pick([4,5,6]);L.push(mk(inWin(cutH),{cutH,cap:ch+150+r()*300,rate:base}));
  cutH=pick([4,6]);L.push(mk(inWin(cutH),{cutH,cap:ch+100+r()*500,rate:base+pick([.2,.3,.45])}));
@@ -35,11 +35,11 @@ function airOptions(r,c,diff){const pick=a=>a[Math.floor(r()*a.length)],ch=charg
   if(k==='late'){const h=pick([4,6]);L.push(mk(deadline-tr+pick([1,1.5,2,3]),{cutH:h,cap:ch+300,rate:cheaper(),fault:'late'}))}
   if(k==='cut'){const h=pick([4,5,6]);L.push(mk(Math.floor((ready+drive+h-pick([1,1.5,2]))*2)/2,{cutH:h,cap:ch+300,rate:cheaper(),fault:'cut'}))}}
  /* recheck faults from the numbers (a decoy must fail for its reason only; an "ok" option must pass everything) */
- for(const o of L){const f=[];if(o.cut<ready+drive)f.push('cut');if(o.arr>deadline)f.push('late');if(cold&&!o.cold)f.push('cold');if(o.cap<ch)f.push('cap');o.fault=f[0]||null;o.faults=f}
+ for(const o of L){const f=[];if(o.cut<ready+drive+MARGIN5)f.push('cut');if(o.arr>deadline)f.push('late');if(cold&&!o.cold)f.push('cold');if(o.cap<ch)f.push('cap');o.fault=f[0]||null;o.faults=f}
  L.sort((a,b)=>a.dep-b.dep);L.forEach((o,i)=>{o.id='f'+(i+1);o.cost=r2(Math.max(o.min,ch*o.rate))});return L}
 
 function seaOptions(r,c,diff){const pick=a=>a[Math.floor(r()*a.length)],tr=TRANSIT_SEA5[c.dest]||12,lines=LINES5.slice().sort(()=>r()-.5),vs=VESSELS5.slice().sort(()=>r()-.5);
- const gateIn=c.ready+STUFF5+c.drive,docReady=c.docReady,deadline=c.deadline,base=c.reefer?pick([2900,3200,3450]):c.size==='20'?pick([1500,1700,1850]):pick([2200,2450,2700]);
+ const gateIn=c.ready+STUFF5+c.drive+MARGIN5,docReady=c.docReady,deadline=c.deadline,base=c.reefer?pick([2900,3200,3450]):c.size==='20'?pick([1500,1700,1850]):pick([2200,2450,2700]);
  let vi=0;const mk=(etd,o)=>{const physH=o.physH||pick([24,30,36]);return {id:'',vessel:vs[vi++%vs.length],line:lines[vi%lines.length],voy:String(100+Math.floor(r()*800))+(r()<.5?'N':'E'),etd,eta:etd+tr*24,docCut:etd-(o.docH||72),physCut:etd-physH,equip:o.equip!==false,rate:Math.round(o.rate),fault:null}};
  const etdOk=()=>{const lo=Math.max(gateIn+36,docReady+72);return Math.ceil(lo/24)*24+pick([0,24,48])+18};
  const L=[];L.push(mk(etdOk(),{rate:base}));L.push(mk(etdOk()+24*pick([1,2]),{rate:base+pick([150,250,400])}));
@@ -63,18 +63,19 @@ export function genCase5(seed,idx,base,opt={}){const r=rng(seed*7927+idx*99991+1
  const from=opt.from&&opt.from.stage===4&&prod5(opt.from.product)?opt.from:null;let c;
  const wantSea=opt.mode?opt.mode==='sea':(!from&&r()<.45);
  if(opt.product==='avocado'||(!from&&!opt.product&&wantSea&&r()<.4)){
-  const qty=opt.qty||pick([1440,1680,1920]),per=96,pallets=Math.ceil(qty/per),b=pick(['b1','b5'].filter(id=>BUYERS2.find(x=>x.id===id)))||BUYERS2[0].id,B=BUYERS2.find(x=>x.id===b)||BUYERS2[0];
-  c={product:'avocado',qty,buyer:B.id,dest:B.dest==='jp'||B.dest==='ca'?'us':B.dest,po:`PO-2027-${String(520+idx).padStart(3,'0')}`,invNo:`FV-2027-${String(610+idx).padStart(4,'0')}`,
+  const qty=opt.qty||pick([1440,1680,1920]),per=96,pallets=Math.ceil(qty/per),B=BUYERS2.find(x=>x.id===(opt.buyer||pick(['b1','b4'])))||BUYERS2[0];
+  c={product:'avocado',qty,buyer:B.id,dest:B.dest,po:`PO-2027-${String(520+idx).padStart(3,'0')}`,invNo:`FV-2027-${String(610+idx).padStart(4,'0')}`,
    pl:{pallets,net:r1(qty*4),gross:r1(qty*4.6+pallets*25)},palH:pick([200,210,220]),term:pick(['FCA','CPT','CIP']),fromChain:false}}
  else{const c4=genCase4(seed+5,idx,base,{product:opt.product||(from?from.product:pick(wantSea?['coffee','candy']:ORDER_AIR)),buyer:opt.buyer,qty:opt.qty,from:opt.from4||null});
   const src=from||{product:c4.product,qty:c4.qty,buyer:c4.buyer,dest:c4.dest,po:c4.po,invNo:c4.invNo,pl:c4.pl,ship:c4.ship};
   c={product:src.product,qty:src.qty,buyer:src.buyer,dest:src.dest,po:src.po||c4.po,invNo:src.invNo||c4.invNo,pl:{pallets:num0(src.inv&&src.inv.pallets,src.pl&&src.pl.pallets,c4.pl.pallets),net:num0(src.inv&&src.inv.net,src.pl&&src.pl.net,c4.pl.net),gross:num0(src.inv&&src.inv.gross,src.pl&&src.pl.gross,c4.pl.gross)},
-   palH:pick([140,150,160,170]),term:(from&&(from.inv&&from.inv.term||from.pi&&from.pi.term))||c4.pi.term||'FCA',fromChain:!!from};
+   palH:pick([140,150,160,170]),term:(from&&(from.pi&&from.pi.term||from.inv&&from.inv.term))||c4.pi.term||'FCA',fromChain:!!from};
   if(from&&from.palH)c.palH=from.palH}
- if(!['FCA','CPT','CIP'].includes(c.term))c.term='FCA';c.buyerFwd=c.term==='FCA'?pick(['Northline Freight','Harbor Gate Logistics','Bluewater Forwarding']):null;
+ /* who books the main carriage: C and D rules, the seller (us); E and F rules, the buyer (its nominated forwarder) */
+ c.term=String(c.term||'FCA').toUpperCase();c.weBook=/^[CD]/.test(c.term);c.buyerFwd=!c.weBook?pick(['Northline Freight','Harbor Gate Logistics','Bluewater Forwarding']):null;
  const P=prod5(c.product);c.mode=P.mode;c.base=base;c.ref=c.po;c.diff=opt.diff!=null?opt.diff:Math.min(3,idx);
  c.destPlace=c.mode==='air'?DESTS2[c.dest].air:DESTS2[c.dest].sea;c.pal=[120,100,c.palH];
- c.port=c.mode==='air'?'bog':(opt.port||'ctg');c.portName=c.mode==='air'?'Bogotá, El Dorado (BOG)':c.port==='ctg'?'Cartagena':'Buenaventura';
+ c.port=c.mode==='air'?'bog':(opt.port||(c.dest==='jp'?'bun':'ctg'));c.portName=c.mode==='air'?'Bogotá, El Dorado (BOG)':c.port==='ctg'?'Cartagena':'Buenaventura';
  c.drive=DRIVE5[c.port];c.reefer=c.mode==='sea'&&needsCold5(c.product);c.temp=temp5(c.product);c.vent=vent5(c.product);
  c.size=c.mode==='sea'?(c.product==='coffee'?'20':'40'):null;c.equip=c.mode==='sea'?c.size+(c.reefer?'RF':'DV'):null;
  if(c.mode==='air'){c.ready=pick([9,10,11,12]);const tr=TRANSIT_AIR5[c.dest]||6;c.deadline=c.ready+c.drive+6+tr+pick([12,16,20,26]);c.opts=airOptions(r,c,c.diff)}
@@ -89,5 +90,5 @@ export function genCase5(seed,idx,base,opt={}){const r=rng(seed*7927+idx*99991+1
  return c}
 function num0(...v){for(const x of v){const n=Number(x);if(Number.isFinite(n)&&x!==''&&x!=null)return n}return null}
 
-export function tourCase5(){const c=genCase5(20270118,0,FIX5,{product:'rose',buyer:'b1',qty:80,diff:1,nErr:1,mode:'air'});c.term='CPT';c.buyerFwd=null;return c}
-export function demoCase5(){const c=genCase5(20270119,2,FIX5,{product:'avocado',qty:1920,diff:2,nErr:2,mode:'sea'});c.term='CIP';c.buyerFwd=null;return c}
+export function tourCase5(){const c=genCase5(20270118,0,FIX5,{product:'rose',buyer:'b1',qty:80,diff:1,nErr:1,mode:'air'});c.term='CPT';c.weBook=true;c.buyerFwd=null;return c}
+export function demoCase5(){const c=genCase5(20270119,2,FIX5,{product:'avocado',qty:1920,diff:2,nErr:2,mode:'sea'});c.term='CIP';c.weBook=true;c.buyerFwd=null;return c}

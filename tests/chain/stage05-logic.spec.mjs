@@ -1,8 +1,8 @@
 /* Cadena exportadora · etapa 5 (reserva y transporte): reglas, casos y calificación sin pantalla (sección G de la etapa 5). */
 import {test,expect} from '@playwright/test';
 import {genCase5,tourCase5,demoCase5,chargeOf,volOf,bestOpt,okOpt,hoursOf} from '../../src/chain/stage05/cases.js';
-import {grade5,perfect5,emptyAns5,expected5,vgmOf,confShown,requestTruth} from '../../src/chain/stage05/grade.js';
-import {RULE5,WHY5,SRC5,RULE_SRC5,LATER5,shcOk,equipOk,temp5} from '../../src/chain/stage05/data.js';
+import {grade5,perfect5,emptyAns5,expected5,vgmOf,confShown,requestTruth,effErrs,reqComplete,fixOk5} from '../../src/chain/stage05/grade.js';
+import {RULE5,WHY5,SRC5,RULE_SRC5,LATER5,shcOk,equipOk,temp5,BUYERS2} from '../../src/chain/stage05/data.js';
 import {genCase4} from '../../src/chain/stage04/cases.js';
 import {grade4,perfect4} from '../../src/chain/stage04/grade.js';
 const B='2027-01-18';
@@ -23,9 +23,9 @@ test('2.000 casos: todo bien da 100, todo vacío da 0, siempre hay una salida qu
   for(const o of c.opts){if(o.fault)seen.add(o.fault);expect(o.faults.length).toBeLessThanOrEqual(o.fault?2:0)}});
  for(const f of ['cut','late','cold','cap','phys','doc','equip'])expect(seen.has(f)).toBe(true)});
 test('quién reserva: en FCA el agente designado del comprador; en CPT y CIP nuestro agente; la más barata solo cuando pagamos',()=>{
- let fca=0,other=0;many(600,c=>{const a=perfect5(c);if(c.term==='FCA'){fca++;expect(a.req.to).toBe('buyer');const b={...a,req:{...a.req,to:'ours'}};expect(grade5(c,b).items.find(i=>i.id==='party').ok).toBe(false);
+ let fca=0,other=0;many(600,c=>{const a=perfect5(c);if(!c.weBook){fca++;expect(a.req.to).toBe('buyer');const b={...a,req:{...a.req,to:'ours'}};expect(grade5(c,b).items.find(i=>i.id==='party').ok).toBe(false);
    const dear=c.opts.filter(okOpt).sort((x,y)=>y.cost-x.cost)[0];expect(grade5(c,{...a,opt:dear.id,req:{...a.req,flight:dear.id,vessel:dear.id}}).items.find(i=>i.id==='cheap').ok).toBe(true)}
-  else{other++;const b={...a,req:{...a.req,to:'buyer'}};expect(grade5(c,b).items.find(i=>i.id==='party').ok).toBe(false)}});expect(fca).toBeGreaterThan(20);expect(other).toBeGreaterThan(20)});
+  else{other++;expect(c.weBook).toBe(true);const b={...a,req:{...a.req,to:'buyer'}};expect(grade5(c,b).items.find(i=>i.id==='party').ok).toBe(false)}});expect(fca).toBeGreaterThan(20);expect(other).toBeGreaterThan(20)});
 test('refrigerado: consigna dentro de la temperatura de transporte (nunca más baja), ventilación abierta para fruta; seco sin consigna',()=>{
  let rf=0;many(800,c=>{if(c.mode!=='sea')return;const a=perfect5(c);if(c.reefer){rf++;for(const [sp,ok] of [[c.temp[0],true],[c.temp[1],true],[c.temp[0]-1,false],[c.temp[1]+2,false]]){const b={...a,req:{...a.req,setpoint:String(sp)}};expect(grade5(c,b).items.find(i=>i.id==='setpoint').ok).toBe(ok)}
    expect(grade5(c,{...a,req:{...a.req,equip:c.equip.replace('RF','DV')}}).items.find(i=>i.id==='equip').ok).toBe(false)}
@@ -34,9 +34,9 @@ test('refrigerado: consigna dentro de la temperatura de transporte (nunca más b
 test('códigos de manejo aéreo: flores PEF, fruta PER o PEP, carga general GEN',()=>{
  expect(shcOk('rose','PEF')).toBe(true);expect(shcOk('rose','GEN')).toBe(false);expect(shcOk('gulupa','PER')).toBe(true);expect(shcOk('physalis','PEP')).toBe(true);expect(shcOk('cosmetic','GEN')).toBe(true);expect(shcOk('cosmetic','PER')).toBe(false)});
 test('confirmación: las diferencias sembradas se ven, se corrigen con el valor correcto (horas incluidas) y una falsa alarma cuesta',()=>{
- many(400,c=>{const a=perfect5(c),T=requestTruth(c,a),S=confShown(c,a);for(const k of c.confErr)expect(String(S[k])).not.toBe(String(T[k]));
-  const g=grade5(c,a);for(const k of c.confErr){expect(g.items.find(i=>i.id==='fix:'+k).ok).toBe(true);const b={...a,fix:{...a.fix,[k]:'x'}};expect(grade5(c,b).items.find(i=>i.id==='fix:'+k).ok).toBe(false)}
-  const other=Object.keys(T).find(k=>!c.confErr.includes(k));const f={...a,flags:{...a.flags,[other]:true}};if(c.confErr.length<2)expect(grade5(c,f).score).toBeLessThan(100)})});
+ many(400,c=>{const a=perfect5(c),T=requestTruth(c,a),S=confShown(c,a),E=effErrs(c,a);for(const k of E)expect(String(S[k])).not.toBe(String(T[k]));
+  const g=grade5(c,a);for(const k of E){expect(g.items.find(i=>i.id==='fix:'+k).ok).toBe(true);const b={...a,fix:{...a.fix,[k]:'x'}};expect(grade5(c,b).items.find(i=>i.id==='fix:'+k).ok).toBe(false)}
+  const other=Object.keys(T).find(k=>!c.confErr.includes(k));const f={...a,flags:{...a.flags,[other]:true}};expect(grade5(c,f).score).toBeLessThan(100)})});
 test('camión: llegar después del cierre, salir antes de la carga lista o pasar el tiempo libre se rechaza',()=>{
  many(300,c=>{const a=perfect5(c),o=c.opts.find(x=>x.id===a.opt),cut=c.mode==='air'?o.cut:o.physCut;const late=cut+1,b={...a,truck:{...a.truck,aDay:String(Math.floor(late/24)),aTime:`${String(Math.floor(late%24)).padStart(2,'0')}:${late%1?'30':'00'}`}};
   expect(grade5(c,b).items.find(i=>i.id==='intime').ok).toBe(false);expect(grade5(c,b).later).toContain('truck');
@@ -54,3 +54,28 @@ test('un solo envío: la etapa 5 toma producto, cantidad, comprador, destino, pe
  const g=grade5(c,perfect5(c));expect(g.score).toBe(100);expect(g.handoff.po).toBe(c4.po)});
 test('casos fijos: la inducción es aérea CPT con una diferencia; la solución de la clase es marítima refrigerada',()=>{
  const t=tourCase5(),d=demoCase5();expect(t.mode).toBe('air');expect(t.term).toBe('CPT');expect(t.confErr.length).toBe(1);expect(d.mode).toBe('sea');expect(d.reefer).toBe(true);expect(d.equip).toBe('40RF')});
+
+test('sabotaje 1: una solicitud incompleta no se envía ni revela nada; los puntos de la solicitud piden la solicitud completa',()=>{
+ many(300,c=>{const a=perfect5(c);expect(reqComplete(c,a)).toBe(true);const b={...a,req:{...a.req}};delete b.req.gross;expect(reqComplete(c,b)).toBe(false);expect(grade5(c,b).items.find(i=>i.id==='party').ok).toBe(false)})});
+test('sabotaje 2: marcar todas las filas de la confirmación cuesta; marcar tu propio error y corregirlo no es falsa alarma',()=>{
+ many(300,c=>{const a=perfect5(c),all=Object.fromEntries(Object.keys(confShown(c,a)).map(k=>[k,true]));const g=grade5(c,{...a,flags:all});expect(g.parts.review).toBeLessThanOrEqual(14)});
+ const c=genCase5(77,1,B,{mode:'air',product:'rose'}),a=perfect5(c),b={...a,req:{...a.req,pieces:String(c.pl.pallets+1)},flags:{...a.flags,pieces:true},fix:{...a.fix,pieces:String(c.pl.pallets)}};
+ expect(grade5(c,b).items.find(i=>i.id==='falseAlarms')).toBeUndefined()});
+test('sabotaje 3: corregir un cierre pide el día y la hora; copiar el cierre errado no vale',()=>{
+ many(300,c=>{const a=perfect5(c),S=confShown(c,a);for(const k of effErrs(c,a).filter(k=>/Cut|cutoff/.test(k))){expect(grade5(c,a).items.find(i=>i.id==='fix:'+k).ok).toBe(true);
+  const d=new Date(Date.parse(c.base+'T12:00:00Z')+Math.floor(S[k]/24)*864e5).toISOString().slice(8,10);const hhs=String(Math.floor(S[k]%24)).padStart(2,'0')+':'+String(Math.round((S[k]%1)*60)).padStart(2,'0');
+  expect(grade5(c,{...a,fix:{...a.fix,[k]:`${d} ${hhs}`}}).items.find(i=>i.id==='fix:'+k).ok).toBe(false)}})});
+test('sabotaje 4: quién reserva sale del Incoterm de la proforma; las reglas C y D las reservamos nosotros, las E y F el comprador',()=>{
+ const c4=genCase4(778,1,'2027-01-15',{product:'rose'}),h=grade4(c4,perfect4(c4)).handoff;h.pi={...h.pi,term:'CPT'};h.inv={...h.inv,term:'FCA'};const c=genCase5(9,1,B,{from:h});expect(c.term).toBe('CPT');expect(c.weBook).toBe(true);
+ for(const [t,w] of [['CIF',true],['DAP',true],['EXW',false],['FOB',false]]){const hh={...h,pi:{...h.pi,term:t}};const d=genCase5(9,1,B,{from:hh});expect([t,d.weBook]).toEqual([t,w])}});
+test('sabotaje 5: un camión imposible no suma; llegar justo al cierre sin el margen de la empresa no vale',()=>{
+ many(300,c=>{const a=perfect5(c),imp={...a,truck:{pDay:a.truck.aDay,pTime:a.truck.aTime,aDay:a.truck.pDay,aTime:a.truck.pTime}};const g=grade5(c,imp);expect(g.parts.truck).toBeLessThanOrEqual(c.mode==='air'?5:0);
+  const o=c.opts.find(x=>x.id===a.opt),cut=c.mode==='air'?o.cut:o.physCut,dd=String(Math.floor(cut/24)),tt=String(Math.floor(cut%24)).padStart(2,'0')+':'+(cut%1?'30':'00');
+  const late={...a,truck:{...a.truck,aDay:dd,aTime:tt}};const P=Number(a.truck.pDay)*24;if(cut-P<72)expect(grade5(c,late).items.find(i=>i.id==='intime').ok).toBe(false)})});
+test('correcciones con unidad o escritas de otra forma se aceptan: MIA, «London Heathrow», «40 RF», «412.5 kg», «5 °C»',()=>{
+ const air={mode:'air',destPlace:'Miami (MIA)'},lhr={mode:'air',destPlace:'London Heathrow (LHR)'};
+ expect(fixOk5('Miami (MIA)','MIA',false,air,'dest')).toBe(true);expect(fixOk5('London Heathrow (LHR)','London Heathrow',false,lhr,'dest')).toBe(true);expect(fixOk5('London Heathrow (LHR)','London Gatwick',false,lhr,'dest')).toBe(false);
+ expect(fixOk5('40RF','40 RF',false,null,'equip')).toBe(true);expect(fixOk5('412.5','412.5 kg',false,null,'chargeable')).toBe(true);expect(fixOk5('5','5 °C',false,null,'setpoint')).toBe(true)});
+test('aguacate: el comprador y el destino coinciden, y a Japón por barco se sale por Buenaventura',()=>{
+ for(let i=0;i<300;i++){const c=genCase5(6000+i,i%5,B,{product:'avocado'});const b=BUYERS2.find(x=>x.id===c.buyer);expect(b.dest).toBe(c.dest)}
+ const d=demoCase5();expect(BUYERS2.find(x=>x.id===d.buyer).dest).toBe(d.dest)});

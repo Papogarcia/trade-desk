@@ -96,7 +96,7 @@ export function makeDesk(def){
  /* keyboard users keep their place: after each re-render the focus goes back to the control they were on */
  let focusKey=null;
  const ce=v=>(window.CSS&&window.CSS.escape?window.CSS.escape(v):String(v).replace(/["\\]/g,'\\$&'));
- const keyOf=el=>{if(!el||el===document.body)return null;if(el.id)return '#'+ce(el.id);for(const k of ['offer','sym','room','km','app','obj','mail','les','pane'])if(el.dataset&&el.dataset[k]!=null)return `[data-${k}="${ce(el.dataset[k])}"]`;
+ const keyOf=el=>{if(!el||el===document.body)return null;if(el.id)return '#'+ce(el.id);for(const k of ['offer','sym','room','km','app','obj','mail','les','pane','flag','fix','tk','rq'])if(el.dataset&&el.dataset[k]!=null)return `[data-${k}="${ce(el.dataset[k])}"]`;
   if(el.name&&el.value!=null&&el.tagName==='INPUT')return `input[name="${ce(el.name)}"][value="${ce(el.value)}"]`;return null};
  if(typeof document!=='undefined')document.addEventListener('focusin',e=>{const S=st();if(S&&S.stg===def.n&&S.screen==='desk'&&e.target.closest&&e.target.closest('.cz'))focusKey=keyOf(e.target)});
  function restoreFocus(S){if(!focusKey||S.screen!=='desk')return;const a=document.activeElement;if(a&&a!==document.body&&a.isConnected)return;const el=document.querySelector(focusKey);if(el&&!el.disabled)try{el.focus({preventScroll:true})}catch(_){}}

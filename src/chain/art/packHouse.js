@@ -4,6 +4,9 @@
    lámpara, un montacargas que va y viene, y la puerta del muelle con un camión refrigerado que espera.
    p = Pen, H = 90. Nada lleva marcas de empresas reales. */
 import {dk,lt,mix,hash} from '../../cinematics/art/pen.js';
+import {store} from '../../core/store.js';
+/* signs follow the language of the interface */
+const es=()=>!store.G||store.G.lang!=='en';
 const S=Math.sin;
 
 function roof(p,W,H,t){p.r(0,0,W,H*.16,'#5d6670');for(let x=0;x<W;x+=6)p.r(x,0,3,H*.16,'#69737e');
@@ -41,9 +44,9 @@ function sign(p,x,y,t1,t2){p.r(x,y,34,11,'#1f4e79');p.text(t1,x+2,y+4.5,'#ffffff
 export function drawPackHouse(p,{W,H=90,t=0}){const narrow=W<190;
  roof(p,W,H,t);wall(p,W,H);
  /* the two cold rooms */const cw=narrow?W*.2:W*.13,cy=H*.3;
- coldRoom(p,W*.04,cy,cw,H*.32,'FLORES','0.5°C','#9fd3ea',t);
- coldRoom(p,W*.04+cw+6,cy,cw,H*.32,'FRUTAS','8.0°C','#a8e6c4',t+.4);
- if(!narrow){dock(p,W*.8,H*.28,W*.17,H*.34,t);sign(p,W*.42,H*.21,'EMPAQUE','EXPORTACION')}
+ coldRoom(p,W*.04,cy,cw,H*.32,es()?'FLORES':'FLOWERS','0.5°C','#9fd3ea',t);
+ coldRoom(p,W*.04+cw+6,cy,cw,H*.32,es()?'FRUTAS':'FRUIT','8.0°C','#a8e6c4',t+.4);
+ if(!narrow){dock(p,W*.8,H*.28,W*.17,H*.34,t);sign(p,W*.42,H*.21,es()?'EMPAQUE':'PACKING',es()?'EXPORTACION':'EXPORTS')}
  /* floor */p.r(0,H*.65,W,H*.35,'#8f969c');for(let x=0;x<W;x+=14)p.r(x,H*.65,1,H*.35,dk('#8f969c',.08));p.r(0,H*.65,W,1,'#6b737a');
  for(let x=W*.02;x<W;x+=10)p.r(x,H*.8,5,1,'#e5b323');
  /* stacked pallets, one wrapped */const s=narrow?.8:1;

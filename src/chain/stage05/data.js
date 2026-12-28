@@ -37,6 +37,7 @@ export const TRANSIT_SEA5={us:4,ca:9,uk:14,nl:13,jp:24};
 export const DRIVE5={bog:1.5,ctg:20,bun:12};   /* hours by truck from our plant (Bogotá savanna): game estimates */
 export const DEPOT5=2;                            /* hours from the empty-container depot to our plant: game estimate */
 export const STUFF5=4;                            /* hours to stuff a container at our plant: game estimate */
+export const MARGIN5=1;                          /* company policy: the truck reaches the terminal at least 1 h before the cut-off (game estimate) */
 export const FREE5=3;                             /* days of free time from empty pick-up to gate-in: game estimate (carriers publish their own) */
 
 /* the parts of the booking request each mode asks for */
