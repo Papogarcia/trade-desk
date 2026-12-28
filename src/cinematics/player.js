@@ -77,13 +77,13 @@ html.calm .cin .prop,html.calm .cin .card{animation:none}
 .cin .dots{display:flex;gap:5px}.cin .dots i{width:9px;height:9px;background:var(--wall2)}.cin .dots i.on{background:var(--gold)}
 .cin .top{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;display:flex;gap:8px;z-index:3}.cin .top button{min-height:40px}
 .cin .hint{font-size:13px;color:var(--soft)}
-@media(max-width:699px){.cin .box{max-height:44vh;overflow:auto}.cin .txt{font-size:16px}.cin .sub{font-size:14px}.cin .hint{display:none}.cin .card{top:auto;bottom:calc(46vh + 10px);right:10px;padding:10px 12px}.cin .card li{font-size:14px}}
+@media(max-width:699px){.cin .box{max-height:44vh;overflow:auto}.cin .txt{font-size:16px}.cin .sub{font-size:14px}.cin .hint,.cin .bk{display:none}.cin .bar{flex-wrap:nowrap}.cin .dots{flex-wrap:wrap;max-width:38%}.cin .top button{white-space:nowrap;padding:4px 10px;font-size:13px}.cin .card{top:auto;bottom:calc(46vh + 10px);right:10px;padding:10px 12px}.cin .card li{font-size:14px}}
 </style>
 <div class="cin" id="cin" role="dialog" aria-label="${esc(T(C.scene.title||['Story','Historia']))}">
  <canvas id="cinCv" aria-hidden="true"></canvas><div class="props" id="cinProps"></div><div class="veil ${store.RM?'':'on'}" id="cinV"></div>
  <div class="top"><button class="btn2" id="cinPace"></button><button class="btn2" id="cinAuto" aria-pressed="${C.auto}">${C.auto?L('Auto: on','Auto: sí'):L('Auto: off','Auto: no')}</button><button class="btn2" id="cinSkip">${L('Skip','Saltar')} &rsaquo;&rsaquo;</button></div>
  <div class="box" id="cinBox" aria-live="polite"><div class="mini" id="cinMini" hidden></div><div class="who" id="cinWho"></div><div class="txt" id="cinTxt"></div><div class="sub" id="cinSub"></div>
-  <div class="bar"><div class="dots" id="cinDots"></div><span class="hint">${L('Tap, Enter or → to continue · Esc to skip','Toca, Enter o → para seguir · Esc para saltar')}</span><button class="btn2" id="cinMin" aria-label="${L('Hide or show the text','Minimizar o mostrar el texto')}" title="${L('Hide or show the text','Minimizar o mostrar el texto')}">▾</button><button class="btn2" id="cinBack" aria-label="${L('Previous sentence','Frase anterior')}">&lsaquo; ${L('Back','Atrás')}</button><button class="btn" id="cinNext">${L('Next','Siguiente')} &rsaquo;</button></div></div>
+  <div class="bar"><div class="dots" id="cinDots"></div><span class="hint">${L('Tap, Enter or → to continue · Esc to skip','Toca, Enter o → para seguir · Esc para saltar')}</span><button class="btn2" id="cinMin" aria-label="${L('Hide or show the text','Minimizar o mostrar el texto')}" title="${L('Hide or show the text','Minimizar o mostrar el texto')}">▾</button><button class="btn2" id="cinBack" aria-label="${L('Previous sentence','Frase anterior')}">&lsaquo;<span class="bk"> ${L('Back','Atrás')}</span></button><button class="btn" id="cinNext">${L('Next','Siguiente')} &rsaquo;</button></div></div>
 </div>`;
  const $=id=>document.getElementById(id);
  $('cinSkip').onclick=()=>finish(true);$('cinMin').onclick=e=>{e.stopPropagation();const b=$('cinBox').classList.toggle('min');e.currentTarget.textContent=b?'▴':'▾'};$('cinBack').onclick=e=>{e.stopPropagation();prev()};
@@ -114,7 +114,7 @@ const PC=pacer();
 const FL=170,WX=200,SW=1000;
 /* colour grade per set, applied over the whole picture (characters included), so everyone is lit by the room */
 /* the light of each story set: how much the floor shines, the fog and the direction of the light */
-const LOOK={street:{reflect:.6,fog:.4,sun:[.4,-.8,.6],sunCol:'#9fb4e8',bloom:1.2,lampK:1.2},ops:{reflect:.35,sunCol:'#bfe8ff',bloom:1.1},candle:{sunK:.35,sunCol:'#ff9a4a',lampK:1.3,fog:.12,bloom:1.2},dream:{fog:.5,ground:.8,bloom:1.3,sunCol:'#c9d0ff'},home:{reflect:.18,sunCol:'#ffd9a8'},exam:{sunCol:'#ffffff'}};
+const LOOK={street:{reflect:.6,fog:.4,sun:[.4,-.8,.6],sunCol:'#9fb4e8',bloom:1.2,lampK:1.2},ops:{reflect:.35,sunCol:'#bfe8ff',bloom:1.1},candle:{sunK:.35,sunCol:'#ff9a4a',lampK:1.3,fog:.12,bloom:1.2},dream:{fog:.5,ground:.8,bloom:1.3,sunCol:'#c9d0ff'},home:{reflect:.18,sunCol:'#ffd9a8'},exam:{sunCol:'#ffffff',sunK:.6,bloom:.12,fog:.03,lampK:.35}};
 const GRADE={home:['#ffb35a',.10],office:['#ff9a5a',.07],booth:['#ffe0b0',.04],dream:['#5866c8',.12],street:['#3050a0',.14],ops:['#20a090',.07],candle:['#ff9a3a',.14],exam:['#ffffff',.04]};
 function draw(){const Lo=layout();if(!Lo||!C)return;const {cv,W,H,K,fl}=Lo,ctx=cv.getContext('2d'),shot=C.scene.shots[C.shot],rm=store.RM;
  const now=performance.now(),el=(now-C.shotT0)/1000,t=rm?2:(now-C.t0)/1000;
@@ -127,6 +127,8 @@ function draw(){const Lo=layout();if(!Lo||!C)return;const {cv,W,H,K,fl}=Lo,ctx=c
  const cam=shot.cam||{},from=cam.from||[1.25,0,0],to=cam.to||from,k=rm?1:ease(clamp(el/((cam.dur||1)*2.1))),c=[0,1,2].map(i=>from[i]+(to[i]-from[i])*k);
  const p=new Pen(ctx,.5);let z=c[0]*K,ox=W/2-z*(WX+c[1]),oy=fl-z*(FL+c[2]);
  const room=ROOMS.has(shot.bg);
+ /* a phone in portrait: as close as the people of the shot allow, and centred on them, so there is less ceiling */
+ if(Lo.phone&&!room&&H>W*1.3){const xs=(shot.actors||[]).filter(a=>!a.behind).map(a=>a.to&&a.to.x!=null?a.to.x:a.x),lo=xs.length?Math.min(...xs):0,hi=xs.length?Math.max(...xs):0;z=Math.max(z,Math.min(z*1.42,W/(hi-lo+78)));const cx=xs.length?c[1]*.25+(lo+hi)/2*.75:c[1];ox=W/2-z*(WX+cx);oy=fl-z*(FL+c[2])}
  if(room){/* the shot's zoom still counts, but the ceiling never leaves an empty wall above it; phones show a wide strip instead */
   const bot=Math.min(H,fl+(H-fl)*.3),hh=Math.min(bot,Lo.phone?W*1.12:W*170/215),push=Math.max(1,Math.min(1.3,.86+c[0]*.24));z=hh/FL*push;ox=W/2-z*(WX+(Lo.phone?Math.max(-60,Math.min(60,c[1]*.8)):c[1]*.8));oy=bot-hh-(z*FL-hh)*.6}
  p.r(0,0,W,fl,room?'#0d0c11':SET_TOP[shot.bg]||'#0d0c11');p.r(0,fl,W,H-fl,SET_BOTTOM[shot.bg]||'#0d0c11');

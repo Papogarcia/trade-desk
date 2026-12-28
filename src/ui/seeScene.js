@@ -8,7 +8,7 @@ const paint=()=>{const bare=document.documentElement.classList.contains('bare');
 export function setBare(v){document.documentElement.classList.toggle('bare',v);if(bt)paint()}
 on('stage:mode',({mode})=>{const show=/^(title|home|chainhub)$/.test(mode);
  if(!bt&&show){const st=document.createElement('style');st.textContent=`#seeBg{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:7px;min-height:42px;padding:0 13px;border-radius:99px;border:2px solid #0d0c11;background:rgba(31,28,39,.86);color:#f6efe0;font:600 14px Inter,sans-serif;cursor:pointer}
-#seeBg:focus-visible{outline:3px solid var(--gold);outline-offset:2px}#seeBg[hidden]{display:none}@media(max-width:700px){#seeBg span{display:none}#seeBg{padding:0 10px}html.bare #seeBg span{display:inline}}
+#seeBg:focus-visible{outline:3px solid var(--gold);outline-offset:2px}#seeBg[hidden],body:has(.cin) #seeBg,body:has(#layer .modal) #seeBg{display:none}@media(max-width:700px){#seeBg span{display:none}#seeBg{padding:0 10px}html.bare #seeBg span{display:inline}}
 html.bare #app,html.bare header{opacity:0!important;pointer-events:none!important;visibility:hidden}`;document.head.appendChild(st);
   bt=document.createElement('button');bt.id='seeBg';bt.type='button';document.body.appendChild(bt);bt.onclick=e=>{e.stopPropagation();setBare(!document.documentElement.classList.contains('bare'))};
   document.addEventListener('pointerup',e=>{if(document.documentElement.classList.contains('bare')&&!bt.contains(e.target)&&performance.now()-(store.PANNED||-9e9)>250)setBare(false)});
