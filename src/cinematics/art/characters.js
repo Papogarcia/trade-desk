@@ -3,7 +3,9 @@
    la misma mamá, abuela, etc.); el cuerpo se dibuja con la misma paleta y el mismo estilo.
    Todo se dibuja en "pixeles de arte": 1 pixel de arte = ART unidades del mundo (más pequeños que
    antes, así hay más detalle). Los pies quedan en (x, y).
-   Animación: parpadean, mueven la boca al hablar, caminan y hacen gestos. No hay balanceo ni temblor. */
+   Animación continua (se dibuja a 60 cuadros por segundo): respiran, cambian el peso de un pie al otro,
+   parpadean, mueven la boca al hablar, pasan de un gesto a otro sin saltos y caminan apoyando el pie
+   (la zancada sale de la distancia recorrida, así no patinan). Brazos y manos se trazan a media unidad. */
 import {SP,PAL} from '../../scene/sprites.js';
 import '../../scene/portrait-data.js';
 import {dk,lt,mix} from './pen.js';
@@ -11,6 +13,10 @@ import {dk,lt,mix} from './pen.js';
 export const ART=0.66;
 const sin=Math.sin;
 const phase=k=>[...k].reduce((a,c)=>a+c.charCodeAt(0),0)*0.37;
+const fr=v=>v-Math.floor(v),ease=k=>{k=k<0?0:k>1?1:k;return k*k*(3-2*k)},lerp=(a,b,k)=>a+(b-a)*k;
+/* a step: the foot is planted while the body passes over it (it moves back exactly as fast as the body
+   advances), then swings forward in the air. u = distance / stride. Returns [offset, lift] */
+function step(u,len){u=fr(u);if(u<.5)return [len/4-len*u,0];const v=(u-.5)/.5;return [-len/4+len/2*ease(v),sin(v*Math.PI)]}
 
 /* Juan's smiling and sad mouths, made from his own portrait */
 function juanMouths(){if(SP.bossSmile)return;const B=SP.boss;
@@ -52,9 +58,18 @@ const VARIANT=(k,state)=>SP[k+'_'+state]?k+'_'+state:k;
 const CACHE=new Map();
 function headCanvas(key,rows,pal){
  if(CACHE.has(key))return CACHE.get(key);
- const w=Math.max(...rows.map(r=>r.length)),h=rows.length,cv=document.createElement('canvas');cv.width=w;cv.height=h;
- const c=cv.getContext('2d');rows.forEach((r,y)=>{for(let x=0;x<r.length;x++){const ch=r[x];if(ch==='.')continue;const col=ch==='Z'?MOUTH:pal[ch];if(!col)continue;c.fillStyle=col;c.fillRect(x,y,1,1)}});
+ const w=Math.max(...rows.map(r=>r.length)),h=rows.length,cv=document.createElement('canvas');cv.width=w*2;cv.height=h*2;
+ const c=cv.getContext('2d'),at=(x,y)=>{const ch=(x<0||y<0||y>=h||x>=rows[y].length)?'.':rows[y][x];if(ch==='.')return null;return ch==='Z'?MOUTH:pal[ch]||null};
+ const G=[];for(let y=0;y<h;y++)for(let x=0;x<w;x++){const P=at(x,y),A=at(x,y-1),B=at(x+1,y),C=at(x-1,y),D=at(x,y+1);
+  [[C===A&&C!==D&&A!==B?A:P,0,0],[A===B&&A!==C&&B!==D?B:P,1,0],[D===C&&D!==B&&C!==A?C:P,0,1],[B===D&&B!==A&&D!==C?D:P,1,1]].forEach(([col,a,b])=>{if(col)(G[y*2+b]||(G[y*2+b]=[]))[x*2+a]=col})}
+ const on=(x,y)=>!!(G[y]&&G[y][x]);
+ for(let y=0;y<h*2;y++)for(let x=0;x<w*2;x++){if(!on(x,y))continue;let col=G[y][x];
+  if(/^#[0-9a-f]{6}$/i.test(col)){if(!on(x+1,y)||!on(x+2,y))col=dk(col,.2);else if(!on(x+3,y)||!on(x+4,y))col=dk(col,.09);else if(!on(x-1,y)||!on(x-2,y))col=lt(col,.13);else if(!on(x,y-1)||!on(x,y-2))col=lt(col,.1)}
+  c.fillStyle=col;c.fillRect(x,y,1,1)}
  CACHE.set(key,cv);return cv}
+/* a head canvas (twice the art resolution) at (x, y), snapped to the screen's pixels */
+function headImg(p,cv,x,y){const c=p.c,m=c.getTransform(),x0=Math.round(m.a*x+m.e),y0=Math.round(m.d*y+m.f),x1=Math.round(m.a*(x+cv.width/2)+m.e),y1=Math.round(m.d*(y+cv.height/2)+m.f);
+ c.setTransform(1,0,0,1,0,0);c.imageSmoothingEnabled=false;c.drawImage(cv,x0,y0,x1-x0,y1-y0);c.setTransform(m)}
 function headFor(kind,o,blink,talk){juanMouths();
  const S=CHARS[kind];let key=S.head;const ex=o.expr||'neutral',sick=o.state==='sick';
  if(kind==='juan'){key=ex==='mad'?'bossMad':ex==='wink'?'bossWink':(talk||ex==='surprised')?'bossTalk':ex==='smile'||ex==='proud'?'bossSmile':ex==='sad'?'bossSad':'boss'}
@@ -91,19 +106,21 @@ function hand(p,x,y,s,skin,skinD){const o=dk(skinD,.35);p.r(x,y-1,s,s+2,o);p.r(x
    from the upper left, with a dark outline. So an arm has a round shoulder, a narrower elbow and wrist,
    and bends at any angle without turning into a box. */
 const LX=-.6,LY=-.8;
-function blob(){const m=new Map();const put=(x,y,v,k)=>{const key=x+','+y,e=m.get(key);if(!e||k<e.k)m.set(key,{x,y,v,k})};
+const Q=2;/* cells per art pixel */
+function blob(){const m=new Map();
  return {m,
-  cap(ax,ay,bx,by,ra,rb){const r0=Math.max(ra,rb)+1,x0=Math.floor(Math.min(ax,bx)-r0),x1=Math.ceil(Math.max(ax,bx)+r0),y0=Math.floor(Math.min(ay,by)-r0),y1=Math.ceil(Math.max(ay,by)+r0);
+  cap(ax,ay,bx,by,ra,rb){ax*=Q;ay*=Q;bx*=Q;by*=Q;ra*=Q;rb*=Q;const r0=Math.max(ra,rb)+1,x0=Math.floor(Math.min(ax,bx)-r0),x1=Math.ceil(Math.max(ax,bx)+r0),y0=Math.floor(Math.min(ay,by)-r0),y1=Math.ceil(Math.max(ay,by)+r0);
    const dx=bx-ax,dy=by-ay,L2=dx*dx+dy*dy||1e-6;
    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const px=x+.5,py=y+.5;let t=((px-ax)*dx+(py-ay)*dy)/L2;t=t<0?0:t>1?1:t;
-    const ox=px-(ax+dx*t),oy=py-(ay+dy*t),d=Math.hypot(ox,oy),r=ra+(rb-ra)*t;if(d<=r)put(x,y,(ox*LX+oy*LY)/r,d/r)}},
-  has(x,y){return m.has(x+','+y)},
-  /* edge(x,y) may say how an outline pixel is drawn: 0 outline, 1 no outline (the shape melts into what
-     is under it), 2 a soft crease */
-  draw(p,col,o,edge){const ol=o||dk(col,.52),L=lt(col,.16),D=dk(col,.22),M=dk(col,.09),cr=dk(col,.3);
-   for(const e of m.values()){const {x,y,v}=e;let c;const fill=v>.5?L:v<-.55?D:v<-.15?M:col;
-    if(!m.has((x-1)+','+y)||!m.has((x+1)+','+y)||!m.has(x+','+(y-1))||!m.has(x+','+(y+1))){const k=edge?edge(x,y):0;c=k===1?fill:k===2?cr:ol}
-    else c=fill;p.r(x,y,1,1,c)}}}}
+    const ox=px-(ax+dx*t),oy=py-(ay+dy*t),d=Math.sqrt(ox*ox+oy*oy),r=ra+(rb-ra)*t;if(d<=r){const key=y*4096+x,e=m.get(key);if(!e)m.set(key,{x,y,v:(ox*LX+oy*LY)/r,k:d/r});else if(d/r<e.k){e.v=(ox*LX+oy*LY)/r;e.k=d/r}}}},
+  has(x,y){return m.has(y*4096+x)},
+  /* edge(x,y) (in art pixels) may say how an outline cell is drawn: 0 outline, 1 no outline (the shape melts
+     into what is under it), 2 a soft crease */
+  draw(p,col,o,edge){const ol=o||dk(col,.52),L=lt(col,.16),D=dk(col,.22),M=dk(col,.09),cr=dk(col,.3),runs=new Map();
+   for(const e of m.values()){const {x,y,v}=e,key=y*4096+x;let c=v>.5?L:v<-.55?D:v<-.15?M:col;
+    if(!m.has(key-1)||!m.has(key+1)||!m.has(key-4096)||!m.has(key+4096)){const k=edge?edge(x/Q,y/Q):0;if(k!==1)c=k===2?cr:ol}
+    let a=runs.get(c);if(!a)runs.set(c,a=[]);a.push(key)}
+   for(const [c,a] of runs){a.sort((u,v)=>u-v);for(let i=0;i<a.length;){let j=i+1;while(j<a.length&&a[j]===a[j-1]+1)j++;const k=a[i],y=Math.round(k/4096),x=k-y*4096;p.r(x/Q,y/Q,(j-i)/Q,1/Q,c);i=j}}}}}
 /* a hand at the wrist (wx,wy), fingers pointing along (dx,dy); ts is the side the thumb is on (+1/-1)
    kind: open, fist, point, thumb, wave */
 function hand2(p,wx,wy,dx,dy,ts,kind,sc,skin,skinD,t){const L=Math.hypot(dx,dy)||1;dx/=L;dy/=L;const nx=-dy*ts,ny=dx*ts;
@@ -116,10 +133,10 @@ function hand2(p,wx,wy,dx,dy,ts,kind,sc,skin,skinD,t){const L=Math.hypot(dx,dy)|
  B.draw(p,skin,dk(skinD,.38));
  /* the lines between the fingers, and a knuckle highlight */
  const fc=dk(skin,.2);
- if(!fist){for(const off of kind==='wave'?[-1.15,0,1.15]:[-.9,.9]){for(let k=4.1;k<=5.3;k+=.4){const [x,y]=P(k,off+(kind==='wave'?.5:0)),xi=Math.floor(x),yi=Math.floor(y);
-   if(B.has(xi,yi)&&B.has(xi+1,yi)&&B.has(xi-1,yi)&&B.has(xi,yi+1)&&B.has(xi,yi-1))p.r(xi,yi,1,1,fc)}}}
- else{for(const off of [-1.2,0,1.2]){const [x,y]=P(3.4,off),xi=Math.floor(x),yi=Math.floor(y);if(B.has(xi,yi)&&B.has(xi+1,yi)&&B.has(xi-1,yi)&&B.has(xi,yi+1)&&B.has(xi,yi-1))p.r(xi,yi,1,1,fc)}}
- {const [x,y]=P(1.2,-.6);p.r(Math.floor(x),Math.floor(y),1,1,lt(skin,.18))}}
+ const line=(k,off)=>{const [x,y]=P(k,off),xi=Math.floor(x*Q),yi=Math.floor(y*Q);if(B.has(xi,yi)&&B.has(xi+1,yi)&&B.has(xi-1,yi)&&B.has(xi,yi+1)&&B.has(xi,yi-1))p.r(xi/Q,yi/Q,1/Q,1/Q,fc)};
+ if(!fist){for(const off of kind==='wave'?[-1.15,0,1.15]:[-.9,0,.9])for(let k=4.1;k<=5.6;k+=.3)line(k,off+(kind==='wave'?.5:0))}
+ else{for(const off of [-1.2,0,1.2])for(let k=3;k<=3.8;k+=.3)line(k,off)}
+ {const [x,y]=P(1.2,-.6);p.r(x,y,1,.5,lt(skin,.2))}}
 
 /* ---------- humanoid ---------- */
 export function charHeight(kind,o={}){if(kind==='dog'||kind==='cat')return 38*ART;const S=CHARS[kind]||CHARS.juan;
@@ -135,7 +152,12 @@ function drawHuman(p,kind,o){
  const headRows=S.rows[1]-S.rows[0]+1,seatDrop=o.seated?Math.round(S.legs*.42):0;
  const H=headRows+S.torso+S.legs+5-seatDrop;
  const top=-H,torsoY=top+headRows,hipY=torsoY+S.torso,sw=S.sw,hw=Math.round(sw*.84),ux=-Math.floor(sw/2);
- const walk=o.walk&&!still,step=walk?Math.floor(t*6)%2:-1;
+ const walk=o.walk&&!still,c=p.c;
+ /* the walk cycle comes from where the character is, so a planted foot stays put on the floor */
+ const stride=kid?17:24,u=walk?(o.x||0)/stride:0,bob=walk?Math.abs(Math.cos(u*Math.PI*2))*1.4-.7:0;
+ const breath=still?0:(sin(t*1.9+ph)+1)*.45;
+ /* the weight shifts slowly from one leg to the other */
+ const sway=still||walk||o.seated?0:sin(t*.55+ph)*.8+sin(t*.23+ph*2)*.35;
  /* soft shadow */
  if(o.shadow!==false)p.alpha(.25,()=>p.ell(0,0,Math.round(sw*.62),3,'#000000'));
  if(S.hairBack)part(p,-11,torsoY-6,22,16,S.hairBack,dk(S.hairBack,.4));
@@ -145,30 +167,33 @@ function drawHuman(p,kind,o){
     curve of the calf and a thin ankle. Trousers hang straighter (less calf, wider hem) and join at the
     crotch. Feet sit under the hips. */
  const legW=kid?7:9,gap=kid?1:2,legTop=hipY,legBot=-5;
- const lift=s2=>step===s2?2:0;
+ const gait=side=>walk?step(u+(side<0?0:.5),stride):[0,0];
  const pants=C.pants||C.skirt||C.shorts;
  const smooth=(a0,b0,x)=>{const k=Math.max(0,Math.min(1,(x-a0)/(b0-a0)));return k*k*(3-2*k)};
  /* width of a leg at height t (0 hip, 1 ankle), as a share of the thigh */
  const prof=(t,cloth)=>{const thigh=cloth?1.06:1,knee=cloth?.8:.72,calf=cloth?.82:.88,ankle=cloth?.76:.5;
   if(t<.5)return thigh-(thigh-knee)*smooth(.08,.5,t);if(t<.7)return knee+(calf-knee)*smooth(.5,.68,t);return calf-(calf-ankle)*smooth(.7,1,t)};
- const shoe=(cx,sy,w)=>{const c=C.shoes,o2=dk(c,.55),x=Math.round(cx-w/2);p.r(x-1,sy-2,w+2,1,o2);p.r(x-2,sy-1,w+4,5,o2);p.r(x-3,sy+1,w+6,3,o2);
-  p.r(x-1,sy-1,w+2,4,c);p.r(x-2,sy+1,w+4,2,c);p.r(x,sy-1,w-1,1,lt(c,.3));p.r(x-2,sy+3,w+4,1,dk(c,.3));p.r(x+1,sy,2,1,lt(c,.45))};
+ const shoe=(cx,sy,w)=>{const c=C.shoes,o2=dk(c,.55),x=cx-w/2;p.r(x-1,sy-2,w+2,1,o2);p.r(x-2,sy-1,w+4,5,o2);p.r(x-3,sy+1,w+6,3,o2);
+  p.r(x-1,sy-1,w+2,4,c);p.r(x-2,sy+1,w+4,2,c);p.r(x,sy-1,w-1,1,lt(c,.3));p.r(x-2,sy+3,w+4,1,dk(c,.3));p.r(x+1,sy,2,1,lt(c,.45));p.r(x-2,sy+3.5,w+4,.5,dk(c,.65));p.r(x+w/2-1,sy-1,2,.5,dk(c,.45));p.r(x+w/2-.5,sy,1,.5,lt(c,.3))};
  const legs=(col,cloth,socks)=>{const o2=dk(col,.52),Wt=legW+(cloth?2:1),hipC=Math.round(legW/2+gap/2+.5);
-  for(const side of [-1,1]){const up=lift(side<0?0:1),y1=legBot-up,len=y1-legTop;let ankle=null;
-   for(let j=0;j<len;j++){const t=j/len,w=Math.max(3,Math.round(Wt*prof(t,cloth))),c0=side*(hipC-(t>.3&&t<.66?1:0));/* knees a little closer, like a relaxed stance */
+  for(const side of [-1,1]){const [off,air]=gait(side),up=air*4,y1=legBot-up,len=y1-legTop,dx=off/ART;let ankle=null;
+   for(let j=0;j<Math.ceil(len);j++){const t=Math.min(1,j/len),w=Math.max(3,Math.round(Wt*prof(t,cloth))),
+     /* knees a little closer, like a relaxed stance; a lifted leg bends at the knee */
+     c0=side*(hipC-(t>.3&&t<.66?1:0))+dx*t+sway*(1-t)+side*air*2.2*Math.max(0,1-Math.abs(t-.55)*3.5);
     let xi=side<0?c0+Math.floor(w/2):c0-Math.floor(w/2),xo=side<0?c0-Math.ceil(w/2):c0+Math.ceil(w/2);
-    if(cloth&&t<.12){xi=0}/* trousers join at the crotch */
+    if(cloth&&t<.12&&!walk){xi=sway}/* trousers join at the crotch */
     const x0=Math.min(xi,xo),x1=Math.max(xi,xo),y=legTop+j;
     p.r(x0-1,y,x1-x0+2,1,o2);let fc=col;if(socks&&t>.78)fc=socks;
     p.r(x0,y,x1-x0,1,fc);/* light from the outside, shadow on the inner side of each leg */const ix0=side<0?x1-1:x0,ox0=side<0?x0:x1-1;p.r(ox0,y,1,1,lt(fc,.16));p.r(ix0,y,1,1,dk(fc,.24));if(x1-x0>5)p.r(side<0?x1-2:x0+1,y,1,1,dk(fc,.1));
     if(cloth&&t>.14&&t<.97)p.r(c0,y,1,1,lt(fc,.08));/* crease */
     if(!cloth&&Math.abs(t-.5)<.02)p.r(x0+1,y,x1-x0-2,1,dk(fc,.1));/* knee */
+    if(cloth&&Math.abs(t-.52)<.012)p.r(x0+1,y,(x1-x0)*.6,.5,dk(fc,.22));if(cloth&&Math.abs(t-.9)<.012)p.r(x0+1.5,y,(x1-x0)*.55,.5,dk(fc,.22));/* creases at knee and ankle */
     if(cloth&&t>.95)p.r(x0,y,x1-x0,1,dk(fc,.24));/* hem */
     ankle={c:c0,w}}
    if(cloth)p.r(-1,legTop,2,Math.round(len*.12),dk(col,.25));
    shoe(ankle.c,y1,Math.max(legW-1,ankle.w))}};
  if(o.seated){const kneeY=legTop+6,col=(S.outfit==='blouse'||S.outfit==='cardigan')?skinD:(S.outfit==='kidTee'||S.outfit==='kidShorts')?skin:pants;
-  for(const side of [-1,1]){const x=side<0?-gap/2-legW:gap/2;part(p,x-1,legTop-2,legW+2,10,col);part(p,x+.5,kneeY,legW-1,legBot-kneeY,col);shoe(x+legW/2,legBot,legW-1)}}
+  for(const side of [-1,1]){const x=side*(gap/2+legW/2);const sh_=blob();sh_.cap(x,kneeY,x+side*.6,legBot-1,legW*.46,legW*.3);sh_.draw(p,col);const th=blob();th.cap(x*.8,legTop+1,x*1.08,kneeY,legW*.62,legW*.6);th.draw(p,col);p.r(x*1.08-legW*.3,kneeY-2,legW*.55,.5,lt(col,.28));p.r(x*1.08-legW*.3,kneeY+legW*.55,legW*.6,.5,dk(col,.3));shoe(x+side*.6,legBot,legW-1)}}
  else if(S.outfit==='blouse'||S.outfit==='cardigan')legs(skinD,false);
  else if(S.outfit==='kidTee'||S.outfit==='kidShorts')legs(skin,false,C.socks);
  else legs(pants,true);
@@ -183,6 +208,7 @@ function drawHuman(p,kind,o){
  if(S.outfit==='kidShorts'){const sl=Math.round(S.legs*(o.seated?.3:.36));part(p,lx-1,hipY-2,legW*2+gap+2,sl,C.shorts);p.r(-0.5,hipY+2,1,sl-4,dk(C.shorts,.3))}
  if(C.belt&&!o.seated){part(p,-Math.floor(hw/2),hipY-2,hw,4,C.belt);p.r(-2,hipY-1,4,2,'#c9a24a')}
 
+ c.save();c.translate(sway,walk?bob:-breath*.8);
  /* ---- arms behind the body (the far side of crossed arms etc. is drawn later) ---- */
  const pose=o.pose||'idle',[aL,aR]=POSES[pose]||POSES.idle,armW=kid?6:7,armL=Math.round(S.torso*.92)+(kid?2:4);
  const sleeve=C.sleeve||C.top||C.jacket,sleeveD=dk(sleeve,.12);
@@ -198,11 +224,10 @@ function drawHuman(p,kind,o){
  /* the torso's outline, row by row, as drawTorso draws it: used so the shoulders melt into the body */
  const tsm=(a0,b0,x)=>{const k=Math.max(0,Math.min(1,(x-a0)/(b0-a0)));return k*k*(3-2*k)};
  const inTorso=(x,y)=>{const j=y-ty;if(j<0||j>=S.torso)return false;const sl=j<1?5:j<2?3:j<3?1:0,w=Math.round(sw-(sw-hw)*tsm(.32,.9,j/S.torso))-sl*2,x0=-Math.floor(w/2);return x>=x0-1&&x<=x0+w};
- const swing=walk?(step?2:-2):0,U=Math.round(armL*.5),F=Math.round(armL*.44),hsc=kid?1.08:1.32;
- const breath=still?0:(sin(t*1.7+ph)>.6?1:0);
+ const swing=walk?sin(u*Math.PI*2)*3.2:0,U=Math.round(armL*.5),F=Math.round(armL*.44),hsc=kid?1.08:1.32;
  const talkG=!!o.talk&&!still&&(pose==='idle'||pose==='wave'&&false);/* gestures while talking */
  const rS=kid?3.5:4.3,rE=kid?2.5:3,rW=kid?2.1:2.5;
- const arm=(side,kA)=>{const shX=side<0?ux+1.2:ux+sw-1.2,shY=ty+4.2+breath*.5;
+ const target=(side,kA,shX,shY)=>{
   let e,w,hk='open',hd=null,ts=-side,extra=null;
   const wob=(a,f)=>still?0:sin(t*f+ph+side)*a;
   if(kA==='down'&&talkG&&side>0)kA='explain';
@@ -214,7 +239,7 @@ function drawHuman(p,kind,o){
    case 'hold':{e=[shX+side*1.5,shY+U];w=[e[0]-side*7,e[1]+2];hk='open';hd=[-side,.3];ts=-1;break}
    case 'stir':{const s=wob(2,6);e=[shX+side*1.5,shY+U];w=[e[0]-side*6+s,e[1]+1];hk='fist';hd=[-side,0];ts=-1;
     extra=()=>{p.r(Math.round(w[0]-side*3.5),Math.round(w[1])-12,2,15,'#8a5a32');p.r(Math.round(w[0]-side*3.5)-1,Math.round(w[1])-14,4,3,'#8a5a32')};break}
-   case 'knit':{const s=still?0:(Math.floor(t*5+ph+side)%2);e=[shX+side*1.5,shY+U];w=[e[0]-side*6,e[1]+1+s];hk='fist';hd=[-side,0];ts=-1;
+   case 'knit':{const s=still?0:(sin(t*7+ph+side*1.6)+1)*.7;e=[shX+side*1.5,shY+U];w=[e[0]-side*6,e[1]+1+s];hk='fist';hd=[-side,0];ts=-1;
     if(side>0)extra=()=>{p.r(-7,Math.round(shY)+10,14,8,'#e0577a');p.dither(-7,Math.round(shY)+10,14,8,'#f6a0b5');p.r(-9,Math.round(shY)+5,1,14,'#d8d4cf');p.r(8,Math.round(shY)+5,1,14,'#d8d4cf')};break}
    case 'write':{const s=side>0?wob(1.5,9):0;e=[shX+side*1.5,shY+U];w=[e[0]-side*7+s,e[1]+1];hk='fist';hd=[-side,.2];ts=-1;
     if(side>0)extra=()=>p.r(Math.round(w[0])-6,Math.round(w[1])-5,1,7,'#f2c84b');break}
@@ -222,9 +247,16 @@ function drawHuman(p,kind,o){
     extra=()=>{const cx=Math.round(w[0]+side*1),cy=Math.round(w[1]+3);p.r(cx,cy,2,-cy,C.cane||'#6b4a2a');p.r(cx-2,cy-1,5,2,C.cane||'#6b4a2a')};break}
    case 'thumb':{e=[shX+side*1.5,shY+U];w=[e[0]-side*5,e[1]-7];hk='thumb';hd=[-side,.15];ts=-side;break}
    case 'explain':{const b=wob(1.6,3.2);e=[shX+side*2,shY+U];w=[e[0]+side*6,e[1]-5+b];hk='open';hd=[side*.8,-.6];ts=-1;break}
-   default:{const sw_=side<0?swing:-swing;e=[shX+side*2,shY+U];w=[shX+side*2.8,shY+U+F+sw_];hk='relaxed';hd=[side*.12,1];ts=side;
+   default:{const sw_=side<0?swing:-swing,br_=still?0:sin(t*1.9+ph+side*.4)*.7;e=[shX+side*(2+br_*.3),shY+U];w=[shX+side*(2.8+br_*.6),shY+U+F+sw_];hk='relaxed';hd=[side*.12,1];ts=side;
     if(!still&&!walk&&((t*.45+ph+side*1.3)%5)<.35)hk='fist';/* now and then the hand closes */}
   }
+  return {e,w,hk,hd,ts,extra}};
+ /* the last pose of each actor, to glide from one gesture to the next */
+ let mem=null;if(!still&&o.id){mem=MEM.get(o.id);if(!mem||mem.kind!==kind||t<mem.seen-.05||t-mem.seen>.5)MEM.set(o.id,mem={kind,pose,prev:pose,t0:t-1,seen:t});if(mem.pose!==pose){mem.prev=mem.pose;mem.pose=pose;mem.t0=t}mem.seen=t}
+ const mk=mem?ease((t-mem.t0)/.5):1,[pL,pR]=mk<1?(POSES[mem.prev]||POSES.idle):[aL,aR];
+ const arm=(side,kA)=>{const shX=side<0?ux+1.2:ux+sw-1.2,shY=ty+4.2;
+  let {e,w,hk,hd,ts,extra}=target(side,kA,shX,shY);
+  if(mk<1){const A=target(side,side<0?pL:pR,shX,shY),arc=sin(mk*Math.PI)*2.4*side;e=[lerp(A.e[0],e[0],mk)+arc,lerp(A.e[1],e[1],mk)];w=[lerp(A.w[0],w[0],mk)+arc,lerp(A.w[1],w[1],mk)];if(mk<.5){hk=A.hk;hd=A.hd;ts=A.ts;extra=A.extra}else if(mk<.8)extra=null}
   /* the sleeve: round shoulder, the upper arm, the elbow and the forearm tapering to the wrist */
   const A=blob();A.cap(shX,shY,e[0],e[1],rS,rE);A.cap(e[0],e[1],w[0],w[1],rE+(kA==='cross'?.4:0),rW+(kA==='cross'?.4:0));const shoulderEdge=(x,y)=>{const near=Math.hypot(x+.5-shX,y+.5-shY)<rS+2.2;if(inTorso(x,y)||inTorso(x+side,y))return near||y<shY?1:2;return y<shY+1&&near&&!inTorso(x-side*3,y)?0:0};
   A.draw(p,kA==='cross'&&side>0?sleeveD:sleeve,null,shoulderEdge);
@@ -243,13 +275,17 @@ function drawHuman(p,kind,o){
  if(pose==='cross'){arm(1,aR);arm(-1,aL)}else{arm(-1,aL);arm(1,aR)}
 
  /* ---- head (the original portrait) ---- */
- const blink=!still&&((t*0.9+ph)%3.7)<.12,talk=!!o.talk&&!still&&(Math.floor(t*8)%2===0);
+ const blink=!still&&((t*0.9+ph)%3.7)<.12,talk=!!o.talk&&!still&&(sin(t*14+ph)+sin(t*8.3)*.7>.1);
  const hc=headFor(kind,o,blink,talk);
- p.img(hc,-16,top);
+ /* the head is never stock still: a glance to a side now and then, and it nods while talking */
+ const glance=still||walk?0:ease((sin(t*.31+ph*3)-.55)*4)*1.1-ease((-sin(t*.31+ph*3)-.7)*4)*1.1,nod=!!o.talk&&!still?sin(t*5.2+ph)*.6:0;
+ headImg(p,hc,-16+glance,top+nod+(still?0:breath*.15));
  if(S.outfit==='blouse'&&C.ear){p.r(-9,top+13,1,2,C.ear);p.r(8,top+13,1,2,C.ear)}
  if(sick){p.r(ux-2,ty+1,sw+4,S.torso-6,'#5d7fb0');p.dither(ux-2,ty+1,sw+4,S.torso-6,'#7d9fd0',3);p.r(ux-2,ty+1,sw+4,1,'#9db7e0')}
  if(o.item)drawItem(p,o.item,ty,sw,kid);
+ c.restore();
 }
+const MEM=new Map();
 const POSES={idle:['down','down'],wave:['down','up'],point:['down','forward'],cross:['cross','cross'],hip:['hip','hip'],handhip:['down','hip'],
  hold:['hold','hold'],stir:['down','stir'],knit:['knit','knit'],write:['down','write'],cane:['down','cane'],thumb:['down','thumb'],cheer:['up','up']};
 
@@ -273,6 +309,8 @@ function drawTorso(p,S,C,ux,ty,sw,hw,o,t){const h=S.torso,cx=0;
   /* folds pulling from the armpits towards the waist */
   for(let k=0;k<5;k++){const y=ty+Math.round(h*.42)+k*2;if(y>=ty+h-3)break;p.r(-Math.floor(sw/2)+3+Math.round(k*.6),y,2,1,D1);p.r(Math.floor(sw/2)-5-Math.round(k*.6),y,2,1,D2)}
   p.r(-Math.floor(sw/2)+5,ty-1,sw-10,1,o2)}
+ /* seams at the shoulders and a stitched hem */
+ for(const d of [-1,1]){for(let j=3;j<12;j+=1)p.r(d*(sw/2-3.5-j*.12),ty+j,.5,1,dk(topC,.3))}for(let x=-hw/2+2;x<hw/2-2;x+=2)p.r(x,ty+h-2,1,.5,lt(topC,.22));
  switch(S.outfit){
   case 'suit':{/* white shirt, pink tie, blue lapels, gold pin: as in his portrait */
    p.poly([[cx-6,ty],[cx+6,ty],[cx+2,ty+18],[cx-2,ty+18]],C.shirt);
@@ -312,28 +350,45 @@ function drawItem(p,item,ty,sw,kid){
 /* ---------- pets: the portrait head on a sitting body ---------- */
 function drawPet(p,kind,o){const t=o.t||0,still=!!o.still,dog=kind==='dog';
  const key=o.state==='sick'?VARIANT(kind,'sick'):kind,rows=dog?[4,22]:[3,22];
- const blink=!still&&(t*0.8%3.1)<.12;
+ const blink=!still&&(t*0.8%3.1)<.12,sick=o.state==='sick';
  const ck='pet|'+key+(blink?'|b':'');let hc=CACHE.get(ck);
  if(!hc){let R=SP[key].slice(rows[0],rows[1]+1).map(r=>r.split(''));
   if(blink){const ey=dog?[10,11]:[13,14],eye=dog?'c':'d';const cols=new Set();
    for(let y=ey[0];y<=ey[1];y++){const r=R[y-rows[0]],above=R[ey[0]-rows[0]-1];for(let x=8;x<=23;x++)if(r[x]===eye&&y<=ey[1]){r[x]=above[x]==='.'?r[x-1]:above[x];cols.add(x)}}
    const r=R[ey[1]-rows[0]];const xs=[...cols];if(xs.length){const L=xs.filter(x=>x<16),Rr=xs.filter(x=>x>=16);[L,Rr].forEach(g=>{if(!g.length)return;for(let x=Math.min(...g);x<=Math.max(...g);x++)r[x]=eye})}}
   hc=headCanvas(ck,R.map(r=>r.join('')),PAL[key]||PAL[kind])}
- const body=dog?'#f1ede4':'#e8913a',bodyD=dog?'#d8d2c6':'#c06a20',patch=dog?'#5e3f2a':'#c06a20';
- const wag=still?0:Math.round(sin(t*(dog?12:4))*2);
- p.alpha(.25,()=>p.ell(0,0,15,3,'#000'));
- /* tail */
- part(p,10,-14+wag,5,4,dog?patch:body);part(p,13,-19+wag,4,7,dog?patch:body);
- /* sitting body */
- block(p,-12,-22,24,18,body);if(dog){p.r(4,-20,7,6,patch);p.r(-10,-12,5,4,patch)}else for(let i=-9;i<10;i+=4)p.r(i,-21,2,6,bodyD);
- part(p,-11,-6,8,6,body);part(p,3,-6,8,6,body);p.r(-9,-2,1,1,bodyD);p.r(-7,-2,1,1,bodyD);p.r(5,-2,1,1,bodyD);p.r(7,-2,1,1,bodyD);
- /* collar with tag */
- p.r(-8,-23,16,2,dog?'#d23b3b':'#3e7fb8');p.r(-1,-22,2,2,'#f2b84b');
- p.img(hc,-16,-22-(rows[1]-rows[0]+1)+1);
- if(o.state!=='sick'&&dog&&!still&&Math.floor(t*2)%2===0)p.r(-1,-24,3,3,'#e0577a');
- if(o.state==='sick'){p.r(-13,-21,26,12,'#5d7fb0');p.dither(-13,-21,26,12,'#7d9fd0',3)}
+ const body=dog?'#f1ede4':'#e8913a',bodyD=dog?'#d8d2c6':'#c06a20',patch=dog?'#5e3f2a':'#c06a20',belly=dog?'#fffdf6':'#f6c487';
+ const br=still?0:sin(t*(dog?sick?2.4:5.5:2.2)),happy=!still&&!sick;
+ p.alpha(.3,()=>p.ell(1,0,17,3,'#000'));
+ /* tail: a chain that bends along its length; the dog wags it fast, the cat curls it slowly */
+ {const T=blob();let x=9,y=-6,a=dog?-.55:-.25;const n=dog?5:7,seg=dog?3.4:3.3,tip=[];
+  for(let i=0;i<n;i++){const w=happy?sin(t*(dog?11:1.8)-i*(dog?.35:.7))*(dog?.2:.22)*(dog?1:i/n+.3):0;a+=(dog?-.2:-.27)+w;const nx=x+Math.cos(a)*seg,ny=y+Math.sin(a)*seg;T.cap(x,y,nx,ny,(dog?2.7:2.3)-i*.22,(dog?2.5:2.2)-i*.22);if(i===n-1)tip.push(nx,ny);x=nx;y=ny}
+  T.draw(p,dog?patch:body);const E=blob();E.cap(tip[0],tip[1],tip[0],tip[1],dog?1.3:1.1,1);E.draw(p,dog?body:belly,dk(dog?patch:body,.2));
+  if(!dog)for(let i=2;i<7;i+=2)p.r(9+i*1.7,-7-i*2.4,2.4,.5,bodyD)}
+ /* haunches, then the chest that rises as it breathes, then the front legs and paws */
+ const inB=blob();inB.cap(0,-17,0,-8,9+br*.35,11.5);
+ for(const d of [-1,1]){const H=blob();H.cap(d*7.5,-9,d*9.5,-5,5.4,5);H.draw(p,body);const F=blob();F.cap(d*11,-2,d*13.5,-1.8,2.2,2.3);F.draw(p,body)}
+ inB.draw(p,body);
+ if(dog){const q=blob();q.cap(5.4,-17,7,-13,3.4,2.6);q.draw(p,patch,dk(body,.18));const q2=blob();q2.cap(-9,-8,-7.5,-6,2.6,2);q2.draw(p,patch,dk(body,.18))}
+ else for(let i=0;i<3;i++){for(const d of [-1,1])p.r(d*(8.6-i*.5)-(d<0?0:3),-15+i*3.4,3,1,bodyD)}
+ /* the chest fur */
+ {const C_=blob();C_.cap(0,-18,0,-12,4.6+br*.3,3);C_.draw(p,belly,dk(belly,.12),()=>1);for(let i=-2;i<=2;i++)p.r(i*1.8-.3,-11.4+Math.abs(i)*-.8,.5,2.2,dk(belly,.14))}
+ for(const d of [-1,1]){const L=blob();L.cap(d*3.6,-13,d*3.8,-2.6,2.7,2.1);L.draw(p,body,dk(body,.4),(x,y)=>y<-10?1:0);const P_=blob();P_.cap(d*3.8-.9,-1.7,d*3.8+.9,-1.7,2,2);P_.draw(p,dog?body:belly,dk(body,.45));
+  for(const k of [-.9,.7])p.r(d*3.8+k,-1.6,.5,1.8,dk(body,.4))}
+ /* collar with a tag that swings */
+ {const C_=blob();C_.cap(-6.6,-22.4,0,-21,1.3,1.3);C_.cap(0,-21,6.6,-22.4,1.3,1.3);C_.draw(p,dog?'#d23b3b':'#3e7fb8');const sw_=still?0:sin(t*3.1)*.5;p.r(-1.2+sw_,-21,2.4,2.6,'#f2b84b');p.r(-.8+sw_,-20.6,.8,.8,'#fff1b0')}
+ const hd=still?0:dog?br*.35:sin(t*.6)*.8;
+ headImg(p,hc,-16+(dog||still?0:hd),-22-(rows[1]-rows[0]+1)+1+(dog?hd:br*.3));
+ /* the tongue while it pants */
+ if(!sick&&dog&&!still){const l=Math.max(0,sin(t*1.3)*2+.6);if(l>.05){const len=Math.min(1,l)*(2.6+br*.7);p.r(-1.2,-24.2+hd,2.8,len,'#e0577a');p.r(-.1,-24.2+hd,.5,len*.8,'#a83a59')}}
+ if(sick){const B_=blob();B_.cap(-7,-14,7,-14,8,8);B_.draw(p,'#5d7fb0');for(let x=-11;x<12;x+=4)p.r(x,-20,1,11,'#7d9fd0');p.r(-13,-15,26,1,'#9db7e0')}
 }
 
-/* moving boxes, for the eviction ending (in world units) */
-function drawBoxes(p,x,fy){const B=(bx,by,w,h)=>{p.r(bx,by,w,h,'#8a6234');p.r(bx+.5,by+.5,w-1,h-1,'#b8874e');p.r(bx+.5,by+.5,w-1,1.5,'#d0a066');p.r(bx+w/2-.25,by,.5,h,'#8a6234');p.r(bx+2,by+h/2,6,2,'#efe9dc')};
- p.alpha(.28,()=>p.ell(x,fy,20,2,'#000'));B(x-18,fy-14,18,14);B(x+1,fy-12,16,12);B(x-10,fy-26,16,12);p.r(x+4,fy-20,8,8,'#3d8b4f');p.r(x+6,fy-24,4,4,'#2e6e3d')}
+/* moving boxes, for the eviction ending (in world units): three faces, tape, labels and creases */
+function drawBoxes(p,x,fy){const B=(bx,by,w,h)=>{const d=3.2;p.poly([[bx,by],[bx+d,by-d*.8],[bx+w+d,by-d*.8],[bx+w,by]],'#d8ac70');p.poly([[bx+w,by],[bx+w+d,by-d*.8],[bx+w+d,by+h-d*.8],[bx+w,by+h]],'#7a5428');
+  p.r(bx,by,w,h,'#8a6234');p.grad(bx+.5,by+.5,w-1,h-1,[[0,'#c6955a'],[1,'#a2743e']]);p.r(bx+.5,by+.5,w-1,.8,'#e2b880');
+  p.r(bx+w*.42,by,w*.16,h*.45,'#dcc094');p.poly([[bx+w*.42+d,by-d*.8],[bx+w*.58+d,by-d*.8],[bx+w*.58,by],[bx+w*.42,by]],'#e8d0a4');p.r(bx+w*.1,by+h*.55,w*.34,h*.26,'#efe9dc');for(let k=0;k<3;k++)p.r(bx+w*.13,by+h*.6+k*1.1,w*(.26-k*.05),.45,'#6a6458');
+  p.r(bx+w*.72,by+h*.3,.6,3,'#5a3a1a');p.r(bx+w*.84,by+h*.3,.6,3,'#5a3a1a');p.r(bx+w*.68,by+h*.3+3.6,w*.22,.5,'#5a3a1a');p.r(bx+1,by+h*.2,w*.2,.5,'#8a6234')};
+ p.alpha(.3,()=>p.ell(x+2,fy,23,2.4,'#000'));B(x-19,fy-14,18,14);B(x+3,fy-12,16,12);B(x-11,fy-27,16,12);
+ /* grandma's plant on top and a rolled rug */
+ p.r(x+7,fy-18,7,6,'#b5643a');p.r(x+6.4,fy-18.6,8.2,1.4,'#d07a4a');for(const [dx,dy,w] of [[8,-24,2.4],[10.5,-26,2.6],[12.5,-23,2.4],[7,-21,2],[11,-21,3]]){p.r(x+dx,fy+dy,w,4,'#3d8b4f');p.r(x+dx+.4,fy+dy,.8,2.6,'#6ab06a')}}

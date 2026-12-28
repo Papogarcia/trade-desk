@@ -36,6 +36,16 @@ Las etapas 0 y 1 repiten mucho código. Para que 8 etapas tengan el mismo nivel 
 - Cada etapa aporta: `src/chain/stageNN/{data,cases,grade,lessons}.js` + `src/chain/stNN.js` (vistas y apps del cargo, inducción, guía).
 - `view.js` despacha por un registro de etapas en vez de `S.stg===0`.
 
+## Pedidos de Juan del 28 dic. 2026 (tarde) — experiencia y arte
+- **Inducción:** espera a que se deje de escribir, avisa «Hecho», deja tiempo y permite quedarse (`tour0.js`). La luz sigue la casilla y el panel no la tapa (`desk0.js`, `spotOn`). La prueba «primer día» de cada etapa mide con `window.__guideBad` que ningún paso termine sin luz o tapado.
+- **Cinemáticas:** ritmo pausado, frase anterior, texto que se minimiza (`src/cinematics/player.js`).
+- **Luz:** `src/chain/art/lux.js` (oficinas; color + material) y `src/cinematics/art/relight.js` (lobby, niveles 1 y 2, lobby de la cadena, cinemáticas, oficina de Juan; sobre el cuadro terminado; toma las lámparas de `glow()`). Las pruebas la apagan (`store.NOLUX`); para verla: `window.__LUX=1`.
+- **Fluidez:** `src/core/pace.js`, hasta 60 cuadros por segundo y baja solo si el equipo no alcanza.
+- **Personajes, animales y máquinas:** `src/cinematics/art/actors.js`, para los dos mundos de dibujo (`hdPen()` en las escenas viejas). **Muebles:** `src/cinematics/art/furniture.js`.
+- **Celular:** composiciones propias (`src/scene/mobile.js`; en cada oficina, `draw…Mobile` cuando el ancho es menor de 260 unidades). No se recorta el escenario del computador.
+- **Ver el diseño:** mensajes de Juan que se minimizan (`juanSay`, se guarda en `G.juanMin`), botón «Ver la escena» (`src/ui/seeScene.js`) y ampliar la oficina (`sceneBtn`). Pruebas: `tests/chain/scene-view.spec.mjs`, `guide-pace.spec.mjs`.
+- **Página privada:** se arma desde lo guardado en git, con las etapas 2–6 abiertas (pasos en «Artefacto de prueba»).
+
 ## Siguiente paso
 Estado al 28 dic. 2026, tarde (Bogotá). Rama `cadena-exportadora`. **Etapa 6 cerrada. Sigue la etapa 7, en un chat nuevo: programarla con el diseño de abajo.**
 
