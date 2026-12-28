@@ -39,7 +39,7 @@ Las etapas 0 y 1 repiten mucho código. Para que 8 etapas tengan el mismo nivel 
 ## Siguiente paso
 Estado al 28 dic. 2026, 10:45 (hora de Bogotá). Último commit: 54f6a78. Suite completa después de los arreglos: 449 pasan, 111 omitidas, 0 fallan (13,2 min). Ninguna etapa nueva está cerrada todavía (siguen «Próximamente» para jugadores; se juegan en el build de pruebas).
 
-**Rondas hechas:** etapa 2 evaluación 1 y 2 + sabotaje 1; etapa 3 evaluación 1; etapa 4 revisión de preguntas + evaluación 1; etapa 5 revisión de preguntas + sabotaje 1 + evaluación 1 (grupo A 3,35 antes de los arreglos 53); etapa 6 revisión de preguntas. Arreglos en FALLAS 26–53 (último commit 196348f).
+**Rondas hechas:** etapa 2 evaluación 1 y 2 + sabotaje 1; etapa 3 evaluación 1; etapa 4 revisión de preguntas + evaluación 1; etapa 5 revisión de preguntas + sabotaje 1 + evaluación 1 (grupo A 3,35 antes de los arreglos 53); etapa 6 revisión de preguntas. Arreglos en FALLAS 26–53 (último commit 196348f). Suite completa: 451 pasan, 111 omitidas, 0 fallan.
 
 **Etapa 2 · pendientes** (`docs/evaluacion/ETAPA-2-RONDA-2.md`): P8 cambio de tarifa durante el día; P10 objetos propios del escritorio de ventas; P16–P17 opciones de tono y razón de usar FCA; dificultad progresiva. Luego sabotaje 2 y evaluación 3.
 **Etapa 3 · pendientes** (`docs/evaluacion/ETAPA-3-RONDA-1.md`): lote de menos de 16 unidades (DECISIONES); dificultad progresiva; ronda 2 y sabotaje.
