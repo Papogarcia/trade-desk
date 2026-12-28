@@ -29,7 +29,7 @@ test('primer día de la etapa 3: la inducción explica el puesto, el estudiante 
  await stepIs(page,13);await go('[data-app="cold"]');await go('[data-room="fruit"]');await fill(page,'#in_temp','6');await page.locator('#chkLogger').check();
  await stepIs(page,14);await go('[data-app="insp"]');for(const k of ['qLetter','qN','qAc','qRe'])await fill(page,'#in_'+k,p[k]);
  await stepIs(page,15);await fill(page,'#in_qDef',p.qDef);await go('input[name=qdec][value=accept]');
- await stepIs(page,16);await go('[data-app="list"]');for(const k of ['plPallets','plNet','plGross'])await fill(page,'#in_'+k,p[k]);await go('[data-km="res:pass"]');await go('[data-km="act:ship"]');
+ await stepIs(page,16);await go('[data-app="list"]');for(const k of ['plPallets','plNet','plGross'])await fill(page,'#in_'+k,p[k]);await go('[data-km="res:pass"]');await go('[data-km="act:ship"]');await fill(page,'#in_mDef',p.mail.def);await fill(page,'#in_mAc',p.mail.ac);
  await stepIs(page,17);await go('#tSeal');
  await expect(page.locator('.z-score .z-big')).toHaveText('100',{timeout:6000});
  const C=await page.evaluate(()=>JSON.parse(localStorage.getItem('tradeDesk.game')).chain);expect(C.s03.induct).toBeTruthy();expect(C.s03.runs.length).toBe(1);
@@ -47,7 +47,7 @@ test('práctica de la etapa 3: estiba de madera con marca inválida y origen sin
  await go('[data-app="cold"]');await go(`[data-room="${p.room}"]`);if(p.temp==='amb')await go('#tAmb');else await fill(page,'#in_temp',p.temp);if(p.logger)await page.locator('#chkLogger').check();
  await go('[data-app="insp"]');for(const k of ['qLetter','qN','qAc','qRe','qDef'])await fill(page,'#in_'+k,p[k]);await go(`input[name=qdec][value=${p.qDec}]`);
  await go('[data-app="list"]');const pl=await page.evaluate(()=>{const S=window.__td.chainState(),X=window.__td.s03.expected(S.c,S.ans);return X});
- await fill(page,'#in_plPallets',pl.pallets);await fill(page,'#in_plNet',pl.totNet);await fill(page,'#in_plGross',pl.totGross);await go(`[data-km="res:${p.mail.res}"]`);await go(`[data-km="act:${p.mail.act}"]`);
+ await fill(page,'#in_plPallets',pl.pallets);await fill(page,'#in_plNet',pl.totNet);await fill(page,'#in_plGross',pl.totGross);await go(`[data-km="res:${p.mail.res}"]`);await go(`[data-km="act:${p.mail.act}"]`);await fill(page,'#in_mDef',p.mail.def);await fill(page,'#in_mAc',p.mail.ac);
  await expect(page.locator('#seal')).toBeEnabled();await go('#seal');
  await expect(page.locator('.z-score .z-big')).toHaveText('80',{timeout:6000});
  await expect(page.locator('.z-items')).toContainText(/NIMF 15/);await expect(page.locator('.z-src').first()).toContainText('NIMF 15');

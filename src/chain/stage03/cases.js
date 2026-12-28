@@ -32,13 +32,19 @@ function inspection(r,c,pl){const fam=DEFECTS3[PACK3[c.product].defects],pick=a=
 
 /* pallet offers of the supplier: always at least one compliant option; prices vary per case (estimado del juego) */
 function offers(r,force){const faults=['noTreat','noCountry','hand','sticker','badCode','noMark'],pick=a=>a[Math.floor(r()*a.length)];
- const woodOk={id:'o1',type:'wood',fault:'none',sup:'Estibas La Sabana S.A.S.',code:'CO-'+(1000+Math.floor(r()*8999))+'-HT',price:14+Math.floor(r()*6)};
- const woodBad={id:'o2',type:'wood',fault:force&&force.fault||pick(faults),sup:'Maderas El Rincón',code:'CO-'+(1000+Math.floor(r()*8999)),price:9+Math.floor(r()*4)};
+ /* fictional suppliers: which one sells the faulty wood changes every case, so only the mark tells */
+ const sups=['Estibas La Sabana S.A.S.','Maderas El Rincón','Estibas del Altiplano','Maderas Funza S.A.S.','Embalajes Tibitó'];
+ const i1=Math.floor(r()*sups.length);let i2=Math.floor(r()*(sups.length-1));if(i2>=i1)i2++;
+ const woodOk={id:'o1',type:'wood',fault:'none',sup:sups[i1],code:'CO-'+(1000+Math.floor(r()*8999))+'-HT',price:11+Math.floor(r()*9)};
+ const woodBad={id:'o2',type:'wood',fault:force&&force.fault||pick(faults),sup:sups[i2],code:'CO-'+(1000+Math.floor(r()*8999)),price:0};
+ /* the faulty wood is the cheapest offer only about half the time */
+ woodBad.price=r()<.5?Math.max(7,woodOk.price-1-Math.floor(r()*4)):woodOk.price+1+Math.floor(r()*5);
  const ply={id:'o3',type:'ply',fault:'none',sup:'Aglomerados Andinos',price:16+Math.floor(r()*8)};
  const plastic={id:'o4',type:'plastic',fault:'none',sup:'Plastiestibas',price:24+Math.floor(r()*10)};
  /* sometimes the valid wood pallet is the cheapest, sometimes the presswood one */
- if(force&&force.cheap==='ply'||!force&&r()<.35)ply.price=woodOk.price-1-Math.floor(r()*2);
+ if(force&&force.cheap==='ply'||!force&&r()<.35)ply.price=Math.max(8,woodOk.price-1-Math.floor(r()*2));
  if(force&&force.cheap==='wood')ply.price=Math.max(ply.price,woodOk.price+2);
+ if(force&&force.fault)woodBad.price=Math.max(7,woodOk.price-3);
  const list=[woodOk,woodBad,ply,plastic];for(let i=list.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[list[i],list[j]]=[list[j],list[i]]}
  list.forEach((o,i)=>o.id='o'+(i+1));return list}
 

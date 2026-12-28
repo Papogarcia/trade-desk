@@ -30,7 +30,7 @@ export function grade3(c,a){const X=expected3(c,a),items=[],miss=new Set(),later
  add('pallet','ispm',10,comp,'ispm',['A pallet that complies with ISPM 15','Una estiba que cumple la NIMF 15'],null,null,'ispm');
  add('pallet','cheap',5,comp&&off.price===X.best.price,'cheap',['The cheapest pallet that complies','La estiba más barata que cumple'],null,null,'cost');
  /* 3 · shipping marks */
- add('label','origin',5,originOk(a.lOrigin),'origin',['Country of origin in English','País de origen en inglés'],null,null,c.dest==='us'?'origin':'marks');
+ add('label','origin',5,originOk(a.lOrigin),c.dest==='us'?'origin':'marks',['Country of origin in English','País de origen en inglés'],null,null,c.dest==='us'?'origin':'marks');
  add('label','contents',2,!a.lContents&&has(a,'lMark'),'marks',['No description of the contents on the outer box','Sin describir el contenido en la caja'],null,null,'marks');
  add('label','pkgs',2,num(a.lN)===X.lN,'marks',['Package count "1 of N"','Número de bultos «1 de N»'],null,null,'marks');
  add('label','weights',4,near(num(a.lGross),X.lGross,.5)&&near(num(a.lNet),X.lNet,.5)&&num(a.lGross)>num(a.lNet),'marks',['Gross and net weight per box','Pesos bruto y neto por caja'],null,null,'weight');
@@ -42,7 +42,7 @@ export function grade3(c,a){const X=expected3(c,a),items=[],miss=new Set(),later
  /* 4 · cold chain */
  const R=X.temp,perish=!!R,t=String(a.temp).trim();
  /* passion fruit gives off ethylene; roses and the other fresh cut flowers are sensitive: they never share a room */
- const flower=c.product==='rose'||(c.product.startsWith('fl_')&&c.product!=='fl_preserved'&&c.product!=='fl_roseplant'),eth=(c.product==='gulupa'&&a.room==='rose')||(flower&&a.room==='fruit');
+ const flower=c.product==='rose'||(c.product.startsWith('fl_')&&c.product!=='fl_preserved'),eth=(c.product==='gulupa'&&a.room==='rose')||(flower&&a.room==='fruit');
  add('cold','room',5,a.room===X.room,eth?'eth':'temp',['Storage room','Cuarto de almacenamiento'],null,eth?'compat':tempSrc(c.product),eth?'eth':'temp');
  const tv=num(a.temp),tOk=perish?Number.isFinite(tv)&&tv>=R[0]&&tv<=R[1]:t==='amb';
  add('cold','temp',7,tOk,'temp',['Set-point inside the range of the product','Temperatura dentro del rango del producto'],null,tempSrc(c.product),'temp');
@@ -59,11 +59,12 @@ export function grade3(c,a){const X=expected3(c,a),items=[],miss=new Set(),later
  add('list','plNet',1,near(num(a.plNet),X.totNet,Math.max(1,X.totNet*.005)),'pallets',['Total net weight','Peso neto total'],null,null,'weight');
  add('list','plGross',1,near(num(a.plGross),wantGross,Math.max(1,wantGross*.005)),'pallets',['Total gross weight','Peso bruto total'],null,null,'weight');
  const m=a.mail||{},want=X.qDec==='accept'?['pass','ship']:['fail','hold'];
- add('list','mail',2,m.res===want[0]&&m.act===want[1],'aql',['Reply to the buyer with the true result','Respuesta al comprador con el resultado real']);
+ add('list','mail',1,m.res===want[0]&&m.act===want[1],'aql',['Reply to the buyer with the true result','Respuesta al comprador con el resultado real']);
+ add('list','mailFig',1,num(m.def)===c.defective&&num(m.ac)===X.qAc,'aql',['The figures in the reply (defective units and Ac)','Las cifras de la respuesta (defectuosas y Ac)']);
  for(const k of Object.keys(MAX3))parts[k]=items.filter(i=>i.part===k).reduce((s,i)=>s+i.pts,0);
  const score=Object.values(parts).reduce((s,v)=>s+v,0);
  const handoff={stage:3,product:c.product,qty:c.qty,dest:c.dest,destPlace:c.destPlace,buyer:c.buyer,mode:c.mode,term:c.term,ship:c.ship,ref:c.ref,
-  pallets:Number.isFinite(pa)?pa:null,palletType:off?off.type:null,totNet:num(a.plNet),totGross:num(a.plGross),dims:dims,maxH:c.maxH,
+  pallets:Number.isFinite(num(a.plPallets))?num(a.plPallets):Number.isFinite(pa)?pa:null,palletBase:off?PALLETS3[off.type].base:null,palletType:off?off.type:null,totNet:num(a.plNet),totGross:num(a.plGross),dims:dims,maxH:c.maxH,
   heightOk:!over,ispmOk:comp,originOk:originOk(a.lOrigin),symsOk:symOk,tempOk:tOk&&!eth,released:a.qDec==='accept',lotOk:decOk,room:a.room,temp:a.temp,logger:!!a.logger,marks:{mark:a.lMark,dest:a.lDest,po:a.lPO,origin:a.lOrigin,syms:(a.syms||[]).slice()},carry:c.carry||null,pi:c.pi||null,mark:c.mark,boxDims:boxOf(c.product),netBox:PACK3[c.product].net,grossBox:PRODUCTS2[c.product].kg,po:c.ref};
  return {score,max:100,parts,items,miss:[...miss],later:[...later],exp:X,handoff}}
 
@@ -72,5 +73,5 @@ export function perfect3(c){const X=expected3(c,{offer:bestOffer(c).id});
  return {perLayer:String(X.perLayer),layers:String(X.layers),perPallet:String(X.perPallet),pallets:String(X.pallets),full:String(X.full),offer:X.best.id,
   lMark:X.lMark,lDest:X.lDest,lPO:X.lPO,lN:String(X.lN),lGross:String(X.lGross),lNet:String(X.lNet),lL:String(X.lL),lW:String(X.lW),lH:String(X.lH),lOrigin:'poc',lContents:false,syms:X.syms.slice(),
   room:X.room,temp:X.temp?String(X.temp[0]+(X.temp[1]-X.temp[0])/2):'amb',logger:X.logger,qLetter:X.qLetter,qN:String(X.qN),qAc:String(X.qAc),qRe:String(X.qRe),qDef:String(X.qDef),qDec:X.qDec,
-  plPallets:String(X.pallets),plNet:String(X.totNet),plGross:String(X.totGross),mail:X.qDec==='accept'?{res:'pass',act:'ship'}:{res:'fail',act:'hold'}}}
+  plPallets:String(X.pallets),plNet:String(X.totNet),plGross:String(X.totGross),mail:X.qDec==='accept'?{res:'pass',act:'ship',def:String(c.defective),ac:String(X.qAc)}:{res:'fail',act:'hold',def:String(c.defective),ac:String(X.qAc)}}}
 export const prOf3=g=>Math.round(100*g.score/g.max);

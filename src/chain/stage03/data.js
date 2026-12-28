@@ -20,7 +20,7 @@ export const PACK3={
  swim:{net:6.8,iu:P2('piece','pieza'),iuPl:P2('pieces','piezas'),per:40,cold:null,sym:['dry'],defects:'swim'}};
 /* the other flowers that can arrive from stage 1: same packing family as the rose; per = bunches, stems or trays per box */
 for(const k of Object.keys(PRODUCTS2).filter(k=>k.startsWith('fl_'))){const P=PRODUCTS2[k],fresh=!['fl_preserved','fl_roseplant'].includes(k),unitE=P.unit[0].match(/\d+ (\w+)/)[1],unitS=P.unit[1].match(/\d+ (\w+)/)[1];
- PACK3[k]={net:Math.round(P.kg*.86*10)/10,iu:P2(unitE.replace(/s$/,''),unitS.replace(/s$/,'')),iuPl:P2(unitE,unitS),per:P.per,cold:fresh?'rose':k==='fl_roseplant'?'fruit':null,sym:fresh||k==='fl_roseplant'?['temp','up']:['dry','up'],defects:'flower'}}
+ PACK3[k]={net:Math.round(P.kg*.86*10)/10,iu:P2(unitE.replace(/s$/,''),unitS.replace(/s$/,'')),iuPl:P2(unitE,unitS),per:P.per,cold:fresh||k==='fl_roseplant'?'rose':null,sym:fresh||k==='fl_roseplant'?['temp','up']:['dry','up'],defects:'flower'}}
 export const boxOf=p=>PRODUCTS2[p].box||PACK3[p].box;
 
 /* cold rooms of the packing house: the fruit room and the flower room (fictional plant) */
@@ -56,7 +56,7 @@ export const PALLETS3={
 /* ISPM 15 mark faults the student must spot */
 export const MARK_FAULTS={
  none:P2('Valid mark: IPPC symbol, country code, producer code and treatment code','Marca válida: símbolo CIPF, código de país, código del productor y código del tratamiento'),
- noTreat:P2('The treatment code (HT or MB) is missing','Falta el código del tratamiento (HT o MB)'),
+ noTreat:P2('The treatment code (HT, MB, DH or SF) is missing','Falta el código del tratamiento (HT, MB, DH o SF)'),
  noCountry:P2('The two-letter ISO country code is missing','Falta el código ISO de dos letras del país'),
  hand:P2('The mark is hand-drawn','La marca está hecha a mano'),
  sticker:P2('The mark is a stick-on label','La marca es una etiqueta adhesiva'),
@@ -134,11 +134,12 @@ export const SRC3={
  compat:P2('UC Davis Postharvest Center, Compatibility chart for short-term transport or storage (ethylene below 1 ppm; keep producers and sensitive products apart) — consulted 28 Dec. 2026','UC Davis Postharvest Center, tabla de compatibilidad para transporte o almacenamiento corto (etileno bajo 1 ppm; separar productores y sensibles) — consultado el 28 dic. 2026'),
  aql:P2('U.S. DoD, MIL-STD-105E (1989): 3.1, 4.9.1, 4.10.1.1, tables I and II-A (numbers kept in ANSI/ASQ Z1.4 and ISO 2859-1). Values pending validation by a quality expert — consulted 28 Dec. 2026','U.S. DoD, MIL-STD-105E (1989): 3.1, 4.9.1, 4.10.1.1, tablas I y II-A (números conservados en ANSI/ASQ Z1.4 e ISO 2859-1). Valores pendientes de validación por un experto en calidad — consultado el 28 dic. 2026'),
  policy:P2('Ruta Andina Export internal policy: packing purchases and temperature loggers (fictional company; game estimate)','Política interna de Ruta Andina Export: compras de empaque y registradores de temperatura (empresa ficticia; estimado del juego)'),
+ gameT:P2('Rose plants 2–8 °C and preserved flowers dry at ambient temperature: estimates of the game, pending validation','Plantas de rosa a 2–8 °C y flores preservadas en seco a temperatura ambiente: estimados del juego, pendientes de validación'),
  plan:P2('The forwarder\'s instruction in the case and the arithmetic of the pallet plan (pallet tares: game estimate)','La instrucción del agente de carga del caso y la aritmética del plan de estiba (taras de estiba: estimado del juego)'),
  job:P2('Real job offers in Colombia (elempleo, computrabajo, magneto365) — consulted 28 Dec. 2026','Ofertas de empleo reales en Colombia (elempleo, computrabajo, magneto365) — consultado el 28 dic. 2026')};
 export const RULE_SRC3={layer:'plan',layers:'plan',pallets:'plan',ispm:'ispm',cheap:'policy',origin:'cfr',marks:'marks',syms:'iso780',temp:'rose',eth:'compat',logger:'policy',aql:'aql'};
 /* temperature source depends on the product */
-export const tempSrc=p=>p==='rose'?'rose':p==='gulupa'?'passion':p==='physalis'?'physalis':p.startsWith('fl_')&&p!=='fl_preserved'&&p!=='fl_roseplant'?'temperate':'plan';
+export const tempSrc=p=>p==='rose'?'rose':p==='gulupa'?'passion':p==='physalis'?'physalis':p==='fl_roseplant'||p==='fl_preserved'?'gameT':p.startsWith('fl_')?'temperate':'plan';
 
 /* what each mistake causes later in the chain (stage number) */
 export const LATER3={
