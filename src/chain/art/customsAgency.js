@@ -19,10 +19,11 @@ function statusBoard(p,x,y,w,h,t){p.r(x-1,y-1,w+2,h+2,'#15181c');p.r(x,y,w,h,'#1
   p.r(x+w*.56,ry,w*.4,rh-2,['#2f7d47','#d9a441','#2f7d47','#b8372d'][k])}}
 function desk(p,x,y,w,h,t){p.r(x,y,w,h,'#5a4636');p.r(x,y,w,2,'#7a604a');
  /* stacked files */for(let i=0;i<4;i++)p.r(x+w*.06,y-2-i*2,18,2,['#e9c46a','#d9a441','#f2e2b0','#c9a24a'][i]);
- /* screen with the simulated customs form */const mx=x+w*.38;p.r(mx,y-15,24,13,'#1c2026');p.r(mx+1,y-14,22,11,'#f3f6f9');p.r(mx+1,y-14,22,2,'#2f5d3a');
+ /* screen with the simulated customs form */const mx=x+w*.38;p.r(mx,y-15,24,13,'#1c2026');p.r(mx+1,y-14,22,11,'#f3f6f9');p.r(mx+1,y-14,22,3.4,'#2f5d3a');p.text('SAE · ADUANA',mx+2,y-13.9,'#ffffff',2.8);
  for(let i=0;i<4;i++){p.r(mx+3,y-11+i*2,5,.8,'#7d8a99');p.r(mx+9,y-11+i*2,10,.8,i===Math.floor(t)%4?'#1f6fd1':'#c9d1da')}p.r(mx+11,y-2,2,2,'#1c2026');
- /* the rubber stamp going down now and then, and its pad */const up=Math.max(0,S(t*1.2))*3;p.r(x+w*.72,y-3,8,3,'#2b3138');p.r(x+w*.72+1,y-2.5,6,2,'#b8372d');
- p.r(x+w*.85,y-8-up,4,5,'#6b4a2e');p.r(x+w*.85-1,y-3-up,6,2,'#2b3138')}
+ /* the rubber stamp going down now and then, and its pad */const up=Math.max(0,S(t*1.2))*3;p.r(x+w*.7,y-3,12,3,'#2b3138');p.r(x+w*.7+1,y-3.4,10,1.6,'#b8372d');
+ /* stamped sheet, then the wooden handle with its rubber base */const sx=x+w*.83;p.r(sx-3,y-.8,16,1,'#f7f2e2');p.r(sx,y-.8,8,1,'#b8372d');
+ p.ell(sx+4,y-14-up,2.6,2.6,'#8a5a34');p.r(sx+2.6,y-12.5-up,2.8,6.5,'#6b4a2e');p.r(sx-.5,y-6-up,9,2.6,'#4a3220');p.r(sx-.5,y-3.4-up,9,1.6,'#b8372d')}
 export function drawCustomsAgency(p,{W,H=90,t=0}){const narrow=W<190;
  p.r(0,0,W,H,'#e8e2d6');p.r(0,H*.6,W,H*.4,mix('#d9d0bf','#cfc5b2',.5));p.r(0,H*.6,W,1.5,'#b8ad98');
  if(!narrow)cabinets(p,W*.03,H*.2,W*.2,H*.4);

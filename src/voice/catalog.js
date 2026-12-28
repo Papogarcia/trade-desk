@@ -32,7 +32,7 @@ import {narrationTexts5,CINE5} from '../chain/st05.js';
 import {LESSONS5,TIPS5,CALL5,GLOSS5,handoverMail,fwdOptionsMail} from '../chain/stage05/lessons.js';
 import {tourCase5,demoCase5} from '../chain/stage05/cases.js';
 import {narrationTexts6,CINE6} from '../chain/st06.js';
-import {LESSONS6,TIPS6,CALL6,GLOSS6,handoverMail6,ticketMail6} from '../chain/stage06/lessons.js';
+import {LESSONS6,TIPS6,CALL6,GLOSS6,handoverMail6,ticketMail6,fwdMail6} from '../chain/stage06/lessons.js';
 import {tourCase6,demoCase6} from '../chain/stage06/cases.js';
 export function collectVoiceTexts(){const out=[],seen=new Set();
  const add=(who,text,pack,packTitle)=>{if(!text||/\{who\}/.test(text))return;if(/\{name\}/.test(text))add(who,String(text).replace(/\{name\}/g,'analyst'),pack,packTitle);text=stripName(String(text),'{name}');if(/\{name\}/.test(text))return;for(const s of sentences(String(text).replace(/^"|"$/g,''))){const id=voiceId(who,s);if(seen.has(id))continue;seen.add(id);out.push({id,who,text:s,pack,packTitle})}};
@@ -97,7 +97,7 @@ export function collectVoiceTexts(){const out=[],seen=new Set();
  /* stage 6 · customs */
  LESSONS6.forEach((l,i)=>add('juan',l.phrase,`chain06-${i}`,`Chain · stage 6 customs · ${l.t[0]}`));
  [...Object.values(TIPS6),...Object.values(CALL6)].forEach(t=>add('juan',t[0].replace(/<[^>]+>/g,''),'chain06-tips','Chain · stage 6 customs · Juan'));
- for(const c of [tourCase6(),demoCase6()]){add('juan',handoverMail6(c,'en').replace(/\n+/g,' '),'chain06-mail-en','Chain · stage 6 customs · emails');if(c.seeds.gross&&c.seeds.gross.k==='ticket')add('juan',ticketMail6(c,'en',c.seeds.gross.v).replace(/\n+/g,' '),'chain06-mail-en','Chain · stage 6 customs · emails')}
+ for(const c of [tourCase6(),demoCase6()]){add('juan',handoverMail6(c,'en').replace(/\n+/g,' '),'chain06-mail-en','Chain · stage 6 customs · emails');add('juan',fwdMail6(c,'en').replace(/\n+/g,' '),'chain06-mail-en','Chain · stage 6 customs · emails');if(c.seeds.gross&&c.seeds.gross.k==='ticket')add('juan',ticketMail6(c,'en',c.seeds.gross.v).replace(/\n+/g,' '),'chain06-mail-en','Chain · stage 6 customs · emails')}
  CINE6.scene.shots.forEach(sh=>(sh.lines||[]).forEach(l=>add(l.en?l.who:'narrator',l.t[0],'cine-chain6','Scene · chain6')));
  try{const N=narrationTexts6();N.en.forEach(t=>add('narrator',t,'chain06-narr-en','Chain · stage 6 customs · tutorials (English)'))}catch(e){console.warn(e)}
  Object.values(GLOSS6).forEach(g=>add('juan',g[1],'glossary','Glossary examples'));

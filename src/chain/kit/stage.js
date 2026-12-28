@@ -24,6 +24,8 @@ import {st,T,CSS,chainData} from '../view.js';
 
 export {resultCode} from './code.js';
 import {resultCode} from './code.js';
+import {carryLater,inheritedOf} from './inherit.js';
+import {inheritedHTML} from './desk.js';
 
 /* lesson options are shown in a fixed shuffled order (the right one is not always first); data-o keeps the original index */
 export function lessonOrder(Lz,k,i){const n=Lz.opts[k].length,h=[...String(Lz.q&&Lz.q[0]||i)].reduce((x,ch)=>(x*31+ch.charCodeAt(0))>>>0,7+i);const ord=[...Array(n).keys()];for(let m=n-1;m>0;m--){const j=(h>>>(m*3))%(m+1);[ord[m],ord[j]]=[ord[j],ord[m]]}if(n>1&&ord[0]===Lz.a&&(h%3)!==0){const t=ord[0];ord[0]=ord[1];ord[1]=t}return ord}
@@ -47,7 +49,9 @@ export function makeStage(def){
    const no=document.getElementById('mNo');if(no)no.onclick=()=>{document.getElementById('layer').innerHTML='';delete D.wip;saveG();S['wipAsked'+key]=false;start(mode)};return}
   S['wipAsked'+key]=false;
  const base=today(),prev=chainData().lastHandoff||null;let c;
-  if(mode==='chain')c=def.genCase(20270101+D.runs.length,Math.max(1,D.runs.filter(r=>r.mode==='chain').length+1),base,{from:prev});
+  /* what earlier stages of this same shipment left wrong and shows up here (each stage saves it when it closes) */
+  const inh=mode==='chain'&&prev?inheritedOf(chainData().pendingLater,def.n):[];
+  if(mode==='chain'){c=def.genCase(20270101+D.runs.length,Math.max(1,D.runs.filter(r=>r.mode==='chain').length+1),base,{from:prev,inherit:inh.map(x=>x.k)});c.inherit=inh}
   else if(mode==='demo')c=def.demoCase();
   else if(mode==='tour')c=def.tourCase();
   else c=def.genCase((Date.now()%100000)+7,D.idx,base,{});
@@ -68,7 +72,7 @@ export function makeStage(def){
   const D=data(),guided=S.mode==='tour';if(S.mode==='practice')D.idx++;if(!guided)for(const r of g.miss)D.nb[r]=(D.nb[r]||0)+1;
   if(!guided)D.best=Math.max(D.best,g.score);D.runs.push({d:today(),mode:S.mode,sc:g.score,m:g.miss,secs:S.secs,hints:S.ui.hints|0});if(D.runs.length>200)D.runs=D.runs.slice(-200);
   if(S.tour){D.induct=today();D.idx=Math.max(D.idx,1);endTour(S)}
-  S.newBadges=guided?[]:award(D,S,g);S.guided=guided;if(S.mode==='chain'){const C=chainData();C.lastHandoff=g.handoff;C.lastStage=def.n;const lat=Array.isArray(C.pendingLater)?C.pendingLater:[];C.pendingLater=[...lat.filter(x=>x.from!==def.n),...g.later.map(k=>({from:def.n,k,st:def.LATER[k].st}))]}
+  S.newBadges=guided?[]:award(D,S,g);S.guided=guided;if(S.mode==='chain'){const C=chainData();C.lastHandoff=g.handoff;C.lastStage=def.n;carryLater(C,def.n,g.later.map(k=>({k,st:def.LATER[k].st,t:def.LATER[k].t})))}
   saveG();setTimeout(()=>{o.remove();S.stamping=false;S.screen='result';render();window.scrollTo(0,0)},store.RM?350:1100)}
 
  /* ---------- result ---------- */
@@ -81,11 +85,12 @@ export function makeStage(def){
   <div class="czTop"><button class="btn2 czBack" id="czHub">‹ ${L('Export chain','Cadena exportadora')}</button><span class="z-sp"></span><span class="chip">${esc(c.ref)}</span></div>
   <div class="czJuan" style="border:1px solid var(--line);border-radius:12px;margin-bottom:10px"><span class="czAv" aria-hidden="true">${sp('boss',3)}</span><p><b>Juan:</b> ${T(js)} ${sayBtn(js[0])}</p></div>
   <div class="czCard"><div class="z-score"><span class="z-big">${g.score}</span><div><h2>${lab}</h2><p class="z-lead" style="margin:4px 0 0">${S.secs?L(`Time: ${Math.floor(S.secs/60)}:${String(S.secs%60).padStart(2,'0')}`,`Tiempo: ${Math.floor(S.secs/60)}:${String(S.secs%60).padStart(2,'0')}`):''}${def.summary?' · '+def.summary(S):''}${S.ui&&S.ui.hints?L(` · Calls to Juan: ${S.ui.hints}`,` · Llamadas a Juan: ${S.ui.hints}`):''}</p></div></div>
-   <div class="z-bars">${def.PARTS.map(([k,n])=>`<div><span>${esc(T(n))}</span><i><span style="width:${Math.round(g.parts[k]/def.MAX[k]*100)}%"></span></i><span>${g.parts[k]}/${def.MAX[k]}</span></div>`).join('')}</div>
+   <div class="z-bars">${def.PARTS.filter(([k])=>!(g.na||[]).includes(k)).map(([k,n])=>`<div><span>${esc(T(n))}</span><i><span style="width:${Math.round(g.parts[k]/def.MAX[k]*100)}%"></span></i><span>${g.parts[k]}/${def.MAX[k]}</span></div>`).join('')}</div>${(g.na||[]).length&&def.naNote?`<p class="z-lead" style="margin:6px 0 0">${T(def.naNote)}</p>`:''}
    ${(S.newBadges||[]).length?`<div class="z-badges">${S.newBadges.map(k=>`<span class="z-badge" title="${esc(T([BADGES[k][2],BADGES[k][3]]))}">🏅 <b>${esc(T([BADGES[k][0],BADGES[k][1]]))}</b><small>${esc(T([BADGES[k][2],BADGES[k][3]]))}</small></span>`).join('')}</div>`:''}</div>
   ${bad.length?`<h2 style="margin:18px 0 8px">${L('What to fix, and why','Qué corregir y por qué')}</h2><div class="z-items">${bad.map(i=>itemHTML(i,S)).join('')}</div>`:`<p class="z-lead" style="margin:14px 0">${T(def.allRight)}</p>`}
   ${def.extraResult?def.extraResult(S):''}
   ${g.later.length?`<h2 style="margin:18px 0 8px">${L('What this would cause later in the chain','Lo que esto causaría más adelante en la cadena')}</h2><div class="z-later">${g.later.map(k=>{const x=def.LATER[k];return `<div><span class="z-stn">${L('St.','Et.')} ${x.st}</span><span><b>${esc(T(CHAIN_STAGES[x.st].role))}</b> · ${esc(T(x.t))}</span></div>`}).join('')}</div>`:`<p class="z-lead" style="margin:14px 0">${L('Nothing from this stage will cause problems later in the chain.','Nada de esta etapa causará problemas más adelante en la cadena.')}</p>`}
+  ${(c.inherit||[]).length?`<h2 style="margin:18px 0 8px">${L('What came from earlier stages','Lo que venía de etapas anteriores')}</h2><div class="z-later" id="inhRes">${inheritedHTML(c.inherit)}</div>`:''}
   ${S.mode==='chain'&&nx?`<div class="czCard" style="margin-top:14px"><h3>${L(`Handover to stage ${nx.n}`,`Relevo a la etapa ${nx.n}`)}</h3>${def.handoffHTML(g.handoff)}<p style="margin:6px 0 0;color:var(--soft)">${L(`Next: stage ${nx.n}, ${nx.t[0]} (${nx.role[0].toLowerCase()}).`,`Sigue: etapa ${nx.n}, ${nx.t[1]} (${nx.role[1].toLowerCase()}).`)}</p></div>`:''}
   <div class="czCard" style="margin-top:14px"><h3>${L('Result code for the teacher','Código de resultado para el profesor')}</h3><p style="margin:4px 0 8px;color:var(--soft);font-size:14px">${C.name?L('Copy it and send it to your teacher. It only has your name, the score and the rules you missed.','Cópialo y envíaselo a tu profesor. Solo tiene tu nombre, el puntaje y las reglas que fallaste.'):L('Write your name in the chain menu so the code carries it.','Escribe tu nombre en el menú de la cadena para que el código lo lleve.')}</p><div class="z-code" id="rcode">${esc(code)}</div><button class="btn2" id="cpy" style="margin-top:8px">${L('Copy code','Copiar código')}</button></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:14px"><button class="btn2" id="czSol">${L('See this case solved','Ver este caso resuelto')}</button>${S.mode==='practice'?`<button class="btn" id="czAgain">${L('Next case','Siguiente caso')} ›</button>`:S.mode==='chain'&&nx&&nx.ready?`<button class="btn" id="czNextSt">${L(`Go on to stage ${nx.n}`,`Seguir a la etapa ${nx.n}`)} ›</button>`:`<button class="btn" id="czHub2">${L('Back to the chain','Volver a la cadena')}</button>`}</div>

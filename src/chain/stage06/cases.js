@@ -20,22 +20,28 @@ function docOf(c,h){const pi=(h.doc4&&h.doc4.pi)||{},inv=(h.doc4&&h.doc4.inv)||{
  const total=n0(inv.total,pi.total,c.qty*((PRODUCTS2[c.product]||{cost:[30,30]}).cost||[30,30])[0]/0.72);
  const freight=freightIn6(c.term)?n0(pi.freight,r2(total*0.1)):0,ins=insIn6(c.term)?n0(pi.premium,r2(total*0.0045)):0;
  const hsRaw=String(inv.hs||pi.hs||P.hs||''),hs=/\d{4}/.test(hsRaw)?hsRaw:P.hs;
- return {hs,qty:n0(c.qty),pallets:n0(inv.pallets,h.pl&&h.pl.pallets),net:n0(inv.net,h.pl&&h.pl.net),gross:n0(inv.gross,h.pl&&h.pl.gross),total:r2(total),freight:r2(freight),ins:r2(ins),term:c.term,
+ /* the packing list (stage 3, from the scale) rules over the figures copied in the invoice (stage 4) */const L=h.pl||{};
+ return {hs,qty:n0(c.qty),pallets:n0(L.pallets,inv.pallets),net:n0(L.net,inv.net),gross:n0(L.gross,inv.gross),total:r2(total),freight:r2(freight),ins:r2(ins),term:c.term,
   country:DESTS2[c.dest].country,invNo:h.invNo||c.invNo}}
-const digits=s=>String(s??'').replace(/\D/g,'').replace(/0+$/,'');
-export const hsSame=(a,b)=>digits(a)!==''&&digits(a)===digits(b);
+/* invoice figures that differ from the packing list: shown side by side on the desk */
+function invDiffOf(d,h){const inv=(h.doc4&&h.doc4.inv)||{},o={};for(const k of ['pallets','net','gross']){const v=n0(inv[k]);if(v!=null&&Math.abs(v-d[k])>(k==='pallets'?0:.5))o[k]=v}return o}
+/* same subheading: the six HS digits complete, and the national digits only when both write them */
+const digits=s=>String(s??'').replace(/\D/g,'');
+export const hsSame=(a,b)=>{const x=digits(a),y=digits(b);if(x.length<6||y.length<6||x.length>10||x.slice(0,6)!==y.slice(0,6))return false;return x.slice(6).replace(/0+$/,'')===y.slice(6).replace(/0+$/,'')}
+const six=s=>digits(s).slice(0,6);
 
-/* inspection slots: physical ones need the cargo in the terminal (received before the cut-off); every one must end
+/* inspection slots: all need the cargo in the terminal (received before the cut-off; for the documentary one this is
+   the prudent choice of the game, see DECISIONES); every one must end
    before the carrier's release time; a "next departure" choice is right only when no slot works */
-export function slotOk6(c,s){if(!s||s.roll)return false;const ins=INSP6[c.mode];if(s.t+ins>c.rel+1e-9)return false;if(s.t<c.now-1e-9)return false;
- if(!(c.arrive<=c.cut+1e-9))return false;if(c.sel==='phys'&&s.t<c.arrive-1e-9)return false;return true}
-export const slotFault6=(c,s)=>!s?null:s.roll?null:s.t<c.now-1e-9?'past':!(c.arrive<=c.cut+1e-9)?'missed':c.sel==='phys'&&s.t<c.arrive-1e-9?'early':s.t+INSP6[c.mode]>c.rel+1e-9?'late':null;
+export function slotOk6(c,s){if(!s||s.roll||c.noPolice)return false;const ins=INSP6[c.mode];if(s.t+ins>c.rel+1e-9)return false;if(s.t<c.now-1e-9)return false;
+ if(!(c.arrive<=c.cut+1e-9))return false;if(s.t<c.arrive-1e-9)return false;return true}
+export const slotFault6=(c,s)=>!s?null:s.roll?null:c.noPolice?'police':s.t<c.now-1e-9?'past':!(c.arrive<=c.cut+1e-9)?'missed':s.t<c.arrive-1e-9?'early':s.t+INSP6[c.mode]>c.rel+1e-9?'late':null;
 export const anyOk6=c=>c.slots.some(s=>slotOk6(c,s));
 function slotsFor(r,c){const pick=a=>a[Math.floor(r()*a.length)],ins=INSP6[c.mode],hf=x=>Math.round(x*2)/2,L=[];
- const lo=Math.max(c.now,c.sel==='phys'?c.arrive:c.now),hi=c.rel-ins,okWin=hi>=lo-1e-9&&c.arrive<=c.cut+1e-9;
- if(okWin){const a=Math.ceil(lo*2)/2;L.push(a);if(hi-a>=1&&r()<.6)L.push(hf(a+Math.max(.5,Math.floor((hi-a)*r()*2)/2)))}
- /* decoys: before the cargo is in the terminal (physical only) and ending after the release time; never before now */
- if(c.sel==='phys'&&c.arrive-c.now>=1){const n=pick([0,1,1,2]);for(let i=0;i<n;i++)L.push(hf(Math.max(Math.ceil(c.now*2)/2,c.arrive-pick([.5,1,1.5,2]))))}
+ const lo=Math.max(c.now,c.arrive),hi=c.rel-ins,okWin=hi>=lo-1e-9&&c.arrive<=c.cut+1e-9;
+ if(okWin){const a=Math.ceil(lo*2)/2;L.push(a);if(!c.tight&&hi-a>=1&&r()<.35)L.push(hf(a+Math.max(.5,Math.floor((hi-a)*r()*2)/2)))}
+ /* decoys: before the cargo is in the terminal and ending after the release time; never before now */
+ if(c.arrive-c.now>=1){const all=[.5,1,1.5,2,2.5].map(x=>hf(c.arrive-x)).filter(t=>t>=c.now&&t<c.arrive),n=pick([0,1,2,3]);for(let i=0;i<n&&all.length;i++)L.push(all.splice(Math.floor(r()*all.length),1)[0])}
  const nl=pick([1,1,2]);for(let i=0;i<nl;i++)L.push(hf(Math.max(c.now,hi)+pick([.5,1,1.5,2,3])));
  const uniq=[...new Set(L.map(x=>Math.round(x*2)/2))].sort((a,b)=>a-b);
  const out=uniq.map((t,i)=>({id:'s'+(i+1),t}));out.push({id:'roll',roll:true});return out}
@@ -55,7 +61,17 @@ export function genCase6(seed,idx,base,opt={}){const r=rng(seed*7919+idx*104729+
  c.sel=opt.sel||(r()<.25?'auto':r()<.45?'doc':'phys');
  /* practice: now and then the truck of stage 5 is delayed on the road and misses the cut-off */
  c.delay=false;if(!fromChain&&c.diff>=2&&c.sel!=='auto'&&!opt.sel&&r()<.15){c.arrive=c.cut+pick([.5,1,2]);c.delay=true}
+ /* mistakes of earlier stages (full chain): each one changes this case */
+ const inh=Array.isArray(opt.inherit)?opt.inherit:[];c.tight=inh.includes('truck');
+ if(inh.includes('ponal')){c.sel='phys';c.noPolice=true}
+ const P=prod5(c.product);c.hsReal=P.hs&&six(c.doc.hs)!==six(P.hs)?P.hs:null;
+ /* the next departure, when this one is lost (game estimate: a day by air, a week by sea) */
+ c.next=c.dep+(c.mode==='air'?24:168);
  c.rel=c.dep-RELEASE6[c.mode];c.now=Math.floor(Math.min(c.arrive,c.cut)-(c.mode==='air'?3:20));
+ /* the RUT without code 22 had to be updated first: the SAE is filed after the cargo is in the terminal */
+ c.rutLate=inh.includes('rut');if(c.rutLate)c.now=Math.min(c.arrive,c.cut)+(c.mode==='air'?.5:4);
+ c.invDiff=invDiffOf(c.doc,h);
+ if(!fromChain&&c.sel==='doc'&&!opt.sel&&c.diff>=1&&r()<.5)c.invDiff={gross:r1(c.doc.gross*(1+pick([-1,1])*pick([.04,.06,.09])))};
  /* permits in the file (numbers are fictional), plus documents that exist but do not support the SAE */
  c.permits={};const yy=String(c.base).slice(2,4)||'27';
  if(c.need.includes('fito'))c.permits.fito=`CFE-${yy}-${String(100000+Math.floor(r()*899999))}`;
@@ -69,6 +85,8 @@ export function genCase6(seed,idx,base,opt={}){const r=rng(seed*7919+idx*104729+
   for(const k of picked){if(k==='var')c.seeds.gross={k:'var',v:r1(c.doc.gross*(1+pick([-1,1])*pick([.003,.005,.008])))};
    if(k==='ticket')c.seeds.gross={k:'ticket',v:r1(c.doc.gross*(1+pick([.025,.03,.04])))};
    if(k==='extra')c.seeds.pkgs={k:'extra'}}}
+ /* a documentary review can also meet a certified weighing that came after the packing list */
+ if(c.sel==='doc'&&c.diff>=1&&!Object.keys(c.invDiff).length&&r()<.6)c.seeds.gross={k:'ticket',v:r1(c.doc.gross*(1+pick([.025,.03,.04])))};
  if(opt.seeds)c.seeds=opt.seeds(c);
  c.h={vgm:h.vgm??null,pl:h.pl,opt:h.opt,doc4:h.doc4,portName:h.portName,shc:h.shc||null,buyerFwd:h.buyerFwd||null,equip:h.equip||null,ctrNo:h.ctrNo||null,seal:h.seal||null,pay:(h.doc4&&h.doc4.pi&&h.doc4.pi.pay)||null};c.slots=slotsFor(r,c);c.from5={onTime:!!h.onTime,reviewOk:h.reviewOk!==false,arriveGuess:c.arriveGuess};
  return c}

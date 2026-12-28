@@ -2,6 +2,7 @@
    sellar, el resultado (puntaje, qué corregir y por qué con su fuente, informe modelo, lo que causaría más adelante,
    código para el profesor), las insignias, las lecciones con Juan y el repaso del cuaderno de errores.
    Su progreso se guarda aparte (store.G.chain.s00), así las partidas de la etapa 1 no cambian. */
+import {carryLater} from './kit/inherit.js';
 import {store} from '../core/store.js';
 import {app,esc,today} from '../core/util.js';
 import {L,ix} from '../i18n/i18n.js';
@@ -60,7 +61,7 @@ export function seal00(){const S=st();if(S.stamping||!S.c||S.stg!==0)return;S.st
  const D=chainData00();if(S.mode==='practice')D.idx++;for(const r of g.miss)D.nb[r]=(D.nb[r]||0)+1;
  D.best=Math.max(D.best,g.score);D.runs.push({d:today(),mode:S.mode,sc:g.score,goal:S.c.goal,m:g.miss,secs:S.secs,hints:S.ui.hints|0,eh:S.ans.emailHelp?1:0});if(D.runs.length>200)D.runs=D.runs.slice(-200);
  if(S.tour){D.induct=today();D.idx=Math.max(D.idx,1);endTour(S)}
- S.newBadges=award(D,S,g);if(S.mode==='chain')D.lastHandoff=g.handoff;saveG();
+ S.newBadges=award(D,S,g);if(S.mode==='chain'){D.lastHandoff=g.handoff;carryLater(chainData(),0,g.later.map(k=>({k,st:LATER00[k].st,t:LATER00[k].t})))}saveG();
  setTimeout(()=>{o.remove();S.stamping=false;S.screen='result';render();window.scrollTo(0,0)},store.RM?350:1100)}
 
 /* ---------- result ---------- */

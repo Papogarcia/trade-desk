@@ -19,6 +19,7 @@ import {tourShow,tourCheck,quitTour,endTour} from '../tour0.js';
 import {mountLive} from '../art/live.js';
 import {st,T,CSS,chainData} from '../view.js';
 import {saveG} from '../../core/state.js';
+import {CHAIN_STAGES} from '../stage0/data.js';
 
 const P2=(en,es)=>[en,es];
 export const DT=(en,es)=>SIM()==='es'?es:en;
@@ -40,6 +41,7 @@ const KCSS=`<style>
 .kIn:focus{outline:3px solid #f2b84b;outline-offset:1px}.kIn.k-ok{border-color:#2f7d47}.kIn.k-bad{border-color:#b8372d}
 .kSel{font:600 14px Inter;padding:6px 8px;border-radius:6px;border:2px solid #c3ccd7;background:#fff;color:#1b2430;max-width:100%}
 .kNote{font-size:12.5px;color:#5b6676;margin:6px 0}.kWarn{font-size:13px;color:#8a2b23;margin:6px 0}
+.kInh{margin:8px 0;padding:8px 12px;border-radius:8px;background:var(--wall2);border:1px solid var(--line)}.kInh summary{cursor:pointer;font-weight:700;min-height:28px}.kInh .z-later{margin-top:6px}
 .kGrid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}@media(max-width:700px){.kGrid2{grid-template-columns:minmax(0,1fr)}}
 .kDoc{background:#fffdf7;border:1px solid #d6ccb4;border-radius:4px;padding:14px;box-shadow:2px 3px 0 rgba(0,0,0,.15);font-size:13.5px;color:#2a241c}
 .kDoc h4{margin:0 0 8px;font:700 15px 'IBM Plex Mono',monospace;letter-spacing:.5px;text-transform:uppercase}
@@ -47,6 +49,9 @@ const KCSS=`<style>
 .kRadio{display:flex;flex-wrap:wrap;gap:6px}.kRadio label{display:flex;gap:6px;align-items:center;padding:6px 10px;border-radius:8px;border:1px solid #c3ccd7;background:#fff;font-size:13.5px;cursor:pointer;min-height:36px}
 .kRadio input{width:17px;height:17px;accent-color:#1f6fd1;color-scheme:light}.kRadio label.on{border-color:#1f6fd1;background:#eaf2fd}
 </style>`;
+
+/* the mistakes of earlier stages that show up in this one (full chain) */
+export const inheritedHTML=list=>(list||[]).map(x=>`<div><span class="z-stn">${L('St.','Et.')} ${x.from}</span><span><b>${esc(T((CHAIN_STAGES[x.from]||CHAIN_STAGES[0]).role))}</b> · ${esc(T(x.t))}</span></div>`).join('');
 
 /* ---------- the desk of one job ---------- */
 export function makeDesk(def){
@@ -71,6 +76,7 @@ export function makeDesk(def){
     <button class="dkIco" id="czGuide" title="${L('Rules','Reglas')}" aria-label="${L('Rules','Reglas')}">${svgIcon('guide')}</button><button class="dkIco" id="czHelp" title="${L('How to play','Cómo se juega')}" aria-label="${L('How to play','Cómo se juega')}">?</button></div>
    <div class="dkJuan czJuan" role="status" aria-live="polite" ${dm||S.tour?'hidden':''}><span class="dkJsp" aria-hidden="true">${sp('boss',4)}</span><p><b>Juan</b> ${T(tip)} ${dm?'':sayBtn(strip(T(tip)))}${dm?'':sayEn(strip(tip[0]))}</p></div>
   </div>
+  ${!dm&&(c.inherit||[]).length?`<details class="kInh" id="kInh" ${u.inhShut?'':'open'}><summary>⚠ ${c.inherit.length===1?L('This shipment brings 1 mistake from an earlier stage','Este envío trae 1 error de una etapa anterior'):L(`This shipment brings ${c.inherit.length} mistakes from earlier stages`,`Este envío trae ${c.inherit.length} errores de etapas anteriores`)}</summary><div class="z-later">${inheritedHTML(c.inherit)}</div></details>`:''}
   <div class="dkSwitch" role="tablist"><button class="${u.pane==='desk'?'btn':'btn2'}" data-pane="desk">🗂 ${L('Desk','Escritorio')}</button><button class="${u.pane==='pc'?'btn':'btn2'}" data-pane="pc">🖥 ${L('Computer','Computador')}${unread?` (${unread})`:''}</button></div>
   <div class="dkWs" data-pane="${u.pane}">
    <section class="dkDesk" aria-label="${L('Desk','Escritorio')}"><div class="dkObjs">${def.objs.map(([k,n,ic])=>`<button class="dkObj ${u.doc===k?'on':''}" data-obj="${k}">${ic}<span>${esc(T(n))}</span></button>`).join('')}</div>${view}</section>
@@ -92,7 +98,7 @@ export function makeDesk(def){
  /* the case in progress is saved as the student works, so a reload or a closed tab loses nothing (practice and chain) */
  const wkey='s'+String(def.n).padStart(2,'0');let wipT=0;
  function saveWip(S){if(!S||S.stg!==def.n||S.demo||S.tour||S.screen!=='desk'||!['practice','chain'].includes(S.mode)||!S.c)return;clearTimeout(wipT);
-  wipT=setTimeout(()=>{if(S.screen!=='desk'||S.stg!==def.n||S.stamping)return;try{const C=chainData(),D=C[wkey]||(C[wkey]={});const u=S.ui;D.wip={mode:S.mode,c:S.c,ans:S.ans,ui:{seen:u.seen,app:u.app,doc:u.doc,pane:u.pane,mail:u.mail,min:u.min,hints:u.hints,arrived:true},t0:S.t0,saved:Date.now()};saveG()}catch(e){}},300)}
+  wipT=setTimeout(()=>{if(S.screen!=='desk'||S.stg!==def.n||S.stamping)return;try{const C=chainData(),D=C[wkey]||(C[wkey]={});const u=S.ui;D.wip={mode:S.mode,c:S.c,ans:S.ans,ui:{seen:u.seen,app:u.app,doc:u.doc,pane:u.pane,mail:u.mail,min:u.min,hints:u.hints,inhShut:!!u.inhShut,arrived:true},t0:S.t0,saved:Date.now()};saveG()}catch(e){}},300)}
  /* keyboard users keep their place: after each re-render the focus goes back to the control they were on */
  let focusKey=null;
  const ce=v=>(window.CSS&&window.CSS.escape?window.CSS.escape(v):String(v).replace(/["\\]/g,'\\$&'));
@@ -111,6 +117,7 @@ export function makeDesk(def){
   document.querySelectorAll('[data-app]').forEach(b=>b.onclick=()=>{u.app=b.dataset.app;if(u.app==='mail'){u.mail=null;u.reply=false}u.seen['app:'+u.app]=true;A.tick();render()});
   document.querySelectorAll('[data-mail]').forEach(b=>b.onclick=()=>{u.mail=b.dataset.mail;if(!u.seen[u.mail])spend(S,2);u.seen[u.mail]=true;A.paper();render()});
   on('mBack',()=>{u.mail=null;u.reply=false;render()});on('mReply',()=>{u.reply=true;render();const t=document.querySelector('#em,.dkCompose input,.dkCompose select');if(t&&!t.readOnly)t.focus()});
+  {const d=document.getElementById('kInh');if(d)d.ontoggle=()=>{u.inhShut=!d.open;saveWip(S)}}
   on('seal',()=>{if(ready(S)&&!S.demo)def.seal()});on('czGuide',()=>rulesModal());on('czHelp',()=>helpModal());
   if(!S.demo)def.wire(S,()=>refresh(S));
   if(S.demo){spotlight(S);demoAuto(S)}else if(S.tour)tourShow(S);else clearSpot()}
