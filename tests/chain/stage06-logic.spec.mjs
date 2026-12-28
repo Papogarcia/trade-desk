@@ -127,27 +127,48 @@ test('FALLAS 63: lo heredado cambia el caso y siempre hay un camino a 100',()=>{
  for(let i=0;i<400;i++){const c5=genCase5(9500+i,i%4,'2027-01-18'),h=grade5(c5,perfect5(c5)).handoff,mk=(inh,x={})=>genCase6(i,1,FIX6,{from:{...h,...x},inherit:inh});
   const a=mk(['ponal']);expect(a.sel).toBe('phys');expect(anyOk6(a)).toBe(false);expect(perfect6(a).slot).toBe('roll');expect(handoverMail6(a,'es')).toContain('Antinarcóticos');
   const b=mk(['rut']);expect(b.now).toBeGreaterThan(Math.min(b.arrive,b.cut));expect(handoverMail6(b,'es')).toContain('código 22');
-  const t=mk(['truck']);if(t.sel!=='auto')expect(t.slots.filter(s=>slotOk6(t,s)).length).toBeLessThanOrEqual(1);
+  const t=mk(['truck'],{arrive:h.opt.cut-.5});expect(t.tight).toBe(true);expect(t.recv).toBeGreaterThan(t.arrive);for(const s of t.slots)if(slotOk6(t,s))expect(s.t).toBeGreaterThanOrEqual(t.recv);expect(mk(['truck'],{arrive:h.opt.cut-8}).tight).toBe(false);
   const d=mk(['pl'],{doc4:{...(h.doc4||{}),inv:{...((h.doc4||{}).inv||{}),gross:h.pl.gross+30}}});expect(d.doc.gross).toBe(h.pl.gross);expect(d.invDiff.gross).toBe(h.pl.gross+30);
   const w=perfect6(d);expect(item(grade6(d,{...w,sae:{...w.sae,gross:String(h.pl.gross+30)}}),'gross').ok).toBe(false);
   const s=mk(['hs'],{doc4:{...(h.doc4||{}),pi:{...((h.doc4||{}).pi||{}),hs:'9999.99'},inv:null}});expect(s.hsReal).toBeTruthy();if(s.sel!=='auto'){expect(rowsOf6(s,perfect6(s)).hs.act).toBe('fix');expect(grade6(s,perfect6(s)).handoff.hs).toBe(s.hsReal)}
   for(const c of [a,b,t,d,s]){expect(grade6(c,perfect6(c)).score).toBe(100);expect(grade6(c,emptyAns6()).score).toBe(0)}}});
 test('FALLAS 63: tipo de declaración, modo y lugar de embarque se califican contra la reserva; la casilla devuelta vale la mitad',()=>{
  many(200,c=>{const a=perfect6(c),w=o=>grade6(c,{...a,sae:{...a.sae,...o}});expect(bookingBad6(c,a)).toEqual([]);
-  expect(item(w({type:'prov'}),'type').ok).toBe(false);expect(item(w({mode:'road'}),'mode').ok).toBe(false);const g=w({place:'mde'});expect(item(g,'place').ok).toBe(false);expect(g.later).toContain('booking');
-  expect(bookingBad6(c,{...a,sae:{...a.sae,mode:'road',place:'mde'}})).toEqual(['mode','place']);const r=grade6(c,{...a,saeRej:['office','place']});expect(item(r,'office').pts).toBe(1);expect(item(r,'place').pts).toBe(1)});
+  expect(item(w({type:'prov'}),'type').ok).toBe(false);expect(item(w({mode:'road'}),'mode').ok).toBe(false);const g=w({place:'mde'});expect(item(g,'place').ok).toBe(false);expect(g.later).toContain('mode');
+  expect(bookingBad6(c,{...a,sae:{...a.sae,mode:'road',place:'mde'}})).toEqual(['mode','place']);const r=grade6(c,{...a,saeRej:['office','place']});expect(item(r,'office').pts).toBe(1);expect(item(r,'place').pts).toBe(1);expect(r.later).toEqual(['booking'])});
  many(300,c=>{const g=grade6(c,perfect6(c));expect(g.items.reduce((s,i)=>s+i.max,0)).toBe(c.sel==='auto'?70:100);expect(g.na).toEqual(c.sel==='auto'?['insp']:[])})});
-test('FALLAS 63: cada entidad recibe lo suyo y el aviso lleva la salida que corresponde al estado',()=>{const seen=new Set();
- many(800,c=>{const a=perfect6(c);if(c.sel==='phys'){expect(a.ent.ica).toBe(c.need.includes('fito')?'fito':'none');expect(a.ent.police).toBe('open');expect(item(grade6(c,{...a,ent:{...a.ent,police:'none'}}),'ent:police').ok).toBe(false)}
+test('FALLAS 63: cada entidad recibe lo suyo y el aviso lleva la salida que corresponde al estado',()=>{const seen=new Set(),asks=new Set();
+ many(800,c=>{const a=perfect6(c);if(c.sel==='phys'){expect(a.ent.ica).toBe(c.need.includes('fito')?'fito':'none');asks.add(a.ent.police);expect(a.ent.police).toBe(c.polAsk);expect(item(grade6(c,{...a,ent:{...a.ent,police:'none'}}),'ent:police').ok).toBe(false)}
   seen.add(a.notice.status+a.notice.etd);const o=['booked','next','tbc'].find(x=>x!==a.notice.etd);expect(item(grade6(c,{...a,notice:{...a.notice,etd:o}}),'etd').ok).toBe(false);
   if(a.notice.etd==='next')expect(noticeText6(c,a,'en')).toMatch(/New estimated departure: \w{3} /)});
- expect([...seen].sort()).toEqual(['clearedbooked','heldtbc','inspectionnext'])});
+ expect(asks.size).toBe(2);expect([...seen].sort()).toEqual(['clearedbooked','heldtbc','inspectionnext'])});
 test('evaluación 1: marcar todo el expediente da como mucho la mitad, la inspección documental trae diferencias y los correos usan los ocho términos del oficio',()=>{let diff=0,docs=0;
  many(1500,c=>{const a=perfect6(c);expect(grade6(c,{...a,docs:Object.fromEntries(DOC_ORDER6.map(k=>[k,true]))}).parts.docs).toBeLessThanOrEqual(10);if(c.sel==='doc'){docs++;if(c.seeds.gross||Object.keys(c.invDiff).length)diff++}
   const t=fwdMail6(c,'en')+handoverMail6(c,'en');for(const w of ['customs broker','export declaration','shipping authorization','customs inspection','held for inspection','anti-narcotics inspection','cleared for export'])expect(t).toContain(w);if(c.need.includes('fito'))expect(t).toContain('phytosanitary certificate')});
  expect(diff/docs).toBeGreaterThan(.4)});
 test('evaluación 4: escoger siempre la misma posición de cita no rinde más de la mitad',()=>{const hit={};let n=0;
- many(3000,c=>{if(c.sel==='auto'||!anyOk6(c))return;n++;c.slots.forEach((s,i)=>{if(slotOk6(c,s))hit[i]=(hit[i]||0)+1})});for(const k in hit)expect(hit[k]/n).toBeLessThan(.6)});
+ many(3000,c=>{if(c.sel==='auto'||!anyOk6(c))return;n++;c.slots.forEach((s,i)=>{if(slotOk6(c,s))hit[i]=(hit[i]||0)+1})});for(const k in hit)expect(hit[k]/n).toBeLessThan(.5)});
 test('sabotaje 18 y 19: la subpartida pide los seis dígitos completos y «no aplica» cuenta como sin flete',()=>{
  expect(hsSame('0804.4','0804.40')).toBe(false);expect(hsSame('0603110000000000000','0603.11')).toBe(false);expect(hsSame('0603.11.00.00','0603.11')).toBe(true);
  many(200,c=>{if(c.term!=='FCA')return;const a=perfect6(c);for(const v of ['N/A','no aplica','—','0'])expect(item(grade6(c,{...a,sae:{...a.sae,freight:v,ins:v}}),'freight').ok).toBe(true)})});
+
+/* evaluación ronda 2 (FALLAS 65–67): con el relevo que producen las etapas 4 y 5 de verdad */
+import {genCase4} from '../../src/chain/stage04/cases.js';
+import {grade4,perfect4} from '../../src/chain/stage04/grade.js';
+import {inheritText6,selMail6} from '../../src/chain/stage06/lessons.js';
+import {blocked6} from '../../src/chain/stage06/grade.js';
+const real=(i,f)=>{const c4=genCase4(3000+i,i%4,'2027-01-15',{}),a4=perfect4(c4);f(a4,c4);const h4=grade4(c4,a4).handoff,c5=genCase5(3000+i,1,'2027-01-18',{from:h4}),h5=grade5(c5,perfect5(c5)).handoff;return {c4,h4,c5,h5,g5:grade5(c5,perfect5(c5)),c:genCase6(i,1,FIX6,{from:h5,inherit:['pl']})}};
+test('ronda 2: el peso o las estibas mal escritos en la etapa 4 llegan como diferencia y manda la lista de empaque',()=>{
+ for(let i=0;i<60;i++){const {c4,c,g5}=real(i,(a,c)=>{a.gross=String(c.pl.gross+50);a.pallets=String(c.pl.pallets+6)});expect(g5.score).toBe(100);
+  expect(c.doc.gross).toBe(c4.pl.gross);expect(c.doc.pallets).toBe(c4.pl.pallets);expect(c.invDiff.gross).toBe(c4.pl.gross+50);expect(c.invDiff.pallets).toBe(c4.pl.pallets+6);
+  const a=perfect6(c);expect(grade6(c,a).score).toBe(100);expect(item(grade6(c,{...a,sae:{...a.sae,gross:String(c4.pl.gross+50)}}),'gross').ok).toBe(false);expect(inheritText6({k:'pl'},c)[1]).toContain('no traen')}});
+test('ronda 2: un total mal escrito en la etapa 4 no produce un FOB sin sentido y el relevo lo explica',()=>{
+ for(let i=0;i<60;i++){const {c4,c}=real(i,a=>{a.total=String(Number(String(a.total).replace(/,/g,''))/10)});expect(c.fob).toBeGreaterThan(0);expect(c.doc.total).toBeCloseTo(c4.pi.total,2);expect(handoverMail6(c,'es')).toContain('se reexpidió')}});
+test('ronda 2: otra aduana o un permiso que falta no dejan la carga autorizada, y el sistema y el aviso lo dicen',()=>{let fito=0;
+ many(600,c=>{const a=perfect6(c),other=['bog','ctg','bun'].find(k=>k!==c.port),b={...a,sae:{...a.sae,office:other}};expect(blocked6(c,a)).toBe(null);
+  expect(['inspection','held']).toContain(realStatus6(c,b));expect(grade6(c,b).handoff.cleared).toBe(false);expect(selMail6(c,'es',true)).toContain('aduana distinta');
+  if(c.need.includes('fito')&&c.sel==='phys'){fito++;const d={...a,docs:{...a.docs,fito:false}};expect(realStatus6(c,d)).not.toBe('cleared');expect(item(grade6(c,d),'ent:ica').ok).toBe(false)}});expect(fito).toBeGreaterThan(20)});
+test('ronda 2: unidades en palabras se aceptan, el texto en casillas de cifras no deja presentar y cada error tiene su propia consecuencia',()=>{
+ many(100,c=>{const a=perfect6(c),w=o=>({...a,sae:{...a.sae,...o}});expect(grade6(c,w({gross:c.doc.gross+' kilos',fob:c.fob.toFixed(2)+' dólares',qty:c.doc.qty+' tallos'})).score).toBe(100);expect(saeComplete6(c,w({net:'abc'}))).toBe(false);
+  expect(grade6(c,w({type:'prov'})).later).toEqual(['type']);expect(grade6(c,w({mode:'road'})).later).toEqual(['mode'])});
+ expect(countryOk6({...tourCase6(),dest:'us'},'the United States')).toBe(true)});

@@ -22,7 +22,7 @@ export function kitGuide(S,sg,K){const d=K.def,G=d.guide,sec=(id,title,body)=>`<
   ${sec('score',L('How it is scored','Cómo se califica'),`<div class="scroll"><table class="gt"><tr><th>${L('Part','Parte')}</th><th>${L('Points','Puntos')}</th><th>${L('What counts','Qué cuenta')}</th></tr>${d.PARTS.map(([k,n])=>`<tr><td>${esc(T(n))}</td><td>${d.MAX[k]}</td><td>${esc(T(G.score[k]))}</td></tr>`).join('')}</table></div>`)}
   ${sec('concepts',L('Concepts','Conceptos'),Object.values(G.concepts).map(c=>card(`${esc(ix()?c[1]:c[0])}${ix()&&c[0]!==c[1]?` <span class="gnote">(${esc(c[0])})</span>`:''} ${sayEn(c[0]+'. '+c[2])}`,`<p>${esc(ix()?c[3]:c[2])}</p>`)).join(''))}
   ${sec('rules',L('Rules of the job','Reglas del cargo'),d.LESSONS.map((l,i)=>card(esc(T(l.t)),`<p class="gnote">${esc(T(l.sub))}</p>${l.body[ix()?1:0].map(p=>`<p>${p}</p>`).join('')}${d.SRC[l.src]?`<p class="gnote">${L('Source','Fuente')}: ${esc(T(d.SRC[l.src]))}</p>`:''}<button class="btn2" data-les="${i}" style="margin-top:6px">${L('Do this lesson with its question','Hacer esta lección con su pregunta')} ›</button>`)).join('')
-   +card(L('The rules, one by one','Las reglas, una por una'),Object.keys(d.RULE).map(k=>`<p><b>${esc(T(d.RULE[k]))}.</b> ${esc(T(d.WHY[k]))}<br><span class="gnote">${L('Source','Fuente')}: ${esc(T(d.SRC[d.RULE_SRC[k]]))}</span></p>`).join('')))}
+   +card(L('The rules, one by one','Las reglas, una por una'),Object.keys(d.RULE).map(k=>`<p><b>${esc(T(d.RULE[k]).replace(/\.$/,''))}.</b> ${esc(T(d.WHY[k]))}<br><span class="gnote">${L('Source','Fuente')}: ${esc(T(d.SRC[d.RULE_SRC[k]]))}</span></p>`).join('')))}
   ${G.extra?sec('data',esc(T(G.extra.t)),G.extra.html()):''}
  </div>`;
  window.scrollTo(0,0);wireGuide(app);

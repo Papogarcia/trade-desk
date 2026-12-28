@@ -70,7 +70,7 @@ export function genCase5(seed,idx,base,opt={}){const r=rng(seed*7927+idx*99991+1
   const unit=pick([26.5,28,29.5,31]),total=r2(unit*qty);c.doc4={pi:{unitPrice:unit,total,hs:'0804.40.00.00',term:c.term,freight:0,premium:0},inv:null}}
  else{const c4=genCase4(seed+5,idx,base,{product:opt.product||(from?from.product:pick(wantSea?['coffee','candy']:ORDER_AIR)),buyer:opt.buyer,qty:opt.qty,from:opt.from4||null});
   const src=from||{product:c4.product,qty:c4.qty,buyer:c4.buyer,dest:c4.dest,po:c4.po,invNo:c4.invNo,pl:c4.pl,ship:c4.ship};
-  c={product:src.product,qty:src.qty,buyer:src.buyer,dest:src.dest,po:src.po||c4.po,invNo:src.invNo||c4.invNo,pl:{pallets:num0(src.inv&&src.inv.pallets,src.pl&&src.pl.pallets,c4.pl.pallets),net:num0(src.inv&&src.inv.net,src.pl&&src.pl.net,c4.pl.net),gross:num0(src.inv&&src.inv.gross,src.pl&&src.pl.gross,c4.pl.gross)},
+  c={product:src.product,qty:src.qty,buyer:src.buyer,dest:src.dest,po:src.po||c4.po,invNo:src.invNo||c4.invNo,/* cargo figures come from the packing list (the scale), not from what was copied in the invoice */pl:{pallets:num0(src.pl&&src.pl.pallets,src.inv&&src.inv.pallets,c4.pl.pallets),net:num0(src.pl&&src.pl.net,src.inv&&src.inv.net,c4.pl.net),gross:num0(src.pl&&src.pl.gross,src.inv&&src.inv.gross,c4.pl.gross)},
    palH:pick([140,150,160,170]),term:(from&&(from.pi&&from.pi.term||from.inv&&from.inv.term))||c4.pi.term||'FCA',fromChain:!!from,
    doc4:from?{pi:from.pi||null,inv:from.inv||null,originOk:from.originOk,draftsOk:from.draftsOk}:{pi:c4.pi,inv:null}};
   if(from&&from.palH)c.palH=from.palH}

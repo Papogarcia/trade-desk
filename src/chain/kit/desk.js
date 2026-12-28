@@ -51,7 +51,7 @@ const KCSS=`<style>
 </style>`;
 
 /* the mistakes of earlier stages that show up in this one (full chain) */
-export const inheritedHTML=list=>(list||[]).map(x=>`<div><span class="z-stn">${L('St.','Et.')} ${x.from}</span><span><b>${esc(T((CHAIN_STAGES[x.from]||CHAIN_STAGES[0]).role))}</b> · ${esc(T(x.t))}</span></div>`).join('');
+export const inheritedHTML=(list,say)=>(list||[]).map(x=>`<div><span class="z-stn">${L('St.','Et.')} ${x.from}</span><span><b>${esc(T((CHAIN_STAGES[x.from]||CHAIN_STAGES[0]).role))}</b> · ${esc(T(say&&say(x)||x.t))}</span></div>`).join('');
 
 /* ---------- the desk of one job ---------- */
 export function makeDesk(def){
@@ -68,6 +68,8 @@ export function makeDesk(def){
   const apps=def.apps.map(([k,n,col,bd])=>[k,n,col,bd?bd(S):0]);const unread=apps.reduce((a,x)=>a+(x[0]==='mail'?x[3]:0),0);
   const cnt=def.counter?def.counter(S):null,arrive=!dm&&!u.arrived;
   const view=u.doc&&def.views[u.doc]?def.views[u.doc](S):`<div class="dkPaper" style="max-width:560px"><h3>${L('Your desk','Tu escritorio')}</h3><p class="dkHint" style="font-size:14px">${T(def.emptyDesk)}</p></div>`;
+  /* the computer window keeps its place when the same page is drawn again */
+  const w0=document.querySelector('.dkRoom[data-stage="'+def.n+'"] .dkWin'),pg=u.app+'|'+(u.mail||''),top=w0&&w0.dataset.pg===pg?w0.scrollTop:0;
   app.innerHTML=CSS+DCSS+KCSS+(def.css||'')+`<main class="cz dkRoom ${dm||S.tour?'demo':''}" data-stage="${def.n}">
   <div class="dkScene"><canvas class="stlive" data-scene="${def.scene}" aria-hidden="true"></canvas>
    <div class="dkPlaque czTop"><button class="dkIco" id="czBk" aria-label="${dm?L('Exit the solution','Salir de la solución'):L('Exit (the case is lost)','Salir (se pierde el caso)')}" title="${dm?L('Exit the solution','Salir de la solución'):L('Exit','Salir')}">‹</button>
@@ -76,18 +78,19 @@ export function makeDesk(def){
     <button class="dkIco" id="czGuide" title="${L('Rules','Reglas')}" aria-label="${L('Rules','Reglas')}">${svgIcon('guide')}</button><button class="dkIco" id="czHelp" title="${L('How to play','Cómo se juega')}" aria-label="${L('How to play','Cómo se juega')}">?</button></div>
    <div class="dkJuan czJuan" role="status" aria-live="polite" ${dm||S.tour?'hidden':''}><span class="dkJsp" aria-hidden="true">${sp('boss',4)}</span><p><b>Juan</b> ${T(tip)} ${dm?'':sayBtn(strip(T(tip)))}${dm?'':sayEn(strip(tip[0]))}</p></div>
   </div>
-  ${!dm&&(c.inherit||[]).length?`<details class="kInh" id="kInh" ${u.inhShut?'':'open'}><summary>⚠ ${c.inherit.length===1?L('This shipment brings 1 mistake from an earlier stage','Este envío trae 1 error de una etapa anterior'):L(`This shipment brings ${c.inherit.length} mistakes from earlier stages`,`Este envío trae ${c.inherit.length} errores de etapas anteriores`)}</summary><div class="z-later">${inheritedHTML(c.inherit)}</div></details>`:''}
+  ${!dm&&(c.inherit||[]).length?`<details class="kInh" id="kInh" ${u.inhShut?'':'open'}><summary>⚠ ${c.inherit.length===1?L('This shipment brings 1 mistake from an earlier stage','Este envío trae 1 error de una etapa anterior'):L(`This shipment brings ${c.inherit.length} mistakes from earlier stages`,`Este envío trae ${c.inherit.length} errores de etapas anteriores`)}</summary><div class="z-later">${inheritedHTML(c.inherit,def.inheritText&&(x=>def.inheritText(x,c)))}</div></details>`:''}
   <div class="dkSwitch" role="tablist"><button class="${u.pane==='desk'?'btn':'btn2'}" data-pane="desk">🗂 ${L('Desk','Escritorio')}</button><button class="${u.pane==='pc'?'btn':'btn2'}" data-pane="pc">🖥 ${L('Computer','Computador')}${unread?` (${unread})`:''}</button></div>
   <div class="dkWs" data-pane="${u.pane}">
    <section class="dkDesk" aria-label="${L('Desk','Escritorio')}"><div class="dkObjs">${def.objs.map(([k,n,ic])=>`<button class="dkObj ${u.doc===k?'on':''}" data-obj="${k}">${ic}<span>${esc(T(n))}</span></button>`).join('')}</div>${view}</section>
    <section class="dkPc" aria-label="${L('Computer','Computador')}"><div class="dkMon"><div class="dkScreen"><div class="dkBar" role="tablist">${apps.map(([k,n,col,b])=>`<button class="dkApp ${u.app===k?'on':''}" style="--ac:${col}" data-app="${k}" role="tab" aria-selected="${u.app===k}"><i></i>${esc(T(n))}${b?`<span class="bd">${b}</span>`:''}</button>`).join('')}</div>
-    <div class="dkWin">${def.appViews[u.app](S)}</div></div></div></section>
+    <div class="dkWin" data-pg="${esc(pg)}">${def.appViews[u.app](S)}</div></div></div></section>
   </div>
   <div class="dkTray" ${dm?'hidden':''} ${S.tour?'data-tour':''}>
    <div style="flex:1;min-width:240px"><div class="dkSteps">${steps(S).map(([k,n,y])=>`<span class="${y?'y':''}">${esc(T(n))}</span>`).join('')}</div><div class="dkNow" style="margin-top:4px">${nowLine(S)}</div></div>
    <button class="dkSeal" id="seal" ${ready(S)&&!dm?'':'disabled'}>${esc(T(def.sealLabel))}</button></div>
   </main>${arrive?`<div class="dkArrive" id="dkArr" role="dialog" aria-label="${L('Stage','Etapa')} ${def.n}"><div class="dkArrIn"><canvas class="stlive" data-scene="${def.scene}" aria-hidden="true"></canvas>
    <div class="dkArrCap"><span class="k">${L('STAGE','ETAPA')} ${def.n}</span><h1>${esc(T(def.title))}</h1><p>${esc(def.company(c))} · ${esc(T(def.role))}</p><p class="t">${esc(def.dateLine(c))} · ${clock(0,def.startMin)}</p><small>${L('Tap to start','Toca para empezar')}</small></div></div></div>`:''}`;
+  if(top){const w=document.querySelector('.dkWin');if(w)w.scrollTop=top}
   if(arrive)arrival(S);setTimeout(mountLive,0);wire(S);saveWip(S);if(!arrive)restoreFocus(S)}
 
  function arrival(S){const el=document.getElementById('dkArr');if(!el)return;let done=false;
@@ -125,7 +128,7 @@ export function makeDesk(def){
  function callJuan(S){A.phone();spend(S,3);const n=steps(S).find(x=>!x[2]);if(n)S.ui.hints++;const t=n?def.calls[n[0]]:def.calls.done;
   modal(`<h2>📞 Juan</h2><p style="text-align:left">${T(t||def.calls.done)} ${sayBtn(strip(T(t||def.calls.done)))}${sayEn(strip((t||def.calls.done)[0]))}</p>`,L('Thanks','Gracias'))}
  function rulesModal(){A.select();
-  modal(`<h2>${L('Rules of this stage','Reglas de esta etapa')}</h2><div style="text-align:left;max-height:60vh;overflow:auto">${def.rules.map(k=>`<p style="margin:.5em 0"><b>${esc(T(def.RULE[k]))}.</b> ${esc(T(def.WHY[k]))}<br><small style="color:var(--soft)">${L('Source','Fuente')}: ${esc(T(def.SRC[def.RULE_SRC[k]]))}</small></p>`).join('')}<p style="font-size:13px;color:var(--soft)">${T(def.rulesNote)}</p></div>`,L('Close','Cerrar'),null,null,{wide:true})}
+  modal(`<h2>${L('Rules of this stage','Reglas de esta etapa')}</h2><div style="text-align:left;max-height:60vh;overflow:auto">${def.rules.map(k=>`<p style="margin:.5em 0"><b>${esc(T(def.RULE[k]).replace(/\.$/,''))}.</b> ${esc(T(def.WHY[k]))}<br><small style="color:var(--soft)">${L('Source','Fuente')}: ${esc(T(def.SRC[def.RULE_SRC[k]]))}</small></p>`).join('')}<p style="font-size:13px;color:var(--soft)">${T(def.rulesNote)}</p></div>`,L('Close','Cerrar'),null,null,{wide:true})}
  function helpModal(){A.select();modal(`<h2>${L('How this stage is played','Cómo se juega esta etapa')}</h2><div style="text-align:left">${T(def.help)}</div>`,L('Got it','Entendido'),null,null,{wide:true})}
 
  /* ---------- the solution, step by step (for class) ---------- */
@@ -151,4 +154,4 @@ export function makeDesk(def){
  if(typeof document!=='undefined'){const flag='__dkKitKeys'+def.n;if(!window[flag]){window[flag]=1;document.addEventListener('keydown',e=>{const S=store.ch;if(!S||S.stg!==def.n||!S.demo||S.screen!=='desk'||document.querySelector('#layer .modal'))return;
   if(/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName||''))return;if(e.key==='ArrowRight'){e.preventDefault();S.demo.auto=false;demoGo(S,1)}else if(e.key==='ArrowLeft'){e.preventDefault();S.demo.auto=false;demoGo(S,-1)}},true)}}
 
- return {vDesk,newUi,startDemo,refresh,ready,steps,demoLine:line,rulesModal,scene:def.scene}}
+ return {vDesk,newUi,startDemo,refresh,ready,steps,demoLine:line,rulesModal,scene:def.scene,inheritText:def.inheritText}}

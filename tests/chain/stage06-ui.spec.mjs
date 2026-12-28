@@ -80,7 +80,7 @@ test('modo cadena: los errores que dejaron las etapas 1, 4 y 5 se ven al llegar,
   opt:{id:'f2',code:'AV123',dep:20,arr:31,cut:15,fault:null},port:'bog',portName:'Bogotá, El Dorado (BOG)',doc4:{pi:{total:4321,term:'CPT',freight:400,premium:0,hs:'0810.90'},inv:{total:4321,term:'CPT',net:690,gross:812,pallets:3,hs:'0810.90'}},arrive:13,onTime:true,base:'2027-01-18'};
  const pendingLater=[{from:1,k:'ponal',st:6,t:['The Anti-narcotics inspection cannot be requested.','No se podrá pedir la inspección antinarcóticos.']},{from:4,k:'pl',st:6,t:['Export customs stops the cargo.','La aduana de salida detiene la carga.']},{from:3,k:'ispm',st:9,t:['x','NO DEBE SALIR']}];
  const e=await openGame(page,{storage:store({},'en','es',{lastHandoff:h,pendingLater})});await open6(page,go);await go('#mChain');
- await expect(page.locator('#kInh')).toContainText('2 errores de etapas anteriores');await expect(page.locator('#kInh')).toContainText('inspección antinarcóticos');await expect(page.locator('#kInh')).not.toContainText('NO DEBE SALIR');
+ await expect(page.locator('#kInh')).toContainText('2 errores de etapas anteriores');await expect(page.locator('#kInh')).toContainText('no está inscrita ante la Policía Antinarcóticos');await expect(page.locator('#kInh')).not.toContainText('NO DEBE SALIR');
  const {c,p}=await X(page);expect(c.sel).toBe('phys');expect(c.doc.gross).toBe(842);expect(c.invDiff.gross).toBe(812);expect(p.slot).toBe('roll');
  await P('desk');await go('[data-obj="inv"]');await expect(page.locator('.memo')).toContainText('la factura dice 812');
  await P('pc');await go('[data-app="mail"]');await go('[data-mail="hand"]');await expect(page.locator('.dkRead')).toContainText('anti-narcotics police module');await go('#mBack');await go('[data-mail="fwd"]');await expect(page.locator('.dkRead')).toContainText('cleared for export');
@@ -100,3 +100,12 @@ test('embarque automático: el resultado no muestra «Inspección 0/30» y dice 
  test.skip(c.sel!=='auto','sin embarque automático en 20 intentos');
  await P('pc');await go('[data-app="mail"]');await go('[data-mail="hand"]');await go('[data-app="docs"]');await doDocs(page,go,c,p);await go('[data-app="sae"]');await doSae(page,go,c,p);await go('[data-app="notice"]');await doNotice(page,go,p);await go('#seal');
  await expect(page.locator('.z-score .z-big')).toHaveText('100',{timeout:6000});await expect(page.locator('.z-bars')).not.toContainText('Inspección');await expect(page.locator('.czCard').first()).toContainText('70 puntos');expect(e).toEqual([])});
+
+test('ronda 2: el aviso de solicitud devuelta queda a la vista, el acta conserva el lugar al escoger y el expediente se bloquea con la cita',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob),P=pane(page,mob);
+ const e=await openGame(page,{storage:store({idx:1})});await open6(page,go);await go('#mPractice');await P('pc');
+ await page.evaluate(async()=>{const S=window.__td.chainState();});const {c,p}=await X(page);const other=['bog','ctg','bun'].find(k=>k!==c.port);
+ await go('[data-app="docs"]');await doDocs(page,go,c,p);await go('[data-app="sae"]');await doSae(page,go,c,p,{office:other});await expect(page.locator('#saeBad')).toBeInViewport();
+ await page.locator('#sa_office').selectOption(c.port);await go('#sendSae');test.skip(c.sel==='auto','embarque automático');
+ await go('[data-app="insp"]');await go(`input[name=slot][value="${p.slot}"]`);await go('#sendSlot');
+ if(!mob){await page.locator('[data-act="fob"]').selectOption('ok');const t=await page.evaluate(()=>{const w=document.querySelector('.dkWin');w.scrollTop=9999;const x=w.scrollTop;const s=document.querySelector('[data-act="hs"]');s.value='ok';s.onchange();return [x,document.querySelector('.dkWin').scrollTop]});expect(t[0]).toBeGreaterThan(0);expect(t[1]).toBe(t[0])}
+ await go('[data-app="docs"]');await expect(page.locator('[data-doc="inv"]')).toBeDisabled();expect(e).toEqual([])});

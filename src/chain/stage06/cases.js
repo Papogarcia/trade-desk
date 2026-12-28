@@ -21,7 +21,9 @@ function docOf(c,h){const pi=(h.doc4&&h.doc4.pi)||{},inv=(h.doc4&&h.doc4.inv)||{
  const freight=freightIn6(c.term)?n0(pi.freight,r2(total*0.1)):0,ins=insIn6(c.term)?n0(pi.premium,r2(total*0.0045)):0;
  const hsRaw=String(inv.hs||pi.hs||P.hs||''),hs=/\d{4}/.test(hsRaw)?hsRaw:P.hs;
  /* the packing list (stage 3, from the scale) rules over the figures copied in the invoice (stage 4) */const L=h.pl||{};
- return {hs,qty:n0(c.qty),pallets:n0(L.pallets,inv.pallets),net:n0(L.net,inv.net),gross:n0(L.gross,inv.gross),total:r2(total),freight:r2(freight),ins:r2(ins),term:c.term,
+ /* an invoice total that is not the one agreed: the exporter reissued it (else the FOB would make no sense) */
+ const agreed=n0(pi.total),wrote=n0(inv.total),fixTotal=agreed!=null&&wrote!=null&&Math.abs(agreed-wrote)>1?wrote:null;
+ return {hs,fixTotal,qty:n0(c.qty),pallets:n0(L.pallets,inv.pallets),net:n0(L.net,inv.net),gross:n0(L.gross,inv.gross),total:r2(fixTotal!=null?agreed:total),freight:r2(freight),ins:r2(ins),term:c.term,
   country:DESTS2[c.dest].country,invNo:h.invNo||c.invNo}}
 /* invoice figures that differ from the packing list: shown side by side on the desk */
 function invDiffOf(d,h){const inv=(h.doc4&&h.doc4.inv)||{},o={};for(const k of ['pallets','net','gross']){const v=n0(inv[k]);if(v!=null&&Math.abs(v-d[k])>(k==='pallets'?0:.5))o[k]=v}return o}
@@ -33,16 +35,18 @@ const six=s=>digits(s).slice(0,6);
 /* inspection slots: all need the cargo in the terminal (received before the cut-off; for the documentary one this is
    the prudent choice of the game, see DECISIONES); every one must end
    before the carrier's release time; a "next departure" choice is right only when no slot works */
+/* when the cargo is received in the terminal and can be inspected */
+export const recv6=c=>Number.isFinite(c.recv)?c.recv:c.arrive;
 export function slotOk6(c,s){if(!s||s.roll||c.noPolice)return false;const ins=INSP6[c.mode];if(s.t+ins>c.rel+1e-9)return false;if(s.t<c.now-1e-9)return false;
- if(!(c.arrive<=c.cut+1e-9))return false;if(s.t<c.arrive-1e-9)return false;return true}
-export const slotFault6=(c,s)=>!s?null:s.roll?null:c.noPolice?'police':s.t<c.now-1e-9?'past':!(c.arrive<=c.cut+1e-9)?'missed':s.t<c.arrive-1e-9?'early':s.t+INSP6[c.mode]>c.rel+1e-9?'late':null;
+ if(!(c.arrive<=c.cut+1e-9))return false;if(s.t<recv6(c)-1e-9)return false;return true}
+export const slotFault6=(c,s)=>!s?null:s.roll?null:c.noPolice?'police':s.t<c.now-1e-9?'past':!(c.arrive<=c.cut+1e-9)?'missed':s.t<recv6(c)-1e-9?'early':s.t+INSP6[c.mode]>c.rel+1e-9?'late':null;
 export const anyOk6=c=>c.slots.some(s=>slotOk6(c,s));
 function slotsFor(r,c){const pick=a=>a[Math.floor(r()*a.length)],ins=INSP6[c.mode],hf=x=>Math.round(x*2)/2,L=[];
- const lo=Math.max(c.now,c.arrive),hi=c.rel-ins,okWin=hi>=lo-1e-9&&c.arrive<=c.cut+1e-9;
+ const lo=Math.max(c.now,recv6(c)),hi=c.rel-ins,okWin=hi>=lo-1e-9&&c.arrive<=c.cut+1e-9;
  if(okWin){const a=Math.ceil(lo*2)/2;L.push(a);if(!c.tight&&hi-a>=1&&r()<.35)L.push(hf(a+Math.max(.5,Math.floor((hi-a)*r()*2)/2)))}
  /* decoys: before the cargo is in the terminal and ending after the release time; never before now */
  if(c.arrive-c.now>=1){const all=[.5,1,1.5,2,2.5].map(x=>hf(c.arrive-x)).filter(t=>t>=c.now&&t<c.arrive),n=pick([0,1,2,3]);for(let i=0;i<n&&all.length;i++)L.push(all.splice(Math.floor(r()*all.length),1)[0])}
- const nl=pick([1,1,2]);for(let i=0;i<nl;i++)L.push(hf(Math.max(c.now,hi)+pick([.5,1,1.5,2,3])));
+ const lt=[.5,1,1.5,2,3].map(x=>hf(Math.max(c.now,hi)+x)),nl=pick(L.length>1?[0,1,2,3]:[1,2,3]);for(let i=0;i<nl;i++)L.push(lt.splice(Math.floor(r()*lt.length),1)[0]);
  const uniq=[...new Set(L.map(x=>Math.round(x*2)/2))].sort((a,b)=>a-b);
  const out=uniq.map((t,i)=>({id:'s'+(i+1),t}));out.push({id:'roll',roll:true});return out}
 
@@ -62,7 +66,8 @@ export function genCase6(seed,idx,base,opt={}){const r=rng(seed*7919+idx*104729+
  /* practice: now and then the truck of stage 5 is delayed on the road and misses the cut-off */
  c.delay=false;if(!fromChain&&c.diff>=2&&c.sel!=='auto'&&!opt.sel&&r()<.15){c.arrive=c.cut+pick([.5,1,2]);c.delay=true}
  /* mistakes of earlier stages (full chain): each one changes this case */
- const inh=Array.isArray(opt.inherit)?opt.inherit:[];c.tight=inh.includes('truck');
+ const inh=Array.isArray(opt.inherit)?opt.inherit:[];/* less than the hour of margin: the terminal takes longer to receive the cargo (game estimate) */
+ const mar=c.cut-c.arrive;c.tight=fromChain&&mar>=-1e-9&&mar<1-1e-9;c.recv=c.arrive+(c.tight?(c.mode==='air'?2.5:12):0);
  if(inh.includes('ponal')){c.sel='phys';c.noPolice=true}
  const P=prod5(c.product);c.hsReal=P.hs&&six(c.doc.hs)!==six(P.hs)?P.hs:null;
  /* the next departure, when this one is lost (game estimate: a day by air, a week by sea) */
@@ -77,6 +82,7 @@ export function genCase6(seed,idx,base,opt={}){const r=rng(seed*7919+idx*104729+
  if(c.need.includes('fito'))c.permits.fito=`CFE-${yy}-${String(100000+Math.floor(r()*899999))}`;
  if(c.need.includes('fnc'))c.permits.fnc=`FNC-AE-${String(10000+Math.floor(r()*89999))}`;
  c.extraDocs=['origin'];if((c.product==='cosmetic'||c.product==='candy')&&r()<.7)c.extraDocs.push('cvl');
+ c.polAsk=r()<.5?'open':'reg';c.regNo=`PONAL-${String(3000+Math.floor(r()*6999))}`;
  c.originNo=`CO-${yy}-${String(20000+Math.floor(r()*79999))}`;c.cvlNo=`INV-CVL-${String(1000+Math.floor(r()*8999))}`;
  c.saeNo=`SAE-${String(c.base).slice(0,4)}-${String(600000000+Math.floor(r()*99999999))}`;
  /* what the inspection can find besides the agency's own mistakes */
@@ -93,6 +99,7 @@ export function genCase6(seed,idx,base,opt={}){const r=rng(seed*7919+idx*104729+
 export const scaleTol6=v=>Math.abs(v)*SCALE_TOL6/100;
 
 export function tourCase6(){const c=genCase6(20270120,0,FIX6,{product:'rose',mode:'air',diff:1,sel:'phys',seeds:c=>({gross:{k:'var',v:r1(c.doc.gross*1.004)}})});
+ c.polAsk='open';
  /* the induction always teaches the CIP split: freight and insurance out of the FOB */
  if(c.term!=='CIP'){const d=c.doc,goods=d.total;c.term=d.term='CIP';d.freight=r2(goods*0.12);d.ins=r2(goods*0.0045);d.total=r2(goods+d.freight+d.ins);c.fob=fobOf6(d)}return c}
 export function demoCase6(){return genCase6(20270121,2,FIX6,{product:'coffee',mode:'sea',diff:2,sel:'phys',seeds:c=>({gross:{k:'ticket',v:r1(c.doc.gross*1.03)},pkgs:{k:'extra'}})})}

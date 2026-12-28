@@ -21,22 +21,23 @@ const VEG=id=>id==='rose'||id==='gulupa'||id==='physalis'||id==='avocado'||id===
 export function docsFor(id){const d=['inv','mandate'];if(VEG(id))d.push('fito');if(id==='coffee')d.push('fnc');return d}
 
 /* customs offices of departure by the port of the booking (stage 5) */
-export const OFFICES6={bog:P2('Bogotá · El Dorado Airport customs','Bogotá · Aduana del Aeropuerto El Dorado'),ctg:P2('Cartagena customs','Aduana de Cartagena'),bun:P2('Buenaventura customs','Aduana de Buenaventura')};
+export const OFFICES6={bog:P2('El Dorado customs (Bogotá)','Aduana El Dorado (Bogotá)'),ctg:P2('Cartagena customs','Aduana de Cartagena'),bun:P2('Buenaventura customs','Aduana de Buenaventura')};
 export const OFFICE_ORDER6=['bog','ctg','bun'];
 
 /* boxes of the SAE that come from the booking: the type of declaration, the mode and the place of loading */
-export const TYPES6={single:P2('Final · single shipment, definitive data','Definitiva · embarque único, datos definitivos'),prov:P2('Final · single shipment, provisional data','Definitiva · embarque único, datos provisionales'),frac:P2('Final · split shipments','Definitiva · embarque fraccionado')};
+export const TYPES6={single:P2('Single, definitive data','Único, datos definitivos'),prov:P2('Single, provisional data','Único, datos provisionales'),frac:P2('Split shipments','Fraccionado')};
 export const TYPE_ORDER6=['prov','single','frac'];
 export const MODES6={air:P2('Air','Aéreo'),sea:P2('Sea','Marítimo'),road:P2('Road','Terrestre')};
 export const MODE_ORDER6=['sea','road','air'];
-export const PLACES6={bog:P2('El Dorado Airport, Bogotá','Aeropuerto El Dorado, Bogotá'),mde:P2('José María Córdova Airport, Rionegro','Aeropuerto José María Córdova, Rionegro'),ctg:P2('Port of Cartagena','Puerto de Cartagena'),bun:P2('Port of Buenaventura','Puerto de Buenaventura')};
+export const PLACES6={bog:P2('El Dorado (Bogotá)','El Dorado (Bogotá)'),mde:P2('J. M. Córdova (Rionegro)','J. M. Córdova (Rionegro)'),ctg:P2('Port of Cartagena','Puerto de Cartagena'),bun:P2('Port of Buenaventura','Puerto de Buenaventura')};
 export const PLACE_ORDER6=['bun','mde','bog','ctg'];
 /* simultaneous physical inspection: what the agency answers to each entity */
 export const ENTS6={ica:P2('ICA','ICA'),invima:P2('INVIMA','INVIMA'),police:P2('Anti-narcotics police','Policía Antinarcóticos')};
 export const ENT_ORDER6=['police','ica','invima'];
-export const REPLIES6={fito:P2('Show the phytosanitary','Mostrar el fitosanitario'),open:P2('Open the boxes it chooses','Abrir las cajas que escoja'),none:P2('Nothing: no permit from it','Nada: no pide permiso suyo')};
-export const REPLY_ORDER6=['none','fito','open'];
-export const entsFor=id=>({police:'open',ica:docsFor(id).includes('fito')?'fito':'none',invima:'none'});
+export const REPLIES6={fito:P2('Show the phytosanitary','Mostrar el fitosanitario'),reg:P2('Show the registration','Mostrar la inscripción'),open:P2('Open the boxes it chooses','Abrir las cajas que escoja'),none:P2('Nothing: no permit from it','Nada: no pide permiso suyo')};
+export const REPLY_ORDER6=['none','fito','open','reg'];
+/* what the anti-narcotics police asks for changes from case to case */
+export const entsFor=(id,ask='open')=>({police:ask,ica:docsFor(id).includes('fito')?'fito':'none',invima:'none'});
 /* the departure the notice announces, by the real status */
 export const ETD6={booked:P2('The booked departure','La salida reservada'),next:P2('The next departure','La siguiente salida'),tbc:P2('No date until released','Sin fecha hasta liberarla')};
 export const ETD_ORDER6=['next','booked','tbc'];
@@ -59,7 +60,7 @@ export const RULE6={
  booking:P2('The type of declaration, the mode and the place of loading come from the booking: one departure with final figures is a single shipment with definitive data.','El tipo de declaración, el modo y el lugar de embarque salen de la reserva: una sola salida con cifras finales es un embarque único con datos definitivos.'),
  slot:P2('Book the inspection after the cargo reaches the terminal, so that it ends before the carrier\'s release time; if no slot does, ask for the next departure.','Pide la inspección después de que la carga llega a la terminal, de modo que termine antes de la hora límite del transportador; si ninguna cita lo logra, pide la siguiente salida.'),
  insp:P2('In the inspection record, a difference that your documents support is corrected in the SAE; normal scale variation is in order; goods that no document explains mean a hold.','En el acta, una diferencia que tus documentos soportan se corrige en la SAE; la variación normal de la báscula es conforme; mercancía que ningún documento explica significa retención.'),
- ent:P2('In a simultaneous inspection each entity checks its own subject: the ICA the plant health of plant products, INVIMA the products under its control, the anti-narcotics police the cargo itself.','En la inspección simultánea cada entidad revisa lo suyo: el ICA la sanidad de lo vegetal, el INVIMA los productos bajo su control y la Policía Antinarcóticos la carga misma.'),
+ ent:P2('In a simultaneous inspection each entity checks its own subject: the ICA the plant health of plant products, INVIMA the products under its control, the anti-narcotics police the cargo and the exporter\'s registration. If the product needs no permit from an entity, there is nothing to show it.','En la inspección simultánea cada entidad revisa lo suyo: el ICA la sanidad de lo vegetal, el INVIMA los productos bajo su control y la Policía Antinarcóticos la carga y la inscripción del exportador. Si el producto no pide permiso de una entidad, no hay nada que mostrarle.'),
  notice:P2('Tell the buyer the real status of the clearance, with the SAE number and the departure that applies.','Avísale al comprador el estado real del despacho, con el número de la SAE y la salida que corresponde.')};
 export const WHY6={
  docs:P2('A missing permit stops the shipment at the terminal; an unneeded one costs time and money.','Un permiso que falta detiene el embarque en la terminal; uno innecesario cuesta tiempo y plata.'),
@@ -84,11 +85,13 @@ export const RULE_SRC6={docs:'permits',extra:'permits',office:'dian',sae:'tipo',
 export const LATER6={
  docs:{st:7,t:P2('A missing permit: the terminal does not load the cargo until it appears.','Falta un permiso: la terminal no carga la mercancía hasta que aparezca.')},
  extra:{st:7,t:P2('Documents that do not support the SAE (or a permit that does not apply) slow down the review and may cost an unneeded procedure.','Documentos que no soportan la SAE (o un permiso que no aplica) demoran la revisión y pueden costar un trámite innecesario.')},
- office:{st:7,t:P2('The SAE went to another customs office: it is rejected and the cut-off is lost.','La SAE fue a otra aduana: la rechazan y se pierde el cierre.')},
+ office:{st:7,t:P2('The SAE is with another customs office: it does not authorise the loading and the cargo misses the booked departure.','La SAE quedó en otra aduana: no autoriza el cargue y la carga pierde la salida reservada.')},
  booking:{st:7,t:P2('The SAE was not accepted the first time: the terminal gets the authorisation late.','La SAE no se aceptó a la primera: la terminal recibe tarde la autorización.')},
+ mode:{st:7,t:P2('The SAE names another mode or place of loading: the terminal cannot match it with the cargo.','La SAE dice otro modo o lugar de embarque: la terminal no la puede cruzar con la carga.')},
+ type:{st:7,t:P2('The SAE has the wrong type: with provisional data or split shipments, another declaration has to be filed after loading to close the export.','La SAE quedó con otro tipo: con datos provisionales o embarques fraccionados hay que presentar otra declaración después del cargue para cerrar la exportación.')},
  ent:{st:7,t:P2('An entity did not get what it asked for: the inspection stays open and the cargo waits.','Una entidad no recibió lo que pidió: la inspección queda abierta y la carga espera.')},
  sae:{st:9,t:P2('The declared data do not match the goods: the importing customs asks questions.','Los datos declarados no cuadran con la mercancía: la aduana de destino pregunta.')},
  fob:{st:8,t:P2('The declared FOB value is wrong: the foreign-exchange records do not match the payment.','El valor FOB declarado está mal: el registro cambiario no cuadra con el pago.')},
- slot:{st:7,t:P2('The inspection ended after the cut-off: the cargo is rolled over.','La inspección terminó después del cierre: la carga queda para la siguiente salida.')},
+ slot:{st:7,t:P2('The slot did not work: the cargo misses the booked departure and moves to the next one.','La cita no sirvió: la carga pierde la salida reservada y pasa a la siguiente.')},
  insp:{st:7,t:P2('The inspection finding was handled wrong: the cargo is held longer and may be fined.','El hallazgo de la inspección se manejó mal: la carga se retiene más tiempo y puede haber sanción.')},
  notice:{st:9,t:P2('The buyer was told the wrong status: it books its customs broker on the wrong day.','Al comprador se le dio un estado equivocado: programa a su agente de aduanas el día que no es.')}};
