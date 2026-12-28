@@ -8,6 +8,7 @@ import {EXPORTERS} from '../data/trade.js';
 import {B,BG,LG,cone,dk,fbox,glow,hq,lt,shd,wkr} from './hd.js';
 import {drawTerminal} from './level1.js';
 import {drawBooth,drawControlRoom,drawOpsDesk} from './level2.js';
+import {setPan} from './pan.js';
 import {drawChainHub,hubWx} from './chainHub.js';
 import {relight,relightOn,lampsStart} from '../cinematics/art/relight.js';
 /* ================= scene (pixel canvas) ================= */
@@ -17,7 +18,10 @@ store.SW=0;store.SH=0;store.skyT=.45;store.MT=null;store.lastHT=0;store.RS=1;sto
 export const mkC=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');fn(g);return c};
 export const pmap=(rows,pal)=>mkC(Math.max(...rows.map(r=>r.length)),rows.length,g=>rows.forEach((r,y)=>[...r].forEach((ch,x)=>{if(pal[ch]){g.fillStyle=pal[ch];g.fillRect(x,y,1,1)}})));
 export function sizeStage(){const r=stage.getBoundingClientRect();if(r.width<2||r.height<2)return false;
- store.RSo=stage.classList.contains('shift')?1:Math.max(1,Math.min(r.height/150,r.width/300));const w=Math.round(r.width),h=Math.round(r.height);
+ const shift=stage.classList.contains('shift');store.RSo=shift?1:Math.max(1,Math.min(r.height/150,r.width/300));let w=Math.round(r.width);const h=Math.round(r.height);
+ /* a tall screen: the place fills most of it and is wider than the screen (scene/pan.js moves the view) */
+ if(!shift&&r.width/300<r.height/150*.8){store.RSo=Math.max(store.RSo,r.height*(r.height>r.width*1.15?.62:.92)/150);w=Math.max(w,Math.round(330*store.RSo))}
+ setPan(w,Math.round(r.width));
  if(w!==store.SW||h!==store.SH){store.SW=w;store.SH=h;cv.width=w;cv.height=h;store.cx.imageSmoothingEnabled=false;store.MT=null}return true}
 addEventListener('resize',()=>{if(!stage.classList.contains('off'))sizeStage()});
 export function setSky(t){store.skyT=Math.max(-.2,Math.min(1,t))}

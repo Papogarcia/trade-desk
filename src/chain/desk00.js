@@ -21,7 +21,7 @@ import {MARKETS00,INTERNAL00,EXTERNAL00,GOALS00,SRC00,QUADS,QNAME,QINIT,CROSS,DO
 import {freeCap,demoCase00,tourCase00} from './stage00/cases.js';
 import {emptyAns00,quadOf,num,fmtN,fmtPct,wc00,expected00,KIT00,kit00,kitText00,perfect00} from './stage00/grade.js';
 import {TIPS00,CALL00,briefMail} from './stage00/lessons.js';
-import {DCSS,SIM,EL,narrate,nsp,nspOne,narrBtn,sayEn,wireNarrBtn,spotOn,clearSpot,juanSay} from './desk0.js';
+import {DCSS,SIM,EL,narrate,nsp,nspOne,narrBtn,sayEn,wireNarrBtn,spotOn,clearSpot,juanSay,sceneBtn} from './desk0.js';
 import {tourShow,tourCheck,quitTour,endTour} from './tour0.js';
 import {mountFarmLive} from './art/farmLive.js';
 import {st,T,CSS,chainData} from './view.js';
@@ -191,7 +191,7 @@ export function vDesk00(){const S=st(),c=S.c,u=S.ui,dm=!!S.demo,unread=mails(S).
  const chip=S.tour?L('Induction · day 1','Inducción · día 1'):S.mode==='chain'?L('Full chain · stage 0 of 9','Cadena completa · etapa 0 de 9'):dm?L('Solution · step','Solución · paso')+` ${S.demo.i+1}/${S.demo.n}`:L('Practice · case','Práctica · caso')+` ${chainData00().idx+1}`;
  const arrive=!dm&&!u.arrived;
  app.innerHTML=CSS+DCSS+D0CSS+`<main class="cz dkRoom ${dm||S.tour?'demo':''}">
- <div class="dkScene"><canvas class="farmlive" aria-hidden="true"></canvas>
+ <div class="dkScene ${store.sceneBig?'big':''}"><div class="dkView"><canvas class="farmlive" aria-hidden="true"></canvas></div>${sceneBtn()}
   <div class="dkPlaque czTop"><button class="dkIco" id="czBk" aria-label="${dm?L('Exit the solution','Salir de la solución'):L('Exit (the case is lost)','Salir (se pierde el caso)')}" title="${dm?L('Exit the solution','Salir de la solución'):L('Exit','Salir')}">‹</button>
    <span class="role"><b>${L('Market Intelligence Analyst','Analista de inteligencia de mercados')}</b><small>${esc(COMPANY0.name)} · <span class="chip">${chip}</span></small></span><span class="sp"></span>
    <span class="dkClock" title="${L('Office time','Hora en la oficina')}">${clock(u.min)}</span><span class="dkShip">${L('SWOT','DOFA')}<b style="color:#bfe3c9">${placed}/${all.length}</b></span>

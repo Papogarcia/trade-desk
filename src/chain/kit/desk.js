@@ -14,7 +14,7 @@ import {sayBtn} from '../../voice/speech.js';
 import {dismissVoice} from '../../voice/voices.js';
 import {svgIcon} from '../../ui/icons.js';
 import {sp} from '../../scene/sprites.js';
-import {DCSS,SIM,EL,narrate,nsp,nspOne,narrBtn,sayEn,wireNarrBtn,spotOn,clearSpot,juanSay} from '../desk0.js';
+import {DCSS,SIM,EL,narrate,nsp,nspOne,narrBtn,sayEn,wireNarrBtn,spotOn,clearSpot,juanSay,sceneBtn} from '../desk0.js';
 import {tourShow,tourCheck,quitTour,endTour} from '../tour0.js';
 import {mountLive} from '../art/live.js';
 import {st,T,CSS,chainData} from '../view.js';
@@ -71,7 +71,7 @@ export function makeDesk(def){
   /* the computer window keeps its place when the same page is drawn again */
   const w0=document.querySelector('.dkRoom[data-stage="'+def.n+'"] .dkWin'),pg=u.app+'|'+(u.mail||''),top=w0&&w0.dataset.pg===pg?w0.scrollTop:0;
   app.innerHTML=CSS+DCSS+KCSS+(def.css||'')+`<main class="cz dkRoom ${dm||S.tour?'demo':''}" data-stage="${def.n}">
-  <div class="dkScene"><canvas class="stlive" data-scene="${def.scene}" aria-hidden="true"></canvas>
+  <div class="dkScene ${store.sceneBig?'big':''}"><div class="dkView"><canvas class="stlive" data-scene="${def.scene}" aria-hidden="true"></canvas></div>${sceneBtn()}
    <div class="dkPlaque czTop"><button class="dkIco" id="czBk" aria-label="${dm?L('Exit the solution','Salir de la solución'):L('Exit (the case is lost)','Salir (se pierde el caso)')}" title="${dm?L('Exit the solution','Salir de la solución'):L('Exit','Salir')}">‹</button>
     <span class="role"><b>${esc(T(def.role))}</b><small>${esc(def.company(c))} · <span class="chip">${chip(S)}</span></small></span><span class="sp"></span>
     <span class="dkClock" title="${L('Office time','Hora en la oficina')}">${clock(u.min,def.startMin)}</span>${cnt?`<span class="dkShip">${esc(T(cnt[0]))}<b style="color:#bfe3c9">${esc(cnt[1])}</b></span>`:''}

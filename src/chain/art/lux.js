@@ -60,7 +60,7 @@ void main(){vec2 p=vec2(v.x,1.-v.y)*R;p=(floor(p/P)+.5)*P;
   vec2 du=p/P*.33+vec2(T*.13,T*.07);vec2 id=floor(du);float dot1=step(.965,h1(id))*smoothstep(.45,.0,length(fract(du)-.5))*(.5+.5*sin(T*1.3+h1(id+3.)*40.));
   c+=SC*DAY*sf*(.12+dot1*.45)*(1.-em)*step(h,.98);}
  float fg=FOG*fbm(p/P*vec2(.022,.05)+vec2(T*.035,0.))*(1.-h)*smoothstep(R.y*.15,R.y*.9,p.y+R.y*.2);c=mix(c,(AC*AMB+SC*.35)*.62,clamp(fg,0.,.6));
- c=c*(1.+c*.16)/(1.+c*.58);float gy=dot(c,vec3(.3,.59,.11));c=max(vec3(0.),mix(vec3(gy),c,1.18));c=mix(c,c*c*(3.-2.*c),.28);c=pow(max(c,0.),vec3(1./2.2));
+ c=c*(1.+c*.16)/(1.+c*.58);float gy=dot(c,vec3(.3,.59,.11));c=max(vec3(0.),mix(vec3(gy),c,1.18));c=clamp(c,0.,1.);c=mix(c,c*c*(3.-2.*c),.28);c=pow(max(c,0.),vec3(1./2.2));
  float vg=smoothstep(1.25,.35,length((v-.5)*vec2(1.25,1.1)));c*=mix(.8,1.,vg);c+=(h1(p+floor(T*8.))-.5)*.012;
  gl_FragColor=vec4(c,1.);}`;
 let GL=null;

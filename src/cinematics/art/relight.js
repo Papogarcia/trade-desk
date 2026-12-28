@@ -38,7 +38,7 @@ void main(){vec2 p=vec2(v.x,1.-v.y)*R;vec3 s=tx(p),al=pow(s,vec3(2.2));float l0=
  c+=hz;
  /* fog that drifts, thicker near the horizon and the ground */
  float f=FOG*fbm(p/P*vec2(.016,.045)+vec2(T*.03,0.))*exp(-abs(p.y-HZ)/(R.y*GRD));c=mix(c,FC*(.55+.45*lu(c)+.25*DAY),clamp(f,0.,.5));
- c=pow(max(c,0.),vec3(1./2.2));float g=lu(c);c=mix(vec3(g),c,1.18);c=mix(c,c*c*(3.-2.*c),CON);
+ c=pow(max(c,0.),vec3(1./2.2));float g=lu(c);c=mix(vec3(g),c,1.18);c=clamp(c,0.,1.);c=mix(c,c*c*(3.-2.*c),CON);
  float vg=smoothstep(1.3,.4,length((v-.5)*vec2(1.2,1.05)));c*=mix(.86,1.,vg);c+=(h1(p+floor(T*8.))-.5)*.012;
  gl_FragColor=vec4(c,1.);}`;
 let G=null;
@@ -75,5 +75,5 @@ export function relight(cv,k={}){if(!relightOn())return false;const {g,U,x1,x2,s
  LAMPS.map(l=>[l,l[2]*Math.min(1,l[4])]).filter(l=>l[1]>1&&l[0][0]>-l[0][2]&&l[0][0]<w+l[0][2]).sort((p,q)=>q[1]-p[1]).slice(0,N).forEach(([l],i)=>{la.set([l[0],l[1],l[2]*2.1,0],i*4);lc.set([...rgb(l[3]),Math.min(1,l[4])*lk],i*4)});
  g.uniform4fv(U.L,la);g.uniform4fv(U.LC,lc);g.drawArrays(g.TRIANGLES,0,3);
  const c=cv.getContext('2d');c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.imageSmoothingEnabled=false;c.drawImage(G.cv,0,0);c.restore();
- if(!store.RM){PERF.ms+=performance.now()-t0;if(++PERF.n>=40){if(PERF.ms/PERF.n>26)PERF.off=true;PERF.ms=PERF.n=0}}
+ if(!store.RM){PERF.ms+=performance.now()-t0;if(++PERF.n>=40){if(PERF.ms/PERF.n>26&&!window.__LUX)PERF.off=true;PERF.ms=PERF.n=0}}
  return true}
