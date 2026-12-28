@@ -19,7 +19,7 @@ export function fixOk(want,got,wrong,field){const g0=String(got??'').trim();if(!
  return fixOk0(want,got)}
 function fixOk0(want,got){const a=num(want),b=num(got);if(Number.isFinite(a)&&/^[\d.,\s]+$/.test(String(want)))return Number.isFinite(b)&&Math.abs(a-b)<=0.011;
  const w=norm(want),g=norm(got);if(!g)return false;if(g===w)return true;const ws=w.split(' ').filter(x=>x.length>2&&!/^(inc|llc|ltd|the|and|nit)$/.test(x));return ws.length>0&&ws.every(x=>g.includes(x))}
-export const descOk=(c,d)=>{const t=String(d||'').toLowerCase(),words=t.trim().split(/\s+/).filter(Boolean);return words.length>=3&&(DESC4[c.product]||[]).every(re=>re.test(t))&&(!FRESH4(c.product)||/\b(fresh|cut)\b/.test(t))&&!/^[\d.\s]+$/.test(t)};
+export const descOk=(c,d)=>{const t=String(d||'').toLowerCase(),words=t.trim().split(/\s+/).filter(Boolean);return words.length>=2&&(DESC4[c.product]||[]).every(re=>re.test(t))&&(!FRESH4(c.product)||/\b(fresh|cut)\b/.test(t))&&!/^[\d.\s]+$/.test(t)};
 export const portOk=(c,t)=>placeParse({mode:c.mode,destPlace:c.destPlace},t)==='dest';
 export const termPlaceOk=(c,term,place)=>{if(term!==c.pi.term)return false;const want=placeParse({mode:c.mode,destPlace:c.destPlace},c.pi.place),got=placeParse({mode:c.mode,destPlace:c.destPlace},place);return !!got&&got!=='other'&&(got===want||(!c.pi.place&&got!==''))};
 
@@ -49,7 +49,7 @@ export function grade4(c,a){const X=expected4(c),items=[],miss=new Set(),later=n
  const flags=Object.keys(a.flags||{}).filter(k=>a.flags[k]),fx=a.fix||{};
  for(const k of X.errs){const [doc,fl]=k.split('.'),found=flags.includes(k),right=found&&fixOk(X.T[doc][fl],fx[k],(c.wrong[doc]||{})[fl],fl);
   add('review','find:'+k,'review',7,7,found,{field:k,got:(c.wrong[doc]||{})[fl],want:X.T[doc][fl],src:k==='dex.value'?'dex':undefined});
-  add('review','fix:'+k,'review',4,4,right,{field:k,got:fx[k],want:X.T[doc][fl],lat:null})}
+  add('review','fix:'+k,'review',4,4,right,{field:k,got:fx[k],want:X.T[doc][fl],lat:found?'review':null})}
  const fa=flags.filter(k=>!X.errs.includes(k)),room=45-11*X.errs.length,fpts=Math.max(0,room-Math.min(room,fa.length*Math.ceil(room/2)));
  if(room>0)add('review','alarms','alarm',room,room,!!a.sent&&fa.length===0,{partial:a.sent?fpts:0,got:fa});
  const score=Math.round(parts.inv+parts.origin+parts.review);

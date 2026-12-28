@@ -36,11 +36,13 @@ const ORDER=['rose','gulupa','physalis','cosmetic','coffee','candy','swim'];
 export function genCase4(seed,idx,base,opt={}){const r=rng(seed*7907+idx*65537+11),pick=a=>a[Math.floor(r()*a.length)];
  const from=opt.from&&opt.from.stage===3&&PRODUCTS2[opt.from.product]?opt.from:null;let c;
  if(from){const P=from.pi||{};
-  c={product:from.product,qty:from.qty,buyer:from.buyer,dest:from.dest,destPlace:from.destPlace,mode:from.mode,ship:from.ship,po:from.po||from.ref,
+  /* a chain shipment that lost its buyer, destination or quantity gets them from the product's usual buyer (noted as a gap) */
+  const fb=BUYERS2.find(b=>b.id===from.buyer)||BUYERS2.find(b=>b.dest===from.dest&&!b.chain)||BUYERS2[0];
+  c={product:from.product,qty:Number.isFinite(from.qty)&&from.qty>0?from.qty:null,buyer:fb.id,dest:from.dest||fb.dest,destPlace:from.destPlace||(PRODUCTS2[from.product].mode==='air'?DESTS2[from.dest||fb.dest].air:DESTS2[from.dest||fb.dest].sea),mode:from.mode,ship:from.ship,po:from.po||from.ref,
    pl:{pallets:Number.isFinite(from.pallets)?from.pallets:null,net:Number.isFinite(from.totNet)?from.totNet:null,gross:Number.isFinite(from.totGross)?from.totGross:null,type:from.palletType},
    pi:{total:P.total,unitPrice:P.unitPrice,term:P.term||'FCA',place:P.placeTxt||'',pay:P.pay||'cia',freight:P.freight||0,premium:P.premium||0,hs:P.hs||PRODUCTS2[from.product].hs},fromChain:true};
   /* a chain shipment whose earlier stages left blanks gets the values a careful colleague would have written (noted on the desk) */
-  const c3=genCase3(seed,idx,base,{product:c.product,qty:c.qty,buyer:c.buyer}),pp=plan({...c3,pallet:c.pl.type||bestOffer(c3).type});let gap=false;
+  const c3=genCase3(seed,idx,base,{product:c.product,qty:c.qty,buyer:c.buyer}),pp=plan({...c3,pallet:c.pl.type||bestOffer(c3).type});let gap=!from.buyer||!from.dest||c.qty==null;if(c.qty==null)c.qty=c3.qty;
   if(c.pl.pallets==null){c.pl.pallets=pp.pallets;gap=true}if(c.pl.net==null){c.pl.net=pp.totNet;gap=true}if(c.pl.gross==null){c.pl.gross=pp.totGross;gap=true}
   if(!Number.isFinite(c.pi.total)){gap=true;const u=r2((PRODUCTS2[c.product].cost[0]+PRODUCTS2[c.product].cost[1])/2/0.72);c.pi.unitPrice=u;c.pi.total=r2(u*c.qty)}
   if(!Number.isFinite(c.pi.unitPrice))c.pi.unitPrice=r2(c.pi.total/c.qty);c.patched=gap}
