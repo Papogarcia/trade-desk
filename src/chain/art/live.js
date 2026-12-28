@@ -4,14 +4,14 @@
    Con movimiento reducido queda quieta y solo avanza el reloj, una vez por segundo. */
 import {store} from '../../core/store.js';
 import {Pen} from '../../cinematics/art/pen.js';
-import {addSet} from '../../cinematics/art/sets.js';
+import {addSet,ROOMS} from '../../cinematics/art/sets.js';
 import {drawFarmOffice,lookFarmOffice} from './farmOffice.js';
 import {luxOn,luxFrame,litSet} from './lux.js';
 const SCENES={farm:{draw:drawFarmOffice,look:lookFarmOffice}};
 /* look: where the light of the room comes from (see lux.js); without it the scene is drawn as it is */
 export const addScene=(k,draw,look)=>{SCENES[k]={draw,look}};
 /* the same office as a set for the cinematics */
-export function addRoom(k,draw,look,top,bottom){addScene(k,draw,look);
+export function addRoom(k,draw,look,top,bottom){addScene(k,draw,look);ROOMS.add(k);
  addSet(k,(p,o)=>{const z=o.fl/90,W=Math.ceil(o.W/z);p.r(0,o.fl,o.W,o.H-o.fl,bottom);
   const lit=look&&litSet(k,draw,look,{W,t:store.RM?40:o.t,now:new Date()});
   if(lit){const c=p.c;c.save();c.imageSmoothingEnabled=false;c.drawImage(lit,0,0,W*z,o.fl);c.restore();return}

@@ -17,7 +17,7 @@ import {audioCue} from '../audio/cues.js';
 import {setRain} from '../audio/sfx.js';
 import {Pen} from './art/pen.js';
 import {drawCharacter,charHeight} from './art/characters.js';
-import {drawSet,drawSetFront,drawPlane,SET_TOP,SET_BOTTOM} from './art/sets.js';
+import {ROOMS,drawSet,drawSetFront,drawPlane,SET_TOP,SET_BOTTOM} from './art/sets.js';
 import {fk} from '../data/trade.js';
 
 /* reading pace: letters on screen, time per letter in automatic mode, shortest wait. «Calm» is the default. */
@@ -55,6 +55,7 @@ header{display:none!important} /* the game bar would cover the Skip button */
  -webkit-mask:repeating-radial-gradient(circle at 30% 40%,#000 0 2px,#0009 3px,#000 4px);mask:repeating-radial-gradient(circle at 30% 40%,#000 0 2px,#0009 3px,#000 4px);animation:cdocHit .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:inherit}
 @keyframes cdocHit{0%{transform:translate(-50%,-50%) rotate(var(--r)) scale(1.9);opacity:0}100%{transform:translate(-50%,-50%) rotate(var(--r)) scale(1);opacity:.88}}
 html.calm .cin .cdoc b{animation:none}
+.cin .prop>div[style*=Jersey]{background:rgba(13,12,17,.8);border-radius:10px;padding:10px 24px 12px;width:max-content;max-width:88vw}
 .cin .prop{position:absolute;transform:translate(-50%,-50%);animation:cinPop .45s ease-out both}
 @keyframes cinPop{from{opacity:0}to{opacity:1}}
 html.calm .cin .prop,html.calm .cin .card{animation:none}
@@ -118,9 +119,13 @@ function draw(){const Lo=layout();if(!Lo||!C)return;const {cv,W,H,K,fl}=Lo,ctx=c
    const ang=Math.atan2(-(pl.to[1]-pl.from[1])*H,(pl.to[0]-pl.from[0])*W);ctx.setTransform(sc,0,0,sc,X,Y);ctx.rotate(-Math.min(.35,Math.max(-.35,ang))*.8);drawPlane(p,-24,-4,1,1)}}
  else{
  const cam=shot.cam||{},from=cam.from||[1.25,0,0],to=cam.to||from,k=rm?1:ease(clamp(el/((cam.dur||1)*2.1))),c=[0,1,2].map(i=>from[i]+(to[i]-from[i])*k);
- const z=c[0]*K,p=new Pen(ctx,.5);
- p.r(0,0,W,fl,SET_TOP[shot.bg]||'#0d0c11');p.r(0,fl,W,H-fl,SET_BOTTOM[shot.bg]||'#0d0c11');
- ctx.setTransform(z,0,0,z,W/2-z*(WX+c[1]),fl-z*(FL+c[2]));
+ const p=new Pen(ctx,.5);let z=c[0]*K,ox=W/2-z*(WX+c[1]),oy=fl-z*(FL+c[2]);
+ const room=ROOMS.has(shot.bg);
+ if(room){/* the shot's zoom still counts, but the ceiling never leaves an empty wall above it; phones show a wide strip instead */
+  const bot=Math.min(H,fl+(H-fl)*.3),hh=Math.min(bot,W*170/215),push=Math.max(1,Math.min(1.3,.86+c[0]*.24));z=hh/FL*push;ox=W/2-z*(WX+c[1]*.8);oy=bot-hh-(z*FL-hh)*.6}
+ p.r(0,0,W,fl,room?'#0d0c11':SET_TOP[shot.bg]||'#0d0c11');p.r(0,fl,W,H-fl,SET_BOTTOM[shot.bg]||'#0d0c11');
+ if(room){ctx.save();ctx.beginPath();ctx.rect(0,Math.max(0,oy),W,H);ctx.clip()}
+ ctx.setTransform(z,0,0,z,ox,oy);
  const dx=WX-SW/2,o={W:SW,H:FL+Math.ceil((H-fl)/z)+60,fl:FL,t,cam:c[1]};
  const set=f=>{ctx.save();ctx.translate(dx,0);f(p,shot.bg,o);ctx.restore()};
  set(drawSet);
@@ -132,11 +137,12 @@ function draw(){const Lo=layout();if(!Lo||!C)return;const {cv,W,H,K,fl}=Lo,ctx=c
  actors.filter(a=>!near(a)).sort((a,b)=>a.y-b.y).forEach(a=>drawActor(pc,a));
  set(drawSetFront);
  actors.filter(near).sort((a,b)=>a.y-b.y).forEach(a=>drawActor(pc,a));
+ if(room)ctx.restore();
  /* light and depth over the whole frame: the room's colour, then a soft vignette */
  ctx.setTransform(1,0,0,1,0,0);const g=GRADE[shot.bg];
  if(g){ctx.save();ctx.globalCompositeOperation='soft-light';ctx.globalAlpha=g[1]*3;ctx.fillStyle=g[0];ctx.fillRect(0,0,W,H);ctx.restore()}
  const vg=ctx.createRadialGradient(W/2,H*.45,Math.min(W,H)*.3,W/2,H*.45,Math.hypot(W,H)*.62);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.42)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
- ctx.setTransform(z,0,0,z,W/2-z*(WX+c[1]),fl-z*(FL+c[2]));
+ ctx.setTransform(z,0,0,z,ox,oy);
  /* name tags appear one after another */
  actors.forEach(a=>{if(a.tag&&(rm||el>=(a.tagAt||0)))tag(pc,a)});}
  /* cross-fade: the last frame of the previous shot fades out over the new one */
@@ -169,7 +175,7 @@ function showShot(i,first){const shot=C.scene.shots[i],rm=store.RM,prev=C.scene.
  /* phones: the character card goes, in short, inside the text box, so it does not cover the picture */
  const small=innerWidth<700,mini=document.getElementById('cinMini');
  if(mini){mini.innerHTML=shot.card&&small?`<b>${esc(T(shot.card.name))}</b> · ${esc(T(shot.card.role))}${shot.card.short?`<span>${esc(T(shot.card.short))}</span>`:''}`:'';mini.hidden=!(shot.card&&small)}
- const pr=document.getElementById('cinProps');if(pr)pr.innerHTML=(shot.props||[]).map(p=>`<div class="prop" style="left:${p.x}%;top:${p.y}%;animation-delay:${rm?0:(p.delay||0)}s">${typeof p.html==='function'?p.html():p.html}</div>`).join('')+(shot.card&&!small?cardHTML(shot.card):'');
+ const pr=document.getElementById('cinProps');if(pr)pr.innerHTML=(shot.props||[]).map(p=>`<div class="prop" style="left:${p.x}%;top:max(${small?150:112}px,${p.y}%);animation-delay:${rm?0:(p.delay||0)}s">${typeof p.html==='function'?p.html():p.html}</div>`).join('')+(shot.card&&!small?cardHTML(shot.card):'');
  liftStage(toAir);
  if(shot.music!==undefined)audioCue(shot.music);
  if(shot.sfx&&A[shot.sfx])try{A.init();A[shot.sfx]()}catch(_){}

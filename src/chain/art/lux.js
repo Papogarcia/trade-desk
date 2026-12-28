@@ -112,6 +112,6 @@ export function roomLight(now,{side=-1,win=null,floor=70,lamps=[],reflect=.5,fog
 /* a lit copy of a scene for the cinematics (they move the camera over it) */
 const SETS={};
 export function litSet(key,draw,look,{W,H=90,t,now}){if(!luxOn())return null;const S=SETS[key]||(SETS[key]={cv:document.createElement('canvas'),t:-9});
- if(Math.abs(t-S.t)>.045||!S.cv.width){const Wp=Math.min(1500,Math.round(W*5)),Hp=Math.round(Wp*H/W),f=luxFrame(draw,look,{Wp,Hp,H,t,now,still:true});if(!f)return null;if(S.cv.width!==f.width||S.cv.height!==f.height){S.cv.width=f.width;S.cv.height=f.height}S.cv.getContext('2d').drawImage(f,0,0);S.t=t}
+ if(Math.abs(t-S.t)>.045||!S.cv.width){const Wp=Math.min(2160,Math.round(W*4)),Hp=Math.round(Wp*H/W),f=luxFrame(draw,look,{Wp,Hp,H,t,now,still:true});if(!f)return null;if(S.cv.width!==f.width||S.cv.height!==f.height){S.cv.width=f.width;S.cv.height=f.height}S.cv.getContext('2d').drawImage(f,0,0);S.t=t}
  return S.cv}
 export {hash};

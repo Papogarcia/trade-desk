@@ -466,6 +466,8 @@ export const SET_TOP={home:'#e6d2b0',office:'#3a4152',booth:'#3e3a48',dream:'#35
 export const SET_BOTTOM={home:'#93502f',office:'#2c3142',booth:'#4e3a2b',dream:'#4e3f31',street:'#1e1c24',exam:'#aeb2bc',ops:'#1f2433',candle:'#141118',black:'#0d0c11'};
 const SETS={home,office,booth,dream,street,exam,ops,candle,black,airport};
 /* backdrops added by other parts of the game (the export chain registers each stage's office) */
+/* offices of the chain: the camera always keeps the picture full of room, from the ceiling to the desk */
+export const ROOMS=new Set();
 export function addSet(name,fn,top='#2c3142',bottom='#2c3142'){SETS[name]=fn;SET_TOP[name]=top;SET_BOTTOM[name]=bottom}
 
 /* ================= JUAN'S OFFICE, BEHIND HIM DURING THE REVIEW AND THE INTERVIEW =================
