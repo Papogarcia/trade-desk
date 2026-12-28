@@ -307,39 +307,42 @@ G7. En cada caso hay al menos una salida válida, cada opción trampa falla por 
 G8. Las reglas que la etapa da como hechos (método 2 de la VGM y la Resolución 0004 de 2016 de la DIMAR, peso cobrable 1:6.000, consigna según la carga, quién reserva según el Incoterm®) coinciden con la fuente fechada que cita la guía.
 
 ## Etapa 6 · Trámite aduanero (auxiliar de agencia de aduanas)
-Borrador escrito el 28 dic. 2026 a partir de `docs/cadena/ETAPA-6-ADUANA.md`, antes de programar. Falta la revisión por un agente aparte.
+Borrador escrito el 28 dic. 2026 antes de programar; revisado el mismo día por un agente aparte (`docs/evaluacion/ETAPA-6-REVISION-PREGUNTAS.md`) y corregido. Revisión interna, no validación por expertos. Lo marcado «a verificar» se confirma antes de programar.
 
 ### Contenido
-1. El estudiante arma la solicitud de autorización de embarque (SAE) con la subpartida, la cantidad, los pesos, el valor FOB en USD, los fletes y seguros aparte, el país de destino y la aduana de salida, tomados de la factura y de la reserva, y la etapa marca cada dato que no cuadre.
-2. Antes de presentar la SAE, el estudiante verifica que estén los documentos soporte (factura, documento de transporte o reserva, mandato de la agencia) y los vistos buenos que pide el producto, y la etapa no acepta una SAE sin el visto bueno exigido.
-3. Cuando el sistema de la DIAN selecciona inspección documental o física, el estudiante compara lo declarado con los documentos y con lo encontrado, y resuelve cada diferencia con el dato correcto.
-4. La etapa enseña que, autorizado el embarque, embarcada la mercancía y certificado el embarque por el transportador, la SAE se convierte en declaración de exportación (DEX).
-5. El valor FOB declarado coincide con la factura y es la base del reintegro de divisas de la etapa 8.
+1. El estudiante arma la SAE a partir del borrador corregido en la etapa 4 y completa lo que solo sabe la agencia: la aduana de salida y el modo según la reserva de la etapa 5 (El Dorado, Cartagena o Buenaventura), el tipo de declaración, el número de cada visto bueno exigido y el lugar de embarque; la etapa marca cada dato que no cuadre con la reserva o con los documentos.
+2. Antes de presentar la SAE, el estudiante arma la lista de soportes del caso: factura, mandato de la agencia y los vistos buenos o trámites que exige el par producto–destino (fitosanitario del ICA para flores, fruta y café verde; trámites de la Federación Nacional de Cafeteros para el café), sin agregar los que no aplican (por ejemplo, un visto bueno del INVIMA para jabones, dulces o vestidos de baño).
+3. Cuando sale inspección, el estudiante compara lo declarado con los documentos (documental) o con lo encontrado en la carga (física) y, por cada diferencia, elige la acción correcta: corregir la SAE con el dato soportado por la lista de empaque o la báscula, o aceptar la retención cuando la diferencia no se explica.
+4. El estudiante presenta la SAE con tiempo para el ingreso a la terminal, la selectividad y la inspección que salga, de modo que la autorización de embarque quede antes del cierre de la etapa 5; la etapa rechaza un plan que no alcanza el cierre.
+5. El valor FOB de la SAE es el total de la factura menos el flete y el seguro cuando el Incoterm® los incluye (CPT, CIP), con el flete y el seguro en sus casillas; la etapa rechaza el total como FOB y entrega a la etapa 8 el valor declarado.
+6. (N1) En la inspección simultánea (DIAN, Policía Antinarcóticos, ICA e INVIMA a la vez, a partir de la SAE; MinCIT, SIIS de la VUCE) el estudiante atiende lo que seleccione cada entidad, y la etapa retiene la carga si la inscripción ante la Policía Antinarcóticos de la etapa 1 quedó mal (a verificar el mecanismo exacto en aeropuerto y puerto).
 
 ### Motivación
-6. Sacar el embarque autorizado sin retrasos, o resolver bien una inspección física, da la sensación de haber llegado a tiempo al cierre.
-7. Ver que los errores de las etapas 4 y 5 aparecen en la inspección hace sentir que el envío es uno solo.
+7. Resolver una inspección sin perder el cierre da la sensación de haber salvado el envío.
+8. Ver que los errores de las etapas 1, 4 y 5 aparecen en la aduana hace sentir que el envío es uno solo.
 
 ### Usabilidad
-8. La SAE se llena al lado de la factura y la lista de empaque (cambiando de panel en celular) sin perder lo escrito.
-9. El resultado de la selectividad (automática, documental o física) se ve claro y dice qué hacer después.
+9. La SAE se llena al lado de la factura y la lista de empaque (cambiando de panel en celular) sin perder lo escrito.
+10. El resultado de la selectividad (embarque automático, inspección documental o física) se ve claro y dice el paso siguiente sin revelar qué diferencia hay.
 
 ### Apariencia
-10. El escritorio se reconoce como una agencia de aduanas (expedientes, sello, pantalla del sistema de la DIAN simulado sin logos reales) y se distingue de la oficina de logística.
-11. La SAE y el acta de inspección se ven como formularios reales, con sus casillas numeradas y sin marcas oficiales copiadas.
+11. El escritorio se reconoce como una agencia de aduanas (expedientes, sello, pantalla de un sistema aduanero simulado) y se distingue de la oficina de logística.
+12. La SAE y el acta de inspección se ven como formularios reales, con sus casillas numeradas, el número de la solicitud y el resultado de la selectividad.
 
 ### Aprendizaje
-12. Después de jugar, el estudiante nombra en orden los pasos de una exportación en Colombia: vistos buenos, SAE, selectividad, inspección si aplica, embarque, certificación y DEX.
-13. Después de jugar, el estudiante sabe qué visto bueno pide cada tipo de producto del juego y por qué se tramita antes de la SAE.
+13. Después de jugar, el estudiante nombra en orden los pasos de una exportación en Colombia (vistos buenos, SAE, ingreso a la terminal, selectividad, inspección si sale, autorización, embarque, certificación del transportador, DEX) y dice en cuál la SAE se vuelve DEX.
+14. Después de jugar, el estudiante dice, para un producto y un destino nuevos, qué vistos buenos o trámites hacen falta antes de la SAE y cuáles no aplican.
 
 ### Inglés
-14. Los correos con el agente de carga y el comprador usan el lenguaje real (customs clearance, export declaration, inspection, release, phytosanitary certificate, cleared for shipment).
-15. El estudiante avisa en inglés al comprador el estado del despacho aduanero (autorizado, en inspección o retenido) con el dato que corresponde.
+15. Los correos con el agente de carga y el comprador usan el lenguaje real (customs broker, export declaration, shipping authorization, customs inspection, held for inspection, anti-narcotics inspection, phytosanitary certificate, cleared for export) y cada término aparece en contexto.
+16. El estudiante avisa en inglés al comprador el estado del despacho (autorizado, en inspección o retenido), con el número de la SAE y, si hay demora, la nueva hora estimada (grupo B mientras el juego redacte el correo).
 
 ### G · Funcionalidad esperada (se responde con pruebas ejecutadas)
-G1. Las tareas se hacen y no solo se leen: revisar los documentos soporte, llenar la SAE, atender la inspección y seguir el embarque hasta la DEX.
-G2. Recibe de las etapas 4 y 5 la factura, la lista de empaque, la prueba de origen, la reserva, la VGM y la hora en terminal, con sus errores; entrega a las etapas 7 y 8 el embarque autorizado o retenido, los números de SAE y DEX y el valor FOB.
-G3. Cada error posible (dato de la SAE distinto de la factura, visto bueno faltante, diferencia de inspección mal resuelta, aduana o lugar equivocados) se detecta, se explica con su fuente y deja su consecuencia en la etapa 7, 8 o 9.
-G4. Se acepta lo equivalente (subpartida con o sin puntos, coma o punto, pesos con la tolerancia dicha) y se rechaza lo incorrecto.
-G5. Se puede terminar la etapa jugando todo bien, todo mal o al azar sin quedar bloqueado; la cadena sigue con el error a cuestas.
-G6. Inducción, guía del auxiliar de aduanas, solución con los números del caso, práctica variada (las tres selectividades), guardado a mitad del caso y código del profesor funcionan; la agencia y los números de trámite son ficticios.
+G1. Las tareas se hacen y no solo se leen: armar la lista de soportes y vistos buenos del par producto–destino, llenar la SAE, planear contra el cierre y atender la inspección simultánea. La etapa termina en la autorización de embarque o en la retención; la DEX aparece cuando la etapa 7 certifica el embarque.
+G2. Recibe de la etapa 1 la subpartida, el RUT y la inscripción antinarcóticos; de la etapa 2 el producto, el destino y el Incoterm®; de la etapa 4 la factura, la lista de empaque y el borrador de DEX corregido; de la etapa 5 la reserva, la aduana de salida, el contenedor, la VGM y el cierre, con los errores que traen. Entrega a la etapa 7 la SAE autorizada (o la carga retenida) y su número, y a la etapa 8 el valor FOB declarado.
+G3. Cada error posible (subpartida distinta; RUT sin el código de exportador; inscripción antinarcóticos mal hecha; visto bueno faltante o pedido sin aplicar; aduana o modo distintos de la reserva; FOB igual al total en CPT o CIP; pesos o bultos distintos; plan que no alcanza el cierre; diferencia de inspección mal resuelta; falsa alarma) se detecta, se explica con su fuente y deja su consecuencia en la etapa 7, 8 o 9.
+G4. Se acepta lo equivalente (subpartida con o sin puntos; aduana por nombre o ciudad; valores con coma o punto y la tolerancia dicha; número de visto bueno sin importar mayúsculas ni guiones) y se rechaza lo incorrecto.
+G5. Se puede terminar la etapa jugando todo bien, todo mal o al azar sin quedar bloqueado, con cada producto de la cadena, los dos modos, los cinco destinos y los Incoterms® de la cadena; la cadena sigue con el error a cuestas.
+G6. Inducción, guía del auxiliar de aduanas, solución con los números del caso, práctica variada (las tres selectividades), guardado a mitad del caso y código del profesor funcionan; la agencia, los números de SAE y DEX, el sistema y los funcionarios son ficticios, sin logos ni formularios oficiales copiados.
+G7. En cada caso los datos se generan coherentes con las etapas anteriores, hay al menos un camino que da 100 y en 2.000 casos jugar todo bien da 100 y dejar todo vacío da 0.
+G8. Los hechos que la etapa da por ciertos (inicio con la SAE, vistos buenos por producto, inspección simultánea, SAE que se vuelve DEX) coinciden con fuentes vigentes fechadas.
