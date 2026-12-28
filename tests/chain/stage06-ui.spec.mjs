@@ -68,3 +68,8 @@ test('la etapa 6 abre con su cinemática una sola vez y se puede saltar',async({
  const st=store();const g=JSON.parse(st['tradeDesk.game']);delete g.chain.s06.cine;st['tradeDesk.game']=JSON.stringify(g);
  const e=await openGame(page,{storage:st});await open6(page,go);await go('#mPractice');await expect(page.locator('#cin')).toBeVisible();await go('#cinSkip');
  await expect(page.locator('.dkScene canvas')).toBeVisible();const C=await page.evaluate(()=>JSON.parse(localStorage.getItem('tradeDesk.game')).chain);expect(C.s06.cine).toBeTruthy();expect(e).toEqual([])});
+
+test('sabotaje: Escape dentro de una casilla solo sale de la casilla y Escape al cerrar una ventana no abre «¿salir del caso?»',async({page},ti)=>{test.skip(!!ti.project.use.hasTouch,'teclado: solo escritorio');const go=tap(page,false);
+ const e=await openGame(page,{storage:store({idx:3})});await open6(page,go);await go('#mPractice');const {c,p}=await X(page);await go('[data-app="docs"]');await doDocs(page,go,c,p);await go('[data-app="sae"]');
+ await page.locator('#sa_hs').click();await page.keyboard.press('Escape');await expect(page.locator('#layer .modal')).toHaveCount(0);
+ await go('#czGuide');await expect(page.locator('#layer .modal')).toHaveCount(1);await page.keyboard.press('Escape');await expect(page.locator('#layer .modal')).toHaveCount(0);expect(e).toEqual([])});

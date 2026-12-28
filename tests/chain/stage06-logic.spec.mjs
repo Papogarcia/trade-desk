@@ -88,3 +88,27 @@ test('jugar al azar nunca rompe la calificación ni la cadena',()=>{
   a.sae={office:pick(['bog','ctg','bun','']),hs:pick([c.doc.hs,'1234.56','']),qty:String(pick([c.doc.qty,1,''])),pkgs:String(pick([c.doc.pallets,0])),net:pick(['x',String(c.doc.net)]),gross:String(c.doc.gross),country:pick(['Japan','Colombia','']),fob:pick([String(c.fob),String(c.doc.total),'abc']),freight:pick(['','12']),ins:pick(['','3']),fito:pick(['',c.permits.fito||'X'])};
   a.saeSent=r()<.8;a.slot=pick(c.slots).id;a.slotSent=r()<.8;for(const k of ROWS6){a.act[k]=pick(['ok','fix','hold','']);a.val[k]=pick(['','1','abc'])}a.recSent=r()<.8;a.notice={status:pick(['cleared','held','inspection','']),saeNo:pick([c.saeNo,'',' x'])};a.noticeSent=r()<.8;
   const g=grade6(c,a);expect(g.score).toBeGreaterThanOrEqual(0);expect(g.score).toBeLessThanOrEqual(100);expect(Number.isFinite(g.score)).toBe(true);expect(g.handoff.stage).toBe(6);expect(expected6(c,a)).toBeTruthy()})});
+
+/* sabotaje y evaluación ronda 1 (FALLAS 54–63) */
+test('sabotaje 1: cada regla que muestra el botón de reglas existe con su por qué y su fuente',()=>{
+ for(const k of ['docs','extra','office','sae','fob','slot','insp','notice']){expect(RULE6[k]).toBeTruthy();expect(WHY6[k]).toBeTruthy();expect(SRC6[RULE_SRC6[k]]).toBeTruthy()}
+ expect(RULE6.slot[1]).toMatch(/hora límite/)});
+test('sabotaje 2 y evaluación 4: ninguna cita es anterior a la hora en que se presentó la SAE, y la correcta no está siempre en el mismo lugar',()=>{
+ const pos=new Set();many(3000,c=>{if(c.sel==='auto')return;for(const s of c.slots)if(!s.roll)expect(s.t).toBeGreaterThanOrEqual(c.now);const i=c.slots.findIndex(s=>slotOk6(c,s));if(i>=0)pos.add(i)});
+ expect(pos.size).toBeGreaterThanOrEqual(3)});
+test('sabotaje 4: con EXW, FOB, CFR, CIF o DAP de la etapa 2 jugar todo bien da 100 y el FOB descuenta flete y seguro cuando la factura los trae',()=>{
+ for(let i=0;i<80;i++){const c5=genCase5(7000+i,i%4,'2027-01-18'),h={...grade5(c5,perfect5(c5)).handoff};const term=['EXW','FOB','CFR','CIF','DAP'][i%5];
+  h.term=term;h.doc4={...(h.doc4||{}),pi:{...((h.doc4||{}).pi||{}),term,total:10000,freight:900,premium:45},inv:null};const c=genCase6(1,0,FIX6,{from:h});
+  expect(grade6(c,perfect6(c)).score).toBe(100);expect(c.fob).toBeCloseTo(term==='CIF'?9055:term==='CFR'||term==='DAP'?9100:10000,2)}});
+test('sabotaje 5: un camión que no alcanzó el cierre deja la carga para la siguiente salida aunque el embarque sea automático',()=>{
+ for(let i=0;i<40;i++){const c5=genCase5(7100+i,i%4,'2027-01-18'),h=grade5(c5,perfect5(c5)).handoff;const c=genCase6(1,0,FIX6,{from:{...h,arrive:h.opt.cut+3},sel:'auto'});
+  const p=perfect6(c),g=grade6(c,p);expect(p.notice.status).toBe('inspection');expect(g.handoff.rolled).toBe(true);expect(g.handoff.cleared).toBe(false);expect(g.score).toBe(100)}});
+test('sabotaje 6–9: el relevo lleva el peso corregido por el repeso, los puntos son enteros y los países se aceptan en sus formas comunes',()=>{
+ many(800,c=>{const p=perfect6(c),g=grade6(c,p);for(const it of g.items)expect(Number.isInteger(it.pts)).toBe(true);
+  if(c.sel==='phys'&&c.seeds.gross&&c.seeds.gross.k==='ticket')expect(g.handoff.pl.gross).toBe(c.seeds.gross.v);
+  if(c.product==='swim')expect(c.extraDocs).not.toContain('cvl')});
+ const c=genCase6(1,0,FIX6,{});const C=d=>({...c,dest:d});
+ for(const t of ['U.S.A.','Estados Unidos de América','United States of America'])expect(countryOk6(C('us'),t)).toBe(true);
+ for(const t of ['Gran Bretaña','Great Britain'])expect(countryOk6(C('uk'),t)).toBe(true);expect(countryOk6(C('us'),'Canada')).toBe(false)});
+test('evaluación 2: las flores preservadas también piden el fitosanitario; marcar visto bueno INVIMA no obliga a inventar un número',()=>{
+ expect(docsFor('fl_preserved')).toContain('fito');many(200,c=>{const a=perfect6(c);a.docs={...a.docs,invima:true};expect(saeComplete6(c,a)).toBe(true)})});

@@ -147,7 +147,8 @@ export function vChain(){const S=st();chainData();document.body.classList.remove
 
 let keysOn=false;function wireKeys(){if(keysOn)return;keysOn=true;
  document.addEventListener('keydown',e=>{if(store.view!=='chain'||e.ctrlKey||e.metaKey||e.altKey)return;const a=document.activeElement,typing=a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName);
-  if(e.key==='Escape'&&!document.querySelector('#layer .modal')){e.preventDefault();backFrom()}
+  /* Escape inside a field only leaves the field; an Escape that already closed a window does not also open «leave this case?» */
+  if(e.key==='Escape'){if(e.defaultPrevented)return;if(typing){e.preventDefault();a.blur();return}if(!document.querySelector('#layer .modal')){e.preventDefault();backFrom()}}
   if(typing||document.querySelector('#layer .modal'))return;
   })}
 function backFrom(){const S=st();if(S.screen==='hub'){go('title');return}

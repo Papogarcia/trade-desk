@@ -120,7 +120,7 @@ export function grade5(c,a){const X=expected5(c,a),items=[],miss=new Set(),later
  const handoff={stage:5,term:c.term,booker:q.to||null,product:c.product,qty:c.qty,dest:c.dest,destPlace:c.destPlace,buyer:c.buyer,mode:c.mode,po:c.po,invNo:c.invNo,pl:c.pl,bkNo:c.bkNo,
   opt:o?{id:o.id,code:o.code||null,vessel:o.vessel||null,voy:o.voy||null,dep:o.dep??o.etd,arr:o.arr??o.eta,cut:o.cut??o.physCut,docCut:o.docCut??null,fault:o.fault}:null,
   equip:q.equip||null,setpoint:q.setpoint||null,ctrNo:c.ctrNo||null,seal:c.seal||null,vgm:num(a.vgm),vgmOk:c.mode==='sea'?items.find(i=>i.id==='vgm').ok:null,
-  port:c.port,portName:c.portName,doc4:c.doc4||null,arrive:Rr,onTime:Number.isFinite(Rr)&&Rr<=cut-MARGIN5,reviewOk:EE.every(k=>flags.includes(k)),falseAlarms:fa.length,base:c.base};
+  port:c.port,portName:c.portName,shc:q.shc||null,buyerFwd:c.buyerFwd||null,doc4:c.doc4||null,arrive:Rr,onTime:Number.isFinite(Rr)&&Rr<=cut-MARGIN5,reviewOk:EE.every(k=>flags.includes(k)),falseAlarms:fa.length,base:c.base};
  return {score,max:100,parts,items,miss:[...miss],later:[...later],exp:X,handoff}}
 
 /* the answers a perfect coordinator gives (tests and the class solution) */

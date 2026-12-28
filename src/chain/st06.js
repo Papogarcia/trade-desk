@@ -11,7 +11,7 @@ import {sayBtn} from '../voice/speech.js';
 import {CHAIN_STAGES} from './stage0/data.js';
 import {fmtDate,fmtDateEs} from './stage0/cases.js';
 import {prod5,DOCS6,DOC_ORDER6,OFFICES6,OFFICE_ORDER6,ACTIONS6,ACT_ORDER6,INSP_ROWS6,STATUS6,STATUS_ORDER6,SCALE_TOL6,RULE6,WHY6,SRC6,RULE_SRC6,LATER6,DESTS2,BUYERS2} from './stage06/data.js';
-import {genCase6,tourCase6,demoCase6,slotOk6,slotFault6,anyOk6,INSP6,COMPANY6} from './stage06/cases.js';
+import {genCase6,tourCase6,demoCase6,slotOk6,slotFault6,anyOk6,INSP6,COMPANY6,freightIn6,insIn6} from './stage06/cases.js';
 import {whenOf} from './stage05/cases.js';
 import {grade6,emptyAns6,expected6,perfect6,MAX6,prOf6,rowsOf6,slotOf6,hasInsp6,realStatus6,saeComplete6,permitKeys6,ROWS6} from './stage06/grade.js';
 import {LESSONS6,CONCEPTS6,GLOSS6,TIPS6,CALL6,handoverMail6,selMail6,ticketMail6,noticeText6} from './stage06/lessons.js';
@@ -71,7 +71,7 @@ const ICO6={
  rules:`<svg viewBox="0 0 29 23"><rect x="5" y="2" width="19" height="20" fill="#eef3f8"/><rect x="5" y="2" width="19" height="3" fill="#2f5d3a"/>${[8,11,14,17].map(y=>`<rect x="8" y="${y}" width="2" height="2" fill="#2f7d47"/><rect x="12" y="${y}" width="9" height="1.5" fill="#7d8a99"/>`).join('')}</svg>`};
 
 /* ---------- desk papers ---------- */
-function viewInv(S){const c=S.c,d=c.doc,p=PR(c),cpt=c.term==='CPT'||c.term==='CIP';
+function viewInv(S){const c=S.c,d=c.doc,p=PR(c),cpt=freightIn6(c.term);
  return `<div class="dkPaper"><h3>${L('Invoice and packing list','Factura y lista de empaque')}<span class="auth">${L('from stage 4','de la etapa 4')}</span></h3>
  <div class="memo"><table class="pkT"><tr><td>${L('Invoice · order','Factura · pedido')}</td><td><b>${esc(d.invNo)}</b> · ${esc(c.po)}</td></tr>
   <tr><td>${L('Exporter','Exportador')}</td><td>${esc(COMPANY6.name)} · NIT ${esc(COMPANY6.nit)}</td></tr>
@@ -82,7 +82,7 @@ function viewInv(S){const c=S.c,d=c.doc,p=PR(c),cpt=c.term==='CPT'||c.term==='CI
   <tr><td>${L('Net / gross weight','Peso neto / bruto')}</td><td>${kg(d.net)} / <b>${kg(d.gross)}</b></td></tr>
   <tr><td>Incoterm® 2020</td><td><b>${esc(c.term)}</b> ${esc(c.term==='FCA'?(c.mode==='air'?'Bogotá (BOG)':T(OFFICES6[c.port]).split(' ')[0]):c.destPlace)}</td></tr>
   <tr><td>${L('Invoice total','Total de la factura')}</td><td><b>${usd(d.total)}</b></td></tr>
-  ${cpt?`<tr><td>${L('of which international freight','del cual flete internacional')}</td><td>${usd(d.freight)}</td></tr>`:''}${c.term==='CIP'?`<tr><td>${L('of which insurance','del cual seguro')}</td><td>${usd(d.ins)}</td></tr>`:''}</table></div></div>`}
+  ${cpt?`<tr><td>${L('of which international freight','del cual flete internacional')}</td><td>${usd(d.freight)}</td></tr>`:''}${insIn6(c.term)?`<tr><td>${L('of which insurance','del cual seguro')}</td><td>${usd(d.ins)}</td></tr>`:''}</table></div></div>`}
 function viewFile(S){const c=S.c,ex=(id,t,no,note)=>`<tr><td>${t}</td><td>${no?`<b>${esc(no)}</b>`:'—'}</td><td>${note}</td></tr>`;
  return `<div class="dkPaper"><h3>${L('The file','El expediente')}<span class="auth">${esc(COMPANY6.agency.replace(/ S\.A\.S\..*/,''))}</span></h3>
  <div class="memo"><p style="margin:0 0 6px;font-size:12.5px;color:#6b5e48">${L('What the exporter sent us for this shipment. Not everything here supports the SAE.','Lo que el exportador nos mandó para este envío. No todo lo que hay aquí soporta la SAE.')}</p>
@@ -136,9 +136,9 @@ function appSae(S){const c=S.c,a=S.ans,q=a.sae||{},ro=S.demo?'disabled':'',done=
   ${pk.map((k,i)=>box(S,k,13+i,DXp(PN[k]),L('number in the file','número del expediente'))).join('')}</div>
   <p class="kNote">${L('Simulated form inspired by the real SAE; not an official form.','Formulario simulado inspirado en la SAE real; no es un formulario oficial.')}</p>
   <div style="margin-top:8px"><button class="btn2 ${done?'on':''}" id="sendSae" ${S.demo?'tabindex="-1"':''} ${done||saeComplete6(c,a)?'':'disabled'} title="${saeComplete6(c,a)?'':L('Fill every box first','Llena primero todas las casillas')}">${done?L('✓ Filed: the selectivity is in the mail','✓ Presentada: la selectividad está en el correo'):L('File the SAE','Presentar la SAE')}</button>
-  ${done?`<button class="btn2" id="editSae" ${S.demo?'tabindex="-1"':''}>${L('Withdraw and correct','Retirar y corregir')}</button><small class="kNote"> ${L('Withdrawing cancels the selectivity and the inspection.','Retirarla anula la selectividad y la inspección.')}</small>`:''}</div></div></div>`}
+  ${done&&!a.slotSent?`<button class="btn2" id="editSae" ${S.demo?'tabindex="-1"':''}>${L('Withdraw and correct','Retirar y corregir')}</button><small class="kNote"> ${L('Withdrawing cancels the selectivity and the inspection.','Retirarla anula la selectividad y la inspección.')}</small>`:''}</div></div></div>`}
 const SELC={auto:['#2f7d47',P2('AUTOMATIC','AUTOMÁTICO')],doc:['#d9a441',P2('DOCUMENTARY','DOCUMENTAL')],phys:['#b8372d',P2('PHYSICAL · SIMULTANEOUS','FÍSICA · SIMULTÁNEA')]};
-function rowFound(S,k,R){const c=S.c;if(c.sel!=='phys')return k==='hs'?esc(R.doc):k==='fob'?usd(R.doc):k==='gross'?kg(R.doc):String(R.doc);
+function rowFound(S,k,R){const c=S.c,cmp=L('Compare with the invoice and the packing list on your desk.','Compáralo con la factura y la lista de empaque de tu escritorio.');if(c.sel!=='phys'||k==='hs'||k==='fob')return R.seed==='extra'?'':cmp;
  if(R.seed==='extra')return L(`${R.doc} pallets <b>+ 1 unmarked box</b> in no document`,`${R.doc} estibas <b>+ 1 caja sin rótulo</b> que no está en ningún documento`);
  if(k==='gross')return L(`Scale: <b>${kg(R.found)}</b>`,`Báscula: <b>${kg(R.found)}</b>`);
  return (k==='hs'?L('Goods match ','La mercancía corresponde a '):'')+(k==='hs'?esc(R.doc):k==='fob'?usd(R.doc)+' '+L('(invoice)','(factura)'):String(R.doc))}
@@ -147,13 +147,13 @@ function appInsp(S){const c=S.c,a=S.ans,ro=S.demo?'disabled':'';
  if(!a.saeSent)return `<div class="dkForm" style="padding:10px"><p class="dkHint">${L('File the SAE first: the system decides the inspection.','Presenta primero la SAE: el sistema decide la inspección.')}</p></div>`;
  const [col,lab]=SELC[c.sel],head=`<p><span class="selBadge" style="background:${col}">${esc(T(lab))}</span> · ${esc(c.saeNo)}</p>`;
  if(!hasInsp6(c))return `<div class="dkForm" style="padding:10px"><div class="ngBox">${head}<p>${L('No inspection: the shipment is authorised. Tell the buyer in <b>Buyer notice</b>.','Sin inspección: el embarque queda autorizado. Avísale al comprador en <b>Aviso al comprador</b>.')}</p></div></div>`;
- const info=`<p class="kNote">${L(`Truck at the terminal: ${W(c,c.arrive)} · reception cut-off: ${W(c,c.cut)} · carrier release time: ${W(c,c.rel)} · an inspection takes ${INSP6[c.mode]} h.`,`Camión en la terminal: ${W(c,c.arrive)} · cierre de recepción: ${W(c,c.cut)} · hora límite del transportador: ${W(c,c.rel)} · una inspección toma ${INSP6[c.mode]} h.`)}</p>`;
+ const info=`<p class="kNote"><b>${L(`SAE filed: ${W(c,c.now)}.`,`SAE presentada: ${W(c,c.now)}.`)}</b> ${L(`Truck at the terminal: ${W(c,c.arrive)} · reception cut-off: ${W(c,c.cut)} · carrier release time: ${W(c,c.rel)} · an inspection takes ${INSP6[c.mode]} h.`,`Camión en la terminal: ${W(c,c.arrive)} · cierre de recepción: ${W(c,c.cut)} · hora límite del transportador: ${W(c,c.rel)} · una inspección toma ${INSP6[c.mode]} h.`)}</p>`;
  const place=c.sel==='phys'?L('inspection bay at the terminal','muelle de inspección de la terminal'):L('documentary review (online)','revisión documental (en línea)');
  const slots=c.slots.map(s=>`<label class="slot ${a.slot===s.id?'on':''}"><input type="radio" name="slot" value="${s.id}" ${a.slot===s.id?'checked':''} ${ro} ${a.slotSent?'disabled':''}> <span>${s.roll?`<b>${L('No slot works: ask for the next departure','Ninguna cita sirve: pedir la siguiente salida')}</b>`:`<b>${esc(W(c,s.t))}</b> · ${esc(place)}`}</span></label>`).join('');
  let rec='';if(a.slotSent){const R=rowsOf6(c,a),sel=k=>`<select class="kSel" data-act="${k}" ${ro} ${a.recSent?'disabled':''} aria-label="${k}"><option value="">—</option>${ACT_ORDER6.map(v=>`<option value="${v}" ${a.act[k]===v?'selected':''}>${esc(T(ACTIONS6[v]))}</option>`).join('')}</select>`,
    val=k=>a.act[k]==='fix'?`<input class="kIn" data-val="${k}" value="${esc((a.val||{})[k]||'')}" placeholder="${esc(L('supported value','dato soportado'))}" ${S.demo||a.recSent?'readonly':''} aria-label="${k}">`:'',labOf=k=>T(INSP_ROWS6.find(x=>x[0]===k)[1]);
-  const colH=c.sel==='phys'?L('Inspection and documents','Inspección y documentos'):L('Supporting documents','Documentos soporte');
-  rec=`<div class="ngBox"><b>${L('Inspection record','Acta de inspección')} · ${esc(c.saeNo)}</b> <span class="stamp">${c.sel==='phys'?'DIAN · POLFA · ICA · INVIMA':'DIAN'}</span>
+  const colH=c.sel==='phys'?L('Inspection finding','Hallazgo de la inspección'):L('Documentary review','Revisión documental');
+  rec=`<div class="ngBox"><b>${L('Inspection record','Acta de inspección')} · ${esc(c.saeNo)}</b> <span class="stamp">${c.sel==='phys'?L('DIAN · ANTI-NARCOTICS POLICE · ICA · INVIMA','DIAN · POLICÍA ANTINARCÓTICOS · ICA · INVIMA'):'DIAN'}</span>
    <p class="kNote">${L('For each row: in order (no change), correct the SAE with the figure a document supports, or accept the hold and report it. When you correct, write the supported value.','En cada fila: conforme (sin cambio), corregir la SAE con el dato que soporta un documento, o aceptar la retención e informar. Si corriges, escribe el dato soportado.')}</p>
    <div class="actaCards">${ROWS6.map(k=>`<div class="aCard"><b>${esc(labOf(k))}</b><div class="aL">${L('Declared in the SAE','Declarado en la SAE')}</div><div class="v">${declOf(k,R[k].decl)}</div><div class="aL">${esc(colH)}</div><div>${rowFound(S,k,R[k])}</div>${sel(k)}${val(k)}</div>`).join('')}</div>
    <div style="margin-top:8px"><button class="btn2 ${a.recSent?'on':''}" id="sendRec" ${S.demo?'tabindex="-1"':''} ${ROWS6.every(k=>a.act[k])?'':'disabled'}>${a.recSent?L('✓ Record signed','✓ Acta firmada'):L('Sign the record','Firmar el acta')}</button></div></div>`}
@@ -252,8 +252,8 @@ function itemText(i,S){const c=S.c,X=S.g.exp,a=S.ans,q=a.sae||{},w=v=>L(`You wro
  if(i.id==='clean')return {what:(i.got||[]).length?L(`Also ticked: ${(i.got||[]).map(k=>T(DOCS6[k])).join(', ')}.`,`También marcaste: ${(i.got||[]).map(k=>T(DOCS6[k])).join(', ')}.`):'',right:L(`Exactly: ${c.need.map(k=>T(DOCS6[k])).join(', ')}.`,`Exactamente: ${c.need.map(k=>T(DOCS6[k])).join(', ')}.`)};
  if(i.id==='office')return {what:w(q.office?T(OFFICES6[q.office]):''),right:`<b>${esc(T(OFFICES6[c.port]))}</b>.`};
  if(['hs','qty','pkgs','net','gross','country'].includes(i.id))return {what:w(q[i.id]),right:`<b>${esc(i.id==='country'?T(DESTS2[c.dest].country):String(i.want))}</b>.`};
- if(i.id==='fob')return {what:w(q.fob),right:L(`${usd(c.doc.total)} − freight ${usd(c.term==='FCA'?0:c.doc.freight)} − insurance ${usd(c.term==='CIP'?c.doc.ins:0)} = <b>${usd(c.fob)}</b>.`,`${usd(c.doc.total)} − flete ${usd(c.term==='FCA'?0:c.doc.freight)} − seguro ${usd(c.term==='CIP'?c.doc.ins:0)} = <b>${usd(c.fob)}</b>.`)};
- if(i.id==='freight')return {what:w(`${q.freight||'—'} / ${q.ins||'—'}`),right:c.term==='FCA'?L('Empty: FCA has no international freight on the invoice.','Vacías: en FCA la factura no lleva flete internacional.'):L(`Freight <b>${usd(c.doc.freight)}</b>${c.term==='CIP'?`, insurance <b>${usd(c.doc.ins)}</b>`:', no insurance'}.`,`Flete <b>${usd(c.doc.freight)}</b>${c.term==='CIP'?`, seguro <b>${usd(c.doc.ins)}</b>`:', sin seguro'}.`)};
+ if(i.id==='fob')return {what:w(q.fob),right:L(`${usd(c.doc.total)} − freight ${usd(freightIn6(c.term)?c.doc.freight:0)} − insurance ${usd(insIn6(c.term)?c.doc.ins:0)} = <b>${usd(c.fob)}</b>.`,`${usd(c.doc.total)} − flete ${usd(freightIn6(c.term)?c.doc.freight:0)} − seguro ${usd(insIn6(c.term)?c.doc.ins:0)} = <b>${usd(c.fob)}</b>.`)};
+ if(i.id==='freight')return {what:w(`${q.freight||'—'} / ${q.ins||'—'}`),right:!freightIn6(c.term)?L(`Empty: under ${c.term} the invoice has no international freight.`,`Vacías: en ${c.term} la factura no lleva flete internacional.`):L(`Freight <b>${usd(c.doc.freight)}</b>${insIn6(c.term)?`, insurance <b>${usd(c.doc.ins)}</b>`:', no insurance'}.`,`Flete <b>${usd(c.doc.freight)}</b>${insIn6(c.term)?`, seguro <b>${usd(c.doc.ins)}</b>`:', sin seguro'}.`)};
  if(i.id==='permits')return {what:w((i.got||[]).join(' · ')),right:(i.want||[]).length?`<b>${esc((i.want||[]).join(' · '))}</b>.`:L('No permit for this product.','Ningún permiso para este producto.')};
  if(i.id==='slot'){const s=slotOf6(c,a),f=s?slotFault6(c,s):null;return {what:s?(s.roll?L('You asked for the next departure.','Pediste la siguiente salida.'):L(`You booked ${W(c,s.t)}${f?`: ${FAULT6[f][0]}`:''}.`,`Pediste ${W(c,s.t)}${f?`: ${FAULT6[f][1]}`:''}.`)):L('No slot booked.','No pediste cita.'),right:X.anyOk?L(`A slot that works: <b>${X.okSlots.map(id=>W(c,c.slots.find(s=>s.id===id).t)).join(' or ')}</b>.`,`Una cita que sirve: <b>${X.okSlots.map(id=>W(c,c.slots.find(s=>s.id===id).t)).join(' o ')}</b>.`):L('<b>No slot works</b>: ask for the next departure.','<b>Ninguna cita sirve</b>: pide la siguiente salida.')}}
  if(i.id.startsWith('act:')||i.id.startsWith('val:')){const k=i.field,R=X.rows[k],lab=T(INSP_ROWS6.find(x=>x[0]===k)[1]);
@@ -263,7 +263,7 @@ function itemText(i,S){const c=S.c,X=S.g.exp,a=S.ans,q=a.sae||{},w=v=>L(`You wro
  if(i.id==='saeNo')return {what:w(a.notice&&a.notice.saeNo),right:`<b>${esc(c.saeNo)}</b>.`};
  return {}}
 function juanSays(g){const m=g.miss;
- if(g.score===100)return P2('Perfect. Clean file, right declaration, cargo cleared.','Perfecto. Expediente limpio, declaración correcta, carga despachada.');
+ if(g.score===100)return g.handoff&&g.handoff.held?P2('Perfect handling: the cargo is held, and you reported it straight.','Manejo perfecto: la carga quedó retenida y lo informaste tal cual.'):g.handoff&&g.handoff.rolled?P2('Perfect handling: it goes on the next departure, and the buyer knows.','Manejo perfecto: sale en la siguiente salida y el comprador lo sabe.'):P2('Perfect. Clean file, right declaration, cargo cleared.','Perfecto. Expediente limpio, declaración correcta, carga despachada.');
  if(m.includes('docs')||m.includes('extra'))return P2('The product decides the permits. Nothing missing, nothing extra.','El producto decide los permisos. Nada falta, nada sobra.');
  if(m.includes('fob'))return P2('FOB is the total minus freight and insurance. Each in its box.','El FOB es el total menos flete y seguro. Cada uno en su casilla.');
  if(m.includes('slot'))return P2('Count the hours: the inspection must end before the release time.','Cuenta las horas: la inspección debe terminar antes de la hora límite.');
@@ -282,7 +282,7 @@ stage=makeStage({n:6,desk,genCase:genCase6,tourCase:tourCase6,demoCase:demoCase6
  RULE:RULE6,WHY:WHY6,SRC:SRC6,RULE_SRC:RULE_SRC6,LATER:LATER6,LESSONS:LESSONS6,GLOSS:GLOSS6,itemText,juanSays,reviewQ,prOf:prOf6,
  slam:P2('CLEARANCE CLOSED','DESPACHO CERRADO'),allRight:P2('Everything is right: supports, SAE, inspection and notice.','Todo está bien: soportes, SAE, inspección y aviso.'),
  inductPitch:P2('In the <b>induction</b> Juan shows you the job on a real shipment: the supports, the SAE, the inspection and the notice to the buyer. You do every step yourself (about 10 minutes).','En la <b>inducción</b> Juan te muestra el puesto sobre un envío real: los soportes, la SAE, la inspección y el aviso al comprador. Tú haces cada paso (unos 10 minutos).'),
- summary:S=>L(`SAE ${S.c.saeNo}`,`SAE ${S.c.saeNo}`),
+ summary:S=>S.c.saeNo,
  handoffHTML:h=>`<p style="margin:6px 0">SAE <b>${esc(h.saeNo)}</b> · ${esc(T(STATUS6[h.status]||STATUS6.inspection))} · FOB ${usd(h.fobDecl)} ${h.fobOk?'':L('(to check)','(por revisar)')}</p>`,
  BADGES:{clean:['Clean file','Expediente limpio','The right supports, nothing extra','Los soportes correctos, nada de más','docs'],declarant:['Sharp declarant','Declarante fino','Every box of the SAE right','Cada casilla de la SAE correcta','sae'],cool:['Cool head','Cabeza fría','The inspection handled well','La inspección bien manejada','insp']},
  badgeTests:{clean:g=>g.parts.docs===MAX6.docs,declarant:g=>g.parts.sae===MAX6.sae,cool:g=>g.avail===100&&g.parts.insp===MAX6.insp},badgeNoun:P2('customs','Aduana'),css:CSS6,guide:GUIDE6,cine:CINE6});

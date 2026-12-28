@@ -124,9 +124,9 @@ test('dos pestañas: cuando la otra guarda, esta deja de guardar y pide recargar
  const best=await b.evaluate(()=>JSON.parse(localStorage.getItem('tradeDesk.game')).chain.s02.best);expect(best).toBe(77);
  await page.locator('#staleReload').click();await page.waitForFunction(()=>!!window.__td);expect(e).toEqual([])});
 
-test('teclado: Escape mientras se escribe y luego Enter se queda en el caso; tras escoger, el foco sigue en el control',async({page},ti)=>{test.skip(!!ti.project.use.hasTouch,'teclado');const go=tap(page,false);
+test('teclado: Escape mientras se escribe solo sale de la casilla y conserva lo escrito; tras escoger, el foco sigue en el control',async({page},ti)=>{test.skip(!!ti.project.use.hasTouch,'teclado');const go=tap(page,false);
  const e=await openGame(page,{storage:store()});await openStage2(page,go);await go('#mPractice');await expect(page.locator('.dkScene canvas')).toBeVisible();
- await go('[data-app="sheet"]');await page.locator('#in_exw').focus();await page.keyboard.type('12');await page.keyboard.press('Escape');await expect(page.locator('.modal h2')).toBeVisible();
+ await go('[data-app="sheet"]');await page.locator('#in_exw').focus();await page.keyboard.type('12');await page.keyboard.press('Escape');/* FALLAS 59: Escape while typing only leaves the field and keeps what was typed */await expect(page.locator('.modal')).toHaveCount(0);await expect(page.locator('#in_exw')).toHaveValue(/12/);await expect(page.locator('#in_exw')).not.toBeFocused();
  await page.keyboard.press('Enter');await expect(page.locator('.modal')).toHaveCount(0);await expect(page.locator('.dkTray')).toBeVisible();
  await go('[data-app="credit"]');await page.locator('input[name=pay][value=lc]').focus();await page.keyboard.press('Space');
  await expect.poll(()=>page.evaluate(()=>document.activeElement&&document.activeElement.getAttribute('value'))).toBe('lc');expect(e).toEqual([])});

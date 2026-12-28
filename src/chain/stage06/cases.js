@@ -11,12 +11,14 @@ const r2=n=>Math.round(n*100)/100,r1=n=>Math.round(n*10)/10;
 const n0=(...v)=>{for(const x of v){const n=Number(String(x??'').replace(/,/g,''));if(x!==''&&x!=null&&Number.isFinite(n))return n}return null};
 /* hours the inspection takes and how long before departure the carrier must have the cargo released (game estimates) */
 export const INSP6={air:1,sea:2},RELEASE6={air:1.5,sea:12};
-export const fobOf6=d=>r2(d.total-(d.term==='CPT'||d.term==='CIP'?d.freight:0)-(d.term==='CIP'?d.ins:0));
+/* C and D terms put the international freight on the invoice; CIF and CIP also the insurance (Incoterms® 2020) */
+export const freightIn6=t=>/^[CD]/.test(String(t||'').toUpperCase()),insIn6=t=>/^(CIF|CIP)$/.test(String(t||'').toUpperCase());
+export const fobOf6=d=>r2(d.total-(freightIn6(d.term)?d.freight:0)-(insIn6(d.term)?d.ins:0));
 
 /* the figures of the invoice and the packing list on the desk (as stage 4 issued them, else the pro forma) */
 function docOf(c,h){const pi=(h.doc4&&h.doc4.pi)||{},inv=(h.doc4&&h.doc4.inv)||{},P=prod5(c.product);
  const total=n0(inv.total,pi.total,c.qty*((PRODUCTS2[c.product]||{cost:[30,30]}).cost||[30,30])[0]/0.72);
- const freight=c.term==='CPT'||c.term==='CIP'?n0(pi.freight,r2(total*0.1)):0,ins=c.term==='CIP'?n0(pi.premium,r2(total*0.0045)):0;
+ const freight=freightIn6(c.term)?n0(pi.freight,r2(total*0.1)):0,ins=insIn6(c.term)?n0(pi.premium,r2(total*0.0045)):0;
  const hsRaw=String(inv.hs||pi.hs||P.hs||''),hs=/\d{4}/.test(hsRaw)?hsRaw:P.hs;
  return {hs,qty:n0(c.qty),pallets:n0(inv.pallets,h.pl&&h.pl.pallets),net:n0(inv.net,h.pl&&h.pl.net),gross:n0(inv.gross,h.pl&&h.pl.gross),total:r2(total),freight:r2(freight),ins:r2(ins),term:c.term,
   country:DESTS2[c.dest].country,invNo:h.invNo||c.invNo}}
@@ -31,9 +33,10 @@ export const slotFault6=(c,s)=>!s?null:s.roll?null:s.t<c.now-1e-9?'past':!(c.arr
 export const anyOk6=c=>c.slots.some(s=>slotOk6(c,s));
 function slotsFor(r,c){const pick=a=>a[Math.floor(r()*a.length)],ins=INSP6[c.mode],hf=x=>Math.round(x*2)/2,L=[];
  const lo=Math.max(c.now,c.sel==='phys'?c.arrive:c.now),hi=c.rel-ins,okWin=hi>=lo-1e-9&&c.arrive<=c.cut+1e-9;
- if(okWin){const a=Math.ceil(lo*2)/2;L.push(a);if(hi-a>=1)L.push(hf(a+Math.max(.5,Math.floor((hi-a)*r()*2)/2)))}
- if(c.sel==='phys')L.push(hf(Math.max(c.now,c.arrive-pick([1,1.5,2]))));else L.push(hf(c.now-pick([1,1.5])));
- L.push(hf(hi+pick([.5,1,1.5])));if(c.diff>=2)L.push(hf(hi+pick([2,3])));
+ if(okWin){const a=Math.ceil(lo*2)/2;L.push(a);if(hi-a>=1&&r()<.6)L.push(hf(a+Math.max(.5,Math.floor((hi-a)*r()*2)/2)))}
+ /* decoys: before the cargo is in the terminal (physical only) and ending after the release time; never before now */
+ if(c.sel==='phys'&&c.arrive-c.now>=1){const n=pick([0,1,1,2]);for(let i=0;i<n;i++)L.push(hf(Math.max(Math.ceil(c.now*2)/2,c.arrive-pick([.5,1,1.5,2]))))}
+ const nl=pick([1,1,2]);for(let i=0;i<nl;i++)L.push(hf(Math.max(c.now,hi)+pick([.5,1,1.5,2,3])));
  const uniq=[...new Set(L.map(x=>Math.round(x*2)/2))].sort((a,b)=>a-b);
  const out=uniq.map((t,i)=>({id:'s'+(i+1),t}));out.push({id:'roll',roll:true});return out}
 
@@ -57,7 +60,7 @@ export function genCase6(seed,idx,base,opt={}){const r=rng(seed*7919+idx*104729+
  c.permits={};const yy=String(c.base).slice(2,4)||'27';
  if(c.need.includes('fito'))c.permits.fito=`CFE-${yy}-${String(100000+Math.floor(r()*899999))}`;
  if(c.need.includes('fnc'))c.permits.fnc=`FNC-AE-${String(10000+Math.floor(r()*89999))}`;
- c.extraDocs=['origin'];if(c.product==='cosmetic'||c.product==='candy'||(r()<.3&&!c.need.includes('fito')))c.extraDocs.push('cvl');
+ c.extraDocs=['origin'];if((c.product==='cosmetic'||c.product==='candy')&&r()<.7)c.extraDocs.push('cvl');
  c.originNo=`CO-${yy}-${String(20000+Math.floor(r()*79999))}`;c.cvlNo=`INV-CVL-${String(1000+Math.floor(r()*8999))}`;
  c.saeNo=`SAE-${String(c.base).slice(0,4)}-${String(600000000+Math.floor(r()*99999999))}`;
  /* what the inspection can find besides the agency's own mistakes */
@@ -67,7 +70,7 @@ export function genCase6(seed,idx,base,opt={}){const r=rng(seed*7919+idx*104729+
    if(k==='ticket')c.seeds.gross={k:'ticket',v:r1(c.doc.gross*(1+pick([.025,.03,.04])))};
    if(k==='extra')c.seeds.pkgs={k:'extra'}}}
  if(opt.seeds)c.seeds=opt.seeds(c);
- c.h={pl:h.pl,opt:h.opt,doc4:h.doc4,portName:h.portName};c.slots=slotsFor(r,c);c.from5={onTime:!!h.onTime,reviewOk:h.reviewOk!==false,arriveGuess:c.arriveGuess};
+ c.h={vgm:h.vgm??null,pl:h.pl,opt:h.opt,doc4:h.doc4,portName:h.portName,shc:h.shc||null,buyerFwd:h.buyerFwd||null,equip:h.equip||null,ctrNo:h.ctrNo||null,seal:h.seal||null,pay:(h.doc4&&h.doc4.pi&&h.doc4.pi.pay)||null};c.slots=slotsFor(r,c);c.from5={onTime:!!h.onTime,reviewOk:h.reviewOk!==false,arriveGuess:c.arriveGuess};
  return c}
 export const scaleTol6=v=>Math.abs(v)*SCALE_TOL6/100;
 

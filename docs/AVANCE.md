@@ -1,6 +1,6 @@
 # Avance de la misión «Terminar la cadena exportadora»
 
-**Si pierdes contexto, lee esto y sigue desde «Siguiente paso».** Misión completa: mensaje de Juan del 28 dic. 2026 (secciones 0–11).
+**Si pierdes contexto, lee esto y sigue desde «Siguiente paso».** Misión completa: `docs/MISION.md` (secciones 0–11). Reglas de tokens: `docs/TOKENS.md`. Guía corta: `CLAUDE.md`.
 Documentos de trabajo: `docs/VARA.md` (vara de calidad), `docs/RUBRICA.md` (41 preguntas), `docs/RUBRICA-ETAPAS.md` (preguntas por etapa),
 `docs/DECISIONES.md`, `docs/FALLAS.md`, fichas en `docs/cadena/ETAPA-N-*.md`.
 
@@ -13,8 +13,8 @@ Documentos de trabajo: `docs/VARA.md` (vara de calidad), `docs/RUBRICA.md` (41 p
 | 3 Empaque y cadena de frío | Coordinador de empaque y calidad | Ficha con fuentes, preguntas revisadas por agente y corregidas, escritorio, bodega, cinemática, voces; solo en el build de pruebas | 9 lógica + 14 pantalla | evaluación ronda 1 en curso (agente); sabotaje |
 | 4 Documentos de exportación | Analista documental (integra nivel 1) | Ficha con fuentes (F1–F4, O1–O6, E1–E2), preguntas en borrador, escritorio (correo, factura, prueba de origen, revisión de borradores, solicitud de corrección), oficina, cinemática, inducción de 12 pasos, guía; solo en el build de pruebas; commit 8911e43 | 7 lógica + 14 pantalla | revisión de preguntas (agente, en curso); evaluación; sabotaje; tema claro; voces grabándose |
 | 5 Reserva y transporte | Coordinador de logística (integra la lógica del nivel 2) | Ficha con fuentes, preguntas revisadas por agente y corregidas, escritorio aéreo y marítimo (peso cobrable, VGM, refrigerado, quién reserva según el Incoterm, confirmación, camión), oficina, cinemática, inducción de 11 pasos, guía; solo en el build de pruebas (d9a698b) | 13 lógica + 14 pantalla | evaluación ronda 1; sabotaje; voces grabándose |
-| 6 Trámite aduanero | Auxiliar de agencia de aduanas | Construida (28 dic.): expediente de soportes, SAE simulada, selectividad (automática, documental, física simultánea), cita contra la hora límite, acta (conforme, corregir con soporte, retención), aviso al comprador; agencia, cinemática, inducción de 10 pasos, guía, voces; solo en el build de pruebas | 14 lógica + 7 pantalla (escritorio y celular) | sabotaje ronda 1 y evaluación ronda 1 en curso (agentes); N1 antinarcóticos y casillas «tipo de declaración» y «lugar de embarque» (DECISIONES) |
-| 7 Embarque y documento de transporte | Operador de carga | Próximamente | — | — |
+| 6 Trámite aduanero | Auxiliar de agencia de aduanas | Construida; sabotaje 1 y evaluación 1 hechos (grupo A 3,00 antes de arreglos); arreglos FALLAS 54–62 hechos; solo en el build de pruebas | 20 lógica + 8 pantalla, pasan | FALLAS 63 (abiertas); evaluación ronda 2 |
+| 7 Embarque y documento de transporte | Operador de carga | Ficha con fuentes y 17 preguntas + G1–G9 revisadas por agente y corregidas; escena `src/chain/art/cargoTerminal.js` dibujada; sin código de la etapa | — | diseño cerrado abajo; programar |
 | 8 Cobro y divisas | Analista de tesorería internacional | Próximamente | — | — |
 | 9 Llegada y entrega | Agente en destino | Próximamente | — | — |
 | Broker y dispatcher | — | Bloqueado hasta validación de la amiga | — | solo si 2–9 cierran |
@@ -37,18 +37,38 @@ Las etapas 0 y 1 repiten mucho código. Para que 8 etapas tengan el mismo nivel 
 - `view.js` despacha por un registro de etapas en vez de `S.stg===0`.
 
 ## Siguiente paso
-Estado al 28 dic. 2026, 10:45 (hora de Bogotá). Último commit: 54f6a78. Suite completa después de los arreglos: 449 pasan, 111 omitidas, 0 fallan (13,2 min). Ninguna etapa nueva está cerrada todavía (siguen «Próximamente» para jugadores; se juegan en el build de pruebas).
+Estado al 28 dic. 2026, 13:40 (Bogotá). Rama `cadena-exportadora`. Ninguna etapa 2–6 está abierta a jugadores (`OPEN=[]` en `src/chain/stages.js`); todas se juegan en el build de pruebas.
 
-**Rondas hechas:** etapa 2 evaluación 1 y 2 + sabotaje 1; etapa 3 evaluación 1; etapa 4 revisión de preguntas + evaluación 1; etapa 5 revisión de preguntas + sabotaje 1 + evaluación 1 (grupo A 3,35 antes de los arreglos 53); etapa 6 revisión de preguntas. Arreglos en FALLAS 26–53 (último commit 196348f). Suite completa: 451 pasan, 111 omitidas, 0 fallan.
+**Pruebas (resultado real):**
+- Última suite completa: 451 pasan, 111 omitidas, 0 fallan (antes de construir la etapa 6).
+- Después: etapa 6 lógica 20/20 y pantalla 14/14 (escritorio y celular); etapa 0 «la ruta cambia…» 2/2 tras pasar el «Próximamente» a la etapa 7; etapas 5 y 0 sin fallas (73 pasan) tras cambiar el relevo de la etapa 5. Corrida etapas 6 + 0 + 2 con la prueba nueva de Escape: 53 pasan, 8 omitidas, 1 falla (la prueba de teclado de la etapa 2 esperaba el comportamiento viejo); se actualizó al nuevo (Escape en una casilla solo sale de ella y conserva lo escrito) y pasa.
+- Suite completa pendiente al cerrar la etapa 6.
 
-**Etapa 2 · pendientes** (`docs/evaluacion/ETAPA-2-RONDA-2.md`): P8 cambio de tarifa durante el día; P10 objetos propios del escritorio de ventas; P16–P17 opciones de tono y razón de usar FCA; dificultad progresiva. Luego sabotaje 2 y evaluación 3.
-**Etapa 3 · pendientes** (`docs/evaluacion/ETAPA-3-RONDA-1.md`): lote de menos de 16 unidades (DECISIONES); dificultad progresiva; ronda 2 y sabotaje.
-**Etapa 4 · pendientes** (`docs/evaluacion/ETAPA-4-RONDA-1.md`, grupo A 3,00 antes de los arreglos 42–44): tabla de mercancía en la factura (P12), subpartida de 10 dígitos (P7, pendiente de fuente), que el estudiante escriba la corrección en inglés (P18), lenguaje del oficio con interfaz en español (P16: revisar que los correos y borradores queden en el idioma del documento). Luego sabotaje y evaluación 2.
-**Etapa 5 · pendientes** (`docs/sabotaje/ETAPA-5-RONDA-1.md`, hallazgos 15–25 bajos): avisar antes de borrar la revisión al cambiar de salida; Escape dentro de un campo; enviar la VGM antes del cierre documental (no se modela la hora de envío); línea de tiempo del camión; tarjetas del tablero en celular sin el equipo. Luego evaluación ronda 1 (agente).
-**Etapa 6:** construida (commit e0ea5b2). Agentes aparte: sabotaje → `docs/sabotaje/ETAPA-6-RONDA-1.md`; evaluación → `docs/evaluacion/ETAPA-6-RONDA-1.md` (ambos usan el servidor de pruebas en el puerto 5181, no el 4173). Al llegar: reproducir cada falla, arreglar, prueba nueva, FALLAS.md. Voces: 100 frases nuevas en grabación (`/tmp/kok9.log`).
-**Etapas 7–9:** sin empezar.
+**Etapa 6 — qué falta para cerrarla:**
+1. Suite completa una vez (el cambio de Escape en `src/chain/view.js`, `wireKeys`, toca a todas las etapas).
+2. FALLAS 63 (abiertas): leer `pendingLater` del relevo y mostrar al llegar los errores heredados (sirve a todas las etapas; `src/chain/kit/desk.js` o `stage.js`); casillas «tipo de declaración» y «lugar de embarque» en la SAE (`src/chain/st06.js` `appSae`, `src/chain/stage06/grade.js` `grade6`); acta con número, fecha, lugar y firmas (`appInsp`); aviso de demora con la nueva hora estimada (`stage06/lessons.js` `noticeText6`); en embarque automático no mostrar «Inspección 0/30» (kit `makeStage`, barra de partes); pregunta 6 (antinarcóticos de la etapa 1) queda «pendiente» en DECISIONES si no hay mecanismo con fuente.
+3. Evaluación ronda 2 con agente aparte (Opus, alto) y sabotaje ronda 2 si la ronda 2 encuentra fallas; luego suite completa; si el grupo A queda en 4, abrir la etapa (agregar 6 a `OPEN`) y actualizar el artefacto de prueba.
 
-Agentes: nunca usar WebFetch; informes en archivos nuevos; no correr Playwright mientras un agente lo corre (comparten el puerto 4173).
+**Etapa 7 — diseño cerrado (después de cerrar la 6):** ficha `docs/cadena/ETAPA-7-EMBARQUE.md`, preguntas en `docs/RUBRICA-ETAPAS.md` (revisión: `docs/evaluacion/ETAPA-7-REVISION-PREGUNTAS.md`).
+- Partes (100): recepción 15 (embarcar / dejar en espera / pedir corrección; semillas: sin novedad, falta una estiba, báscula > 1 %, precinto nuevo tras inspección física), documento y consignatario 25, llenado 30, flete 10, transmisión dentro de 24 h 10, aviso a la agencia 10. Carga retenida en la etapa 6: solo recepción y aviso, puntaje llevado a 100.
+- Matriz: aéreo siempre guía aérea no negociable (consignatario: comprador; banco emisor con carta de crédito; banco cobrador con su acuerdo en D/P; parte a notificar el comprador). Marítimo: carta de crédito → B/L «to order of» banco emisor, 3 originales; D/P → B/L «to order» endosado en blanco, 3; anticipo o cuenta abierta → sea waybill al comprador, 0 originales.
+- CPT/CIP (y demás C/D): Carga Andina emite la hija ligada a la master (embarcador de la master: Carga Andina; consignatario: su agente en destino). FCA: el borrador lo emite el agente del comprador (`buyerFwd`) con 2 errores sembrados y el estudiante lo corrige. Flete: prepagado en C/D, al cobro en E/F.
+- Salida perdida (etapa 5 tarde o etapa 6 `rolled`): el documento lleva el vuelo o la motonave y la fecha reales.
+- Esta etapa genera el extracto de la carta de crédito o de la instrucción de cobranza y lo pasa a la etapa 8.
+- Ya preparado: el relevo de la etapa 5 pasa `shc` y `buyerFwd`; el de la etapa 6 pasa `shc`, `buyerFwd`, `equip`, `ctrNo`, `seal`, `phys`, `hs`, `arrive`, `vgm`, `grossFinal`; la forma de pago llega en `doc4.pi.pay`. Escena `src/chain/art/cargoTerminal.js` (sin registrar). Nada más de la etapa 7 está escrito.
 
-Hecho en esta sesión (28 dic.): arreglos de 24 fallas (docs/FALLAS.md), guardado a mitad de caso, protección de dos pestañas, movimiento reducido del sistema, etapa 3 completa en el build de pruebas.
-Antes: kit común (`src/chain/kit/`), registro de etapas en `view.js`, guía genérica, panel del profesor lee `d2`, escena `art/salesOffice.js`, etapa 2 completa con pruebas.
+**Etapas 2–5 · pendientes:** ver `docs/evaluacion/ETAPA-2-RONDA-2.md` (P8, P10, P16–P17, dificultad), `ETAPA-3-RONDA-1.md` (lote < 16, dificultad), `ETAPA-4-RONDA-1.md` (subpartida de 10 dígitos, corrección escrita en inglés), `docs/sabotaje/ETAPA-5-RONDA-1.md` (hallazgos 15–25 bajos).
+**Etapas 8–9:** sin empezar. Broker/dispatcher bloqueado hasta validación.
+
+**Artefacto de prueba:** «Trade Desk · Cadena exportadora (prueba interna)», https://claude.ai/artifact/VQVwPJ2nHr37tjR3bMSVy8 (privado de Juan). Actualizado el 28 dic. con el código de las etapas 2–6; faltan ~1.250 audios nuevos (se suben al cerrar la etapa: archivos de `dist/voice/` que no estén en el artefacto, sin `voice/kokoro/` ni el `.wasm`, en tandas de ≤ 250 archivos con `publish_files` en modo patch).
+
+## Lo que no está en git y cómo recuperarlo
+- **Dependencias:** `npm ci` (usa `package-lock.json`); navegador de pruebas: `npx playwright install chromium`.
+- **Modelo de voz Kokoro** (para grabar las voces en inglés; los .mp3 ya grabados sí están en `public/voice/`): `pip install kokoro-onnx soundfile` (y `ffmpeg`); descargar `kokoro-v1.0.int8.onnx` y `voices-v1.0.bin` de https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0 a una carpeta, p. ej. `/home/claude/kokoro`. Grabar lo pendiente: `npm run build:test && node tools/voice/build-manifest.mjs && python3 tools/voice/kokoro_generate.py --models /home/claude/kokoro` (correrlo con `nohup` en segundo plano; ~10 s por frase).
+- `public/voice/kokoro/` (modelo para el navegador, 92 MB) está en `.gitignore`; no se publica.
+- `dist/`, `test-results/`, `tests/.tmp/` se regeneran.
+
+## Decisiones de esta sesión
+Etapa 6: hora límite del transportador, llegada supuesta, puntaje sobre 70 en embarque automático, retención sobre demora, DEX en la etapa 7, café con un solo soporte de la Federación, certificados que no soportan la SAE (todas en `docs/DECISIONES.md`). Etapa 7: cambios de la revisión anotados en la ficha.
+
+Agentes: seguir `docs/TOKENS.md`; WebSearch sí, WebFetch nunca; no correr Playwright mientras un agente lo corre (puerto 4173); los agentes usan el servidor 5181.
