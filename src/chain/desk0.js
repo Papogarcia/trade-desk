@@ -83,7 +83,7 @@ function juanTip(S){if(S.demo)return [S.demoText,S.demoText];const n=steps(S).fi
 export const DCSS=`<style>
 .dkRoom{max-width:1320px;padding-top:calc(8px + env(safe-area-inset-top))}
 .dkScene{position:relative;border:4px solid #0d0c11;border-bottom:0;border-radius:12px 12px 0 0;overflow:hidden;background:#3f4a43}
-.dkScene canvas{display:block;width:100%;height:250px;image-rendering:pixelated}
+.dkScene canvas{display:block;width:100%;height:290px;image-rendering:pixelated}
 .dkPlaque{position:absolute;left:8px;right:8px;top:8px;display:flex;gap:8px;align-items:center;margin:0;padding:6px 8px;border-radius:10px;background:rgba(13,12,17,.82);color:#fff;backdrop-filter:blur(3px)}
 .dkPlaque .sp{flex:1}.dkPlaque .role{display:flex;flex-direction:column;line-height:1.15}.dkPlaque .role b{font:500 17px 'Pixelify Sans'}.dkPlaque .role small{font:500 12px Inter;opacity:.85}
 .dkPlaque .chip{background:none;border:0;padding:0;font-size:12px;color:var(--gold)}
@@ -101,7 +101,7 @@ export const DCSS=`<style>
 .dkArrCap .k{font:500 15px 'Pixelify Sans';color:var(--soft);letter-spacing:2px}.dkArrCap h1{margin:2px 0 6px;font:500 clamp(30px,5vw,44px)/1 'Pixelify Sans';color:var(--gold);text-shadow:3px 3px 0 #8f2c45,5px 5px 0 #0d0c11}
 .dkArrCap p{margin:2px 0;font:500 14px Inter}.dkArrCap .t{font:400 22px 'Jersey 20','Pixelify Sans';color:var(--gold)}.dkArrCap small{display:block;margin-top:6px;font:500 12px Inter;color:var(--soft)}
 html:not(.calm) .dkArrCap{animation:arrUp .6s ease-out both}@keyframes arrUp{from{opacity:0;transform:translate(-50%,70%)}}
-@media(max-width:700px){.dkScene canvas{height:150px}.dkPlaque .role small,.dkShip{display:none}.dkPlaque .role b{font-size:14px}.dkJuan.czJuan{position:static;max-width:none;padding:8px;background:#1f1c27}.dkJuan p{margin:0}.dkJsp{width:44px;height:54px}.dkJsp svg{width:44px}.dkArrIn canvas{height:42vh}
+@media(max-width:700px){.dkScene canvas{height:172px}.dkPlaque .role small,.dkShip{display:none}.dkPlaque .role b{font-size:14px}.dkJuan.czJuan{position:static;max-width:none;padding:8px;background:#1f1c27}.dkJuan p{margin:0}.dkJsp{width:44px;height:54px}.dkJsp svg{width:44px}.dkArrIn canvas{height:42vh}
  .dkPlaque{flex-wrap:nowrap;gap:6px;padding:4px 6px}.dkPlaque .role{min-width:0;flex:1 1 auto}.dkPlaque .role b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.dkPlaque .sp{display:none}.dkPlaque .dkIco{width:30px;height:30px;font-size:16px}.dkPlaque .dkIco svg{width:16px;height:16px}.dkPlaque .dkClock{font-size:16px;padding:2px 6px;flex:none}}
 .dkWs{background:repeating-linear-gradient(90deg,#6b4a30 0 3px,#71503a 3px 9px,#674630 9px 12px),#6b4a30!important}
 .dkPc{background:transparent!important;padding:12px 14px 34px!important;position:relative}
@@ -432,6 +432,7 @@ function helpModal(){A.select();modal(`<h2>${L('How this job works','Cómo funci
 
 /* ---------- "See the solution": the same workstation, filled step by step ---------- */
 export const NCSS0=1;const NCSS=`<style>.nS{cursor:pointer;border-radius:3px;padding:0 1px;transition:background .15s}.nS:hover{text-decoration:underline dotted}.nS.cur{background:#f2b84b;color:#15131b}#dkHole{position:fixed;z-index:55;pointer-events:none;border:3px solid var(--gold);border-radius:10px;box-shadow:0 0 0 200vmax rgba(10,8,14,.62);transition:left .25s,top .25s,width .25s,height .25s}
+#dkHole.do{box-shadow:0 0 0 4px rgba(10,8,14,.45),0 0 0 200vmax rgba(10,8,14,.16);border-width:4px}.dkNarr.top{bottom:auto!important;top:calc(8px + env(safe-area-inset-top))}.dkNarr.min .tDay,.dkNarr.min .nKeys{display:none}.nDock{font-weight:700}.dkNarr.min .nDock{transform:none}
 html.calm #dkHole{transition:none}
 html:not(.calm) #dkHole{animation:holeP 1.8s ease-in-out infinite}@keyframes holeP{50%{border-color:#fff3c4}}
 .dkRoom.demo{padding-bottom:260px}
@@ -507,28 +508,51 @@ function wireNarr(S){const on=(id,f)=>{const e=document.getElementById(id);if(e)
  on('nMin',()=>{const n=document.querySelector('.dkNarr');if(n)n.classList.toggle('min')});
  on('dQuit',()=>{const b=document.getElementById('czBk');if(b)b.click()});on('dNext',()=>{S.demo.auto=false;demoGo(S,1)});on('dPrev',()=>{S.demo.auto=false;demoGo(S,-1)});on('dAuto',()=>{S.demo.auto=!S.demo.auto;render()})}
 /* the spotlight: everything darkens except what is being explained; the panel lives at page level */
+/* the guide panel: the student can fold it or move it to the top, and it stays that way */
+const GUIDE={min:null,top:null};let brought='';
+const FIELD='input:not([type=hidden]):not([type=radio]):not([type=checkbox]),select,textarea';
+const shown=e=>{if(!e||!e.isConnected)return false;const r=e.getBoundingClientRect();return r.width>1&&r.height>1};
+/* the part of an element that can really be seen: cut by every box that scrolls or clips around it */
+function seenRect(e){const r=e.getBoundingClientRect();let x0=r.left,y0=r.top,x1=r.right,y1=r.bottom;
+ for(let p=e.parentElement;p&&p!==document.body;p=p.parentElement){const o=getComputedStyle(p);if(/(auto|scroll|hidden|clip)/.test(o.overflowY+o.overflowX)){const q=p.getBoundingClientRect();x0=Math.max(x0,q.left);y0=Math.max(y0,q.top);x1=Math.min(x1,q.right);y1=Math.min(y1,q.bottom)}}
+ return {left:x0,top:y0,right:x1,bottom:y1,ok:x1-x0>2&&y1-y0>2}}
+/* in a long form the light goes to the box being filled, then to the next empty one, then to the button that sends it */
+function pointAt(S,box){if(!S.tour||!box)return box;const free=innerHeight*.45;if(box.matches(FIELD)||box.getBoundingClientRect().height<free&&box.querySelectorAll(FIELD).length<3)return box;
+ const act=document.activeElement,wrap=f=>f.closest('.box,.fixRow,.aCard,.kRow,label,td')||f;
+ if(act&&act!==box&&box.contains(act)&&act.matches(FIELD)&&!act.disabled&&!act.readOnly)return wrap(act);
+ const next=[...box.querySelectorAll(FIELD)].find(f=>!f.disabled&&!f.readOnly&&!String(f.value||'').trim()&&!f.dataset.opt&&!/vac[ií]o|empty|opcional|optional/i.test(f.placeholder||'')&&shown(f));if(next)return wrap(next);
+ const btn=[...box.querySelectorAll('button[id^=send]')].find(b=>!b.disabled&&!b.classList.contains('on')&&shown(b));return btn||box}
 export function spotOn(S,sel,html,wireFn){const tok=++spotTok;let hole=document.getElementById('dkHole');if(!hole){hole=document.createElement('div');hole.id='dkHole';hole.setAttribute('aria-hidden','true')}
  if(!hole.isConnected)document.body.appendChild(hole);let nb=document.getElementById('dkNarrBox');if(!nb){nb=document.createElement('div');nb.id='dkNarrBox';document.body.appendChild(nb)}nb.innerHTML=NCSS+html;if(wireFn)wireFn(S);
- const els=sel?[...document.querySelectorAll(sel)]:[];if(!els.length){hole.style.display='none';return}
- const nar=nb.querySelector('.dkNarr'),rr=els.map(e=>e.getBoundingClientRect()),th=Math.max(...rr.map(r=>r.bottom))-Math.min(...rr.map(r=>r.top));
- if(nar&&th>innerHeight-nar.offsetHeight-90)nar.classList.add('min');
- S.spotFree=nar?th>innerHeight-nar.offsetHeight-90:false;
- const r0=els[0].getBoundingClientRect(),pb=(nb.firstElementChild&&nb.querySelector('.dkNarr'))?nb.querySelector('.dkNarr').getBoundingClientRect().top:innerHeight;
- /* bring it into the free space between the top of the screen and the panel */
- if(r0.top<70||r0.bottom>pb-10){els[0].scrollIntoView({block:'nearest',inline:'nearest'});const r1=els[0].getBoundingClientRect(),room=pb-70;
-  window.scrollBy({top:r1.height>room?r1.top-80:(r1.top+r1.bottom)/2-(70+pb)/2,behavior:'auto'})}
- const place=()=>{if(tok!==spotTok)return;const live=(S.demo||S.tour)&&S.screen==='desk';if(!live||!els[0].isConnected){if(!live)clearSpot();return}
-  const rs=els.map(e=>e.getBoundingClientRect()),x0=Math.min(...rs.map(r=>r.left)),y0=Math.min(...rs.map(r=>r.top)),x1=Math.max(...rs.map(r=>r.right)),y1=Math.max(...rs.map(r=>r.bottom)),pd=8;
-  Object.assign(hole.style,{display:'block',left:(x0-pd)+'px',top:(y0-pd)+'px',width:(x1-x0+pd*2)+'px',height:(y1-y0+pd*2)+'px'});requestAnimationFrame(place)};
- hole.style.display='none';setTimeout(()=>requestAnimationFrame(place),store.RM?0:350)}
-/* while the guide focuses something, the page stays put: no wheel, touch or keyboard scrolling outside the panel */
+ const nar=nb.querySelector('.dkNarr'),find=()=>sel?[...document.querySelectorAll(sel)].filter(shown):[],step=S.tour?'t'+S.tour.i:'d'+(S.demo?S.demo.i:0),key=step+'|'+sel;
+ if(nar){const t=nar.querySelector('.nTop'),mv=document.createElement('button');mv.className='nMin nDock';mv.id='nDock';mv.type='button';mv.title=L('Move the guide up or down','Mover la guía arriba o abajo');mv.setAttribute('aria-label',mv.title);mv.textContent='⇅';if(t)t.appendChild(mv);
+  const paint=()=>{nar.classList.toggle('min',!!GUIDE.min);nar.classList.toggle('top',!!GUIDE.top);const r=document.querySelector('.dkRoom');if(r)r.style.paddingBottom=GUIDE.top?'40px':(nar.offsetHeight+40)+'px'};
+  mv.onclick=()=>{GUIDE.top=!GUIDE.top;GUIDE.hand=true;paint()};const mn=document.getElementById('nMin');if(mn)mn.onclick=()=>{GUIDE.min=!GUIDE.min;paint()};
+  if(brought.split('|')[0]!==step&&!GUIDE.hand)GUIDE.top=false;paint()}
+ let els=find();if(!els.length)hole.style.display='none';
+ const doing=!!(S.tour&&S.tour.doing);hole.classList.toggle('do',doing);
+ /* the page is moved only when the step or the thing to do changes, never while the student types or scrolls */
+ const free=()=>{const r=nar&&nar.getBoundingClientRect();return GUIDE.top?[r?r.bottom+8:70,innerHeight-10]:[70,r?r.top-10:innerHeight]};
+ const bring=e=>{const act=document.activeElement;if(act&&act.matches&&act.matches(FIELD)&&act.value&&document.querySelector('.dkRoom')?.contains(act)&&S.tour&&key===brought)return;
+  e.scrollIntoView({block:'nearest',inline:'nearest'});const r=e.getBoundingClientRect(),[y0,y1]=free();if(r.top<y0||r.bottom>y1)window.scrollBy({top:r.height>y1-y0?r.top-y0:(r.top+r.bottom)/2-(y0+y1)/2,behavior:'auto'});
+  /* still covered: the guide goes to the other side by itself */
+  if(nar&&!GUIDE.hand){const q=e.getBoundingClientRect(),n=nar.getBoundingClientRect(),over=Math.min(q.bottom,n.bottom)-Math.max(q.top,n.top);if(over>Math.min(q.height,120)*.4&&q.height<innerHeight*.6){GUIDE.top=!GUIDE.top;nar.classList.toggle('top',GUIDE.top)}}};
+ if(els.length&&key!==brought){brought=key;bring(pointAt(S,els[0]))}
+ let look=0,cur=null;
+ const place=now=>{if(tok!==spotTok)return;if(!((S.demo||S.tour)&&S.screen==='desk')){clearSpot();return}
+  if(now-look>120||!els.length||!els[0].isConnected){look=now;els=find()}
+  const one=els.length?pointAt(S,els[0]):null,list=one&&one!==els[0]?[one]:els,rs=list.map(seenRect).filter(r=>r.ok);
+  if(one&&one!==cur){const first=cur===null;cur=one;if(!first&&document.activeElement!==one&&!one.contains(document.activeElement)&&!seenRect(one).ok)one.scrollIntoView({block:'nearest'})}
+  if(!rs.length||document.querySelector('#layer .modal')){hole.style.display='none';requestAnimationFrame(place);return}
+  const x0=Math.max(4,Math.min(...rs.map(r=>r.left))-7),y0=Math.max(4,Math.min(...rs.map(r=>r.top))-7),x1=Math.min(innerWidth-4,Math.max(...rs.map(r=>r.right))+7),y1=Math.min(innerHeight-4,Math.max(...rs.map(r=>r.bottom))+7);
+  if(x1-x0<6||y1-y0<6)hole.style.display='none';else Object.assign(hole.style,{display:'block',left:x0+'px',top:y0+'px',width:(x1-x0)+'px',height:(y1-y0)+'px'});requestAnimationFrame(place)};
+ requestAnimationFrame(place)}
 if(typeof document!=='undefined'&&!window.__dkLock){window.__dkLock=1;
- const locked=e=>{const S=store.ch;if(!S||!(S.demo||S.tour)||S.screen!=='desk'||S.spotFree||document.querySelector('#layer .modal,.dkPop'))return false;
-  const t=e.target;return !(t&&t.closest&&(t.closest('#dkNarrBox')||t.closest('textarea')))};
- const stop=e=>{if(locked(e))e.preventDefault()};
- addEventListener('wheel',stop,{passive:false});addEventListener('touchmove',stop,{passive:false});
- addEventListener('keydown',e=>{if(/^(PageDown|PageUp|ArrowDown|ArrowUp|Home|End| )$/.test(e.key)&&!/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test((e.target||{}).tagName||'')&&locked(e))e.preventDefault()})}
-export function clearSpot(){spotTok++;const h=document.getElementById('dkHole');if(h)h.remove();const nb=document.getElementById('dkNarrBox');if(nb)nb.remove()}
+ /* the box being filled is never left under the guide */
+ document.addEventListener('focusin',e=>{const S=store.ch;if(!S||!S.tour||S.screen!=='desk'||!e.target.matches||!e.target.matches(FIELD))return;const f=e.target;
+  setTimeout(()=>{const n=document.querySelector('#dkNarrBox .dkNarr');if(!n||!f.isConnected||document.activeElement!==f)return;const r=f.getBoundingClientRect(),q=n.getBoundingClientRect();
+   if(r.bottom>q.top-6&&r.top<q.bottom+6)window.scrollBy({top:GUIDE.top?r.top-q.bottom-20:r.bottom-q.top+20,behavior:'auto'})},60)})}
+export function clearSpot(){spotTok++;brought='';{const r=document.querySelector('.dkRoom');if(r)r.style.paddingBottom=''}const h=document.getElementById('dkHole');if(h)h.remove();const nb=document.getElementById('dkNarrBox');if(nb)nb.remove()}
 function spotlight(S){spotOn(S,S.demoStep&&S.demoStep.tg,narration(S),wireNarr)}
 function demoGo(S,d){clearTimeout(S.demo.tm);dismissVoice();if(d>0&&S.demo.i>=S.demo.n-1){finishDemo(S);return}S.demo.i=Math.max(0,Math.min(S.demo.n-1,S.demo.i+d));applyDemo(S);A.paper();render()}
 function demoAuto(S){clearTimeout(S.demo.tm);if(!S.demo.auto)return;S.demo.tm=setTimeout(()=>{if(!S.demo||!S.demo.auto)return;if(S.demo.i>=S.demo.n-1){S.demo.auto=false;render();return}demoGo(S,1)},store.RM?4000:8000)}

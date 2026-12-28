@@ -34,6 +34,10 @@ import {REVIEW} from '../ui/views/review.js';
 import {LESSONS} from '../data/trade.js';
 import {LESSONS2} from '../data/lessons2.js';
 import {quadOf as quadOf00,expected00,perfect00,grade00} from '../chain/stage00/grade.js';
+/* tests go fast through the pauses made for people, unless a test asks for the real ones (window.__REALPACE) */
+if(!window.__REALPACE){store.TOUR_WAIT={settle:120,look:350};store.CINE_PACE={type:25,read:75,min:3500,hold:1,guard:0}}
+/* tests draw the plain pictures (no graphics card there), unless a test asks for the light (window.__LUX) */
+store.NOLUX=!window.__LUX;
 window.__td={
  get S(){return store.S},set S(v){store.S=v},get G(){return store.G},set G(v){store.G=v},get view(){return store.view},setView(v){store.view=v},
  chainState:()=>store.ch,saveNow:()=>import('../core/state.js').then(m=>m.saveG()),s00:{quadOf:quadOf00,expected:expected00,perfect:perfect00,grade:grade00},s02:{expected:expected2,perfect:perfect2,grade:grade2},s03:{expected:expected3,perfect:perfect3,grade:grade3},s04:{expected:expected4,perfect:perfect4,grade:grade4},s05:{expected:expected5,perfect:perfect5,grade:grade5},s06:{expected:expected6,perfect:perfect6,grade:grade6},forceWx:v=>{store.FORCE_WX=v},setSky:v=>{store.CINE_SKY=v},blank,fixSlot,newDay,makeCase,genCase,genBooking,flightIssues,decide,confirmBooking,endDay,applyBills,encodeSave,decodeSave,

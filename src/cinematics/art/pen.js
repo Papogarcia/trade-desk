@@ -31,6 +31,9 @@ export class Pen{
  /* checkerboard dither, for soft pixel-art shadows and textures */
  dither(x,y,w,h,col,step=2){const u=this.u;for(let j=0;j<h;j+=u)for(let i=((j/u)%2)*u;i<w;i+=step*u)this.px(x+i,y+j,col)}
  text(s,x,y,col,size=6,font="'Pixelify Sans',monospace",align='left'){const c=this.c;c.fillStyle=col;c.font=`${size}px ${font}`;c.textAlign=align;c.textBaseline='top';c.fillText(s,x,y)}
+ /* draws fn only inside a rectangle; mat() is the material of what fn draws (chain/art/lux.js), nothing here */
+ clip(x,y,w,h,fn){const c=this.c;c.save();c.beginPath();c.rect(x,y,w,h);c.clip();try{fn()}finally{c.restore()}}
+ mat(z,gl,em,fn){fn()}
  alpha(a,fn){const c=this.c,o=c.globalAlpha;c.globalAlpha=o*a;fn();c.globalAlpha=o}
 }
 /* deterministic pseudo random, so textures and city lights do not flicker */

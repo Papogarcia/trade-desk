@@ -18,13 +18,10 @@ import {LESSONS6,CONCEPTS6,GLOSS6,TIPS6,CALL6,handoverMail6,selMail6,ticketMail6
 import {makeDesk,DX,DXp,LG,elOf,spend,money} from './kit/desk.js';
 import {makeStage} from './kit/stage.js';
 import {startTour,tourLine} from './tour0.js';
-import {addScene} from './art/live.js';
-import {drawCustomsAgency} from './art/customsAgency.js';
-import {addSet} from '../cinematics/art/sets.js';
+import {addRoom} from './art/live.js';
+import {drawCustomsAgency,lookCustomsAgency} from './art/customsAgency.js';
 import {chainData,T} from './view.js';
-addScene('customs',drawCustomsAgency);
-const cineCus=(p,o)=>{const k=o.fl/90,W=Math.ceil(o.W/k);p.r(0,o.fl,o.W,o.H-o.fl,'#5e5246');p.c.save();p.c.scale(k,k);drawCustomsAgency(p,{W,H:90,t:o.t});p.c.restore()};
-addSet('customs',cineCus,'#e8e2d6','#5e5246');
+addRoom('customs',drawCustomsAgency,lookCustomsAgency,'#d8cfbd','#75604a');
 const P2=(en,es)=>[en,es];
 const fd=ymd=>store.G.lang==='es'?fmtDateEs(ymd):fmtDate(ymd);
 const B=c=>BUYERS2.find(b=>b.id===c.buyer)||BUYERS2[0];

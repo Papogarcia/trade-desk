@@ -128,3 +128,5 @@ function rightWall(p,x0,W,H,t){let x=x0;
  if(x+14<W){const sw=Math.sin(t*.9)*.8;p.r(x+3,54,9,9,'#b86a3e');p.r(x+2,53,11,2,'#a35a32');
   for(let i=0;i<6;i++){const a=-1.2+i*.48;p.poly([[x+7.5,54],[x+7.5+Math.sin(a)*9+sw,54-Math.cos(a)*14],[x+8.6+Math.sin(a)*7+sw,54-Math.cos(a)*10]],i%2?'#3e8b3e':'#56a54f')}}
 }
+
+export const lookFarmOffice=null;

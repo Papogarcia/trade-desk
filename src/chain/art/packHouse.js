@@ -55,3 +55,5 @@ export function drawPackHouse(p,{W,H=90,t=0}){const narrow=W<190;
  scale(p,narrow?W*.6:W*.55,H*.74,t);strap(p,narrow?W*.9:W*.73,H*.7);
  table(p,narrow?W*.68:W*.86,H*.78,narrow?W*.28:W*.12,t);
  forklift(p,W,H,t)}
+
+export const lookPackHouse=null;

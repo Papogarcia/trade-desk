@@ -20,14 +20,10 @@ import {makeDesk,DX,DXp,DT,LG,elOf,spend,num,money,int} from './kit/desk.js';
 import {makeStage} from './kit/stage.js';
 import {toast} from '../ui/fx.js';
 import {startTour,tourLine} from './tour0.js';
-import {addScene} from './art/live.js';
-import {drawSalesOffice} from './art/salesOffice.js';
-import {addSet} from '../cinematics/art/sets.js';
+import {addRoom} from './art/live.js';
+import {drawSalesOffice,lookSalesOffice} from './art/salesOffice.js';
 import {chainData,T} from './view.js';
-addScene('sales',drawSalesOffice);/* in a cinematic the world is 1000 units wide with the floor at 170: draw the office (made at H=90) scaled to that floor */
-const cineSales=(p,o)=>{const k=o.fl/90,W=Math.ceil(o.W/k);p.r(0,o.fl,o.W,o.H-o.fl,'#6b4f36');p.r(0,o.fl,o.W,3,'#4f3a28');
- p.c.save();p.c.scale(k,k);drawSalesOffice(p,{W,H:90,t:o.t,now:new Date()});p.c.restore()};
-addSet('sales',cineSales,'#e9e3d6','#6b4f36');
+addRoom('sales',drawSalesOffice,lookSalesOffice,'#e9e3d6','#6b4f36');
 const P2=(en,es)=>[en,es];
 const COMPANY='Ruta Andina Export S.A.S.';
 const fd=ymd=>store.G.lang==='es'?fmtDateEs(ymd):fmtDate(ymd);

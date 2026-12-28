@@ -51,3 +51,5 @@ export function drawSalesOffice(p,{W,H=90,t=0,now=null}){const narrow=W<190;
  /* plant */const px2=narrow?W*.9:W*.47;p.r(px2-3,H*.62-8,6,8,'#b06a3b');for(let i=0;i<6;i++)p.ell(px2+(i-2.5)*1.6,H*.62-11-((i*7)%4),2,3,i%2?'#3f8a52':'#2f7d47');
  desk(p,narrow?W*.02:W*.08,H*.66,narrow?W*.96:W*.84,H*.22,t);
  /* floor */p.r(0,H*.88,W,H*.12,'#8a7a63');for(let x=0;x<W;x+=12)p.r(x,H*.88,1,H*.12,dk('#8a7a63',.15))}
+
+export const lookSalesOffice=null;

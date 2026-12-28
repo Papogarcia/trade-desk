@@ -29,3 +29,5 @@ export function drawDocsOffice(p,{W,H=90,t=0}){const narrow=W<190;
  printer(p,narrow?W*.8:W*.86,H*.6-9,t);
  desk(p,narrow?W*.02:W*.1,H*.68,narrow?W*.96:W*.8,H*.2,t);
  p.r(0,H*.88,W,H*.12,'#7d6a58');for(let x=0;x<W;x+=10)p.r(x,H*.88,1,H*.12,dk('#7d6a58',.15))}
+
+export const lookDocsOffice=null;

@@ -18,14 +18,10 @@ import {LESSONS3,CONCEPTS3,GLOSS3,TIPS3,CALL3,buyerMail,forwarderMail,MAILKIT3,m
 import {makeDesk,DX,DXp,DT,LG,elOf,spend,num,money} from './kit/desk.js';
 import {makeStage} from './kit/stage.js';
 import {startTour,tourLine} from './tour0.js';
-import {addScene} from './art/live.js';
-import {drawPackHouse} from './art/packHouse.js';
-import {addSet} from '../cinematics/art/sets.js';
+import {addRoom} from './art/live.js';
+import {drawPackHouse,lookPackHouse} from './art/packHouse.js';
 import {chainData,T} from './view.js';
-addScene('pack',drawPackHouse);
-/* in a cinematic the world is 1000 units wide with the floor at 170: draw the packing house (made at H=90) scaled to it */
-const cinePack=(p,o)=>{const k=o.fl/90,W=Math.ceil(o.W/k);p.r(0,o.fl,o.W,o.H-o.fl,'#7f868c');p.c.save();p.c.scale(k,k);drawPackHouse(p,{W,H:90,t:o.t});p.c.restore()};
-addSet('pack',cinePack,'#5d6670','#7f868c');
+addRoom('pack',drawPackHouse,lookPackHouse,'#5d6670','#7f868c');
 const P2=(en,es)=>[en,es];
 const COMPANY='Ruta Andina Export S.A.S.';
 const fd=ymd=>store.G.lang==='es'?fmtDateEs(ymd):fmtDate(ymd);

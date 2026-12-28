@@ -20,6 +20,11 @@ import {drawCharacter,charHeight} from './art/characters.js';
 import {drawSet,drawSetFront,drawPlane,SET_TOP,SET_BOTTOM} from './art/sets.js';
 import {fk} from '../data/trade.js';
 
+/* reading pace: letters on screen, time per letter in automatic mode, shortest wait. «Calm» is the default. */
+const PACES={calm:{type:42,read:105,min:5500,hold:1.8,guard:450},normal:{type:28,read:80,min:4000,hold:1.2,guard:350}};
+const PACE=()=>store.CINE_PACE||PACES[store.G.cinePace==='normal'?'normal':'calm'];
+/* back to the previous sentence, or to the last one of the previous shot */
+function prev(){if(!C)return;clearTimeout(C.autoT);if(C.line>0){showLine(C.line-1);return}if(C.shot>0){const i=C.shot-1;showShot(i);const n=(C.scene.shots[i].lines||[]).length;if(n>1)showLine(n-1)}}
 let C=null;
 const T=t=>fillText(Array.isArray(t)?t[ix()]:t);
 const NAMES={juan:['Juan, Export Manager','Juan, Export Manager'],narrator:['','']};
@@ -72,19 +77,20 @@ html.calm .cin .prop,html.calm .cin .card{animation:none}
 </style>
 <div class="cin" id="cin" role="dialog" aria-label="${esc(T(C.scene.title||['Story','Historia']))}">
  <canvas id="cinCv" aria-hidden="true"></canvas><div class="props" id="cinProps"></div><div class="veil ${store.RM?'':'on'}" id="cinV"></div>
- <div class="top"><button class="btn2" id="cinAuto" aria-pressed="${C.auto}">${C.auto?L('Auto: on','Auto: sí'):L('Auto: off','Auto: no')}</button><button class="btn2" id="cinSkip">${L('Skip','Saltar')} &rsaquo;&rsaquo;</button></div>
+ <div class="top"><button class="btn2" id="cinPace"></button><button class="btn2" id="cinAuto" aria-pressed="${C.auto}">${C.auto?L('Auto: on','Auto: sí'):L('Auto: off','Auto: no')}</button><button class="btn2" id="cinSkip">${L('Skip','Saltar')} &rsaquo;&rsaquo;</button></div>
  <div class="box" id="cinBox" aria-live="polite"><div class="mini" id="cinMini" hidden></div><div class="who" id="cinWho"></div><div class="txt" id="cinTxt"></div><div class="sub" id="cinSub"></div>
-  <div class="bar"><div class="dots" id="cinDots"></div><span class="hint">${L('Tap, Enter or → to continue · Esc to skip','Toca, Enter o → para seguir · Esc para saltar')}</span><button class="btn" id="cinNext">${L('Next','Siguiente')} &rsaquo;</button></div></div>
+  <div class="bar"><div class="dots" id="cinDots"></div><span class="hint">${L('Tap, Enter or → to continue · Esc to skip','Toca, Enter o → para seguir · Esc para saltar')}</span><button class="btn2" id="cinBack" aria-label="${L('Previous sentence','Frase anterior')}">&lsaquo; ${L('Back','Atrás')}</button><button class="btn" id="cinNext">${L('Next','Siguiente')} &rsaquo;</button></div></div>
 </div>`;
  const $=id=>document.getElementById(id);
- $('cinSkip').onclick=()=>finish(true);
+ $('cinSkip').onclick=()=>finish(true);$('cinBack').onclick=e=>{e.stopPropagation();prev()};
+ {const b=$('cinPace'),lab=()=>{b.textContent=store.G.cinePace==='normal'?L('Pace: normal','Ritmo: normal'):L('Pace: calm','Ritmo: pausado')};lab();b.onclick=e=>{e.stopPropagation();store.G.cinePace=store.G.cinePace==='normal'?'calm':'normal';lab();if(C&&C.auto&&!C.typing)armAuto()}}
  $('cinAuto').onclick=e=>{e.stopPropagation();C.auto=!C.auto;store.G.cineAuto=C.auto;e.target.setAttribute('aria-pressed',C.auto);e.target.textContent=C.auto?L('Auto: on','Auto: sí'):L('Auto: off','Auto: no');if(C.auto&&!C.typing)armAuto()};
- $('cinBox').onclick=e=>{if(e.target.id!=='cinNext')next()};$('cinNext').onclick=e=>{e.stopPropagation();next()};
+ $('cinBox').onclick=e=>{if(!e.target.closest('button'))next()};$('cinNext').onclick=e=>{e.stopPropagation();next()};
  $('cinCv').onclick=()=>next();
  keyOff();document.addEventListener('keydown',onKey,true);
  showShot(0,true);loop();requestAnimationFrame(()=>requestAnimationFrame(()=>{const v=document.getElementById('cinV');v&&v.classList.remove('on')}));
 }
-function onKey(e){if(!C||store.view!=='cinematic')return keyOff();if(e.key==='Escape'){e.preventDefault();finish(true)}else if(['Enter',' ','ArrowRight'].includes(e.key)){e.preventDefault();next()}}
+function onKey(e){if(!C||store.view!=='cinematic')return keyOff();if(e.key==='Escape'){e.preventDefault();finish(true)}else if(e.key==='ArrowLeft'){e.preventDefault();prev()}else if(['Enter',' ','ArrowRight'].includes(e.key)){e.preventDefault();next()}}
 function keyOff(){document.removeEventListener('keydown',onKey,true)}
 
 /* ---------- drawing ----------
@@ -111,7 +117,7 @@ function draw(){const Lo=layout();if(!Lo||!C)return;const {cv,W,H,K,fl}=Lo,ctx=c
    /* the plane flies nose first, pitched up while it climbs */
    const ang=Math.atan2(-(pl.to[1]-pl.from[1])*H,(pl.to[0]-pl.from[0])*W);ctx.setTransform(sc,0,0,sc,X,Y);ctx.rotate(-Math.min(.35,Math.max(-.35,ang))*.8);drawPlane(p,-24,-4,1,1)}}
  else{
- const cam=shot.cam||{},from=cam.from||[1.25,0,0],to=cam.to||from,k=rm?1:ease(clamp(el/((cam.dur||1)*1.35))),c=[0,1,2].map(i=>from[i]+(to[i]-from[i])*k);
+ const cam=shot.cam||{},from=cam.from||[1.25,0,0],to=cam.to||from,k=rm?1:ease(clamp(el/((cam.dur||1)*2.1))),c=[0,1,2].map(i=>from[i]+(to[i]-from[i])*k);
  const z=c[0]*K,p=new Pen(ctx,.5);
  p.r(0,0,W,fl,SET_TOP[shot.bg]||'#0d0c11');p.r(0,fl,W,H-fl,SET_BOTTOM[shot.bg]||'#0d0c11');
  ctx.setTransform(z,0,0,z,W/2-z*(WX+c[1]),fl-z*(FL+c[2]));
@@ -136,7 +142,7 @@ function draw(){const Lo=layout();if(!Lo||!C)return;const {cv,W,H,K,fl}=Lo,ctx=c
  /* cross-fade: the last frame of the previous shot fades out over the new one */
  if(C.prevCv){const q=(now-C.fadeT0)/(C.fadeDur*1000);if(q>=1)C.prevCv=null;else{ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1-ease(clamp(q));ctx.drawImage(C.prevCv,0,0,W,H);ctx.globalAlpha=1}}
 }
-function actorState(a,el,rm,t,cx,fl){const ov=C.over[a.id]||{},hasMove=!!a.to,k=hasMove?(rm?1:clamp((el-(a.delay||0))/(a.dur||2))):1,e=hasMove?(k<1?k:1):1;
+function actorState(a,el,rm,t,cx,fl){const ov=C.over[a.id]||{},hasMove=!!a.to,k=hasMove?(rm?1:clamp((el-(a.delay||0))/((a.dur||2)*1.35))):1,e=hasMove?(k<1?k:1):1;
  const x=cx+a.x+(hasMove?((a.to.x??a.x)-a.x)*e:0),y=fl+(a.dy||0)+(hasMove&&a.to.dy!=null?(a.to.dy-(a.dy||0))*e:0);
  const ln=(C.scene.shots[C.shot].lines||[])[C.line];
  return {...a,x,y,t:t+(a.id.length*.7),walk:hasMove&&k>0&&k<1&&!a.glide,pose:ov.pose||(hasMove&&k<1?'idle':a.pose),expr:ov.expr||a.expr,talk:!!(C.typing&&ln&&ln.who===a.id),still:store.RM}}
@@ -150,7 +156,7 @@ function showShot(i,first){const shot=C.scene.shots[i],rm=store.RM,prev=C.scene.
  /* keep the last frame to cross-fade from (no black flash between shots) */
  const cv=document.getElementById('cinCv');
  if(!first&&!rm&&cv&&cv.width){if(!C.prevCv)C.prevCv=document.createElement('canvas');const pc=C.prevCv;pc.width=cv.width;pc.height=cv.height;const x=pc.getContext('2d');x.clearRect(0,0,pc.width,pc.height);
-  if(prev&&prev.bg==='airport'){/* the live scene is behind: fade it out with CSS instead */C.prevCv=null}else x.drawImage(cv,0,0);C.fadeT0=performance.now();C.fadeDur=shot.transition==='cut'?0:.9}
+  if(prev&&prev.bg==='airport'){/* the live scene is behind: fade it out with CSS instead */C.prevCv=null}else x.drawImage(cv,0,0);C.fadeT0=performance.now();C.fadeDur=shot.transition==='cut'?0:1.4}
  else C.prevCv=null;
  C.shotT0=performance.now();
  store.CINE_SKY=shot.sky!=null?shot.sky:null;
@@ -176,7 +182,7 @@ function liftStage(on){const box=document.getElementById('cinBox'),tall=innerHei
 addEventListener('resize',()=>{if(C)liftStage(C.scene.shots[C.shot].bg==='airport')});
 function cardHTML(c){return `<div class="card" role="note" style="animation-delay:${store.RM?0:(c.delay??2.4)}s"><div class="nm">${esc(T(c.name))}</div><div class="rl">${esc(T(c.role))}</div><ul>${c.traits.map(([ic,tx])=>`<li><b>${ic}</b><span>${esc(T(tx))}</span></li>`).join('')}</ul></div>`}
 
-function showLine(k){if(!C)return;const shot=C.scene.shots[C.shot],lines=shot.lines||[],ln=lines[k];C.line=k;clearTimeout(C.timer);clearInterval(C.timer);stopVoice();
+function showLine(k){if(!C)return;const shot=C.scene.shots[C.shot],lines=shot.lines||[],ln=lines[k];C.line=k;C.lineT0=performance.now();clearTimeout(C.timer);clearInterval(C.timer);stopVoice();{const b=document.getElementById('cinBack');if(b)b.disabled=!C.shot&&!k}
  const who=document.getElementById('cinWho'),txt=document.getElementById('cinTxt'),sub=document.getElementById('cinSub');if(!who||!txt)return;
  if(!ln){who.innerHTML='';txt.textContent='';sub.textContent='';C.typing=false;C.full='';armAuto(shot.hold||2.5);return}
  if(ln.who&&(ln.expr||ln.pose))C.over[ln.who]={...C.over[ln.who],...(ln.expr?{expr:ln.expr}:{}),...(ln.pose?{pose:ln.pose}:{})};
@@ -191,12 +197,13 @@ function showLine(k){if(!C)return;const shot=C.scene.shots[C.shot],lines=shot.li
  if(ln.en&&ln.who)speakLine(ln.who,full);else if(full&&!ln.en&&!store.G.mute)speakLine(es()?'narr_es':'narrator',full,{explicit:true});
  if(store.RM){txt.textContent=full;C.typing=false;armAuto();return}
  let i=0;C.typing=true;txt.textContent='';
- C.timer=setInterval(()=>{if(!C||!txt.isConnected)return;i+=1;txt.textContent=full.slice(0,i);if(i%5===0)A.tick();if(i>=full.length){clearInterval(C.timer);C.typing=false;armAuto()}},25)}
+ C.timer=setInterval(()=>{if(!C||!txt.isConnected)return;i+=1;txt.textContent=full.slice(0,i);if(i%5===0)A.tick();if(i>=full.length){clearInterval(C.timer);C.typing=false;armAuto()}},PACE().type)}
 /* auto mode waits long enough to read calmly (about 13 characters per second, at least 3.5 s), and never
    moves on while a character is still speaking */
-function armAuto(hold){if(!C)return;clearTimeout(C.autoT);if(!C.auto)return;const ms=(hold?hold*1000:0)||Math.max(3500,(C.full||'').length*75);
- const tok=C,go=()=>{if(C!==tok)return;if(speaking()){C.autoT=setTimeout(go,400);return}next()};C.autoT=setTimeout(go,ms)}
-function next(){if(!C)return;clearTimeout(C.autoT);
+function armAuto(hold){if(!C)return;clearTimeout(C.autoT);if(!C.auto)return;const P=PACE(),ms=(hold?hold*1000*P.hold:0)||Math.max(P.min,(C.full||'').length*P.read);
+ const tok=C,go=()=>{if(C!==tok)return;if(speaking()){C.autoT=setTimeout(go,1100);return}next(true)};C.autoT=setTimeout(go,ms)}
+/* a second tap by accident does not skip a sentence that has just appeared */
+function next(auto){if(!C)return;const now=performance.now();if(!auto&&now-(C.lineT0||0)<PACE().guard)return;clearTimeout(C.autoT);
  if(C.typing){clearInterval(C.timer);const t=document.getElementById('cinTxt');if(t)t.textContent=C.full;C.typing=false;armAuto();return}
  A.paper();const shot=C.scene.shots[C.shot];
  if(C.line<(shot.lines||[]).length-1){showLine(C.line+1);return}

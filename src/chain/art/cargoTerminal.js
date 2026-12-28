@@ -25,3 +25,5 @@ export function drawCargoTerminal(p,{W,H=90,t=0}){const narrow=W<190;
  floor(p,narrow?W*.04:W*.04,H*.66,narrow?W*.92:W*.5,H*.2,t);
  counter(p,narrow?W*.5:W*.58,H*.7,narrow?W*.48:W*.38,H*.18,t);
  p.r(0,H*.88,W,H*.12,'#5f666d');for(let x=0;x<W;x+=12)p.r(x,H*.88,6,1,dk('#e9c46a',.1))}
+
+export const lookCargoTerminal=null;

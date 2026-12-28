@@ -18,13 +18,10 @@ import {LESSONS4,CONCEPTS4,GLOSS4,TIPS4,CALL4,fwdMail,agencyMail,fixMailText} fr
 import {makeDesk,DX,DXp,LG,elOf,spend,num,money} from './kit/desk.js';
 import {makeStage} from './kit/stage.js';
 import {startTour,tourLine} from './tour0.js';
-import {addScene} from './art/live.js';
-import {drawDocsOffice} from './art/docsOffice.js';
-import {addSet} from '../cinematics/art/sets.js';
+import {addRoom} from './art/live.js';
+import {drawDocsOffice,lookDocsOffice} from './art/docsOffice.js';
 import {chainData,T} from './view.js';
-addScene('docs',drawDocsOffice);
-const cineDocs=(p,o)=>{const k=o.fl/90,W=Math.ceil(o.W/k);p.r(0,o.fl,o.W,o.H-o.fl,'#7d6a58');p.c.save();p.c.scale(k,k);drawDocsOffice(p,{W,H:90,t:o.t});p.c.restore()};
-addSet('docs',cineDocs,'#dfe3e8','#7d6a58');
+addRoom('docs',drawDocsOffice,lookDocsOffice,'#dfe3e8','#7d6a58');
 const P2=(en,es)=>[en,es];
 const fd=ymd=>store.G.lang==='es'?fmtDateEs(ymd):fmtDate(ymd);
 const B=c=>BUYERS2.find(b=>b.id===c.buyer);

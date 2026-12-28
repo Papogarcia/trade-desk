@@ -31,3 +31,5 @@ export function drawLogisticsOffice(p,{W,H=90,t=0}){const narrow=W<190;
  if(!narrow)routeMap(p,W*.69,10,W*.26,H*.3,t);
  desk(p,narrow?W*.02:W*.08,H*.68,narrow?W*.96:W*.84,H*.2,t);
  p.r(0,H*.88,W,H*.12,'#6d6158');for(let x=0;x<W;x+=10)p.r(x,H*.88,1,H*.12,dk('#6d6158',.15))}
+
+export const lookLogisticsOffice=null;

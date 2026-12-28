@@ -92,25 +92,37 @@ const val=(S,x)=>typeof x==='function'?x(S):x;
 /* the same engine runs the induction of any stage: cfg can bring its own steps, concepts, seal and labels */
 const LIST=S=>S.tour&&S.tour.steps||TOUR;
 export function startTour(S,cfg){S.tour={i:0,ck:null,...(cfg||{})};enter(S)}
-function enter(S){const st=LIST(S)[S.tour.i];S.tour.ck=null;S.tour.ok=false;if(st.pane)S.ui.pane=st.pane;if(st.enter)st.enter(S)}
+function enter(S){const st=LIST(S)[S.tour.i];stop(S);S.tour.ck=null;S.tour.ok=false;S.tour.hold=false;if(st.pane)S.ui.pane=st.pane;if(st.enter)st.enter(S);/* already done when the step opens: more time, to read it */S.tour.pre=!!(st.done&&st.done(S))}
 function go(S,d){const n=S.tour.i+d;if(n<0||n>=LIST(S).length)return;dismissVoice();S.tour.i=n;enter(S);A.paper();render()}
-export function endTour(S){S.tour=null;clearSpot();dismissVoice()}
+export function endTour(S){if(S.tour)stop(S);S.tour=null;clearSpot();dismissVoice()}
 /* leave the induction at any moment: back to the chain menu (it can be done again from «First day») */
 export function quitTour(S){A.select();if(document.querySelector('#layer .modal'))return;
  modal(`<h2>${L('Leave the induction?','¿Salir de la inducción?')}</h2><p>${L('Nothing is lost: you can do it again any time from «First day».','No se pierde nada: puedes volver a hacerla cuando quieras desde «Primer día».')}</p>`,
   L('Back to the menu','Volver al menú'),()=>{endTour(S);S.demo=null;S.screen='hub';render()},L('Keep going','Seguir en la inducción'))}
 
-/* after each change: a «do» step that is done moves on by itself */
-export function tourCheck(S){if(!S.tour)return;const st=LIST(S)[S.tour.i];if(!st.done||S.tour.ok)return updWarn(S);
- /* the thing to do next moved (another part of the email, say): the light follows it and brings it into view */
- if(!st.done(S)&&st.tg(S)!==S.tour.tg)return tourShow(S);
- if(st.done(S)){S.tour.ok=true;try{A.good()}catch(e){}const nb=document.querySelector('.tNext');if(nb){nb.disabled=false;nb.textContent=L('Well done! Next ›','¡Bien hecho! Siguiente ›')}
-  const t=document.querySelector('.tTodo');if(t){t.classList.add('ok');t.innerHTML='✓ '+L('Done','Hecho')}
-  if(st.noAuto)return;clearTimeout(S.tour.tm);S.tour.tm=setTimeout(()=>{if(S.tour&&S.tour.ok&&LIST(S)[S.tour.i]===st&&S.tour.i<LIST(S).length-1)go(S,1)},store.RM?300:900)}
- else updWarn(S)}
+/* How long the student has: first it waits until they stop typing (a number half written may already look right),
+   then it says «Done» and leaves time to look at the result, with a bar on the button and a way to stay. */
+const WAIT=()=>store.TOUR_WAIT||{settle:1500,look:4200};
+const typing=()=>{const a=document.activeElement;return !!(a&&a.matches&&a.matches('input:not([type=radio]):not([type=checkbox]),textarea'))};
+const stop=S=>{clearTimeout(S.tour.sm);clearTimeout(S.tour.tm)};
+export function tourCheck(S){if(!S.tour)return;const st=LIST(S)[S.tour.i];if(!st.done)return updWarn(S);const d=st.done(S);
+ if(!d){stop(S);if(S.tour.ok){S.tour.ok=false;return tourShow(S)}
+  /* the thing to do next moved (another part of the email, say): the light follows it and brings it into view */
+  if(st.tg(S)!==S.tour.tg)return tourShow(S);return updWarn(S)}
+ if(S.tour.ok){count(S,st);return}
+ stop(S);S.tour.sm=setTimeout(()=>{if(S.tour&&LIST(S)[S.tour.i]===st&&!S.tour.ok&&st.done(S))confirm(S,st)},typing()?WAIT().settle:Math.min(350,WAIT().settle))}
+function confirm(S,st){S.tour.ok=true;try{A.good()}catch(e){}const t=document.querySelector('.tTodo');if(t){t.classList.add('ok');t.innerHTML='✓ '+L('Done','Hecho')}
+ const nb=document.querySelector('.tNext');if(nb){nb.disabled=false;nb.innerHTML=NEXT()}updWarn(S);count(S,st)}
+const NEXT=()=>`<i class="tFill" aria-hidden="true"></i><span>${L('Well done! Next ›','¡Bien hecho! Siguiente ›')}</span>`;
+/* the bar fills while there is time left; any change in the step starts it again, and «Stay here» stops it */
+function count(S,st){clearTimeout(S.tour.tm);const nb=document.querySelector('.tNext'),stay=document.getElementById('tStay'),f=nb&&nb.querySelector('.tFill');
+ if(st.noAuto||S.tour.hold||S.tour.i>=LIST(S).length-1){if(stay)stay.hidden=true;if(f)f.style.animation='none';return}
+ const w=val(S,st.what),read=S.tour.pre&&!store.TOUR_WAIT?Math.min(14000,Math.max(6500,(T(w).length+T(st.todo).length)*55)):0,ms=Math.max(WAIT().look,read);
+ if(stay)stay.hidden=false;if(f){f.style.animation='none';void f.offsetWidth;f.style.animation=`tFill ${ms}ms linear both`}
+ S.tour.tm=setTimeout(()=>{if(S.tour&&S.tour.ok&&!S.tour.hold&&LIST(S)[S.tour.i]===st)go(S,1)},ms)}
 function updWarn(S){const st=LIST(S)[S.tour.i],w=st.warn&&st.warn(S),el=document.querySelector('.tWarn');if(!el)return;el.hidden=!w;el.textContent=w?T(w):''}
 
-function panel(S){const st=LIST(S)[S.tour.i],i=S.tour.i,n=LIST(S).length,CK=S.tour.concepts||CONCEPTS0,what=val(S,st.what),doStep=!!st.done,ok=doStep&&st.done(S);
+function panel(S){const st=LIST(S)[S.tour.i],i=S.tour.i,n=LIST(S).length,CK=S.tour.concepts||CONCEPTS0,what=val(S,st.what),doStep=!!st.done,ok=doStep&&!!S.tour.ok;
  const ck=S.tour.ck&&CK[S.tour.ck];
  return `<style>${TCSS}</style><div class="dkNarr tour" role="region" aria-label="${L('Induction','Inducción')}">
  <div class="nTop"><span class="tDay">${L('Induction · day 1','Inducción · día 1')}</span><span class="tBar" aria-hidden="true"><i style="width:${Math.round((i+1)/n*100)}%"></i></span><span class="nCount">${i+1}/${n}</span><button class="nMin" id="nMin" aria-label="${L('Show more or less','Mostrar más o menos')}">▾</button></div>
@@ -118,15 +130,15 @@ function panel(S){const st=LIST(S)[S.tour.i],i=S.tour.i,n=LIST(S).length,CK=S.to
   ${doStep?`<div class="tTodo ${ok?'ok':''}">${ok?'✓ '+L('Done','Hecho'):'▶ '+(store.G.lang==='es'?'<b>Tu turno:</b> '+esc(T(st.todo)):nspOne('Your turn: '+T(st.todo),'Your turn: '+T(st.todo)))}</div><div class="tWarn" role="alert" hidden></div>`:''}
   ${st.ck?`<div class="tCk"><span>${L('What is…?','¿Qué es…?')}</span>${st.ck.map(k=>`<button class="tCkB ${S.tour.ck===k?'on':''}" data-ck="${k}" aria-expanded="${S.tour.ck===k}">${esc(T([CK[k][0],CK[k][1]]))}</button>`).join('')}</div>
   ${ck?`<div class="tDef"><b>${esc(T([ck[0],ck[1]]))}:</b> ${esc(T([ck[2],ck[3]]))} ${sayBtn(T([ck[2],ck[3]]))}${sayEn(ck[0]+'. '+ck[2])}</div>`:''}`:''}</div></div>
- <div class="nBtns"><button class="btn2" id="tPrev" ${i?'':'disabled'} aria-label="${L('Back','Atrás')}">‹<span class="lg"> ${L('Back','Atrás')}</span></button>${narrBtn()}<button class="btn2" id="tQuit">${L('Leave','Salir')}<span class="lg"> ${L('the induction','de la inducción')}</span></button><span style="flex:1"></span>
-  ${st.seal?`<button class="dkSeal" id="tSeal" ${S.ui&&(S.tour.sealReady||sealReady)(S)?'':'disabled'}>${S.tour.sealLabel?T(S.tour.sealLabel):L('STAMP · CLOSE FILE','SELLAR · CERRAR EXPEDIENTE')}</button>`:''}${i<n-1?`<button class="btn tNext" id="tNext" ${doStep&&!ok?'disabled':''}>${doStep?(ok?L('Well done! Next ›','¡Bien hecho! Siguiente ›'):L('Do it to continue','Hazlo para seguir')):L('Got it ›','Entendido ›')}</button>`:''}</div></div>`}
+ <div class="nBtns"><button class="btn2" id="tPrev" ${i?'':'disabled'} aria-label="${L('Back','Atrás')}">‹<span class="lg"> ${L('Back','Atrás')}</span></button>${narrBtn()}<button class="btn2" id="tQuit">${L('Leave','Salir')}<span class="lg"> ${L('the induction','de la inducción')}</span></button><span style="flex:1"></span>${doStep&&i<n-1?`<button class="btn2" id="tStay" ${ok&&!S.tour.hold?'':'hidden'}>❚❚ ${L('Stay here','Quedarme aquí')}</button>`:''}
+  ${st.seal?`<button class="dkSeal" id="tSeal" ${S.ui&&(S.tour.sealReady||sealReady)(S)?'':'disabled'}>${S.tour.sealLabel?T(S.tour.sealLabel):L('STAMP · CLOSE FILE','SELLAR · CERRAR EXPEDIENTE')}</button>`:''}${i<n-1?`<button class="btn tNext" id="tNext" ${doStep&&!ok?'disabled':''}>${doStep?(ok?NEXT():L('Do it to continue','Hazlo para seguir')):L('Got it ›','Entendido ›')}</button>`:''}</div></div>`}
 function wirePanel(S){const on=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};wireNarrBtn();
  if(S.tour.spoken!==S.tour.i){S.tour.spoken=S.tour.i;narrate(tourLine(S,LIST(S)[S.tour.i]))}
- on('tPrev',()=>go(S,-1));on('nMin',()=>{const n=document.querySelector('.dkNarr');if(n)n.classList.toggle('min')});on('tNext',()=>{clearTimeout(S.tour.tm);go(S,1)});
+ on('tPrev',()=>go(S,-1));on('tStay',()=>{S.tour.hold=true;clearTimeout(S.tour.tm);A.tick();const b=document.getElementById('tStay'),f=document.querySelector('.tNext .tFill');if(b)b.hidden=true;if(f)f.style.animation='none'});on('tNext',()=>{clearTimeout(S.tour.tm);go(S,1)});
  on('tQuit',()=>quitTour(S));on('tSeal',()=>(S.tour.seal||seal)());
  document.querySelectorAll('.tCkB').forEach(b=>b.onclick=()=>{const k=b.dataset.ck;S.tour.ck=S.tour.ck===k?null:k;A.tick();tourShow(S)})}
-export function tourShow(S){if(!S.tour)return;const st=LIST(S)[S.tour.i];S.tour.tg=st.tg(S);spotOn(S,S.tour.tg,panel(S),wirePanel);updWarn(S);
- if(st.done&&!S.tour.ok&&st.done(S))tourCheck(S)}
+export function tourShow(S){if(!S.tour)return;const st=LIST(S)[S.tour.i];S.tour.tg=st.tg(S);S.tour.doing=!!st.done&&!S.tour.ok;spotOn(S,S.tour.tg,panel(S),wirePanel);updWarn(S);
+ if(st.done&&st.done(S))tourCheck(S)}
 
 /* induction styles (added to the narration styles) */
 export const TCSS=`.dkNarr.tour .tDay{font:500 14px 'Pixelify Sans';color:var(--gold)}
@@ -138,7 +150,7 @@ export const TCSS=`.dkNarr.tour .tDay{font:500 14px 'Pixelify Sans';color:var(--
 .tCkB{min-height:30px!important;padding:3px 10px!important;font:600 13px Inter!important;border-radius:99px!important;background:var(--wall2)!important;color:var(--ink)!important;border:1px dashed var(--soft)!important;box-shadow:none!important}
 .tCkB.on{background:var(--paper)!important;color:#2a241c!important;border-style:solid!important}
 .tDef{margin-top:6px;padding:8px 10px;border-radius:8px;background:var(--paper);color:#2a241c;border:2px solid #0d0c11;font-size:14px;line-height:1.4}
-.tNext:disabled{opacity:.6}
+.tNext:disabled{opacity:.6}.tNext{position:relative;overflow:hidden}.tNext span{position:relative}.tFill{position:absolute;left:0;bottom:0;height:5px;width:100%;background:#fff;opacity:.85;transform-origin:left;transform:scaleX(0)}@keyframes tFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}#tStay[hidden]{display:none}
 @media(max-width:700px){.dkNarr{padding:8px 10px 10px!important;bottom:6px!important}.dkNarr .lg{display:none}.dkNarr .nTx h3{font-size:17px;margin-bottom:3px}.dkNarr .nTx p{font-size:13.5px;line-height:1.35}.tTodo{font-size:13.5px;padding:6px 8px}.tWarn{font-size:13px}.dkNarr .nBtns{margin-top:6px}.dkNarr .nBtns button{min-height:38px;padding:4px 10px}.dkNarr .sayB,.dkNarr .say{transform:scale(.85)}}
 .dkNarr .dkSeal{font:400 20px/1 'Jersey 20','Pixelify Sans';padding:10px 16px;border-radius:10px;color:#fff;background:#8a2b23;box-shadow:0 4px 0 #561a15;border:0}.dkNarr .dkSeal:disabled{opacity:.45}`;
 

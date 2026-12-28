@@ -1,33 +1,47 @@
-/* La agencia de aduanas ficticia (Etapa 6), en el mismo pixel art de las cinemáticas: archivadores con expedientes,
-   un ventanal a la zona de inspección de la terminal (perro detector, montacargas, báscula), un tablero de estados
-   del sistema aduanero simulado y un escritorio con sellos y una pantalla. p = Pen, H = 90. Sin marcas reales. */
-import {dk,mix} from '../../cinematics/art/pen.js';
-const S=Math.sin;
-function cabinets(p,x,y,w,h){for(let i=0;i<3;i++){const cx=x+i*(w/3);p.r(cx,y,w/3-2,h,'#7d8a99');p.r(cx,y,w/3-2,1.5,'#9aa6b3');
- for(let d=0;d<4;d++){const dy=y+3+d*(h-4)/4;p.r(cx+2,dy,w/3-6,(h-4)/4-2,'#6b7785');p.r(cx+w/6-4,dy+2,4,1,'#c9d1da');
-  /* folders sticking out */if((i+d)%2===0)for(let f=0;f<3;f++)p.r(cx+4+f*3,dy-1.5,2,2,['#e9c46a','#b8372d','#1f6fd1'][f])}}}
-function inspectionYard(p,x,y,w,h,t){p.r(x-2,y-2,w+4,h+4,'#3e444c');p.grad(x,y,w,h,[[0,'#b9d3e6'],[1,'#e6eef4']]);
- /* warehouse floor and the inspection bay lines */p.r(x,y+h*.62,w,h*.38,'#9aa1a8');for(let i=0;i<5;i++)p.r(x+i*w/5+4,y+h*.66,w/5-8,1,'#e9c46a');
- /* pallets on the bay */const cols=['#d8c7a2','#c9b48a','#e2d3b0'];for(let i=0;i<3;i++){p.r(x+w*.1+i*w*.12,y+h*.62-7,w*.1,7,cols[i]);p.r(x+w*.1+i*w*.12,y+h*.62-1,w*.1,1.5,'#8a6a40')}
- /* a forklift going back and forth */const fx=x+w*.5+S(t/6)*w*.12;p.r(fx,y+h*.62-6,9,5,'#d9a441');p.r(fx+7,y+h*.62-11,1,10,'#2b3138');p.r(fx+8,y+h*.62-3,4,1,'#2b3138');p.r(fx+1,y+h*.62-1,2,2,'#1c2026');p.r(fx+6,y+h*.62-1,2,2,'#1c2026');
- /* the detector dog with its handler, walking along the pallets */const dx=x+w*.12+((t*3)%(w*.38));p.r(dx,y+h*.62-4,5,2.5,'#6b4a2e');p.r(dx+4.5,y+h*.62-5,2,2,'#6b4a2e');p.r(dx+.5,y+h*.62-1.5,1,1.5,'#6b4a2e');p.r(dx+3.5,y+h*.62-1.5,1,1.5,'#6b4a2e');
- p.r(dx-5,y+h*.62-12,3,8,'#2f3e5a');p.r(dx-5,y+h*.62-15,3,3,'#c99a73');p.r(dx-2,y+h*.62-8,3,.6,'#1c2026');
- /* the floor scale with its display */p.r(x+w*.78,y+h*.62-1,w*.16,2,'#5b6470');p.r(x+w*.9,y+h*.62-14,6,7,'#1c2026');p.r(x+w*.9+1,y+h*.62-13,4,2,'#8fe3a8');
- p.r(x+w/2-1,y,2,h*.6,'#3e444c')}
-function statusBoard(p,x,y,w,h,t){p.r(x-1,y-1,w+2,h+2,'#15181c');p.r(x,y,w,h,'#1d2127');const rows=4,rh=(h-5)/rows,shift=Math.floor(t/3)%rows;
- for(let i=0;i<rows;i++){const ry=y+3+i*rh,k=(i+shift)%rows;p.r(x+2,ry,w*.5,rh-2,'#2a2f37');for(let c=0;c<5;c++)p.r(x+3+c*(w*.09),ry+1,w*.06,rh-4,'#e9eef2');
-  p.r(x+w*.56,ry,w*.4,rh-2,['#2f7d47','#d9a441','#2f7d47','#b8372d'][k])}}
-function desk(p,x,y,w,h,t){p.r(x,y,w,h,'#5a4636');p.r(x,y,w,2,'#7a604a');
- /* stacked files */for(let i=0;i<4;i++)p.r(x+w*.06,y-2-i*2,18,2,['#e9c46a','#d9a441','#f2e2b0','#c9a24a'][i]);
- /* screen with the simulated customs form */const mx=x+w*.38;p.r(mx,y-15,24,13,'#1c2026');p.r(mx+1,y-14,22,11,'#f3f6f9');p.r(mx+1,y-14,22,3.4,'#2f5d3a');p.text('SAE · ADUANA',mx+2,y-13.9,'#ffffff',2.8);
- for(let i=0;i<4;i++){p.r(mx+3,y-11+i*2,5,.8,'#7d8a99');p.r(mx+9,y-11+i*2,10,.8,i===Math.floor(t)%4?'#1f6fd1':'#c9d1da')}p.r(mx+11,y-2,2,2,'#1c2026');
- /* the rubber stamp going down now and then, and its pad */const up=Math.max(0,S(t*1.2))*3;p.r(x+w*.7,y-3,12,3,'#2b3138');p.r(x+w*.7+1,y-3.4,10,1.6,'#b8372d');
- /* stamped sheet, then the wooden handle with its rubber base */const sx=x+w*.83;p.r(sx-3,y-.8,16,1,'#f7f2e2');p.r(sx,y-.8,8,1,'#b8372d');
- p.ell(sx+4,y-14-up,2.6,2.6,'#8a5a34');p.r(sx+2.6,y-12.5-up,2.8,6.5,'#6b4a2e');p.r(sx-.5,y-6-up,9,2.6,'#4a3220');p.r(sx-.5,y-3.4-up,9,1.6,'#b8372d')}
-export function drawCustomsAgency(p,{W,H=90,t=0}){const narrow=W<190;
- p.r(0,0,W,H,'#e8e2d6');p.r(0,H*.6,W,H*.4,mix('#d9d0bf','#cfc5b2',.5));p.r(0,H*.6,W,1.5,'#b8ad98');
- if(!narrow)cabinets(p,W*.03,H*.2,W*.2,H*.4);
- inspectionYard(p,narrow?W*.04:W*.26,8,narrow?W*.56:W*.4,H*.46,t);
- statusBoard(p,narrow?W*.64:W*.7,10,narrow?W*.32:W*.26,H*.26,t);
- desk(p,narrow?W*.02:W*.08,H*.68,narrow?W*.96:W*.84,H*.2,t);
- p.r(0,H*.88,W,H*.12,'#5e5246');for(let x=0;x<W;x+=10)p.r(x,H*.88,1,H*.12,dk('#5e5246',.15))}
+/* La agencia de aduanas ficticia (Etapa 6). Ventanal a la zona de inspección (perro detector, montacargas, estibas en
+   el muelle), archivadores con expedientes, tablero de estados del sistema aduanero simulado, dos auxiliares en su
+   trabajo y, al frente, el escritorio con la pantalla de la SAE, sellos y tampón. La luz la calcula lux.js. */
+import {dk,lt,mix,hash,fr,wall,floor,windowBox,blinds,ySort,desk,chair,monitor,rowsUI,keyboard,mug,papers,lampDesk,lampCeil,clock,plant,shelf,cabinet,board,cork,pinned,bin,person,palletLoad,iso,crate} from './props.js';
+import {roomLight,hourOf} from './lux.js';
+const S=Math.sin,FL=60;
+const lay=W=>{const n=W<260;return {n,wx:n?W*.05:W*.235,ww:n?W*.5:W*.36,wy:15,wh:31}};
+function yard(p,x,y,w,h,t,day){p.grad(x,y,w,h*.62,[[0,mix('#18203c','#8fc0e6',day)],[1,mix('#3a4468','#e8f1f6',day)]]);
+ /* control tower and hangars far away, then the bay under its roof */
+ for(let i=0;i<7;i++){const bw=w/7,bh=h*(.14+hash(i*17)*.13);p.r(x+i*bw,y+h*.5-bh,bw-1,bh,mix('#2c3450','#a9b9c6',day));for(let k=0;k<4;k++)if(hash(i*9+k)>.45)p.r(x+i*bw+2+k*bw/5,y+h*.5-bh+2,1,1,day<.5?'#ffd98a':'#c9d8e2')}
+ p.r(x+w*.82,y+h*.1,3,h*.4,mix('#39425e','#c3ced6',day));p.r(x+w*.82-2,y+h*.06,7,4,mix('#4a5578','#dfe8ee',day));p.r(x+w*.82-1.4,y+h*.08,5.8,1.4,'#7fd0e8');
+ p.r(x,y+h*.5,w,h*.5,mix('#4a4f5c','#a4abb1',day));for(let i=0;i<w;i+=11)p.poly([[x+i,y+h*.72],[x+i+6,y+h*.72],[x+i+4,y+h*.76],[x+i-2,y+h*.76]],'#e9c46a');
+ for(let i=0;i<3;i++)palletLoad(p,x+w*(.07+i*.17),y+h*.72,{cols:2,rows:2+(i%2),w:5,h:4,d:7,wrap:i===1});
+ const fx=x+w*(.62+S(t/7)*.12),fy=y+h*.86;p.r(fx,fy-7,9,5,'#e0a52e');p.r(fx+1.4,fy-13,5.6,6,'#2b3138');p.r(fx+2.4,fy-12,3.6,3.6,'#9fd3ea');p.r(fx+9.4,fy-14,1,13,'#2b3138');crate(p,fx+10.4,fy-3,5,4,3);p.ell(fx+2,fy-1,1.5,1.5,'#16181c');p.ell(fx+7,fy-1,1.5,1.5,'#16181c');
+ /* the detector dog and its handler go along the pallets */
+ const q=fr(t/22),dx=x+w*.04+(q<.5?q*2:2-q*2)*w*.44,dir=q<.5?1:-1,gy=y+h*.9,g=Math.floor(t*6)%2;person(p,dx-dir*7,gy,t,{i:2,top:'#2f3e5a',pants:'#20283a',act:'walk',f:dir,sc:.62});
+ p.c.save();p.c.translate(dx,gy);p.c.scale(dir,1);p.r(-3,-4.4,6,2.6,'#7a5230');p.r(-2,-4.4,3,.7,'#a5744a');p.r(2.4,-6,2.6,2.4,'#7a5230');p.r(4.6,-4.8,1.4,1,'#4a2f1a');p.r(2.6,-6.8,.9,1.2,'#4a2f1a');p.r(-4.4,-5.4,1.8,.8,'#7a5230');for(const a of [-2.4,-1,1.2,2.4])p.r(a+(g?.3:-.3),-2,.8,2,'#5a3a20');p.c.restore()}
+export function drawCustomsAgency(p,{W,H=90,t=0,now=null}){const {n,wx,ww,wy,wh}=lay(W),{day}=hourOf(now);
+ wall(p,W,FL,'#d8cfbd',{low:'#8b7458',lowH:13,rail:'#5e4a35',beam:'#5a4a3a'});floor(p,W,FL,H,'#75604a',{kind:'wood',gl:.55});
+ windowBox(p,wx,wy,ww,wh,(x,y,w,h)=>yard(p,x,y,w,h,t,day),{cols:n?2:4,rows:1});blinds(p,wx,wy,ww,6);
+ /* on the wall */
+ const bx=n?W*.62:W*.635,bw=n?W*.33:W*.17;
+ p.mat(.3,.6,0,()=>board(p,bx,15,bw,17,t,(x,y,w,h)=>{p.r(x,y,w,3,'#2f5d3a');p.text('SAE',x+1,y+.2,'#ffffff',2.8);for(let i=0;i<5;i++){const k=(i+Math.floor(t/4))%5,ry=y+4.4+i*2.5;p.r(x+1,ry,w*.2,1.2,'#cfd8e0');p.r(x+w*.27,ry,w*.38,1.2,'#7d8a99');p.r(x+w*.72,ry,w*.24,1.2,['#3fae62','#e6b04a','#3fae62','#d2483d','#3fae62'][k])}}));
+ if(!n){p.mat(.2,.1,0,()=>{cork(p,W*.835,15,W*.1,20);pinned(p,W*.842,17,W*.036,11,'#fffdf2','#2f5d3a');pinned(p,W*.886,16.6,W*.038,8,'#fff3b0');pinned(p,W*.888,26.6,W*.034,7,'#dff0e2','#b8372d')});p.mat(.25,.4,0,()=>clock(p,W*.965,20,5,now))}
+ lamps(W).filter(l=>l.ceil).forEach(l=>p.mat(.42,.3,0,()=>lampCeil(p,l.x,l.y-2,20)));
+ const dx=n?W*.2:W*.3,dw=n?W*.62:W*.42;
+ ySort(p,[
+  !n&&{x:W*.07,y:66,w:34,gl:.45,draw:()=>{cabinet(p,W*.02,66,15,38,{open:1});cabinet(p,W*.02+15.6,66,15,38,{});p.r(W*.02+3,22,9,6,'#c9a06a');p.r(W*.02+18,25,10,3,'#e9c46a')}},
+  !n&&{x:W*.155,y:67,w:22,draw:()=>shelf(p,W*.13,67,24,40,{rows:4})},
+  {x:n?W*.93:W*.605,y:66,w:9,draw:()=>plant(p,n?W*.93:W*.605,66,t,{h:24})},
+  /* a colleague who types at a side desk, and another who checks a file on his feet */
+  !n&&{x:W*.8,y:71,w:40,gl:.4,draw:()=>{person(p,W*.768,70,t,{i:1,top:'#8a4a5a',act:'type',long:true});desk(p,W*.775,71,34,{h:12,d:9,col:'#8a6543'});monitor(p,W*.805,58.6,14,9,(x,y,w,h)=>rowsUI(p,x,y,w,h,t+3,{head:'#1f4f8f'}));papers(p,W*.857,58,4,8)}},
+  !n&&{x:W*.945,y:74,w:11,draw:()=>person(p,W*.945,74,t,{i:0,top:'#46607a',act:'check',f:-1})},
+  /* boxes with samples that arrived for the inspection */
+  !n&&{x:W*.235,y:76,w:22,draw:()=>{crate(p,W*.205,76,11,8,7);crate(p,W*.238,77,10,7,6,'#b98f58');crate(p,W*.212,67.6,9,6,6,'#d6b27e')}},
+  {x:n?W*.08:W*.735,y:82,w:8,draw:()=>bin(p,n?W*.06:W*.735,82)},
+  /* the student's desk, in front */
+  {x:dx+dw/2,y:88,w:dw,gl:.5,z:.8,sh:.4,draw:()=>{desk(p,dx,89,dw,{h:18,d:20,col:'#6a4830'});const q=dx+dw;
+   p.mat(.86,.5,0,()=>{monitor(p,dx+dw*.36,67.4,30,16,(x,y,w,h)=>rowsUI(p,x,y,w,h,t,{title:'SAE · ADUANA'}));keyboard(p,dx+dw*.38,71.2,18);papers(p,dx+dw*.12,70,7,15);p.r(dx+dw*.12+3,65,9,.8,'#b8372d');
+    lampDesk(p,dx+dw*.07,69.6);mug(p,q-dw*.08,70.6,t)});
+   /* ink pad, wooden stamp that comes down now and then, and the stamped sheet */
+   p.mat(.88,.35,0,()=>{const sx=dx+dw*.76,up=Math.max(0,S(t*1.1))*4;iso(p,sx-13,70.6,9,2,5,'#2b3138',{top:'#b8372d'});p.poly([[sx-2,71],[sx+12,71],[sx+14.6,67.6],[sx+.6,67.6]],'#fffdf4');p.r(sx+4,69,6,.5,'#b8372d');p.r(sx+4,70,4,.5,'#b8372d');
+    p.ell(sx+5.6,57-up,2.6,2.4,'#9a653a');p.ell(sx+5,56.4-up,1,.8,'#c98f5c');p.r(sx+4.3,59-up,2.8,6,'#7a4d2b');iso(p,sx+1.4,68-up,8.4,2.6,3.6,'#4a3220');p.r(sx+1.4,68-up,8.4,.8,'#b8372d')})}}
+ ],FL,H);
+ if(!n)p.mat(.92,.2,0,()=>chair(p,dx-9,91,'#34404e'))}
+const lamps=W=>W<260?[{x:W*.5,y:9,r:70,k:.8,ceil:1},{x:W*.24+6,y:55,r:34,k:.9,z:1,always:1}]:[{x:W*.12,y:9,r:78,k:.75,ceil:1},{x:W*.47,y:9,r:84,k:.7,ceil:1},{x:W*.83,y:9,r:78,k:.75,ceil:1},{x:W*.33+6,y:55,r:38,k:1,z:1,always:1},{x:W*.485,y:57,r:30,k:.5,z:1,col:'#bfe0ff',always:1}];
+export function lookCustomsAgency({W,t,now}){const L=lay(W);return roomLight(now,{side:-1,win:[L.wx,L.wy,L.ww,L.wh],floor:FL,lamps:lamps(W).map(l=>({...l,k:l.k*(1+(l.always?0:.03*S(t*9+l.x)))})),reflect:.55,fog:.2})}
