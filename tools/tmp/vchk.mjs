@@ -1,0 +1,3 @@
+import {chromium} from '@playwright/test';
+const b=await chromium.launch();const p=await b.newPage();const bad=[];p.on('response',r=>{if(r.status()>=400)bad.push(r.status()+' '+r.url())});
+await p.goto('http://localhost:5190/');const r=await p.evaluate(async()=>{const m=await (await fetch('voice/manifest.json')).json();const miss=[];const seen=new Set();for(const e of m.entries){const f=e.bundle||e.file;if(!f||seen.has(f))continue;seen.add(f);const x=await fetch(f,{method:'HEAD'});if(!x.ok)miss.push(f)}return {n:m.entries.length,files:seen.size,miss,es:m.entries.filter(e=>/narr-es|narr_es/.test(e.pack+e.who)).length}});console.log(JSON.stringify(r),bad);await b.close();

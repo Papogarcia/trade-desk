@@ -1,0 +1,10 @@
+import {chromium} from '@playwright/test';
+const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:800}});
+await p.addInitScript(()=>localStorage.setItem('tradeDesk.game',JSON.stringify({lang:'es',mute:true,music:false,storySeen:true,slots:[null,null],chain:{induct:'2026-12-01'}})));
+await p.goto('http://localhost:5181/');await p.waitForFunction(()=>!!window.__td);await p.click('#press');await p.click('#chainBtn');await p.waitForTimeout(1500);
+const cnt=()=>p.evaluate(async()=>{const m=await import('/src/phaser/game.js');const g=m.phaserGame();if(!g)return 'no phaser';const s=g.scene.getScene('stage');return {rain:s.rain.getAliveParticleCount(),splash:s.splash.getAliveParticleCount(),running:g.loop.running,cls:document.getElementById('stage').className}});
+await p.evaluate(async()=>{const {store}=await import('/src/core/store.js');store.FORCE_WX={r:1,heavy:true,cloud:1,wet:1}});await p.waitForTimeout(2000);
+console.log('raining on hub',JSON.stringify(await cnt()));
+await p.click('#czLessons');await p.waitForTimeout(300);console.log('in guide',JSON.stringify(await cnt()));await p.waitForTimeout(15000);console.log('guide after 15s',JSON.stringify(await cnt()));
+await p.click('#gBk');const out=[];for(let i=0;i<8;i++){out.push(await cnt());await p.waitForTimeout(120)}console.log('back:',out.map(o=>o.rain+'/'+o.splash+(o.running?'':' sleep')).join('  '));
+await p.screenshot({path:'/tmp/rb.png'});await b.close();

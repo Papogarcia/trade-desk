@@ -1,0 +1,11 @@
+import {chromium} from '@playwright/test';
+const b=await chromium.launch();const mob=process.argv[2]==='m';const p=await b.newPage(mob?{viewport:{width:390,height:844},hasTouch:true,isMobile:true}:{viewport:{width:1280,height:900}});const errs=[];p.on('pageerror',e=>errs.push(String(e)));
+await p.addInitScript(()=>localStorage.setItem('tradeDesk.game',JSON.stringify({lang:'es',chainSim:'en',mute:true,music:false,storySeen:true,slots:[null,null],chain:{induct:'2026-12-01',s00:{induct:'2026-12-01',idx:3}}})));
+await p.goto('http://localhost:5181/');await p.waitForFunction(()=>!!window.__td);await p.click('#press');await p.click('#chainBtn');await p.waitForTimeout(500);
+await p.click('#mPractice');await p.waitForTimeout(3300);const ok=p.locator('#layer .modal button').first();if(await ok.count())await ok.click();
+const info=await p.evaluate(()=>{const S=window.__td.chainState();const a=window.__td.s00.perfect(S.c,'en');for(const k of Object.keys(a.dofa).slice(0,7))S.ans.dofa[k]=a.dofa[k];S.ans.cap=a.cap;S.ans.capOk=a.capOk;S.ans.strat={0:a.strat[0],1:a.strat[1]};S.ui.doc='board';S.ui.app='strat';S.ui.pane='desk';window.__td.render();return 1});
+await p.waitForTimeout(400);await p.screenshot({path:`/tmp/v_board${mob?'_m':''}.png`,fullPage:!mob});
+await p.evaluate(()=>{const S=window.__td.chainState();S.ui.pane='pc';S.ui.app='cap';window.__td.render()});await p.waitForTimeout(300);await p.screenshot({path:`/tmp/v_cap${mob?'_m':''}.png`});
+await p.evaluate(()=>{const S=window.__td.chainState();S.ui.app='strat';window.__td.render()});await p.waitForTimeout(300);await p.screenshot({path:`/tmp/v_strat${mob?'_m':''}.png`});
+await p.evaluate(()=>{const S=window.__td.chainState();S.ui.app='mail';S.ui.mail='brief';window.__td.render()});await p.waitForTimeout(300);await p.screenshot({path:`/tmp/v_brief${mob?'_m':''}.png`});
+console.log(errs);await b.close();

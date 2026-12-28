@@ -1,0 +1,7 @@
+import {chromium} from '@playwright/test';
+const b=await chromium.launch();const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e)));
+await p.addInitScript(()=>{window.__lt=0;new PerformanceObserver(l=>{for(const x of l.getEntries())window.__lt=Math.max(window.__lt,x.duration)}).observe({type:'longtask'});localStorage.setItem('tradeDesk.game',JSON.stringify({lang:'en',mute:false,music:false,storySeen:true,slots:[null,null],chain:{induct:'2026-12-01'}}))});
+await p.goto('http://localhost:5190/');await p.click('#press');await p.click('#chainBtn');await p.waitForTimeout(800);
+await p.evaluate(()=>{const b=document.createElement('button');b.className='say';b.id='tsay';b.style.cssText='position:fixed;top:0;left:0;z-index:99999;width:40px;height:40px';b.dataset.say='Seventeen pallets of purple quinoa leave Cartagena on Friday.';document.body.appendChild(b)});
+const t0=Date.now();await p.click('#tsay');await p.waitForFunction(()=>{const s=document.getElementById('vpSrc');return s&&/generated|generada/i.test(s.textContent)},null,{timeout:120000}).catch(()=>{});
+await p.waitForTimeout(3000);console.log('secs',(Date.now()-t0)/1000,'src:',await p.evaluate(()=>(document.getElementById('vpSrc')||{}).textContent),'worker:',await p.evaluate(()=>performance.getEntriesByType('resource').filter(x=>/neural|parts|model-0/.test(x.name)).map(x=>x.name.split('/').pop())),'maxLong',await p.evaluate(()=>window.__lt),errs);await b.close();

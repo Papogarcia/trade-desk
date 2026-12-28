@@ -1,0 +1,9 @@
+node_modules/
+test-results/
+playwright-report/
+tests/.tmp/
+dist/
+dist-test/
+
+# Modelo de voz Kokoro (92 MB): se descarga aparte, ver docs/DECISIONES.md
+public/voice/kokoro/

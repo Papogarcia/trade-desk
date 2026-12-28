@@ -1,0 +1,28 @@
+/* ui/modals.js — separado de index.html V5.1 en la fase 1 (tools/migration/split.mjs). */
+import {store} from '../core/store.js';
+import {$,esc} from '../core/util.js';
+import {L,ix} from '../i18n/i18n.js';
+import {sp} from '../scene/sprites.js';
+import {A} from '../audio/audio.js';
+import {EVENTS} from '../data/trade.js';
+import {save} from '../core/state.js';
+import {EV2} from '../core/bookings.js';
+import {moodGreet,moodKey} from '../scene/portraits.js';
+import {trapFocus} from './overlays.js';
+/* ================= modals & phone ================= */
+/* A window over the screen. Enter confirms; Esc, the × and a click outside cancel when there is a Cancel
+   button (with a single button they only close it if that is harmless: the OK still runs its action). */
+export function modal(html,btn,cb,cancel,{wide=false}={}){const lay=$('#layer'),back=document.activeElement;
+ lay.innerHTML=`<div class="modal" role="dialog" aria-modal="true"><div class="mcard${wide?' wide':''}"><button class="mx" id="mX" aria-label="${L('Close','Cerrar')}" title="${L('Close (Esc)','Cerrar (Esc)')}">&times;</button>${html}<div class="mrow">${cancel?`<button class="btn2" id="mNo">${cancel}</button>`:''}<button class="btn" id="mOk">${btn}<kbd>Enter</kbd></button></div></div></div>`;
+ const close=()=>{lay.innerHTML='';try{back&&back.isConnected&&back.focus({preventScroll:true})}catch(_){}};
+ $('#mOk').onclick=()=>{close();cb&&cb()};
+ const cancelIt=cancel?()=>close():()=>{close();cb&&cb()};
+ if(cancel)$('#mNo').onclick=cancelIt;$('#mX').onclick=cancelIt;
+ const m=lay.querySelector('.modal');m.addEventListener('mousedown',e=>{if(e.target===m&&cancel)cancelIt()});trapFocus(m.querySelector('.mcard'));
+ const h=m.querySelector('h2');if(h){h.id='mTitle';m.setAttribute('aria-labelledby','mTitle')}
+ $('#mOk').focus({preventScroll:true})}
+export function showIntro(){const s=store.S.cur,E=EVENTS[s.ev];A.ping();
+ modal(`<h2>${L('Day','Día')} ${store.S.day} &middot; ${esc(E.n[ix()])}</h2><div class="boss"><div class="face">${sp(moodKey(),4)}</div><div><b>Juan</b><br>${esc((moodGreet()||L(`Morning, ${store.S.name}. `,`Buenos días, ${store.S.name}. `))+(s.kind==='log'?EV2[s.ev][ix()]:E.msg[ix()])+(s.kind!=='log'&&store.S.day===3?L(' From today, every kind of error can appear: Incoterms, HS codes, chargeable weight, FOB value on the DEX, CIP insurance. If in doubt, open the Guide (G).',' Desde hoy pueden aparecer todos los tipos de error: Incoterms, códigos HS, peso cobrable, valor FOB en la DEX y seguro CIP. Si dudas, abre la Guía (G).'):'')+(s.cases.length<E.cases?L(` Training plan: today you only have ${s.cases.length} package${s.cases.length>1?'s':''}, and each one pays more while you learn.`,` Plan de entrenamiento: hoy solo tienes ${s.cases.length} paquete${s.cases.length>1?'s':''}, y cada uno paga más mientras aprendes.`):''))}${s.carried?' '+L(`You also have ${s.carried} package(s) from yesterday.`,`También tienes ${s.carried} paquete(s) de ayer.`):''}${s.wasLate?' '+L('And you arrived an hour late. Don\'t make it a habit.','Y llegaste una hora tarde. Que no se vuelva costumbre.'):''}</div></div><p class="small muted" style="margin-top:12px">${L('The terminal closes at 18:00 (8 real minutes). The clock stops while you read feedback.','La terminal cierra a las 18:00 (8 minutos reales). El reloj se detiene mientras lees la corrección.')}</p>`,L('Open the first package','Abrir el primer paquete'),()=>{if(!store.S.coach)coach()})}
+export function coach(){modal(`<h2>${L('How the booth works','Cómo funciona la caseta')}</h2><p>${L('Each package has its <b>order summary</b> (always right) and four documents: invoice, packing list, air waybill and DEX.','Cada paquete trae su <b>order summary</b> (siempre correcto) y cuatro documentos: factura, lista de empaque, guía aérea y DEX.')}</p><p>${L('1. Drag papers around the desk and zoom with + and −.<br>2. <b>Tap</b> every value that looks wrong. It turns red.<br>3. <b>Drag a rubber stamp</b> from the tray onto a document: REJECTED if you found problems, APPROVED if everything matches (or tap the stamp, then the paper; keys A and R also work).','1. Mueve los papeles por el escritorio y acerca o aleja con + y −.<br>2. <b>Toca</b> cada valor que se vea mal. Se pone rojo.<br>3. <b>Arrastra un sello</b> de la bandeja hasta un documento: REJECTED si encontraste problemas, APPROVED si todo coincide (o toca el sello y luego el papel; también sirven las teclas A y R).')}</p><p>${L('Not sure how something is calculated? Open the <b>Guide</b> (key G): formulas, Incoterms and codes, with calculators.','¿No sabes cómo se calcula algo? Abre la <b>Guía</b> (tecla G): fórmulas, Incoterms y códigos, con calculadoras.')}</p><p class="small muted">${L('Correct stamps pay $12. To reject you must flag the error: rejecting for the wrong reason is a $5 citation, and every correct value you flag costs $2. At night you pay your family\'s bills.','Cada sello correcto paga $12. Para rechazar debes marcar el error: rechazar por el motivo equivocado es una multa de $5, y cada valor correcto que marques te cuesta $2. En la noche pagas las cuentas de tu familia.')}</p>`,L('Got it','Entendido'),()=>{store.S.coach=true;save()})}
+export function phone(text){closePhone();A.phone();const d=document.createElement('div');d.className='phone';d.id='phone';d.innerHTML=`<div class="boss"><div class="face">${sp('boss',3)}</div><div><b>Juan</b><br><span class="small">${esc(text)}</span><br><button class="btn2" id="phX">OK</button></div></div>`;document.body.appendChild(d);$('#phX').onclick=closePhone;store.phoneT=setTimeout(closePhone,9000)}
+export function closePhone(){clearTimeout(store.phoneT);const p=$('#phone');if(p)p.remove()}

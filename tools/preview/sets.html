@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><body style="margin:0;background:#000">
+<canvas id="c"></canvas>
+<script type="module">
+import {Pen} from '../../src/cinematics/art/pen.js';import {drawCharacter} from '../../src/cinematics/art/characters.js';import {drawSet} from '../../src/cinematics/art/sets.js';
+const q=new URLSearchParams(location.search),set=q.get('s')||'home',P=+(q.get('p')||4),Wc=innerWidth,Hc=innerHeight,W=Math.ceil(Wc/P),H=Math.ceil(Hc/P);
+const c=document.getElementById('c');c.width=W;c.height=H;c.style.width=W*P+'px';c.style.height=H*P+'px';c.style.imageRendering='pixelated';
+const g=c.getContext('2d'),p=new Pen(g),fl=Math.round(H*(Wc<700?.56:.76)),cx=Math.round(W/2);
+drawSet(p,set,{W,H,fl,t:3});
+if(set==='home'){drawCharacter(p,'mom',cx-60,fl+2,{t:3,pose:'stir',expr:'smile'});drawCharacter(p,'sis',cx-8,fl+4,{t:3,pose:'wave',expr:'smile'});drawCharacter(p,'gma',cx+108,fl+1,{t:3,pose:'knit',seated:true});drawCharacter(p,'dog',cx+40,fl+8,{t:3})}
+if(set==='office'){drawCharacter(p,'juan',cx+70,fl+3,{t:3,pose:'hip',expr:'smile'})}
+
+</script></body></html>

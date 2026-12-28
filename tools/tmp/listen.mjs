@@ -1,0 +1,12 @@
+import {chromium} from '@playwright/test';
+const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:800}});
+await p.addInitScript(()=>{window.__lt=[];new PerformanceObserver(l=>{for(const e of l.getEntries())window.__lt.push([Math.round(e.startTime/100)/10,Math.round(e.duration)])}).observe({type:'longtask',buffered:true});
+ localStorage.setItem('tradeDesk.game',JSON.stringify({lang:'es',mute:false,music:false,storySeen:true,slots:[null,null],chain:{induct:'2026-12-01'}}))});
+const errs=[];p.on('pageerror',e=>errs.push(String(e)));p.on('console',m=>{if(m.type()==='error'||m.type()==='warning')errs.push(m.text().slice(0,200))});
+await p.goto('http://localhost:5181/');await p.waitForFunction(()=>!!window.__td);await p.click('#press');await p.click('#chainBtn');await p.waitForTimeout(1500);
+const cdp=await p.context().newCDPSession(p);await cdp.send('Emulation.setCPUThrottlingRate',{rate:+process.argv[2]||4});
+await p.evaluate(()=>window.__lt.length=0);const t0=Date.now();
+const src=await p.evaluate(()=>new Promise(res=>{let kinds=[];import('/src/core/bus.js').catch(()=>null);
+ import('/src/voice/voices.js').then(m=>{m.say('juan','Zebra quantum: seventeen pallets of purple quinoa leave Cartagena on Friday. Then the buyer pays in Hamburg.',{explicit:true});
+  const t=setInterval(()=>{if(!m.speaking()){clearInterval(t);res('done')}},200);setTimeout(()=>{clearInterval(t);res('timeout')},90000)})}));
+const lt=await p.evaluate(()=>window.__lt);console.log(src,(Date.now()-t0)/1000+'s','long>300:',JSON.stringify(lt.filter(x=>x[1]>300)),'max',Math.max(0,...lt.map(x=>x[1])));console.log(errs.slice(0,5));await b.close();

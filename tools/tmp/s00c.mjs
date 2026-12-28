@@ -1,0 +1,10 @@
+import {chromium} from '@playwright/test';
+const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:900}});const errs=[];p.on('pageerror',e=>errs.push(String(e)));
+await p.addInitScript(()=>localStorage.setItem('tradeDesk.game',JSON.stringify({lang:'es',chainSim:'en',mute:true,music:false,storySeen:true,slots:[null,null],chain:{induct:'2026-12-01',s00:{induct:'2026-12-01',idx:3}}})));
+await p.goto('http://localhost:5181/');await p.waitForFunction(()=>!!window.__td);await p.click('#press');await p.click('#chainBtn');await p.waitForTimeout(800);
+await p.screenshot({path:'/tmp/v_hub.png'});
+await p.click('#mPractice');await p.waitForTimeout(3300);const ok=p.locator('#layer .modal button').first();if(await ok.count())await ok.click();
+await p.evaluate(()=>{const S=window.__td.chainState();const a=window.__td.s00.perfect(S.c,'en');Object.assign(S.ans,a);S.ans.dofa={...a.dofa};const k=Object.keys(a.dofa)[0];S.ans.dofa[k]=({F:'D',D:'F',O:'A',A:'O'})[a.dofa[k]];window.__td.render()});
+await p.waitForTimeout(300);await p.click('#dkSeal').catch(()=>{});await p.waitForTimeout(600);
+const m=p.locator('#layer .modal #mOk');if(await m.count())await m.click();await p.waitForTimeout(2500);
+await p.screenshot({path:'/tmp/v_result.png',fullPage:true});console.log(errs);await b.close();

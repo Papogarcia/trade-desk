@@ -1,0 +1,10 @@
+import {chromium} from '@playwright/test';
+const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:900}});const errs=[];p.on('pageerror',e=>errs.push(String(e)));p.on('console',m=>{if(m.type()==='error')errs.push(m.text().slice(0,200))});
+await p.addInitScript(()=>localStorage.setItem('tradeDesk.game',JSON.stringify({lang:'es',chainSim:'es',mute:true,music:false,storySeen:true,slots:[null,null],chain:{induct:'2026-12-01',s00:{induct:'2026-12-01'}}})));
+await p.goto('http://localhost:5181/');await p.waitForFunction(()=>!!window.__td);await p.click('#press');await p.click('#chainBtn');await p.waitForTimeout(600);
+await p.screenshot({path:'/tmp/h0.png'});
+await p.click('#mPractice');await p.waitForTimeout(3500);await p.keyboard.press('Escape');await p.waitForTimeout(400);
+const ok=p.locator('#layer .modal button').first();if(await ok.count())await ok.click();
+await p.click('[data-obj="folder"]');await p.waitForTimeout(300);await p.screenshot({path:'/tmp/d0.png',fullPage:true});
+await p.click('[data-app="mkts"]');await p.waitForTimeout(300);await p.screenshot({path:'/tmp/d1.png'});
+console.log(errs);await b.close();

@@ -1,0 +1,11 @@
+{
+ "version": "v01",
+ "label": "V1 (antes de GitHub, clave tradeDesk.v1)",
+ "made": "2026-12-23",
+ "pageErrors": [],
+ "fresh": {
+  "tradeDesk.v1": "{\"name\":\"Prueba\",\"xp\":0,\"lessons\":[],\"shifts\":0,\"cases\":0,\"found\":0,\"byType\":{},\"streak\":0,\"lastDay\":\"\",\"badges\":[],\"claimed\":[],\"cards\":[],\"cardsClaimed\":[],\"gloss\":[],\"coach\":false,\"es\":false,\"introSeen\":true,\"storySeen\":true}"
+ },
+ "midshift_error": "TypeError: Cannot read properties of undefined (reading 'cases')",
+ "day2_error": "TypeError: Cannot read properties of undefined (reading 'res')"
+}
