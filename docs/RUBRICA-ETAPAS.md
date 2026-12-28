@@ -346,3 +346,45 @@ G5. Se puede terminar la etapa jugando todo bien, todo mal o al azar sin quedar 
 G6. Inducción, guía del auxiliar de aduanas, solución con los números del caso, práctica variada (las tres selectividades), guardado a mitad del caso y código del profesor funcionan; la agencia, los números de SAE y DEX, el sistema y los funcionarios son ficticios, sin logos ni formularios oficiales copiados.
 G7. En cada caso los datos se generan coherentes con las etapas anteriores, hay al menos un camino que da 100 y en 2.000 casos jugar todo bien da 100 y dejar todo vacío da 0.
 G8. Los hechos que la etapa da por ciertos (inicio con la SAE, vistos buenos por producto, inspección simultánea, SAE que se vuelve DEX) coinciden con fuentes vigentes fechadas.
+
+## Etapa 7 · Embarque y documento de transporte (operador de carga)
+Borrador escrito el 28 dic. 2026 antes de programar. Pendiente de revisión por un agente aparte. Revisión interna, no validación por expertos.
+
+### Contenido
+1. El estudiante recibe la carga en la terminal y la compara con la reserva de la etapa 5 y la autorización de la etapa 6 (bultos, peso, rótulos y, en marítimo, contenedor y precinto); acepta, rechaza o deja en espera, y no embarca carga retenida o sin autorización.
+2. El estudiante escoge el documento de transporte correcto para el modo y la forma de pago (guía aérea, B/L negociable o sea waybill) y sabe que la guía aérea no es negociable.
+3. El estudiante llena el documento con los datos de los documentos anteriores: embarcador, consignatario (el comprador o «a la orden de» el banco con carta de crédito), parte a notificar, origen y destino, bultos, peso, descripción, número de originales y fecha de embarque.
+4. El flete va «prepagado» en CPT y CIP y «al cobro» en FCA, según quién contrató el transporte en la etapa 5.
+5. El estudiante transmite el manifiesto de carga dentro de las 24 horas siguientes al embarque (Resolución 46 de 2019, art. 398) y entiende que con eso queda certificado el embarque.
+6. El estudiante avisa a la agencia de aduanas el número del documento y la fecha de certificación para que presente la DEX, y la etapa muestra que la DEX solo llega después de la certificación.
+
+### Motivación
+7. Ver salir el avión o el barco con la carga a bordo, después de las etapas anteriores, se siente como el cierre del envío.
+8. Los errores de las etapas 2, 5 y 6 (forma de pago, salida, retención) aparecen aquí y obligan a decidir.
+
+### Usabilidad
+9. El documento de transporte se llena al lado de la reserva, la factura y la autorización (cambiando de panel en celular) sin perder lo escrito.
+10. Cada casilla del documento dice de dónde sale el dato cuando el estudiante pide ayuda, sin revelar el valor.
+
+### Apariencia
+11. El escritorio se reconoce como una terminal de carga (báscula, montacargas, carga en estibas o contenedores, sellos) y se distingue de la agencia de aduanas.
+12. La guía aérea y el B/L se ven como documentos reales (casillas numeradas, «Not negotiable» en la guía, originales en el B/L) sin copiar formularios ni logos de transportadores reales.
+
+### Aprendizaje
+13. Después de jugar, el estudiante explica la diferencia entre un documento negociable y uno que no lo es, y cuándo se usa cada uno.
+14. Después de jugar, el estudiante dice para una venta nueva (modo, Incoterm® y forma de pago) quién va de consignatario y si el flete es prepagado o al cobro.
+
+### Inglés
+15. Los mensajes con la aerolínea o la naviera usan el lenguaje real (air waybill, bill of lading, shipper, consignee, notify party, freight prepaid, freight collect, shipped on board, cargo manifest, to order) en contexto.
+16. El estudiante redacta en inglés el aviso de embarque al comprador con el número del documento, la salida y la llegada estimada (grupo B mientras el juego redacte el correo).
+
+### G · Funcionalidad esperada (se responde con pruebas ejecutadas)
+G1. Las tareas se hacen y no solo se leen: recibir la carga, escoger y llenar el documento, transmitir el manifiesto y avisar a la agencia. La etapa termina en la carga a bordo (o en espera) y la DEX lista.
+G2. Recibe de la etapa 2 la forma de pago y el Incoterm®, de la etapa 5 la reserva y la salida, de la etapa 6 la SAE y su estado; entrega a la etapa 8 el documento, la fecha de embarque y el consignatario, y a la etapa 9 a quién entrega el transportador.
+G3. Cada error posible (embarcar carga retenida; aceptar carga con bultos o precinto distintos; documento equivocado para la forma de pago; consignatario equivocado; prepagado o al cobro al revés; originales equivocados; manifiesto tarde; falsa alarma en la recepción) se detecta, se explica con su fuente y deja su consecuencia en la etapa 8 o 9.
+G4. Se acepta lo equivalente (nombres de puertos o aeropuertos por código o nombre; números con coma o punto; «to order of» con o sin «the») y se rechaza lo incorrecto.
+G5. Se puede terminar jugando todo bien, todo mal o al azar sin quedar bloqueado, con cada producto, los dos modos, los Incoterms® y las formas de pago de la cadena; la cadena sigue con el error a cuestas.
+G6. Inducción, guía del operador de carga, solución con los números del caso, práctica variada, guardado a mitad del caso y código del profesor funcionan; transportadores, números de guía y de B/L ficticios, sin logos reales.
+G7. En cada caso hay un camino que da 100; en 2.000 casos jugar todo bien da 100 y dejar todo vacío da 0.
+G8. Los hechos que la etapa da por ciertos (embarque previa autorización, manifiesto en 24 horas, AWB no negociable, B/L negociable a la orden) coinciden con fuentes vigentes fechadas.
+
