@@ -37,30 +37,18 @@ Las etapas 0 y 1 repiten mucho código. Para que 8 etapas tengan el mismo nivel 
 - `view.js` despacha por un registro de etapas en vez de `S.stg===0`.
 
 ## Siguiente paso
-Estado al 28 dic. 2026, 09:30 (hora de Bogotá). Últimos commits: a2b3da5 (etapa 3), 5a79d97 (etapa 2), da2557b (etapa 4). Etapa 5 construida en el build de pruebas (d9a698b, 57105f8). Suite completa a las 13:30 UTC: 390 pasan, 2 fallaban (prueba vieja de etapa cerrada, ya corregida).
+Estado al 28 dic. 2026, 10:45 (hora de Bogotá). Último commit: 54f6a78. Suite completa después de los arreglos: 449 pasan, 111 omitidas, 0 fallan (13,2 min). Ninguna etapa nueva está cerrada todavía (siguen «Próximamente» para jugadores; se juegan en el build de pruebas).
 
-**Etapa 2 · pendientes de la ronda 2** (`docs/evaluacion/ETAPA-2-RONDA-2.md`, grupo A 3,22):
-- P8: cambio de tarifa durante el día y escalera que se recalcula sin borrar lo escrito.
-- P10: objetos del escritorio propios del cargo de ventas.
-- P11 y P15: proforma en inglés con fecha, bultos y notas en inglés; responder el *lead time*; «subject to final confirmation» en el correo del exportador.
-- P16 y P17: opciones de tono calificadas (una descortés) y que el estudiante escoja la razón de usar FCA.
-- G5: `floorOk` en el relevo y prueba de cadena con margen negativo.
-- G6: compradores por rubro (no «Harbor Lane Produce» comprando vestidos de baño); la solución marítima no debe decir «FOB es para barcos».
-- Menores: «en inglés» en el paso y la regla con todo en español; la «C» de la fuente pixel parece «O»; el cargo mínimo aéreo nunca aplica; dificultad progresiva.
-Luego: sabotaje ronda 2 (agente aparte, solo WebSearch) y cerrar (OPEN, suite completa, artefacto).
+**Rondas hechas:** etapa 2 evaluación 1 y 2 + sabotaje 1; etapa 3 evaluación 1; etapa 4 revisión de preguntas + evaluación 1; etapa 5 revisión de preguntas + sabotaje 1. Arreglos en FALLAS 26–51.
 
-**Etapa 3 · pendientes de la ronda 1** (`docs/evaluacion/ETAPA-3-RONDA-1.md`, grupo A 3,18):
-- Q13: en celular el encabezado tapa la bodega; letreros de la bodega según el idioma.
-- G5: lote de menos de 16 unidades (falla latente, ver DECISIONES); dificultad progresiva.
-- Ronda 2 de evaluación y sabotaje con agentes aparte.
+**Etapa 2 · pendientes** (`docs/evaluacion/ETAPA-2-RONDA-2.md`): P8 cambio de tarifa durante el día; P10 objetos propios del escritorio de ventas; P16–P17 opciones de tono y razón de usar FCA; dificultad progresiva. Luego sabotaje 2 y evaluación 3.
+**Etapa 3 · pendientes** (`docs/evaluacion/ETAPA-3-RONDA-1.md`): lote de menos de 16 unidades (DECISIONES); dificultad progresiva; ronda 2 y sabotaje.
+**Etapa 4 · pendientes** (`docs/evaluacion/ETAPA-4-RONDA-1.md`, grupo A 3,00 antes de los arreglos 42–44): tabla de mercancía en la factura (P12), subpartida de 10 dígitos (P7, pendiente de fuente), que el estudiante escriba la corrección en inglés (P18), lenguaje del oficio con interfaz en español (P16: revisar que los correos y borradores queden en el idioma del documento). Luego sabotaje y evaluación 2.
+**Etapa 5 · pendientes** (`docs/sabotaje/ETAPA-5-RONDA-1.md`, hallazgos 15–25 bajos): avisar antes de borrar la revisión al cambiar de salida; Escape dentro de un campo; enviar la VGM antes del cierre documental (no se modela la hora de envío); línea de tiempo del camión; tarjetas del tablero en celular sin el equipo. Luego evaluación ronda 1 (agente).
+**Etapa 6:** ficha borrador con fuentes (`docs/cadena/ETAPA-6-ADUANA.md`) y preguntas escritas; falta revisión de preguntas por agente y construir.
+**Etapas 7–9:** sin empezar.
 
-**Etapa 4:** preguntas revisadas y corregidas. Pendiente: subpartida de 10 dígitos en la DEX (pregunta 7, decisión en DECISIONES), campo de marcas en la factura, que el estudiante escriba la línea de corrección en inglés (pregunta 18 a grupo A), luego evaluación ronda 1 y sabotaje con agentes aparte.
-
-**Etapa 5:** construida. Pendiente: evaluación ronda 1 y sabotaje con agentes aparte; que el estudiante escriba la línea de corrección en inglés (pregunta 18); prueba explícita de que el nivel 2 del modo historia no cambió.
-
-**Etapa 4:** evaluación ronda 1 en curso (agente, `docs/evaluacion/ETAPA-4-RONDA-1.md`). No correr Playwright mientras un agente lo corre: matar `tests/serve.mjs` tumba su servidor.
-
-Agentes: nunca usar WebFetch (bloquea esperando permiso); pedir informes en archivos nuevos y no editar documentos existentes.
+Agentes: nunca usar WebFetch; informes en archivos nuevos; no correr Playwright mientras un agente lo corre (comparten el puerto 4173).
 
 Hecho en esta sesión (28 dic.): arreglos de 24 fallas (docs/FALLAS.md), guardado a mitad de caso, protección de dos pestañas, movimiento reducido del sistema, etapa 3 completa en el build de pruebas.
 Antes: kit común (`src/chain/kit/`), registro de etapas en `view.js`, guía genérica, panel del profesor lee `d2`, escena `art/salesOffice.js`, etapa 2 completa con pruebas.

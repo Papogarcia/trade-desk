@@ -1,7 +1,7 @@
 {
  "version": 1,
  "updated": "2026-12-28",
- "note": "Audios generados con Kokoro-82M (Apache 2.0) por tools/voice/kokoro_generate.py",
+ "note": "file y dur se llenan con tools/voice/generate.mjs",
  "entries": [
   {
    "id": "2d23b755",
@@ -1681,8 +1681,7 @@
    "packTitle": "Glossary examples",
    "file": "voice/glossary/425ea363.mp3",
    "dur": 3.46,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "ce368162",
@@ -1692,8 +1691,7 @@
    "packTitle": "Glossary examples",
    "file": "voice/glossary/ce368162.mp3",
    "dur": 4.5,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "3fcb3454",
@@ -1703,8 +1701,7 @@
    "packTitle": "Glossary examples",
    "file": "voice/glossary/3fcb3454.mp3",
    "dur": 2.75,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "328d412e",
@@ -1714,8 +1711,7 @@
    "packTitle": "Glossary examples",
    "file": "voice/glossary/328d412e.mp3",
    "dur": 3.2,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "0de7fc36",
@@ -1725,8 +1721,7 @@
    "packTitle": "Glossary examples",
    "file": "voice/glossary/0de7fc36.mp3",
    "dur": 2.13,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "c7adb3ad",
@@ -1736,8 +1731,7 @@
    "packTitle": "Glossary examples",
    "file": "voice/glossary/c7adb3ad.mp3",
    "dur": 2.26,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "0e24e172",
@@ -1747,8 +1741,7 @@
    "packTitle": "Glossary examples",
    "file": "voice/glossary/0e24e172.mp3",
    "dur": 2.67,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "83ca737f",
@@ -2598,8 +2591,7 @@
    "packTitle": "Scene · chain5",
    "file": "voice/cine-chain5/9a0c33ba.mp3",
    "dur": 1.6,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "c5f4d9e1",
@@ -2609,8 +2601,7 @@
    "packTitle": "Scene · chain5",
    "file": "voice/cine-chain5/c5f4d9e1.mp3",
    "dur": 4.44,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "c0e28fcb",
@@ -2620,8 +2611,7 @@
    "packTitle": "Scene · chain5",
    "file": "voice/cine-chain5/c0e28fcb.mp3",
    "dur": 4.07,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "4f789eea",
@@ -2631,8 +2621,7 @@
    "packTitle": "Scene · chain5",
    "file": "voice/cine-chain5/4f789eea.mp3",
    "dur": 2.47,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "8d751ae4",
@@ -2642,8 +2631,7 @@
    "packTitle": "Scene · chain5",
    "file": "voice/cine-chain5/8d751ae4.mp3",
    "dur": 2.3,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "34dabdea",
@@ -8186,14 +8174,14 @@
    "provider": "kokoro"
   },
   {
-   "id": "11df121a",
+   "id": "4803a562",
    "who": "juan",
-   "text": "We are Maple Market Foods Inc. We would like a quote for 250 boxes of 2.3 kg of fresh purple passion fruit (gulupa), shipment around Jan 21, 2027, destination Toronto (YYZ).",
+   "text": "We are Maple Market Trading Inc. We would like a quote for 250 boxes of 2.3 kg of fresh purple passion fruit (gulupa), shipment around Jan 21, 2027, destination Toronto (YYZ).",
    "pack": "chain02-mail-en",
    "packTitle": "Chain · stage 2 sales · emails",
-   "file": "voice/chain02-mail-en/11df121a.mp3",
-   "dur": 17.11,
-   "provider": "kokoro"
+   "file": null,
+   "dur": null,
+   "provider": null
   },
   {
    "id": "39ce5bf5",
@@ -8226,16 +8214,6 @@
    "provider": "kokoro"
   },
   {
-   "id": "26303071",
-   "who": "juan",
-   "text": "We understand freight rates are subject to final confirmation.",
-   "pack": "chain02-mail-en",
-   "packTitle": "Chain · stage 2 sales · emails",
-   "file": "voice/chain02-mail-en/26303071.mp3",
-   "dur": 4.2,
-   "provider": "kokoro"
-  },
-  {
    "id": "931689d4",
    "who": "juan",
    "text": "Could you send us your best price, please?",
@@ -8246,14 +8224,14 @@
    "provider": "kokoro"
   },
   {
-   "id": "c6ac5608",
+   "id": "0026274c",
    "who": "juan",
-   "text": "Best regards, Olivia Martin Maple Market Foods Inc.",
+   "text": "Best regards, Olivia Martin Maple Market Trading Inc.",
    "pack": "chain02-mail-en",
    "packTitle": "Chain · stage 2 sales · emails",
-   "file": "voice/chain02-mail-en/c6ac5608.mp3",
-   "dur": 4.03,
-   "provider": "kokoro"
+   "file": null,
+   "dur": null,
+   "provider": null
   },
   {
    "id": "aa688e60",
@@ -10036,14 +10014,14 @@
    "provider": "kokoro"
   },
   {
-   "id": "e396cd9a",
+   "id": "5b461594",
    "who": "juan",
-   "text": "Thanks, Laura Bennett Harbor Lane Produce LLC",
+   "text": "Thanks, Laura Bennett Harbor Lane Imports LLC",
    "pack": "chain03-mail-en",
    "packTitle": "Chain · stage 3 packing · emails",
-   "file": "voice/chain03-mail-en/e396cd9a.mp3",
-   "dur": 3.07,
-   "provider": "kokoro"
+   "file": null,
+   "dur": null,
+   "provider": null
   },
   {
    "id": "3cfa9528",
@@ -11863,8 +11841,7 @@
    "packTitle": "Chain · stage 5 booking · Your new job: space on a plane or a ship",
    "file": "voice/chain05-0/738cf738.mp3",
    "dur": 3.56,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "ee13c465",
@@ -11874,8 +11851,7 @@
    "packTitle": "Chain · stage 5 booking · Weights for the carrier",
    "file": "voice/chain05-1/ee13c465.mp3",
    "dur": 11.69,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "86f8e136",
@@ -11885,8 +11861,7 @@
    "packTitle": "Chain · stage 5 booking · Reefer, confirmation and truck",
    "file": "voice/chain05-2/86f8e136.mp3",
    "dur": 4.95,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "0ba60cac",
@@ -11896,8 +11871,7 @@
    "packTitle": "Chain · stage 5 booking · Juan",
    "file": "voice/chain05-tips/0ba60cac.mp3",
    "dur": 3.2,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "ec878f4f",
@@ -11907,8 +11881,7 @@
    "packTitle": "Chain · stage 5 booking · Juan",
    "file": "voice/chain05-tips/ec878f4f.mp3",
    "dur": 2.15,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "b013811c",
@@ -11918,8 +11891,7 @@
    "packTitle": "Chain · stage 5 booking · Juan",
    "file": "voice/chain05-tips/b013811c.mp3",
    "dur": 4.39,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "a2b34ee2",
@@ -11929,8 +11901,7 @@
    "packTitle": "Chain · stage 5 booking · Juan",
    "file": "voice/chain05-tips/a2b34ee2.mp3",
    "dur": 3.11,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "7a5d89ab",
@@ -11940,8 +11911,7 @@
    "packTitle": "Chain · stage 5 booking · Juan",
    "file": "voice/chain05-tips/7a5d89ab.mp3",
    "dur": 4.12,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "77e19914",
@@ -11951,8 +11921,7 @@
    "packTitle": "Chain · stage 5 booking · Juan",
    "file": "voice/chain05-tips/77e19914.mp3",
    "dur": 2.84,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "70862363",
@@ -11962,8 +11931,7 @@
    "packTitle": "Chain · stage 5 booking · Juan",
    "file": "voice/chain05-tips/70862363.mp3",
    "dur": 2.33,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "69844759",
@@ -11973,8 +11941,7 @@
    "packTitle": "Chain · stage 5 booking · Juan",
    "file": "voice/chain05-tips/69844759.mp3",
    "dur": 2.6,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "7d0bc9ba",
@@ -11984,8 +11951,7 @@
    "packTitle": "Chain · stage 5 booking · Juan",
    "file": "voice/chain05-tips/7d0bc9ba.mp3",
    "dur": 5.76,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "769bbb53",
@@ -11995,8 +11961,7 @@
    "packTitle": "Chain · stage 5 booking · Juan",
    "file": "voice/chain05-tips/769bbb53.mp3",
    "dur": 5.08,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "b48272b8",
@@ -12006,8 +11971,7 @@
    "packTitle": "Chain · stage 5 booking · Juan",
    "file": "voice/chain05-tips/b48272b8.mp3",
    "dur": 3.26,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "b822d14b",
@@ -12017,8 +11981,7 @@
    "packTitle": "Chain · stage 5 booking · Juan",
    "file": "voice/chain05-tips/b822d14b.mp3",
    "dur": 6.31,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "c28dc18a",
@@ -12028,8 +11991,7 @@
    "packTitle": "Chain · stage 5 booking · Juan",
    "file": "voice/chain05-tips/c28dc18a.mp3",
    "dur": 1.19,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "f2a58fa0",
@@ -12039,8 +12001,7 @@
    "packTitle": "Chain · stage 5 booking · Juan",
    "file": "voice/chain05-tips/f2a58fa0.mp3",
    "dur": 2.28,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "2c2b266c",
@@ -12050,8 +12011,7 @@
    "packTitle": "Chain · stage 5 booking · Juan",
    "file": "voice/chain05-tips/2c2b266c.mp3",
    "dur": 2.24,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "6fd41c84",
@@ -12061,8 +12021,7 @@
    "packTitle": "Chain · stage 5 booking · Juan",
    "file": "voice/chain05-tips/6fd41c84.mp3",
    "dur": 2.52,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "9e4a2f2b",
@@ -12072,8 +12031,7 @@
    "packTitle": "Chain · stage 5 booking · Juan",
    "file": "voice/chain05-tips/9e4a2f2b.mp3",
    "dur": 1.71,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "6d70399c",
@@ -12083,8 +12041,7 @@
    "packTitle": "Chain · stage 5 booking · Juan",
    "file": "voice/chain05-tips/6d70399c.mp3",
    "dur": 4.01,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "25ddae9c",
@@ -12094,19 +12051,17 @@
    "packTitle": "Chain · stage 5 booking · Juan",
    "file": "voice/chain05-tips/25ddae9c.mp3",
    "dur": 5.59,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
-   "id": "8489b3a7",
+   "id": "67fb46f1",
    "who": "juan",
-   "text": "Hi, Handing over order PO-2027-413 (invoice FV-2027-0464) for Harbor Lane Produce LLC: • 80 boxes (QB, 10 bunches of 25) of fresh cut roses • 3 pallets, gross 835 kg • Destination: Miami (MIA) • Incoterm® CPT (we contract the freight) • Cargo ready at the plant: Mon Jan 18 · 11:00 • The buyer needs it at destination by: Tue Jan 19 · 10:30 Thanks, Sales",
+   "text": "Hi, Handing over order PO-2027-413 (invoice FV-2027-0464) for Harbor Lane Imports LLC: • 80 boxes (QB, 10 bunches of 25) of fresh cut roses • 3 pallets, gross 835 kg • Destination: Miami (MIA) • Incoterm® CPT (we contract the freight) • Cargo ready at the plant: Mon Jan 18 · 11:00 • The buyer needs it at destination by: Tue Jan 19 · 10:30 Thanks, Sales",
    "pack": "chain05-mail-en",
    "packTitle": "Chain · stage 5 booking · emails",
-   "file": "voice/chain05-mail-en/8489b3a7.mp3",
-   "dur": 38.84,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "file": null,
+   "dur": null,
+   "provider": null
   },
   {
    "id": "ced3ae54",
@@ -12116,8 +12071,7 @@
    "packTitle": "Chain · stage 5 booking · emails",
    "file": "voice/chain05-mail-en/ced3ae54.mp3",
    "dur": 10.41,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "189e8bf2",
@@ -12127,8 +12081,7 @@
    "packTitle": "Chain · stage 5 booking · emails",
    "file": "voice/chain05-mail-en/189e8bf2.mp3",
    "dur": 4.93,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "0c7d0bc5",
@@ -12138,19 +12091,17 @@
    "packTitle": "Chain · stage 5 booking · emails",
    "file": "voice/chain05-mail-en/0c7d0bc5.mp3",
    "dur": 3.14,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
-   "id": "7b513757",
+   "id": "a168c6ff",
    "who": "juan",
-   "text": "Hi, Handing over order PO-2027-522 (invoice FV-2027-0612) for Sakura Select K.K.: • 1920 boxes of 4 kg of fresh hass avocados • 20 pallets, gross 9332 kg • Destination: Port Everglades, FL • Incoterm® CIP (we contract the freight) • Cargo ready at the plant: Tue Jan 19 · 07:00 • The buyer needs it at destination by: Sat Jan 30 · 18:00 Thanks, Sales",
+   "text": "Hi, Handing over order PO-2027-522 (invoice FV-2027-0612) for Harbor Lane Imports LLC: • 1920 boxes of 4 kg of fresh Hass avocados • 20 pallets, gross 9332 kg • Destination: Port Everglades, FL • Incoterm® CIP (we contract the freight) • Cargo ready at the plant: Tue Jan 19 · 07:00 • The buyer needs it at destination by: Sat Jan 30 · 18:00 Thanks, Sales",
    "pack": "chain05-mail-en",
    "packTitle": "Chain · stage 5 booking · emails",
-   "file": "voice/chain05-mail-en/7b513757.mp3",
-   "dur": 41.32,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "file": null,
+   "dur": null,
+   "provider": null
   },
   {
    "id": "62459549",
@@ -12160,8 +12111,7 @@
    "packTitle": "Chain · stage 5 booking · emails",
    "file": "voice/chain05-mail-en/62459549.mp3",
    "dur": 10.62,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "8f9d1d5f",
@@ -12171,8 +12121,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/8f9d1d5f.mp3",
    "dur": 1.96,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "668585a7",
@@ -12182,8 +12131,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/668585a7.mp3",
    "dur": 2.6,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "7c81b21d",
@@ -12193,8 +12141,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/7c81b21d.mp3",
    "dur": 3.63,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "4ca42c8c",
@@ -12204,8 +12151,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/4ca42c8c.mp3",
    "dur": 0.85,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "c3f94a06",
@@ -12215,8 +12161,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/c3f94a06.mp3",
    "dur": 3.26,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "3872d769",
@@ -12226,8 +12171,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/3872d769.mp3",
    "dur": 3.07,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "4e930aeb",
@@ -12237,8 +12181,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/4e930aeb.mp3",
    "dur": 2.94,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "7d14fe6e",
@@ -12248,8 +12191,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/7d14fe6e.mp3",
    "dur": 0.9,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "863a61c7",
@@ -12259,8 +12201,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/863a61c7.mp3",
    "dur": 2.18,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "43599b37",
@@ -12270,8 +12211,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/43599b37.mp3",
    "dur": 1.13,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "7d4fffdf",
@@ -12281,8 +12221,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/7d4fffdf.mp3",
    "dur": 8.38,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "c677a691",
@@ -12292,8 +12231,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/c677a691.mp3",
    "dur": 9.66,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "481c0e3d",
@@ -12303,8 +12241,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/481c0e3d.mp3",
    "dur": 4.1,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "1a2f7d42",
@@ -12314,8 +12251,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/1a2f7d42.mp3",
    "dur": 2.26,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "768ae221",
@@ -12325,8 +12261,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/768ae221.mp3",
    "dur": 0.73,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "9b560096",
@@ -12336,8 +12271,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/9b560096.mp3",
    "dur": 6.81,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "d9b245d8",
@@ -12347,8 +12281,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/d9b245d8.mp3",
    "dur": 2.05,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "f0c53350",
@@ -12358,8 +12291,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/f0c53350.mp3",
    "dur": 1.09,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "114c8863",
@@ -12369,8 +12301,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/114c8863.mp3",
    "dur": 7.15,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "7f38ca8c",
@@ -12380,8 +12311,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/7f38ca8c.mp3",
    "dur": 3.31,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "a489942e",
@@ -12391,8 +12321,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/a489942e.mp3",
    "dur": 1.83,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "1701194d",
@@ -12401,9 +12330,8 @@
    "pack": "chain05-narr-en",
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/1701194d.mp3",
-   "dur": 1.0,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "dur": 1,
+   "provider": "kokoro"
   },
   {
    "id": "f5c62524",
@@ -12413,8 +12341,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/f5c62524.mp3",
    "dur": 7.47,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "031ab4be",
@@ -12424,8 +12351,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/031ab4be.mp3",
    "dur": 1.81,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "0ff51b2e",
@@ -12435,8 +12361,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/0ff51b2e.mp3",
    "dur": 1.05,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "27bbf511",
@@ -12446,8 +12371,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/27bbf511.mp3",
    "dur": 2.07,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "43aa0b1b",
@@ -12457,8 +12381,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/43aa0b1b.mp3",
    "dur": 2.56,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "e5f110d8",
@@ -12468,8 +12391,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/e5f110d8.mp3",
    "dur": 3.71,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "3a790fb2",
@@ -12479,8 +12401,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/3a790fb2.mp3",
    "dur": 0.64,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "fb5307a5",
@@ -12490,8 +12411,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/fb5307a5.mp3",
    "dur": 9.86,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "e78c764b",
@@ -12501,8 +12421,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/e78c764b.mp3",
    "dur": 2.71,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "47a7b937",
@@ -12512,8 +12431,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/47a7b937.mp3",
    "dur": 1.73,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "e22658a8",
@@ -12523,8 +12441,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/e22658a8.mp3",
    "dur": 0.68,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "a5a58f51",
@@ -12534,8 +12451,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/a5a58f51.mp3",
    "dur": 2.69,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "59dec01b",
@@ -12545,8 +12461,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/59dec01b.mp3",
    "dur": 3.05,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "a9ef7a4a",
@@ -12556,8 +12471,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/a9ef7a4a.mp3",
    "dur": 0.64,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "c683dc39",
@@ -12567,8 +12481,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/c683dc39.mp3",
    "dur": 5.48,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "8230dde3",
@@ -12578,8 +12491,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/8230dde3.mp3",
    "dur": 2.11,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "f2e11e4d",
@@ -12589,8 +12501,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/f2e11e4d.mp3",
    "dur": 7.68,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "cdc42f1d",
@@ -12600,8 +12511,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/cdc42f1d.mp3",
    "dur": 2.33,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "d356dea4",
@@ -12611,8 +12521,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/d356dea4.mp3",
    "dur": 0.98,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "c27dd5f4",
@@ -12622,8 +12531,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/c27dd5f4.mp3",
    "dur": 5.1,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "04b847bc",
@@ -12633,8 +12541,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/04b847bc.mp3",
    "dur": 0.87,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "9ae8c835",
@@ -12644,8 +12551,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/9ae8c835.mp3",
    "dur": 2.79,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "337d800f",
@@ -12655,8 +12561,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/337d800f.mp3",
    "dur": 1.64,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "68e8660d",
@@ -12666,8 +12571,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/68e8660d.mp3",
    "dur": 2.94,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "06a6c9d4",
@@ -12677,8 +12581,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/06a6c9d4.mp3",
    "dur": 5.31,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "8ee93846",
@@ -12688,8 +12591,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/8ee93846.mp3",
    "dur": 2.97,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "ef4a29ba",
@@ -12699,8 +12601,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/ef4a29ba.mp3",
    "dur": 4.46,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "e7abfef9",
@@ -12710,8 +12611,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/e7abfef9.mp3",
    "dur": 3.82,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "26a824e8",
@@ -12721,8 +12621,7 @@
    "packTitle": "Chain · stage 5 booking · tutorials (English)",
    "file": "voice/chain05-narr-en/26a824e8.mp3",
    "dur": 4.74,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "6f957fa0",
@@ -12732,8 +12631,7 @@
    "packTitle": "Glossary examples",
    "file": "voice/glossary/6f957fa0.mp3",
    "dur": 3.48,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "6a99279d",
@@ -12743,8 +12641,7 @@
    "packTitle": "Glossary examples",
    "file": "voice/glossary/6a99279d.mp3",
    "dur": 2.56,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "5de18c9d",
@@ -12754,8 +12651,7 @@
    "packTitle": "Glossary examples",
    "file": "voice/glossary/5de18c9d.mp3",
    "dur": 3.41,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   }
  ]
 }
