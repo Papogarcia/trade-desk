@@ -28,6 +28,9 @@ import {tourCase3,demoCase3} from '../chain/stage03/cases.js';
 import {narrationTexts4,LESSONS4,TIPS4,CALL4,fwdMail,agencyMail,CINE4} from '../chain/st04.js';
 import {GLOSS4} from '../chain/stage04/lessons.js';
 import {tourCase4,demoCase4} from '../chain/stage04/cases.js';
+import {narrationTexts5,CINE5} from '../chain/st05.js';
+import {LESSONS5,TIPS5,CALL5,GLOSS5,handoverMail,fwdOptionsMail} from '../chain/stage05/lessons.js';
+import {tourCase5,demoCase5} from '../chain/stage05/cases.js';
 export function collectVoiceTexts(){const out=[],seen=new Set();
  const add=(who,text,pack,packTitle)=>{if(!text||/\{who\}/.test(text))return;if(/\{name\}/.test(text))add(who,String(text).replace(/\{name\}/g,'analyst'),pack,packTitle);text=stripName(String(text),'{name}');if(/\{name\}/.test(text))return;for(const s of sentences(String(text).replace(/^"|"$/g,''))){const id=voiceId(who,s);if(seen.has(id))continue;seen.add(id);out.push({id,who,text:s,pack,packTitle})}};
  LESSONS.forEach((l,i)=>{const t=`Level 1 · ${l.t[0]}`;add('juan',l.phrase,`lesson1-${i}`,t);(QPOOL[i]||[]).forEach(q=>add('juan',q.q[0],`lesson1-${i}`,t))});
@@ -81,6 +84,13 @@ export function collectVoiceTexts(){const out=[],seen=new Set();
  CINE4.scene.shots.forEach(sh=>(sh.lines||[]).forEach(l=>add(l.en?l.who:'narrator',l.t[0],'cine-chain4','Scene · chain4')));
  try{const N=narrationTexts4();N.en.forEach(t=>add('narrator',t,'chain04-narr-en','Chain · stage 4 documents · tutorials (English)'))}catch(e){console.warn(e)}
  Object.values(GLOSS4).forEach(g=>add('juan',g[1],'glossary','Glossary examples'));
+ /* stage 5 · booking */
+ LESSONS5.forEach((l,i)=>add('juan',l.phrase,`chain05-${i}`,`Chain · stage 5 booking · ${l.t[0]}`));
+ [...Object.values(TIPS5),...Object.values(CALL5)].forEach(t=>add('juan',t[0].replace(/<[^>]+>/g,''),'chain05-tips','Chain · stage 5 booking · Juan'));
+ for(const c of [tourCase5(),demoCase5()]){add('juan',handoverMail(c,'en').replace(/\n+/g,' '),'chain05-mail-en','Chain · stage 5 booking · emails');add('juan',fwdOptionsMail(c,'en').replace(/\n+/g,' '),'chain05-mail-en','Chain · stage 5 booking · emails')}
+ CINE5.scene.shots.forEach(sh=>(sh.lines||[]).forEach(l=>add(l.en?l.who:'narrator',l.t[0],'cine-chain5','Scene · chain5')));
+ try{const N=narrationTexts5();N.en.forEach(t=>add('narrator',t,'chain05-narr-en','Chain · stage 5 booking · tutorials (English)'))}catch(e){console.warn(e)}
+ Object.values(GLOSS5).forEach(g=>add('juan',g[1],'glossary','Glossary examples'));
  return out}
 const FIXED=['This is the ORDER SUMMARY.','It is the truth: it is always right.','Now the PACKING LIST.',"There's the error!",'Tap that value to flag it in red.','Good!','Flag the total too.',
  'You found the problems. Now drag the red REJECTED stamp onto any paper (or tap it, then tap a paper). With errors, never approve.',

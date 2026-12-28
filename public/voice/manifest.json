@@ -1674,6 +1674,76 @@
    "provider": "kokoro"
   },
   {
+   "id": "425ea363",
+   "who": "juan",
+   "text": "Our nominated forwarder will collect in Bogotá.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "ce368162",
+   "who": "juan",
+   "text": "VGM: 20,910 kg, method 2.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "3fcb3454",
+   "who": "juan",
+   "text": "Tare 2,230 kg.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "328d412e",
+   "who": "juan",
+   "text": "Set-point 5 °C, vents open.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "0de7fc36",
+   "who": "juan",
+   "text": "Please check the booking confirmation.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "c7adb3ad",
+   "who": "juan",
+   "text": "Three days of free time from pick-up.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "0e24e172",
+   "who": "juan",
+   "text": "The container was rolled over to next week.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
    "id": "83ca737f",
    "who": "juan",
    "text": "First we assess our export potential.",
@@ -2512,6 +2582,56 @@
    "file": "voice/cine-chain4/244b5ee8.mp3",
    "dur": 2.22,
    "provider": "kokoro"
+  },
+  {
+   "id": "9a0c33ba",
+   "who": "narrator",
+   "text": "The cargo has its papers.",
+   "pack": "cine-chain5",
+   "packTitle": "Scene · chain5",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "c5f4d9e1",
+   "who": "narrator",
+   "text": "Now it needs a place on a plane or a ship, and a truck that gets there in time.",
+   "pack": "cine-chain5",
+   "packTitle": "Scene · chain5",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "c0e28fcb",
+   "who": "narrator",
+   "text": "Miss the cut-off by ten minutes and the cargo waits a day, or a week.",
+   "pack": "cine-chain5",
+   "packTitle": "Scene · chain5",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "4f789eea",
+   "who": "juan",
+   "text": "Always plan backwards from the cut-off.",
+   "pack": "cine-chain5",
+   "packTitle": "Scene · chain5",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "8d751ae4",
+   "who": "juan",
+   "text": "The clock does not wait for anybody.",
+   "pack": "cine-chain5",
+   "packTitle": "Scene · chain5",
+   "file": null,
+   "dur": null,
+   "provider": null
   },
   {
    "id": "34dabdea",
@@ -11722,6 +11842,826 @@
    "file": "voice/glossary/898e9c6f.mp3",
    "dur": 2.86,
    "provider": "kokoro"
+  },
+  {
+   "id": "738cf738",
+   "who": "juan",
+   "text": "Please book space on the first flight that meets the cut-off.",
+   "pack": "chain05-0",
+   "packTitle": "Chain · stage 5 booking · Your new job: space on a plane or a ship",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "ee13c465",
+   "who": "juan",
+   "text": "Please find the VGM for container TDXU 482915-3, booking 512340.",
+   "pack": "chain05-1",
+   "packTitle": "Chain · stage 5 booking · Weights for the carrier",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "86f8e136",
+   "who": "juan",
+   "text": "Please amend the set-point to 5 °C; everything else is correct.",
+   "pack": "chain05-2",
+   "packTitle": "Chain · stage 5 booking · Reefer, confirmation and truck",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "0ba60cac",
+   "who": "juan",
+   "text": "Read the mail: sales handed over the shipment.",
+   "pack": "chain05-tips",
+   "packTitle": "Chain · stage 5 booking · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "ec878f4f",
+   "who": "juan",
+   "text": "Work out the weight the carrier needs.",
+   "pack": "chain05-tips",
+   "packTitle": "Chain · stage 5 booking · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "b013811c",
+   "who": "juan",
+   "text": "On the Departures board, choose the option that meets every condition.",
+   "pack": "chain05-tips",
+   "packTitle": "Chain · stage 5 booking · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "a2b34ee2",
+   "who": "juan",
+   "text": "Fill and send the booking request to the right party.",
+   "pack": "chain05-tips",
+   "packTitle": "Chain · stage 5 booking · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "7a5d89ab",
+   "who": "juan",
+   "text": "Check the confirmation field by field and ask for the corrections.",
+   "pack": "chain05-tips",
+   "packTitle": "Chain · stage 5 booking · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "77e19914",
+   "who": "juan",
+   "text": "Send the VGM with the container data.",
+   "pack": "chain05-tips",
+   "packTitle": "Chain · stage 5 booking · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "70862363",
+   "who": "juan",
+   "text": "Plan the truck backwards from the cut-off.",
+   "pack": "chain05-tips",
+   "packTitle": "Chain · stage 5 booking · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "69844759",
+   "who": "juan",
+   "text": "All set: stamp and hand over the booking.",
+   "pack": "chain05-tips",
+   "packTitle": "Chain · stage 5 booking · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "7d0bc9ba",
+   "who": "juan",
+   "text": "Read who books first: FCA, the buyer's forwarder; CPT or CIP, us.",
+   "pack": "chain05-tips",
+   "packTitle": "Chain · stage 5 booking · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "769bbb53",
+   "who": "juan",
+   "text": "Air: compare the gross with the pallets' volume ÷ 6,000.",
+   "pack": "chain05-tips",
+   "packTitle": "Chain · stage 5 booking · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "b48272b8",
+   "who": "juan",
+   "text": "Sea: cargo with pallets, plus dunnage, plus the tare.",
+   "pack": "chain05-tips",
+   "packTitle": "Chain · stage 5 booking · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "b822d14b",
+   "who": "juan",
+   "text": "Discard first: cut-off you cannot make, arrives late, no cold, no space or no equipment.",
+   "pack": "chain05-tips",
+   "packTitle": "Chain · stage 5 booking · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "c28dc18a",
+   "who": "juan",
+   "text": "Then the price.",
+   "pack": "chain05-tips",
+   "packTitle": "Chain · stage 5 booking · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "f2a58fa0",
+   "who": "juan",
+   "text": "Pieces and weights from the packing list.",
+   "pack": "chain05-tips",
+   "packTitle": "Chain · stage 5 booking · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "2c2b266c",
+   "who": "juan",
+   "text": "Code or equipment by the product.",
+   "pack": "chain05-tips",
+   "packTitle": "Chain · stage 5 booking · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "6fd41c84",
+   "who": "juan",
+   "text": "Your request and the schedule are the truth.",
+   "pack": "chain05-tips",
+   "packTitle": "Chain · stage 5 booking · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "9e4a2f2b",
+   "who": "juan",
+   "text": "Look at the cut-offs too.",
+   "pack": "chain05-tips",
+   "packTitle": "Chain · stage 5 booking · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "6d70399c",
+   "who": "juan",
+   "text": "The tare is in the container data that came with the confirmation.",
+   "pack": "chain05-tips",
+   "packTitle": "Chain · stage 5 booking · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "25ddae9c",
+   "who": "juan",
+   "text": "Arrive before the cut-off, but do not pick up the empty more than the free time before.",
+   "pack": "chain05-tips",
+   "packTitle": "Chain · stage 5 booking · Juan",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "8489b3a7",
+   "who": "juan",
+   "text": "Hi, Handing over order PO-2027-413 (invoice FV-2027-0464) for Harbor Lane Produce LLC: • 80 boxes (QB, 10 bunches of 25) of fresh cut roses • 3 pallets, gross 835 kg • Destination: Miami (MIA) • Incoterm® CPT (we contract the freight) • Cargo ready at the plant: Mon Jan 18 · 11:00 • The buyer needs it at destination by: Tue Jan 19 · 10:30 Thanks, Sales",
+   "pack": "chain05-mail-en",
+   "packTitle": "Chain · stage 5 booking · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "ced3ae54",
+   "who": "juan",
+   "text": "Good morning, For order PO-2027-413, these are the departures we have (they are on your Departures board).",
+   "pack": "chain05-mail-en",
+   "packTitle": "Chain · stage 5 booking · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "189e8bf2",
+   "who": "juan",
+   "text": "Tell us which one your cargo can make and send us the shipment details to book.",
+   "pack": "chain05-mail-en",
+   "packTitle": "Chain · stage 5 booking · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "0c7d0bc5",
+   "who": "juan",
+   "text": "Best regards, Carga Andina Logística",
+   "pack": "chain05-mail-en",
+   "packTitle": "Chain · stage 5 booking · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "7b513757",
+   "who": "juan",
+   "text": "Hi, Handing over order PO-2027-522 (invoice FV-2027-0612) for Sakura Select K.K.: • 1920 boxes of 4 kg of fresh hass avocados • 20 pallets, gross 9332 kg • Destination: Port Everglades, FL • Incoterm® CIP (we contract the freight) • Cargo ready at the plant: Tue Jan 19 · 07:00 • The buyer needs it at destination by: Sat Jan 30 · 18:00 Thanks, Sales",
+   "pack": "chain05-mail-en",
+   "packTitle": "Chain · stage 5 booking · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "62459549",
+   "who": "juan",
+   "text": "Good morning, For order PO-2027-522, these are the departures we have (they are on your Departures board).",
+   "pack": "chain05-mail-en",
+   "packTitle": "Chain · stage 5 booking · emails",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "8f9d1d5f",
+   "who": "narrator",
+   "text": "Welcome to the logistics office.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "668585a7",
+   "who": "narrator",
+   "text": "You are the new export logistics coordinator.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "7c81b21d",
+   "who": "narrator",
+   "text": "The papers are ready; now the cargo needs space and a truck.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "4ca42c8c",
+   "who": "narrator",
+   "text": "The handover.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "c3f94a06",
+   "who": "narrator",
+   "text": "CPT: we contract the freight, through our forwarder.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "3872d769",
+   "who": "narrator",
+   "text": "The buyer needs it by Tue Jan 19 · 10:30.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "4e930aeb",
+   "who": "narrator",
+   "text": "Your turn: Open the handover mail from sales.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "7d14fe6e",
+   "who": "narrator",
+   "text": "The departures.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "863a61c7",
+   "who": "narrator",
+   "text": "Our forwarder sent the flights it can offer.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "43599b37",
+   "who": "narrator",
+   "text": "Pallets and weights.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "7d4fffdf",
+   "who": "narrator",
+   "text": "3 pallets of 120 × 100 × 150 cm, gross 835 kg.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "c677a691",
+   "who": "narrator",
+   "text": "Volumetric: 3 × 120 × 100 × 150 ÷ 6,000 = 900 kg.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "481c0e3d",
+   "who": "narrator",
+   "text": "The higher, rounded up to 0.5: 900 kg.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "1a2f7d42",
+   "who": "narrator",
+   "text": "Your turn: Write the chargeable weight.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "768ae221",
+   "who": "narrator",
+   "text": "The times.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "9b560096",
+   "who": "narrator",
+   "text": "Cargo ready Mon Jan 18 · 11:00; the truck takes 1.5 h to the airport.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "d9b245d8",
+   "who": "narrator",
+   "text": "Your turn: Open the times sheet.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "f0c53350",
+   "who": "narrator",
+   "text": "Choose the departure.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "114c8863",
+   "who": "narrator",
+   "text": "PX686: cut-off before the truck arrives; CQ650: no cold chain.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "7f38ca8c",
+   "who": "narrator",
+   "text": "The cheapest of the rest: AC637.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "a489942e",
+   "who": "narrator",
+   "text": "Your turn: Choose that flight.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "1701194d",
+   "who": "narrator",
+   "text": "The booking request.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "f5c62524",
+   "who": "narrator",
+   "text": "To our forwarder: MIA, that flight, 3 pieces, 835 kg, PEF for flowers, keep cold.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "031ab4be",
+   "who": "narrator",
+   "text": "Your turn: Fill it and send it.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "0ff51b2e",
+   "who": "narrator",
+   "text": "The confirmation.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "27bbf511",
+   "who": "narrator",
+   "text": "One field does not match: Flight.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "43aa0b1b",
+   "who": "narrator",
+   "text": "It should say AC637.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "e5f110d8",
+   "who": "narrator",
+   "text": "Your turn: Mark it, write the right value and send the amendment.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "3a790fb2",
+   "who": "narrator",
+   "text": "The truck.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "fb5307a5",
+   "who": "narrator",
+   "text": "Leave after Mon Jan 18 · 11:00, arrive 1.5 h later and before the cut-off Mon Jan 18 · 23:30.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "e78c764b",
+   "who": "narrator",
+   "text": "Your turn: Write the departure and the arrival.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "47a7b937",
+   "who": "narrator",
+   "text": "Stamp and hand over the booking.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "e22658a8",
+   "who": "narrator",
+   "text": "Who books.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "a5a58f51",
+   "who": "narrator",
+   "text": "FCA: the buyer's nominated forwarder.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "59dec01b",
+   "who": "narrator",
+   "text": "CPT and CIP: we, through our forwarder.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "a9ef7a4a",
+   "who": "narrator",
+   "text": "Cut-off.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "c683dc39",
+   "who": "narrator",
+   "text": "The last moment the terminal receives the cargo (air) or the documents and the container (sea).",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "8230dde3",
+   "who": "narrator",
+   "text": "Chargeable weight and VGM.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "f2e11e4d",
+   "who": "narrator",
+   "text": "Air: max(gross, L×W×H ÷ 6,000), up 0.5 kg.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "cdc42f1d",
+   "who": "narrator",
+   "text": "Sea: cargo + dunnage + tare.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "d356dea4",
+   "who": "narrator",
+   "text": "Reefer settings.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "c27dd5f4",
+   "who": "narrator",
+   "text": "Set-point in °C at the carrying temperature, ventilation open for fresh fruit.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "04b847bc",
+   "who": "narrator",
+   "text": "Truck plan.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "9ae8c835",
+   "who": "narrator",
+   "text": "Backwards from the cut-off, inside the free time.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "337d800f",
+   "who": "narrator",
+   "text": "Sales hands over the shipment.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "68e8660d",
+   "who": "narrator",
+   "text": "First check who books: it depends on the Incoterm.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "06a6c9d4",
+   "who": "narrator",
+   "text": "Discard every option that fails a condition; among the rest, the cheapest when we pay.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "8ee93846",
+   "who": "narrator",
+   "text": "Send it to the right party with the packing list figures.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "ef4a29ba",
+   "who": "narrator",
+   "text": "Field by field against the request and the board; ask to amend each difference.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "e7abfef9",
+   "who": "narrator",
+   "text": "Cargo with pallets, plus dunnage, plus the tare of the container.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "26a824e8",
+   "who": "narrator",
+   "text": "Backwards from the cut-off, with the road time and, at sea, inside the free time.",
+   "pack": "chain05-narr-en",
+   "packTitle": "Chain · stage 5 booking · tutorials (English)",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "6f957fa0",
+   "who": "juan",
+   "text": "The cargo cut-off is 4 hours before departure.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "6a99279d",
+   "who": "juan",
+   "text": "Please confirm the booking for two pallets.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": null,
+   "dur": null,
+   "provider": null
+  },
+  {
+   "id": "5de18c9d",
+   "who": "juan",
+   "text": "Chargeable weight 412.5 kg.",
+   "pack": "glossary",
+   "packTitle": "Glossary examples",
+   "file": null,
+   "dur": null,
+   "provider": null
   }
  ]
 }
