@@ -1,7 +1,7 @@
 {
  "version": 1,
  "updated": "2026-12-28",
- "note": "Audios generados con Kokoro-82M (Apache 2.0) por tools/voice/kokoro_generate.py",
+ "note": "file y dur se llenan con tools/voice/generate.mjs",
  "entries": [
   {
    "id": "2d23b755",
@@ -1561,8 +1561,7 @@
    "packTitle": "Glossary examples",
    "file": "voice/glossary/9454e6bc.mp3",
    "dur": 2.86,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "e3b14283",
@@ -1572,8 +1571,7 @@
    "packTitle": "Glossary examples",
    "file": "voice/glossary/e3b14283.mp3",
    "dur": 2.67,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "79955628",
@@ -1583,8 +1581,7 @@
    "packTitle": "Glossary examples",
    "file": "voice/glossary/79955628.mp3",
    "dur": 2.18,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "4981d8f3",
@@ -1594,8 +1591,7 @@
    "packTitle": "Glossary examples",
    "file": "voice/glossary/4981d8f3.mp3",
    "dur": 2.77,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "bd88bcf9",
@@ -1605,8 +1601,7 @@
    "packTitle": "Glossary examples",
    "file": "voice/glossary/bd88bcf9.mp3",
    "dur": 1.66,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "1b99270c",
@@ -1616,8 +1611,7 @@
    "packTitle": "Glossary examples",
    "file": "voice/glossary/1b99270c.mp3",
    "dur": 3.03,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "1d87c65f",
@@ -1627,8 +1621,7 @@
    "packTitle": "Glossary examples",
    "file": "voice/glossary/1d87c65f.mp3",
    "dur": 2.73,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "83ca737f",
@@ -2298,8 +2291,7 @@
    "packTitle": "Scene · chain2",
    "file": "voice/cine-chain2/95eb7829.mp3",
    "dur": 2.73,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "27464627",
@@ -2309,8 +2301,7 @@
    "packTitle": "Scene · chain2",
    "file": "voice/cine-chain2/27464627.mp3",
    "dur": 3.18,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "029a0a57",
@@ -2320,8 +2311,7 @@
    "packTitle": "Scene · chain2",
    "file": "voice/cine-chain2/029a0a57.mp3",
    "dur": 5.63,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "955bd4d2",
@@ -2331,8 +2321,7 @@
    "packTitle": "Scene · chain2",
    "file": "voice/cine-chain2/955bd4d2.mp3",
    "dur": 2.5,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "f5d4fd35",
@@ -2342,8 +2331,7 @@
    "packTitle": "Scene · chain2",
    "file": "voice/cine-chain2/f5d4fd35.mp3",
    "dur": 2.47,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "fd636388",
@@ -2353,8 +2341,7 @@
    "packTitle": "Scene · chain2",
    "file": "voice/cine-chain2/fd636388.mp3",
    "dur": 3.52,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "268d8c28",
@@ -2364,8 +2351,7 @@
    "packTitle": "Scene · chain3",
    "file": "voice/cine-chain3/268d8c28.mp3",
    "dur": 1.13,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "3c266add",
@@ -2375,8 +2361,7 @@
    "packTitle": "Scene · chain3",
    "file": "voice/cine-chain3/3c266add.mp3",
    "dur": 4.35,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "94a61626",
@@ -2386,8 +2371,7 @@
    "packTitle": "Scene · chain3",
    "file": "voice/cine-chain3/94a61626.mp3",
    "dur": 2.13,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "fb2b5cf2",
@@ -2397,8 +2381,7 @@
    "packTitle": "Scene · chain3",
    "file": "voice/cine-chain3/fb2b5cf2.mp3",
    "dur": 1.9,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "60c9567d",
@@ -2408,8 +2391,7 @@
    "packTitle": "Scene · chain3",
    "file": "voice/cine-chain3/60c9567d.mp3",
    "dur": 2.18,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "b8d4c844",
@@ -2419,8 +2401,7 @@
    "packTitle": "Scene · chain3",
    "file": "voice/cine-chain3/b8d4c844.mp3",
    "dur": 1.94,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "0785783e",
@@ -2430,8 +2411,7 @@
    "packTitle": "Scene · chain3",
    "file": "voice/cine-chain3/0785783e.mp3",
    "dur": 2.97,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "34dabdea",
@@ -8011,8 +7991,7 @@
    "packTitle": "Chain · stage 2 sales · emails",
    "file": "voice/chain02-mail-en/88ec08d3.mp3",
    "dur": 4.5,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "26303071",
@@ -8022,8 +8001,7 @@
    "packTitle": "Chain · stage 2 sales · emails",
    "file": "voice/chain02-mail-en/26303071.mp3",
    "dur": 4.2,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "931689d4",
@@ -8053,8 +8031,7 @@
    "packTitle": "Chain · stage 2 sales · emails",
    "file": "voice/chain02-mail-en/aa688e60.mp3",
    "dur": 2.28,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "0b2544cc",
@@ -8084,8 +8061,7 @@
    "packTitle": "Chain · stage 2 sales · emails",
    "file": "voice/chain02-mail-en/d7cdb8eb.mp3",
    "dur": 6.57,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "731c71ab",
@@ -8108,13 +8084,13 @@
    "provider": "kokoro"
   },
   {
-   "id": "d4ebbcd7",
+   "id": "0661cdab",
    "who": "juan",
-   "text": "Dear Sirs, We are Thistle & Co. Imports Ltd. We would like a quote for 80 boxes (QB, 10 bunches of 25) of fresh cut roses, shipment around Jan 25, 2027, destination London Heathrow (LHR).",
+   "text": "Dear Sirs, We are Thistle & Co. Imports Ltd. We would like a quote for 80 boxes (QB, 10 bunches of 25) of fresh cut roses, shipment around Jan 21, 2027, destination London Heathrow (LHR).",
    "pack": "chain02-mail-en",
    "packTitle": "Chain · stage 2 sales · emails",
-   "file": "voice/chain02-mail-en/d4ebbcd7.mp3",
-   "dur": 17.86,
+   "file": "voice/chain02-mail-en/0661cdab.mp3",
+   "dur": 17.64,
    "provider": "kokoro"
   },
   {
@@ -8218,12 +8194,12 @@
    "provider": "kokoro"
   },
   {
-   "id": "26bdb6c2",
+   "id": "2fe2edb7",
    "who": "juan",
-   "text": "provided the advance payment is increased to 50%.",
+   "text": "provided 50% of the order is paid in advance.",
    "pack": "chain02-mail-en",
    "packTitle": "Chain · stage 2 sales · emails",
-   "file": "voice/chain02-mail-en/26bdb6c2.mp3",
+   "file": "voice/chain02-mail-en/2fe2edb7.mp3",
    "dur": 3.56,
    "provider": "kokoro"
   },
@@ -8235,8 +8211,7 @@
    "packTitle": "Chain · stage 2 sales · emails",
    "file": "voice/chain02-mail-en/6e985083.mp3",
    "dur": 5.18,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "64560796",
@@ -8726,8 +8701,7 @@
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
    "file": "voice/chain02-narr-en/d9041e62.mp3",
    "dur": 6.25,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "37fa58c8",
@@ -9230,13 +9204,13 @@
    "provider": "kokoro"
   },
   {
-   "id": "11107e2f",
+   "id": "f30acff9",
    "who": "narrator",
-   "text": "7,029.27 ÷ (1 − 1.1 × 0.41%) = 7,061.12",
+   "text": "7,029.27 ÷ (1 − 1.1 × 0.34%) = 7,055.66",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": "voice/chain02-narr-en/11107e2f.mp3",
-   "dur": 11.09,
+   "file": "voice/chain02-narr-en/f30acff9.mp3",
+   "dur": 11.16,
    "provider": "kokoro"
   },
   {
@@ -9310,13 +9284,13 @@
    "provider": "kokoro"
   },
   {
-   "id": "288586c9",
+   "id": "13356ebb",
    "who": "narrator",
-   "text": "(4,426.67 − 3,905.88) ÷ 7,061.12 = 7.3%.",
+   "text": "(4,426.67 − 3,905.88) ÷ 7,055.66 = 7.3%.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": "voice/chain02-narr-en/288586c9.mp3",
-   "dur": 13.23,
+   "file": "voice/chain02-narr-en/13356ebb.mp3",
+   "dur": 13.12,
    "provider": "kokoro"
   },
   {
@@ -9400,23 +9374,23 @@
    "provider": "kokoro"
   },
   {
-   "id": "d6307574",
+   "id": "c9eebcab",
    "who": "narrator",
-   "text": "Total 6,545.66.",
+   "text": "Total 6,540.80.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": "voice/chain02-narr-en/d6307574.mp3",
-   "dur": 3.56,
+   "file": "voice/chain02-narr-en/c9eebcab.mp3",
+   "dur": 3.39,
    "provider": "kokoro"
   },
   {
-   "id": "af6315f3",
+   "id": "ffbe8c8a",
    "who": "narrator",
-   "text": "Unit 81.82.",
+   "text": "Unit 81.76.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": "voice/chain02-narr-en/af6315f3.mp3",
-   "dur": 1.58,
+   "file": "voice/chain02-narr-en/ffbe8c8a.mp3",
+   "dur": 1.77,
    "provider": "kokoro"
   },
   {
@@ -9447,8 +9421,7 @@
    "packTitle": "Chain · stage 3 packing · Your new job: the cargo leaves well packed",
    "file": "voice/chain03-0/756e98c2.mp3",
    "dur": 4.84,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "cb2e8643",
@@ -9458,8 +9431,7 @@
    "packTitle": "Chain · stage 3 packing · ISPM 15 and the shipping marks",
    "file": "voice/chain03-1/cb2e8643.mp3",
    "dur": 3.63,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "ee833ed6",
@@ -9469,8 +9441,7 @@
    "packTitle": "Chain · stage 3 packing · Cold chain and the sampling inspection",
    "file": "voice/chain03-2/ee833ed6.mp3",
    "dur": 3.61,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "d2d28e97",
@@ -9480,8 +9451,7 @@
    "packTitle": "Chain · stage 3 packing · Juan",
    "file": "voice/chain03-tips/d2d28e97.mp3",
    "dur": 5.55,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "cceb6709",
@@ -9491,8 +9461,7 @@
    "packTitle": "Chain · stage 3 packing · Juan",
    "file": "voice/chain03-tips/cceb6709.mp3",
    "dur": 5.53,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "e394dbf4",
@@ -9502,8 +9471,7 @@
    "packTitle": "Chain · stage 3 packing · Juan",
    "file": "voice/chain03-tips/e394dbf4.mp3",
    "dur": 7.15,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "9d800024",
@@ -9513,8 +9481,7 @@
    "packTitle": "Chain · stage 3 packing · Juan",
    "file": "voice/chain03-tips/9d800024.mp3",
    "dur": 6.12,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "242d0d99",
@@ -9524,8 +9491,7 @@
    "packTitle": "Chain · stage 3 packing · Juan",
    "file": "voice/chain03-tips/242d0d99.mp3",
    "dur": 4.14,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "8858614d",
@@ -9535,8 +9501,7 @@
    "packTitle": "Chain · stage 3 packing · Juan",
    "file": "voice/chain03-tips/8858614d.mp3",
    "dur": 5.55,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "1758c548",
@@ -9546,8 +9511,7 @@
    "packTitle": "Chain · stage 3 packing · Juan",
    "file": "voice/chain03-tips/1758c548.mp3",
    "dur": 3.22,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "92623917",
@@ -9557,8 +9521,7 @@
    "packTitle": "Chain · stage 3 packing · Juan",
    "file": "voice/chain03-tips/92623917.mp3",
    "dur": 2.79,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "1cf4d985",
@@ -9568,8 +9531,7 @@
    "packTitle": "Chain · stage 3 packing · Juan",
    "file": "voice/chain03-tips/1cf4d985.mp3",
    "dur": 6.7,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "815ea520",
@@ -9579,8 +9541,7 @@
    "packTitle": "Chain · stage 3 packing · Juan",
    "file": "voice/chain03-tips/815ea520.mp3",
    "dur": 6.59,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "eab97602",
@@ -9590,8 +9551,7 @@
    "packTitle": "Chain · stage 3 packing · Juan",
    "file": "voice/chain03-tips/eab97602.mp3",
    "dur": 2.01,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "6492733c",
@@ -9601,8 +9561,7 @@
    "packTitle": "Chain · stage 3 packing · Juan",
    "file": "voice/chain03-tips/6492733c.mp3",
    "dur": 1.32,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "867c0fcd",
@@ -9612,8 +9571,7 @@
    "packTitle": "Chain · stage 3 packing · Juan",
    "file": "voice/chain03-tips/867c0fcd.mp3",
    "dur": 4.05,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "82443fc2",
@@ -9623,8 +9581,7 @@
    "packTitle": "Chain · stage 3 packing · Juan",
    "file": "voice/chain03-tips/82443fc2.mp3",
    "dur": 5.01,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "d6490b1e",
@@ -9634,8 +9591,7 @@
    "packTitle": "Chain · stage 3 packing · Juan",
    "file": "voice/chain03-tips/d6490b1e.mp3",
    "dur": 1.51,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "7d831561",
@@ -9645,8 +9601,7 @@
    "packTitle": "Chain · stage 3 packing · Juan",
    "file": "voice/chain03-tips/7d831561.mp3",
    "dur": 4.48,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "741832a5",
@@ -9656,8 +9611,7 @@
    "packTitle": "Chain · stage 3 packing · Juan",
    "file": "voice/chain03-tips/741832a5.mp3",
    "dur": 2.2,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "061b88f8",
@@ -9667,8 +9621,7 @@
    "packTitle": "Chain · stage 3 packing · Juan",
    "file": "voice/chain03-tips/061b88f8.mp3",
    "dur": 2.6,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "b61325df",
@@ -9678,8 +9631,7 @@
    "packTitle": "Chain · stage 3 packing · Juan",
    "file": "voice/chain03-tips/b61325df.mp3",
    "dur": 9.47,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "3b180e34",
@@ -9689,8 +9641,7 @@
    "packTitle": "Chain · stage 3 packing · Juan",
    "file": "voice/chain03-tips/3b180e34.mp3",
    "dur": 1.54,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "7f1a6aad",
@@ -9700,8 +9651,7 @@
    "packTitle": "Chain · stage 3 packing · Juan",
    "file": "voice/chain03-tips/7f1a6aad.mp3",
    "dur": 1.94,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "a3aa6478",
@@ -9711,8 +9661,7 @@
    "packTitle": "Chain · stage 3 packing · Juan",
    "file": "voice/chain03-tips/a3aa6478.mp3",
    "dur": 5.44,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "a71110ff",
@@ -9722,8 +9671,7 @@
    "packTitle": "Chain · stage 3 packing · Juan",
    "file": "voice/chain03-tips/a71110ff.mp3",
    "dur": 4.35,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "90a07163",
@@ -9733,8 +9681,7 @@
    "packTitle": "Chain · stage 3 packing · Juan",
    "file": "voice/chain03-tips/90a07163.mp3",
    "dur": 2.05,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "2b565b17",
@@ -9744,8 +9691,7 @@
    "packTitle": "Chain · stage 3 packing · Juan",
    "file": "voice/chain03-tips/2b565b17.mp3",
    "dur": 10.11,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "f767a1a2",
@@ -9755,8 +9701,7 @@
    "packTitle": "Chain · stage 3 packing · Juan",
    "file": "voice/chain03-tips/f767a1a2.mp3",
    "dur": 1.92,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "def6289b",
@@ -9766,8 +9711,7 @@
    "packTitle": "Chain · stage 3 packing · emails",
    "file": "voice/chain03-mail-en/def6289b.mp3",
    "dur": 37.86,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "1fbb34e0",
@@ -9777,8 +9721,7 @@
    "packTitle": "Chain · stage 3 packing · emails",
    "file": "voice/chain03-mail-en/1fbb34e0.mp3",
    "dur": 6.36,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "09e7bcce",
@@ -9788,8 +9731,7 @@
    "packTitle": "Chain · stage 3 packing · emails",
    "file": "voice/chain03-mail-en/09e7bcce.mp3",
    "dur": 2.37,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "1dc58787",
@@ -9799,8 +9741,7 @@
    "packTitle": "Chain · stage 3 packing · emails",
    "file": "voice/chain03-mail-en/1dc58787.mp3",
    "dur": 2.77,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "571f7484",
@@ -9810,8 +9751,7 @@
    "packTitle": "Chain · stage 3 packing · emails",
    "file": "voice/chain03-mail-en/571f7484.mp3",
    "dur": 22.7,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "c047cb1f",
@@ -9821,8 +9761,7 @@
    "packTitle": "Chain · stage 3 packing · emails",
    "file": "voice/chain03-mail-en/c047cb1f.mp3",
    "dur": 3.61,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "39761e20",
@@ -9832,8 +9771,7 @@
    "packTitle": "Chain · stage 3 packing · emails",
    "file": "voice/chain03-mail-en/39761e20.mp3",
    "dur": 4.78,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "91ad3791",
@@ -9843,8 +9781,7 @@
    "packTitle": "Chain · stage 3 packing · emails",
    "file": "voice/chain03-mail-en/91ad3791.mp3",
    "dur": 38.65,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "e396cd9a",
@@ -9854,8 +9791,7 @@
    "packTitle": "Chain · stage 3 packing · emails",
    "file": "voice/chain03-mail-en/e396cd9a.mp3",
    "dur": 3.07,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "3cfa9528",
@@ -9865,8 +9801,7 @@
    "packTitle": "Chain · stage 3 packing · emails",
    "file": "voice/chain03-mail-en/3cfa9528.mp3",
    "dur": 22.06,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "d387d707",
@@ -9876,8 +9811,7 @@
    "packTitle": "Chain · stage 3 packing · emails",
    "file": "voice/chain03-mail-en/d387d707.mp3",
    "dur": 2.2,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "ff47ad46",
@@ -9887,8 +9821,7 @@
    "packTitle": "Chain · stage 3 packing · emails",
    "file": "voice/chain03-mail-en/ff47ad46.mp3",
    "dur": 2.52,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "9ff43dcc",
@@ -9898,8 +9831,7 @@
    "packTitle": "Chain · stage 3 packing · emails",
    "file": "voice/chain03-mail-en/9ff43dcc.mp3",
    "dur": 1.73,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "3addc53c",
@@ -9909,8 +9841,7 @@
    "packTitle": "Chain · stage 3 packing · emails",
    "file": "voice/chain03-mail-en/3addc53c.mp3",
    "dur": 3.48,
-   "provider": "kokoro",
-   "voice": "am_michael"
+   "provider": "kokoro"
   },
   {
    "id": "4ad70b85",
@@ -9920,8 +9851,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/4ad70b85.mp3",
    "dur": 1.47,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "b3c7b6ed",
@@ -9931,8 +9861,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/b3c7b6ed.mp3",
    "dur": 2.62,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "1dcef6a6",
@@ -9942,8 +9871,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/1dcef6a6.mp3",
    "dur": 5.59,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "125dbdd6",
@@ -9953,8 +9881,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/125dbdd6.mp3",
    "dur": 5.33,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "461f51e7",
@@ -9964,8 +9891,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/461f51e7.mp3",
    "dur": 1.28,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "c34978e6",
@@ -9975,8 +9901,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/c34978e6.mp3",
    "dur": 3.88,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "56372fc4",
@@ -9986,8 +9911,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/56372fc4.mp3",
    "dur": 3.26,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "a0ee757e",
@@ -9997,8 +9921,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/a0ee757e.mp3",
    "dur": 1.13,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "6d0d1d0d",
@@ -10008,8 +9931,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/6d0d1d0d.mp3",
    "dur": 4.67,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "33f40c1c",
@@ -10019,8 +9941,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/33f40c1c.mp3",
    "dur": 2.22,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "1a909e25",
@@ -10030,8 +9951,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/1a909e25.mp3",
    "dur": 0.92,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "5efb1121",
@@ -10041,8 +9961,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/5efb1121.mp3",
    "dur": 6.19,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "dbec4628",
@@ -10052,8 +9971,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/dbec4628.mp3",
    "dur": 2.86,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "98602264",
@@ -10063,8 +9981,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/98602264.mp3",
    "dur": 3.22,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "8cbe5758",
@@ -10074,8 +9991,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/8cbe5758.mp3",
    "dur": 1.19,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "f1e946d7",
@@ -10085,8 +10001,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/f1e946d7.mp3",
    "dur": 7.06,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "78a6d21c",
@@ -10096,8 +10011,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/78a6d21c.mp3",
    "dur": 2.24,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "d560e54f",
@@ -10107,8 +10021,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/d560e54f.mp3",
    "dur": 1.11,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "2d9ef05f",
@@ -10118,8 +10031,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/2d9ef05f.mp3",
    "dur": 4.16,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "acf90862",
@@ -10129,8 +10041,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/acf90862.mp3",
    "dur": 1.15,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "6d8272a4",
@@ -10140,8 +10051,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/6d8272a4.mp3",
    "dur": 0.87,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "117d9736",
@@ -10151,8 +10061,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/117d9736.mp3",
    "dur": 2.33,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "4a215928",
@@ -10162,8 +10071,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/4a215928.mp3",
    "dur": 0.64,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "76a5f8d7",
@@ -10173,8 +10081,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/76a5f8d7.mp3",
    "dur": 6.51,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "c0a1b78f",
@@ -10184,8 +10091,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/c0a1b78f.mp3",
    "dur": 1.73,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "d4285533",
@@ -10195,8 +10101,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/d4285533.mp3",
    "dur": 0.7,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "7d3b218b",
@@ -10206,8 +10111,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/7d3b218b.mp3",
    "dur": 8.64,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "23c3e7d4",
@@ -10217,8 +10121,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/23c3e7d4.mp3",
    "dur": 2.82,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "7e25d5e7",
@@ -10228,8 +10131,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/7e25d5e7.mp3",
    "dur": 1.22,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "9e30a154",
@@ -10239,8 +10141,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/9e30a154.mp3",
    "dur": 6.44,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "06351512",
@@ -10250,8 +10151,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/06351512.mp3",
    "dur": 2.9,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "29260319",
@@ -10261,8 +10161,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/29260319.mp3",
    "dur": 1.02,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "b6d1a233",
@@ -10272,8 +10171,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/b6d1a233.mp3",
    "dur": 11.82,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "05b73733",
@@ -10283,8 +10181,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/05b73733.mp3",
    "dur": 1.37,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "faeda763",
@@ -10294,8 +10191,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/faeda763.mp3",
    "dur": 3.65,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "d87af21e",
@@ -10305,8 +10201,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/d87af21e.mp3",
    "dur": 1.05,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "01875868",
@@ -10316,8 +10211,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/01875868.mp3",
    "dur": 6.12,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "f6058c5c",
@@ -10327,8 +10221,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/f6058c5c.mp3",
    "dur": 0.85,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "c1cbb3a3",
@@ -10338,8 +10231,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/c1cbb3a3.mp3",
    "dur": 2.37,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "059be7e4",
@@ -10349,8 +10241,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/059be7e4.mp3",
    "dur": 0.98,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "9ada0f74",
@@ -10360,8 +10251,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/9ada0f74.mp3",
    "dur": 5.93,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "fe640627",
@@ -10371,8 +10261,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/fe640627.mp3",
    "dur": 4.93,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "cd88dad7",
@@ -10382,8 +10271,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/cd88dad7.mp3",
    "dur": 1.09,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "31b4c2b3",
@@ -10393,8 +10281,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/31b4c2b3.mp3",
    "dur": 5.48,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "dd5f2feb",
@@ -10404,8 +10291,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/dd5f2feb.mp3",
    "dur": 2.9,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "66c5affb",
@@ -10415,8 +10301,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/66c5affb.mp3",
    "dur": 3.01,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "fb84b01c",
@@ -10426,8 +10311,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/fb84b01c.mp3",
    "dur": 1.13,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "b87ffedd",
@@ -10437,8 +10321,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/b87ffedd.mp3",
    "dur": 3.61,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "315b9c9e",
@@ -10448,8 +10331,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/315b9c9e.mp3",
    "dur": 5.1,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "2df5ac46",
@@ -10459,8 +10341,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/2df5ac46.mp3",
    "dur": 3.33,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "258d34ae",
@@ -10470,8 +10351,7 @@
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
    "file": "voice/chain03-narr-en/258d34ae.mp3",
    "dur": 1.47,
-   "provider": "kokoro",
-   "voice": "af_bella"
+   "provider": "kokoro"
   },
   {
    "id": "d2c03bb2",
@@ -10479,9 +10359,9 @@
    "text": "2 pallets · net 600 kg · gross 730 kg.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/d2c03bb2.mp3",
+   "dur": 4.37,
+   "provider": "kokoro"
   },
   {
    "id": "36d24654",
@@ -10489,9 +10369,9 @@
    "text": "Tell the buyer it passed and ships.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/36d24654.mp3",
+   "dur": 1.73,
+   "provider": "kokoro"
   },
   {
    "id": "3eb734a5",
@@ -10499,9 +10379,9 @@
    "text": "Your turn: Fill the packing list and build the reply.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/3eb734a5.mp3",
+   "dur": 3.14,
+   "provider": "kokoro"
   },
   {
    "id": "d1c28946",
@@ -10509,9 +10389,9 @@
    "text": "Hand it over.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/d1c28946.mp3",
+   "dur": 0.94,
+   "provider": "kokoro"
   },
   {
    "id": "c81c9c8d",
@@ -10519,9 +10399,9 @@
    "text": "Stamp and hand over the packing list.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/c81c9c8d.mp3",
+   "dur": 2.05,
+   "provider": "kokoro"
   },
   {
    "id": "a923ae15",
@@ -10529,9 +10409,9 @@
    "text": "Pallet plan.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/a923ae15.mp3",
+   "dur": 0.92,
+   "provider": "kokoro"
   },
   {
    "id": "7d7a40c1",
@@ -10539,9 +10419,9 @@
    "text": "Boxes per layer (best orientation) × layers (under the maximum height) = boxes per pallet; pallets = boxes ÷ that, rounded up.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/7d7a40c1.mp3",
+   "dur": 10.9,
+   "provider": "kokoro"
   },
   {
    "id": "bc797582",
@@ -10549,9 +10429,9 @@
    "text": "ISPM 15 mark.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/bc797582.mp3",
+   "dur": 1.32,
+   "provider": "kokoro"
   },
   {
    "id": "abdffee2",
@@ -10559,9 +10439,9 @@
    "text": "IPPC symbol + ISO country code + producer code + HT or MB.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/abdffee2.mp3",
+   "dur": 5.42,
+   "provider": "kokoro"
   },
   {
    "id": "31a98a75",
@@ -10569,9 +10449,9 @@
    "text": "Not hand-drawn, not a label.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/31a98a75.mp3",
+   "dur": 1.88,
+   "provider": "kokoro"
   },
   {
    "id": "bdad8203",
@@ -10579,9 +10459,9 @@
    "text": "Plastic and processed wood are exempt.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/bdad8203.mp3",
+   "dur": 2.05,
+   "provider": "kokoro"
   },
   {
    "id": "b4fdcc62",
@@ -10589,9 +10469,9 @@
    "text": "Shipping marks.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/b4fdcc62.mp3",
+   "dur": 0.98,
+   "provider": "kokoro"
   },
   {
    "id": "ff46fda9",
@@ -10599,9 +10479,9 @@
    "text": "Buyer's mark, destination, order, package 1 of N, gross and net kg, dimensions in cm, origin in English.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/ff46fda9.mp3",
+   "dur": 8.26,
+   "provider": "kokoro"
   },
   {
    "id": "1646bead",
@@ -10609,9 +10489,9 @@
    "text": "No description of the contents.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/1646bead.mp3",
+   "dur": 1.62,
+   "provider": "kokoro"
   },
   {
    "id": "bf88964d",
@@ -10619,9 +10499,9 @@
    "text": "ISO 780 symbols such as fragile, this way up, keep dry, keep away from heat, temperature limits.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/bf88964d.mp3",
+   "dur": 7.49,
+   "provider": "kokoro"
   },
   {
    "id": "9f0206b2",
@@ -10629,9 +10509,9 @@
    "text": "Only those that apply.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/9f0206b2.mp3",
+   "dur": 1.26,
+   "provider": "kokoro"
   },
   {
    "id": "b5bed2f3",
@@ -10639,9 +10519,9 @@
    "text": "Cold chain.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/b5bed2f3.mp3",
+   "dur": 0.92,
+   "provider": "kokoro"
   },
   {
    "id": "7d5c9e4b",
@@ -10649,9 +10529,9 @@
    "text": "Each perishable at its range, in its own room, with a temperature logger.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/7d5c9e4b.mp3",
+   "dur": 4.31,
+   "provider": "kokoro"
   },
   {
    "id": "4fcf0ccb",
@@ -10659,9 +10539,9 @@
    "text": "Sampling by attributes.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/4fcf0ccb.mp3",
+   "dur": 1.45,
+   "provider": "kokoro"
   },
   {
    "id": "3d81c1a0",
@@ -10669,9 +10549,9 @@
    "text": "Lot size → code letter → sample; AQL → Ac and Re.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/3d81c1a0.mp3",
+   "dur": 5.38,
+   "provider": "kokoro"
   },
   {
    "id": "5b176ef5",
@@ -10679,9 +10559,9 @@
    "text": "Defective units ≤ Ac accept, ≥ Re reject.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/5b176ef5.mp3",
+   "dur": 5.27,
+   "provider": "kokoro"
   },
   {
    "id": "0575d349",
@@ -10689,9 +10569,9 @@
    "text": "Packing list.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/0575d349.mp3",
+   "dur": 0.9,
+   "provider": "kokoro"
   },
   {
    "id": "66584107",
@@ -10699,9 +10579,9 @@
    "text": "Pallets, boxes, net and gross weight that documents and the booking will use.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/66584107.mp3",
+   "dur": 4.78,
+   "provider": "kokoro"
   },
   {
    "id": "d50aebff",
@@ -10709,9 +10589,9 @@
    "text": "The buyer says how to mark every box and which AQL the inspection must meet.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/d50aebff.mp3",
+   "dur": 4.65,
+   "provider": "kokoro"
   },
   {
    "id": "e61ba6b9",
@@ -10719,9 +10599,9 @@
    "text": "The forwarder gives the height the aircraft or container accepts.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/e61ba6b9.mp3",
+   "dur": 3.39,
+   "provider": "kokoro"
   },
   {
    "id": "110c2bb8",
@@ -10729,9 +10609,9 @@
    "text": "A wooden pallet needs the full ISPM 15 mark.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/110c2bb8.mp3",
+   "dur": 3.16,
+   "provider": "kokoro"
   },
   {
    "id": "bf15bd25",
@@ -10739,9 +10619,9 @@
    "text": "Plastic and presswood need none.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/bf15bd25.mp3",
+   "dur": 1.66,
+   "provider": "kokoro"
   },
   {
    "id": "66cd1fee",
@@ -10749,9 +10629,9 @@
    "text": "Then the price decides.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/66cd1fee.mp3",
+   "dur": 1.3,
+   "provider": "kokoro"
   },
   {
    "id": "e8b89755",
@@ -10759,9 +10639,9 @@
    "text": "Both orientations on the 120 × 100 base; the larger count wins.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/e8b89755.mp3",
+   "dur": 5.87,
+   "provider": "kokoro"
   },
   {
    "id": "45e49d53",
@@ -10769,9 +10649,9 @@
    "text": "Layers round down so the pallet stays under the limit; pallets round up so no box is left behind.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/45e49d53.mp3",
+   "dur": 6.08,
+   "provider": "kokoro"
   },
   {
    "id": "15d40fe3",
@@ -10779,9 +10659,9 @@
    "text": "Gross weight includes the pallet itself.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/15d40fe3.mp3",
+   "dur": 2.28,
+   "provider": "kokoro"
   },
   {
    "id": "4225b6cf",
@@ -10789,9 +10669,9 @@
    "text": "Every field the buyer asked for, origin in English, and no description of the contents.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/4225b6cf.mp3",
+   "dur": 5.29,
+   "provider": "kokoro"
   },
   {
    "id": "580db1e3",
@@ -10799,9 +10679,9 @@
    "text": "Only the symbols that fit these goods.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/580db1e3.mp3",
+   "dur": 1.94,
+   "provider": "kokoro"
   },
   {
    "id": "e744f51a",
@@ -10809,9 +10689,9 @@
    "text": "Dry goods do not need cold: ambient, protected from moisture or heat.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/e744f51a.mp3",
+   "dur": 4.78,
+   "provider": "kokoro"
   },
   {
    "id": "38828c05",
@@ -10819,9 +10699,9 @@
    "text": "The lot size gives the row; the AQL gives the column.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/38828c05.mp3",
+   "dur": 3.52,
+   "provider": "kokoro"
   },
   {
    "id": "182e8d13",
@@ -10829,9 +10709,9 @@
    "text": "Count units with a major finding, each once.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/182e8d13.mp3",
+   "dur": 2.69,
+   "provider": "kokoro"
   },
   {
    "id": "51627e32",
@@ -10839,9 +10719,9 @@
    "text": "Minor findings do not count.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/51627e32.mp3",
+   "dur": 1.64,
+   "provider": "kokoro"
   },
   {
    "id": "547fc33f",
@@ -10849,9 +10729,9 @@
    "text": "Documents and the booking will use exactly these numbers.",
    "pack": "chain03-narr-en",
    "packTitle": "Chain · stage 3 packing · tutorials (English)",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/chain03-narr-en/547fc33f.mp3",
+   "dur": 3.41,
+   "provider": "kokoro"
   },
   {
    "id": "99e97b80",
@@ -10859,9 +10739,9 @@
    "text": "Gross weight 392 kg per pallet.",
    "pack": "glossary",
    "packTitle": "Glossary examples",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/glossary/99e97b80.mp3",
+   "dur": 3.39,
+   "provider": "kokoro"
   },
   {
    "id": "088d3b15",
@@ -10869,9 +10749,9 @@
    "text": "Net weight 3.0 kg per box.",
    "pack": "glossary",
    "packTitle": "Glossary examples",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/glossary/088d3b15.mp3",
+   "dur": 2.86,
+   "provider": "kokoro"
   },
   {
    "id": "e81a4a95",
@@ -10879,9 +10759,9 @@
    "text": "The cold chain was never broken.",
    "pack": "glossary",
    "packTitle": "Glossary examples",
-   "file": null,
-   "dur": null,
-   "provider": null
+   "file": "voice/glossary/e81a4a95.mp3",
+   "dur": 2.26,
+   "provider": "kokoro"
   }
  ]
 }

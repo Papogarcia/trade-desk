@@ -149,6 +149,7 @@ test('la ruta cambia la etapa del menú y la guía es la del cargo',async({page}
  await go('#czLessons');await expect(page.locator('.gwrap h1')).toHaveText('Guía del analista de inteligencia de mercados');await expect(page.locator('.gwrap')).not.toContainText('Guía de la cadena');await go('#gBk');
  await go('.czSt[data-st="1"]');await expect(page.locator('#mPractice')).toContainText('Practicar la etapa 1');await expect(page.locator('#mPractice')).toBeEnabled();
  await go('#czLessons');await expect(page.locator('.gwrap h1')).toHaveText('Guía del asistente de comercio exterior');await go('#gBk');
- await go('.czSt[data-st="2"]');await expect(page.locator('#mPractice')).toContainText('Practicar la etapa 2');await expect(page.locator('#mPractice')).toBeDisabled();await expect(page.locator('#mTour')).toBeDisabled();
- await go('#czLessons');await expect(page.locator('.gwrap h1')).toHaveText('Guía del ejecutivo de ventas internacionales');await go('#gBk');
+ /* a stage that is not built yet stays closed (stage 2 and 3 are open in the test build since they were built) */
+ await go('.czSt[data-st="4"]');await expect(page.locator('#mPractice')).toContainText('Practicar la etapa 4');await expect(page.locator('#mPractice')).toBeDisabled();await expect(page.locator('#mTour')).toBeDisabled();
+ await go('#czLessons');await expect(page.locator('.gwrap h1')).toHaveText('Guía del analista documental');await go('#gBk');
  await go('.czSt[data-st="0"]');await expect(page.locator('#mPractice')).toContainText('Practicar la etapa 0');await expect(page.locator('#mPractice')).toBeEnabled()});
