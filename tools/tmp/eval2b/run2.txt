@@ -92,3 +92,13 @@ Running 64 tests using 2 workers
 [54/64] [celular] › tests/chain/stage02-ui.spec.mjs:85:1 › se sale de la inducción y del caso sin perder la partida; el guardado de otras etapas no cambia
 [55/64] [escritorio] › tests/chain/stage02-ui.spec.mjs:90:1 › la guía del cargo de la etapa 2 tiene sus pestañas, la tabla de Incoterms con fuente y las lecciones
 [56/64] [celular] › tests/chain/stage02-ui.spec.mjs:90:1 › la guía del cargo de la etapa 2 tiene sus pestañas, la tabla de Incoterms con fuente y las lecciones
+[57/64] [celular] › tests/chain/stage02-ui.spec.mjs:95:1 › la etapa 2 abre con su cinemática una sola vez (oficina de ventas, Juan en inglés, sin personaje del jugador) y se puede saltar
+[58/64] [escritorio] › tests/chain/stage02-ui.spec.mjs:95:1 › la etapa 2 abre con su cinemática una sola vez (oficina de ventas, Juan en inglés, sin personaje del jugador) y se puede saltar
+[59/64] [celular] › tests/chain/stage02-ui.spec.mjs:107:1 › guardado a mitad del caso: al recargar la página se sigue donde iba, con lo escrito; al sellar el guardado se borra
+[60/64] [escritorio] › tests/chain/stage02-ui.spec.mjs:107:1 › guardado a mitad del caso: al recargar la página se sigue donde iba, con lo escrito; al sellar el guardado se borra
+[61/64] [celular] › tests/chain/stage02-ui.spec.mjs:119:1 › dos pestañas: cuando la otra guarda, esta deja de guardar y pide recargar (no borra el progreso nuevo)
+[62/64] [celular] › tests/chain/stage02-ui.spec.mjs:127:1 › teclado: Escape mientras se escribe y luego Enter se queda en el caso; tras escoger, el foco sigue en el control
+[63/64] [escritorio] › tests/chain/stage02-ui.spec.mjs:119:1 › dos pestañas: cuando la otra guarda, esta deja de guardar y pide recargar (no borra el progreso nuevo)
+[64/64] [escritorio] › tests/chain/stage02-ui.spec.mjs:127:1 › teclado: Escape mientras se escribe y luego Enter se queda en el caso; tras escoger, el foco sigue en el control
+  24 skipped
+  40 passed (1.4m)
