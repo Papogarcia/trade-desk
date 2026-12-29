@@ -94,3 +94,49 @@ Repetí 5 búsquedas en modo extendido: **otra vez solo títulos y direcciones.*
 - Las frases las escribí yo; no son una muestra de estudiantes.
 - No se repitieron la inducción, el guardado, la solución ni el panel del profesor. No se corrió la suite del repositorio.
 - Guiones y capturas: `/tmp/ev47/e4/`.
+
+---
+
+## Comprobación tras el arreglo
+Commit `6924b15`, copia idéntica en `src/`. 29 dic. 2026.
+
+**Decisión: G3 todavía no aprueba. Falta cambiar dos textos.** El café quedó corregido, pero al revisar los demás productos, como se pidió, no pude dar por ciertas las explicaciones de gulupa y jabón. La causa es una sola: el juego afirma si el comprador paga arancel o no, sin tener el arancel de cada producto en cada destino. Con textos condicionales se resuelve.
+
+### Lo que se comprobó
+
+| Prueba | Resultado |
+|---|---|
+| Café a EE. UU. sin prueba (PC, español) | **Bien.** Porqué: política de la empresa, «el arancel no cambia». Consecuencia: «un correo más y un día perdido» |
+| Café a los cuatro destinos con acuerdo, por código | **Bien** en todos |
+| Jabón a EE. UU. sin prueba (390) | Sale el mismo texto. Ver abajo |
+| 5.000 casos y 1.000 envíos de cadena | Perfecto 100, vacío 0, 2 o 3 diferencias; sin excepciones |
+| Frase propia | Las 26 redacciones correctas × 849 pasan todas, incluidas «sino», «debía ser» y «should have been». Las malas y las que no tienen plazo, todas rechazadas |
+| Uchuva y jabón en Japón | Ya salen como pendientes de validación en la tabla y en la nota de reglas |
+
+### Los demás productos con acuerdo vigente
+La columna «Sospecha» sale de mi memoria: hice 5 búsquedas y solo devolvieron títulos. **No está confirmada.** Sí es un hecho que el juego no cita fuente para estos aranceles.
+
+| Producto | Lo que dice el juego | Sospecha | ¿Se sostiene? |
+|---|---|---|---|
+| Rosas | Paga el arancel pleno | — | **Sí**: la etapa 0 trae el arancel general con fuente (EE. UU. 6,8 %, Canadá 10,5 %, Reino Unido 8 %, UE 8,5 o 12 %) |
+| **Gulupa** | Paga el arancel pleno | Entraría libre a la UE, el Reino Unido y Canadá | **Probablemente falso** en tres destinos |
+| Uchuva | Paga el arancel pleno | Libre en Canadá; paga en la UE | Dudoso en Canadá |
+| **Jabón** | Texto de «ya entra libre», igual al café | Canadá cobraría cerca de 6,5 % | **Probablemente falso** en Canadá: ahí faltar la prueba sí costaría |
+| Dulces y vestidos de baño | Paga el arancel pleno | Pagan en los cuatro destinos | Probablemente sí, sin fuente en el juego |
+
+**Por qué lo dejo como bloqueo:** es la misma falta de las rondas 4 y 5 (una razón que puede ser falsa ante un error corriente), y el proyecto exige que lo no confirmado se quite o se marque. Es más débil que el caso del café, porque aquí el juego no se contradice y yo no pude confirmar los aranceles.
+
+### Arreglo
+Usar el texto de política solo para el café. Para los demás productos con acuerdo vigente, un texto condicional, cierto sea cual sea el arancel:
+
+- **Porqué:** «Sin la prueba correcta, el comprador no puede pedir la tarifa del acuerdo: si el producto paga arancel general en ese destino, lo paga completo. La empresa la envía siempre».
+- **Consecuencia (etapa 9):** «Sin la prueba que aplica, el comprador no puede pedir la tarifa del acuerdo y paga el arancel general, si lo hay».
+- **Se quedan igual:** el café (texto actual) y la gulupa a Japón, que sí tiene cifra y fuente.
+
+*Comprobar:* `/tmp/ev47/e4/g3.mjs`: solo las filas «coffee» muestran `originPolicy`, y fuera de Japón ningún texto afirma «paga el arancel pleno» sin condición. **Con ese cambio y esa comprobación, G3 aprueba y la etapa se puede cerrar;** no hace falta otra ronda.
+
+### Compuertas
+G4 y G7 aprueban. G8 aprueba con cotejo pendiente. G1, G2, G5 y G6 se conservan. Promedio A: 4,00 (52/13).
+
+### Nota de la sesión principal (29 dic. 2026)
+Aplicados los dos textos condicionales tal como se pidieron. `g3.mjs` contra el código nuevo: solo las filas «coffee» muestran `originPolicy`; los demás productos con acuerdo muestran `originIf`; «arancel pleno» sin condición queda solo en gulupa a Japón. Se cumple la condición que puso el evaluador para aprobar G3 sin otra ronda. Esta comprobación la hizo quien programó el cambio, no el evaluador.

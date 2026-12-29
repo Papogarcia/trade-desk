@@ -145,7 +145,7 @@ export function grade4(c,a){const X=expected4(c),items=[],miss=new Set(),later=n
  const f=num(a.freight),i=num(a.ins),fz=v=>!Number.isFinite(v)||v===0;
  add('inv','split','split',5,5,X.split?near(f,X.freight,1)&&near(num(a.goods),X.goods,1)&&(hasI(c.pi.term)?near(i,X.ins,1):fz(i)):Number.isFinite(t)&&fz(f)&&fz(i),{got:[a.freight,a.ins,a.goods].some(v=>String(v??'').trim())?`${a.freight||'—'} / ${a.ins||'—'} / ${a.goods||'—'}`:'—'});
  /* 2 · proof of origin */
- add('origin','origin','origin',15,15,originOk4(c,a.origin),{got:a.origin,...(X.origin==='none'&&a.origin&&a.origin!=='none'?{why:'originNone',lat:'originNone'}:c.dest!=='jp'&&/^(coffee|cosmetic)$/.test(c.product)?{why:'originPolicy',lat:'originPolicy'}:{})});
+ add('origin','origin','origin',15,15,originOk4(c,a.origin),{got:a.origin,...(X.origin==='none'&&a.origin&&a.origin!=='none'?{why:'originNone',lat:'originNone'}:c.dest!=='jp'?(c.product==='coffee'?{why:'originPolicy',lat:'originPolicy'}:{why:'originIf',lat:'originIf'}):{})});
  /* 3 · review of the third-party drafts: each real difference found (7) and corrected with the right value (4); false alarms cost */
  const flags=Object.keys(a.flags||{}).filter(k=>a.flags[k]),fx=a.fix||{};
  const sh=share4(X.errs.length),fa=flags.filter(k=>!X.errs.includes(k)),room=39-sh.reduce((x,[f,p])=>x+f+p,0);

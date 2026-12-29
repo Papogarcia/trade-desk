@@ -31,7 +31,7 @@ test('2.000 casos: todo bien da 100, todo vacío da 0, siempre hay 2 o 3 diferen
 test('cada error se detecta y deja su consecuencia: proforma vieja, pesos, flete sin separar, origen, diferencia no vista y falsa alarma',()=>{
  const c=tourCase4(),err=(mod,id,lat)=>{const a=perfect4(c);mod(a);const g=grade4(c,a);expect(item(g,id).ok).toBe(false);if(lat)expect(g.later).toContain(lat);expect(g.score).toBeLessThan(100)};
  err(a=>a.total=String(c.pi.listTotal||c.pi.total*1.05),'total','inv');err(a=>a.gross=String(c.pl.gross+50),'weights','pl');err(a=>a.freight='','split','split');
- err(a=>a.origin='eur1','origin','origin');err(a=>a.port='London Gatwick','port','port');err(a=>a.desc='0603.11','desc','desc');err(a=>a.invNo=c.prevInv,'invNo','invNo');err(a=>a.note='please fix it','note','note');
+ err(a=>a.origin=c.origin==='eur1'?'gsp':'eur1','origin',c.dest==='jp'?'origin':c.product==='coffee'?'originPolicy':'originIf');err(a=>a.port='London Gatwick','port','port');err(a=>a.desc='0603.11','desc','desc');err(a=>a.invNo=c.prevInv,'invNo','invNo');err(a=>a.note='please fix it','note','note');
  const k=c.errs[0];err(a=>{delete a.flags[k]},'find:'+k,k.replace('.','_'));
  err(a=>{const other=['awb.shipper','dex.buyer'].find(x=>!c.errs.includes(x));a.flags[other]=true},'alarms','alarm');
  err(a=>{a.fix[k]='123'},'fix:'+k,'fixBad')});
@@ -195,8 +195,8 @@ test('ronda 4: pedir una prueba que no aplica en Japón no habla de arancel plen
  for(const v of ['debería ser','debería decir','debe estar en','tiene que ser','sería'])expect(noteOk(c,`En ${d} el peso bruto dice ${w} kg pero ${v} ${g} kg. Por favor corrijan antes de emitir el definitivo.`,'es'),v).toBe(true);
  expect(noteOk(c,`En ${d} el peso bruto dice ${g} kg pero debería ser ${w} kg. Por favor corrijan antes de emitir el definitivo.`,'es')).toBe(false);
  expect(noteOk(c,`En ${d} el peso bruto no debería ser ${g} kg sino ${w} kg. Por favor corrijan antes de emitir el definitivo.`,'es')).toBe(false)});
-test('ronda 5: el café con acuerdo vigente enviado sin prueba no habla de arancel pleno; «no debe ser W sino V» vale',()=>{let n=0;
- for(let i=0;i<1500;i++){const c=genCase4(i+1,i%6,B);if(!['coffee','cosmetic'].includes(c.product)||c.dest==='jp')continue;n++;for(const v of ['none','gsp','']){const a=perfect4(c);a.origin=v;const g=grade4(c,a);expect(g.items.find(x=>x.id==='origin').why).toBe('originPolicy');expect(g.later).not.toContain('origin')}}
+test('ronda 5: con acuerdo vigente, el café tiene su texto y los demás uno condicional; ninguno afirma «arancel pleno»; «no debe ser W sino V» vale',()=>{let n=0;
+ for(let i=0;i<1500;i++){const c=genCase4(i+1,i%6,B);if(c.dest==='jp')continue;n++;const k=c.product==='coffee'?'originPolicy':'originIf';for(const v of ['none','gsp','']){const a=perfect4(c);a.origin=v;const g=grade4(c,a);expect(g.items.find(x=>x.id==='origin').why).toBe(k);expect(g.later).not.toContain('origin')}}
  expect(n).toBeGreaterThan(100);const c=full(),g=truth(c).awb.gross,w=c.pl.gross,d=c.mode==='air'?'la guía aérea':'el conocimiento de embarque';
  expect(noteOk(c,`En ${d} el peso bruto no debe ser ${w} kg sino ${g} kg. Corrijan antes de emitir el definitivo.`,'es')).toBe(true);
  expect(noteOk(c,`En ${d} el peso bruto no debe ser ${g} kg sino ${w} kg. Corrijan antes de emitir el definitivo.`,'es')).toBe(false)});
