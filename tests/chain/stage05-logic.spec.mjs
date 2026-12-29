@@ -3,7 +3,7 @@ import {test,expect} from '@playwright/test';
 import {genCase5,tourCase5,demoCase5,chargeOf,volOf,bestOpt,okOpt,hoursOf} from '../../src/chain/stage05/cases.js';
 import {grade5,perfect5,emptyAns5,expected5,vgmOf,confShown,requestTruth,effErrs,reqComplete,fixOk5} from '../../src/chain/stage05/grade.js';
 import {RULE5,WHY5,SRC5,RULE_SRC5,LATER5,shcOk,equipOk,temp5,BUYERS2} from '../../src/chain/stage05/data.js';
-import {genCase4} from '../../src/chain/stage04/cases.js';
+import {genCase4,gw} from '../../src/chain/stage04/cases.js';
 import {grade4,perfect4} from '../../src/chain/stage04/grade.js';
 const B='2027-01-18';
 const many=(n,f)=>{for(let i=0;i<n;i++)f(genCase5(3000+i,i%5,B),i)};
@@ -50,7 +50,7 @@ test('se puede terminar jugando al azar sin quedar bloqueado y el puntaje siempr
   const g=grade5(c,a);expect(g.score).toBeGreaterThanOrEqual(0);expect(g.score).toBeLessThanOrEqual(100);expect(g.handoff.stage).toBe(5)})});
 test('un solo envío: la etapa 5 toma producto, cantidad, comprador, destino, pedido, factura, estibas y pesos de la etapa 4',()=>{
  const c4=genCase4(777,1,'2027-01-15',{product:'gulupa'}),h=grade4(c4,perfect4(c4)).handoff,c=genCase5(9,1,B,{from:h});
- expect(c.product).toBe('gulupa');expect(c.qty).toBe(c4.qty);expect(c.buyer).toBe(c4.buyer);expect(c.po).toBe(c4.po);expect(c.invNo).toBe(c4.invNo);expect(c.pl.gross).toBe(c4.pl.gross);expect(c.pl.pallets).toBe(c4.pl.pallets);expect(c.term).toBe(c4.pi.term);
+ expect(c.product).toBe('gulupa');expect(c.qty).toBe(c4.qty);expect(c.buyer).toBe(c4.buyer);expect(c.po).toBe(c4.po);expect(c.invNo).toBe(c4.invNo);expect(c.pl.gross).toBe(gw(c4))/* the last reweighing rules */;expect(c.pl.pallets).toBe(c4.pl.pallets);expect(c.term).toBe(c4.pi.term);
  const g=grade5(c,perfect5(c));expect(g.score).toBe(100);expect(g.handoff.po).toBe(c4.po)});
 test('casos fijos: la inducción es aérea CPT con una diferencia; la solución de la clase es marítima refrigerada',()=>{
  const t=tourCase5(),d=demoCase5();expect(t.mode).toBe('air');expect(t.term).toBe('CPT');expect(t.confErr.length).toBe(1);expect(d.mode).toBe('sea');expect(d.reefer).toBe(true);expect(d.equip).toBe('40RF')});

@@ -4,7 +4,7 @@ import {esc} from '../core/util.js';
 import {L} from '../i18n/i18n.js';
 import {famN} from '../data/trade.js';
 /* ================= IMMERSIVE BOOTH ================= */
-export function deskProps(){const notes=[[L('Call Miami 3 pm','Llamar a Miami 3 pm'),'#f7e27a',-4],[L('CHECK THE DEX!!','¡¡REVISAR LA DEX!!'),'#f7b7c8',3],[store.S&&store.S.family?L(`${famN('dog')}'s vaccine`,`Vacuna de ${famN('dog')}`):'',' #b8e0f7',-2]];
+export function deskProps(){const notes=[[L('Call Miami 3 pm','Llamar a Miami 3 pm'),'#f7e27a',-4],[L('CHECK THE FOB!!','¡¡REVISAR EL FOB!!'),'#f7b7c8',3],[store.S&&store.S.family?L(`${famN('dog')}'s vaccine`,`Vacuna de ${famN('dog')}`):'',' #b8e0f7',-2]];
  const mug=!(store.S.owned||[]).includes('mug');
  return `<div class="props" aria-hidden="true">
   <div class="sticky-row">${notes.filter(n=>n[0]).map(n=>`<span class="sticky" style="background:${n[1]};--r:${n[2]}deg">${esc(n[0])}</span>`).join('')}</div>

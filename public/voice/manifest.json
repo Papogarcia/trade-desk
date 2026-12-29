@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "note": "file y dur se llenan con tools/voice/generate.mjs",
  "entries": [
   {
@@ -288,19 +288,19 @@
    "who": "juan",
    "text": "The declared FOB value is USD 7,523.38.",
    "pack": "lesson1-5",
-   "packTitle": "Level 1 · The export declaration (DEX)",
+   "packTitle": "Level 1 · From the SAE to the DEX",
    "file": "voice/lesson1-5/d1e21330.mp3",
    "dur": 6.72,
    "provider": "kokoro"
   },
   {
-   "id": "d171ea25",
+   "id": "9d634abc",
    "who": "juan",
-   "text": "CIP total USD 11,775.00, freight USD 4,200.00, insurance USD 51.62.",
+   "text": "CIP total USD 11,774.96, freight USD 4,200.00, insurance USD 51.58.",
    "pack": "lesson1-5",
-   "packTitle": "Level 1 · The export declaration (DEX)",
-   "file": "voice/lesson1-5/d171ea25.mp3",
-   "dur": 11.07,
+   "packTitle": "Level 1 · From the SAE to the DEX",
+   "file": "voice/lesson1-5/9d634abc.mp3",
+   "dur": 12.63,
    "provider": "kokoro"
   },
   {
@@ -308,7 +308,7 @@
    "who": "juan",
    "text": "FOB value?",
    "pack": "lesson1-5",
-   "packTitle": "Level 1 · The export declaration (DEX)",
+   "packTitle": "Level 1 · From the SAE to the DEX",
    "file": "voice/lesson1-5/aae1e336.mp3",
    "dur": 1.54,
    "provider": "kokoro"
@@ -318,7 +318,7 @@
    "who": "juan",
    "text": "CPT invoice total USD 6,000.00, freight USD 1,500.00.",
    "pack": "lesson1-5",
-   "packTitle": "Level 1 · The export declaration (DEX)",
+   "packTitle": "Level 1 · From the SAE to the DEX",
    "file": "voice/lesson1-5/10d31fc8.mp3",
    "dur": 6.1,
    "provider": "kokoro"
@@ -328,7 +328,7 @@
    "who": "juan",
    "text": "FOB value for the DEX?",
    "pack": "lesson1-5",
-   "packTitle": "Level 1 · The export declaration (DEX)",
+   "packTitle": "Level 1 · From the SAE to the DEX",
    "file": "voice/lesson1-5/3b55a7d1.mp3",
    "dur": 2.24,
    "provider": "kokoro"
@@ -338,7 +338,7 @@
    "who": "juan",
    "text": "The AWB shows HS 0603.11 and the DEX shows 0306.11.",
    "pack": "lesson1-5",
-   "packTitle": "Level 1 · The export declaration (DEX)",
+   "packTitle": "Level 1 · From the SAE to the DEX",
    "file": "voice/lesson1-5/1d31ff46.mp3",
    "dur": 8.26,
    "provider": "kokoro"
@@ -348,7 +348,7 @@
    "who": "juan",
    "text": "What is wrong?",
    "pack": "lesson1-5",
-   "packTitle": "Level 1 · The export declaration (DEX)",
+   "packTitle": "Level 1 · From the SAE to the DEX",
    "file": "voice/lesson1-5/84264001.mp3",
    "dur": 1.15,
    "provider": "kokoro"
@@ -1284,13 +1284,13 @@
    "provider": "kokoro"
   },
   {
-   "id": "ec156fe5",
+   "id": "1b4eab52",
    "who": "juan",
-   "text": "The customs agency filed the DEX this morning.",
+   "text": "The agency filed the DEX after the airline certified the shipment.",
    "pack": "glossary",
    "packTitle": "Glossary examples",
-   "file": "voice/glossary/ec156fe5.mp3",
-   "dur": 3.58,
+   "file": "voice/glossary/1b4eab52.mp3",
+   "dur": 4.78,
    "provider": "kokoro"
   },
   {
@@ -6234,13 +6234,13 @@
    "provider": "kokoro"
   },
   {
-   "id": "fda43ba2",
+   "id": "4d1ee57f",
    "who": "juan",
-   "text": "Candidates: Netherlands (EU), United States, United Arab Emirates.",
+   "text": "Candidates: United States, Canada, Netherlands (EU).",
    "pack": "chain00-mail-en",
    "packTitle": "Chain · stage 0 diagnosis · emails",
-   "file": "voice/chain00-mail-en/fda43ba2.mp3",
-   "dur": 4.95,
+   "file": "voice/chain00-mail-en/4d1ee57f.mp3",
+   "dur": 3.73,
    "provider": "kokoro"
   },
   {
@@ -6414,33 +6414,33 @@
    "provider": "kokoro"
   },
   {
-   "id": "9c1ff949",
+   "id": "67b639ee",
    "who": "juan",
-   "text": "I recommend United States: Colombian roses pay 0% there, while others pay 6.8%.",
+   "text": "I recommend Canada: Colombian roses pay 0% there, while others pay 10.5%.",
    "pack": "chain00-mail-en",
    "packTitle": "Chain · stage 0 diagnosis · emails",
-   "file": "voice/chain00-mail-en/9c1ff949.mp3",
-   "dur": 7.53,
+   "file": "voice/chain00-mail-en/67b639ee.mp3",
+   "dur": 7.32,
    "provider": "kokoro"
   },
   {
-   "id": "472b11a0",
+   "id": "dd3cc36f",
    "who": "juan",
-   "text": "The market that meets the criteria is United States, because Colombian roses pay 0% there, while others pay 6.8%.",
+   "text": "The market that meets the criteria is Canada, because Colombian roses pay 0% there, while others pay 10.5%.",
    "pack": "chain00-mail-en",
    "packTitle": "Chain · stage 0 diagnosis · emails",
-   "file": "voice/chain00-mail-en/472b11a0.mp3",
-   "dur": 9.6,
+   "file": "voice/chain00-mail-en/dd3cc36f.mp3",
+   "dur": 9.19,
    "provider": "kokoro"
   },
   {
-   "id": "79c273de",
+   "id": "d698caf5",
    "who": "juan",
-   "text": "I propose to start with United States: Colombian roses pay 0% there, while others pay 6.8%.",
+   "text": "I propose to start with Canada: Colombian roses pay 0% there, while others pay 10.5%.",
    "pack": "chain00-mail-en",
    "packTitle": "Chain · stage 0 diagnosis · emails",
-   "file": "voice/chain00-mail-en/79c273de.mp3",
-   "dur": 8.34,
+   "file": "voice/chain00-mail-en/d698caf5.mp3",
+   "dur": 7.96,
    "provider": "kokoro"
   },
   {
@@ -6724,13 +6724,23 @@
    "provider": "kokoro"
   },
   {
-   "id": "2ba9e925",
+   "id": "2e8c1343",
    "who": "narrator",
-   "text": "The U.S. removed in December 2026 the 12.5% tariff that Colombian flowers were paying.",
+   "text": "On 16 December 2026 the U.S. and Colombia announced a deal that would remove the additional 12.5% on flowers.",
    "pack": "chain00-tips",
    "packTitle": "Chain · stage 0 diagnosis · findings",
-   "file": "voice/chain00-tips/2ba9e925.mp3",
-   "dur": 8.26,
+   "file": "voice/chain00-tips/2e8c1343.mp3",
+   "dur": 10.28,
+   "provider": "kokoro"
+  },
+  {
+   "id": "702f91ce",
+   "who": "narrator",
+   "text": "It is not in force yet (checked 28 Dec 2026).",
+   "pack": "chain00-tips",
+   "packTitle": "Chain · stage 0 diagnosis · findings",
+   "file": "voice/chain00-tips/702f91ce.mp3",
+   "dur": 4.1,
    "provider": "kokoro"
   },
   {
@@ -7284,13 +7294,13 @@
    "provider": "kokoro"
   },
   {
-   "id": "ca3180ca",
+   "id": "90cd9359",
    "who": "narrator",
-   "text": "Of the candidates, only United States has 0% for Colombia and English as an official language.",
+   "text": "Of the candidates, only Canada has 0% for Colombia and English as an official language.",
    "pack": "chain00-narr-en",
    "packTitle": "Chain · stage 0 diagnosis · tutorials (English)",
-   "file": "voice/chain00-narr-en/ca3180ca.mp3",
-   "dur": 6.46,
+   "file": "voice/chain00-narr-en/90cd9359.mp3",
+   "dur": 5.95,
    "provider": "kokoro"
   },
   {
@@ -8104,13 +8114,13 @@
    "provider": "kokoro"
   },
   {
-   "id": "a00577a9",
+   "id": "26123083",
    "who": "juan",
-   "text": "Write the reply: your position with the figure, what you ask in return and the validity.",
+   "text": "Write the reply: a courteous tone, your position with the figure, what you ask in return, the lead time and the validity.",
    "pack": "chain02-tips",
    "packTitle": "Chain · stage 2 sales · Juan",
-   "file": "voice/chain02-tips/a00577a9.mp3",
-   "dur": 5.63,
+   "file": "voice/chain02-tips/26123083.mp3",
+   "dur": 7.79,
    "provider": "kokoro"
   },
   {
@@ -8204,13 +8214,13 @@
    "provider": "kokoro"
   },
   {
-   "id": "0d74c57b",
+   "id": "b7ae9f47",
    "who": "juan",
-   "text": "Freight: kilos by the chargeable weight times the rate, never below the minimum charge.",
+   "text": "Freight: kilos by the chargeable weight times the rate.",
    "pack": "chain02-tips",
    "packTitle": "Chain · stage 2 sales · Juan",
-   "file": "voice/chain02-tips/0d74c57b.mp3",
-   "dur": 5.78,
+   "file": "voice/chain02-tips/b7ae9f47.mp3",
+   "dur": 3.43,
    "provider": "kokoro"
   },
   {
@@ -8254,13 +8264,13 @@
    "provider": "kokoro"
   },
   {
-   "id": "148febd1",
+   "id": "c2df4234",
    "who": "juan",
-   "text": "Thank them, give your position with the figure, ask for something in return if you give anything, and set the validity: 30 days.",
+   "text": "Thank them without giving in, give your position with the figure, ask for something that fits the payment term if you give anything, state the lead time from your phone notes and set the validity: 30 days.",
    "pack": "chain02-tips",
    "packTitle": "Chain · stage 2 sales · Juan",
-   "file": "voice/chain02-tips/148febd1.mp3",
-   "dur": 8.11,
+   "file": "voice/chain02-tips/c2df4234.mp3",
+   "dur": 13.33,
    "provider": "kokoro"
   },
   {
@@ -8341,6 +8351,16 @@
    "packTitle": "Chain · stage 2 sales · emails",
    "file": "voice/chain02-mail-en/d6806c3d.mp3",
    "dur": 3.05,
+   "provider": "kokoro"
+  },
+  {
+   "id": "bf528a0f",
+   "who": "juan",
+   "text": "We compare several suppliers and may negotiate your quote before we order.",
+   "pack": "chain02-mail-en",
+   "packTitle": "Chain · stage 2 sales · emails",
+   "file": "voice/chain02-mail-en/bf528a0f.mp3",
+   "dur": 4.78,
    "provider": "kokoro"
   },
   {
@@ -8574,6 +8594,66 @@
    "provider": "kokoro"
   },
   {
+   "id": "12e3d6a8",
+   "who": "juan",
+   "text": "Thank you for your reply.",
+   "pack": "chain02-mail-en",
+   "packTitle": "Chain · stage 2 sales · emails",
+   "file": "voice/chain02-mail-en/12e3d6a8.mp3",
+   "dur": 1.66,
+   "provider": "kokoro"
+  },
+  {
+   "id": "c455f2ce",
+   "who": "juan",
+   "text": "We value your business and we would like to close this order with you.",
+   "pack": "chain02-mail-en",
+   "packTitle": "Chain · stage 2 sales · emails",
+   "file": "voice/chain02-mail-en/c455f2ce.mp3",
+   "dur": 4.03,
+   "provider": "kokoro"
+  },
+  {
+   "id": "48510bee",
+   "who": "juan",
+   "text": "We have no time for bargaining.",
+   "pack": "chain02-mail-en",
+   "packTitle": "Chain · stage 2 sales · emails",
+   "file": "voice/chain02-mail-en/48510bee.mp3",
+   "dur": 2.09,
+   "provider": "kokoro"
+  },
+  {
+   "id": "8d79d6b2",
+   "who": "juan",
+   "text": "Our price is our price: take it or leave it.",
+   "pack": "chain02-mail-en",
+   "packTitle": "Chain · stage 2 sales · emails",
+   "file": "voice/chain02-mail-en/8d79d6b2.mp3",
+   "dur": 3.09,
+   "provider": "kokoro"
+  },
+  {
+   "id": "d57f5252",
+   "who": "juan",
+   "text": "Of course, whatever you say!",
+   "pack": "chain02-mail-en",
+   "packTitle": "Chain · stage 2 sales · emails",
+   "file": "voice/chain02-mail-en/d57f5252.mp3",
+   "dur": 1.79,
+   "provider": "kokoro"
+  },
+  {
+   "id": "be1bde16",
+   "who": "juan",
+   "text": "If that is not enough, just tell us and we will lower the price even more.",
+   "pack": "chain02-mail-en",
+   "packTitle": "Chain · stage 2 sales · emails",
+   "file": "voice/chain02-mail-en/be1bde16.mp3",
+   "dur": 4.78,
+   "provider": "kokoro"
+  },
+  {
    "id": "02bc08c0",
    "who": "juan",
    "text": "This offer is valid for 30 days.",
@@ -8624,13 +8704,13 @@
    "provider": "kokoro"
   },
   {
-   "id": "36b436bb",
+   "id": "292c70fa",
    "who": "narrator",
-   "text": "The policy memo (margins and payment terms), the Incoterms® 2020 card, the phone notes with today's rates, and the phone to call Juan.",
+   "text": "The samples, the calculator, the pro forma folder, the card holder, the policy memo (margins and payment terms), the Incoterms® 2020 card, the phone notes with today's rates, and the phone to call Juan.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": "voice/chain02-narr-en/36b436bb.mp3",
-   "dur": 10.01,
+   "file": "voice/chain02-narr-en/292c70fa.mp3",
+   "dur": 14.25,
    "provider": "kokoro"
   },
   {
@@ -8784,13 +8864,13 @@
    "provider": "kokoro"
   },
   {
-   "id": "bf4d78ec",
+   "id": "301ce761",
    "who": "narrator",
-   "text": "Your turn: Choose Bogotá, El Dorado Airport.",
+   "text": "Your turn: Type the place: Bogotá, El Dorado Airport.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": "voice/chain02-narr-en/bf4d78ec.mp3",
-   "dur": 2.94,
+   "file": "voice/chain02-narr-en/301ce761.mp3",
+   "dur": 3.71,
    "provider": "kokoro"
   },
   {
@@ -8924,13 +9004,13 @@
    "provider": "kokoro"
   },
   {
-   "id": "f5784896",
+   "id": "2bd63587",
    "who": "narrator",
-   "text": "The counter-offer.",
+   "text": "The buyer answers.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": "voice/chain02-narr-en/f5784896.mp3",
-   "dur": 0.94,
+   "file": "voice/chain02-narr-en/2bd63587.mp3",
+   "dur": 1.07,
    "provider": "kokoro"
   },
   {
@@ -8944,13 +9024,13 @@
    "provider": "kokoro"
   },
   {
-   "id": "6d72da63",
+   "id": "7af67c3b",
    "who": "narrator",
-   "text": "That is a counter-offer.",
+   "text": "Read it well.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": "voice/chain02-narr-en/6d72da63.mp3",
-   "dur": 1.19,
+   "file": "voice/chain02-narr-en/7af67c3b.mp3",
+   "dur": 0.81,
    "provider": "kokoro"
   },
   {
@@ -8961,6 +9041,46 @@
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
    "file": "voice/chain02-narr-en/fe2b1a9a.mp3",
    "dur": 1.88,
+   "provider": "kokoro"
+  },
+  {
+   "id": "9b9270ee",
+   "who": "narrator",
+   "text": "What is that answer?.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": "voice/chain02-narr-en/9b9270ee.mp3",
+   "dur": 1.15,
+   "provider": "kokoro"
+  },
+  {
+   "id": "0e417dfc",
+   "who": "narrator",
+   "text": "They changed the price: it is not an acceptance.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": "voice/chain02-narr-en/0e417dfc.mp3",
+   "dur": 2.73,
+   "provider": "kokoro"
+  },
+  {
+   "id": "2a1b6d34",
+   "who": "narrator",
+   "text": "It is a new offer that we may accept or not.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": "voice/chain02-narr-en/2a1b6d34.mp3",
+   "dur": 2.47,
+   "provider": "kokoro"
+  },
+  {
+   "id": "f93e28a1",
+   "who": "narrator",
+   "text": "Your turn: In Negotiation, choose what their answer is.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": "voice/chain02-narr-en/f93e28a1.mp3",
+   "dur": 3.37,
    "provider": "kokoro"
   },
   {
@@ -9034,23 +9154,33 @@
    "provider": "kokoro"
   },
   {
-   "id": "3fc77cb8",
+   "id": "a69ac870",
    "who": "narrator",
-   "text": "Correct the Incoterm politely, give your position, ask for a bigger advance and set 30 days of validity.",
+   "text": "Correct the Incoterm politely with the right reason, open with courtesy, give your position, ask for a second order (open account has no advance), state the 10 days of lead time and set 30 days of validity.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": "voice/chain02-narr-en/3fc77cb8.mp3",
-   "dur": 6.53,
+   "file": "voice/chain02-narr-en/a69ac870.mp3",
+   "dur": 13.44,
    "provider": "kokoro"
   },
   {
-   "id": "d9041e62",
+   "id": "a666ec24",
    "who": "narrator",
-   "text": "Your turn: Complete the sentence (air, FCA, FOB) and choose one line in each other part.",
+   "text": "Then one sentence of your own with the figure and the condition.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": "voice/chain02-narr-en/d9041e62.mp3",
-   "dur": 6.25,
+   "file": "voice/chain02-narr-en/a666ec24.mp3",
+   "dur": 3.58,
+   "provider": "kokoro"
+  },
+  {
+   "id": "c0250c73",
+   "who": "narrator",
+   "text": "Your turn: Complete the sentence (air, FCA, FOB), type the lead time, choose one line in each other part and write your own sentence with the discount figure and «a second order».",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": "voice/chain02-narr-en/c0250c73.mp3",
+   "dur": 11.48,
    "provider": "kokoro"
   },
   {
@@ -9084,13 +9214,13 @@
    "provider": "kokoro"
   },
   {
-   "id": "b57d9765",
+   "id": "66c702ea",
    "who": "narrator",
-   "text": "Your turn: Fill the quantity, unit price, total, payment and validity.",
+   "text": "Your turn: Fill the quantity, unit price, total, payment, lead time and validity.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": "voice/chain02-narr-en/b57d9765.mp3",
-   "dur": 4.42,
+   "file": "voice/chain02-narr-en/66c702ea.mp3",
+   "dur": 5.14,
    "provider": "kokoro"
   },
   {
@@ -9424,13 +9554,13 @@
    "provider": "kokoro"
   },
   {
-   "id": "c4896c86",
+   "id": "19bec89e",
    "who": "narrator",
-   "text": "The buyer wants freight and insurance paid to our airport or port: that is CIP.",
+   "text": "The buyer wants freight and insurance paid to the buyer's airport or port: that is CIP.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": "voice/chain02-narr-en/c4896c86.mp3",
-   "dur": 4.99,
+   "file": "voice/chain02-narr-en/19bec89e.mp3",
+   "dur": 5.46,
    "provider": "kokoro"
   },
   {
@@ -9674,13 +9804,13 @@
    "provider": "kokoro"
   },
   {
-   "id": "c55922dd",
+   "id": "4ced37e2",
    "who": "narrator",
-   "text": "Never give something for nothing, and set the validity.",
+   "text": "Stay courteous, never give something for nothing, state the lead time and set the validity.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": "voice/chain02-narr-en/c55922dd.mp3",
-   "dur": 2.84,
+   "file": "voice/chain02-narr-en/4ced37e2.mp3",
+   "dur": 5.14,
    "provider": "kokoro"
   },
   {
@@ -9794,13 +9924,13 @@
    "provider": "kokoro"
   },
   {
-   "id": "d2d28e97",
+   "id": "919e6589",
    "who": "juan",
-   "text": "Read the two mails: the buyer's packing instructions and the forwarder's maximum height.",
+   "text": "Read the mails: the buyer's packing instructions, the forwarder's maximum height and any new notice.",
    "pack": "chain03-tips",
    "packTitle": "Chain · stage 3 packing · Juan",
-   "file": "voice/chain03-tips/d2d28e97.mp3",
-   "dur": 5.55,
+   "file": "voice/chain03-tips/919e6589.mp3",
+   "dur": 6.44,
    "provider": "kokoro"
   },
   {
@@ -10134,13 +10264,13 @@
    "provider": "kokoro"
   },
   {
-   "id": "d8078b17",
+   "id": "21e6fd19",
    "who": "juan",
-   "text": "Hi, For order PO-2027-416 (40 cartons of 24 sets of natural soap bars and creams (gift sets)), these are our packing instructions.",
+   "text": "Hi, For order PO-2027-416 (40 cartons of 24 sets of natural soap bars (gift sets)), these are our packing instructions.",
    "pack": "chain03-mail-en",
    "packTitle": "Chain · stage 3 packing · emails",
-   "file": "voice/chain03-mail-en/d8078b17.mp3",
-   "dur": 13.85,
+   "file": "voice/chain03-mail-en/21e6fd19.mp3",
+   "dur": 12.91,
    "provider": "kokoro"
   },
   {
@@ -11204,13 +11334,13 @@
    "provider": "kokoro"
   },
   {
-   "id": "dfc9d7dd",
+   "id": "987059c7",
    "who": "juan",
-   "text": "Send the correction request.",
+   "text": "Write your own line (document, data, figure, by when) and send the request.",
    "pack": "chain04-tips",
    "packTitle": "Chain · stage 4 documents · Juan",
-   "file": "voice/chain04-tips/dfc9d7dd.mp3",
-   "dur": 1.81,
+   "file": "voice/chain04-tips/987059c7.mp3",
+   "dur": 4.8,
    "provider": "kokoro"
   },
   {
@@ -11331,6 +11461,16 @@
    "packTitle": "Chain · stage 4 documents · Juan",
    "file": "voice/chain04-tips/9457c746.mp3",
    "dur": 2.26,
+   "provider": "kokoro"
+  },
+  {
+   "id": "360fd72a",
+   "who": "juan",
+   "text": "Then one sentence of your own about the gross weight: which document, the figure, and before what.",
+   "pack": "chain04-tips",
+   "packTitle": "Chain · stage 4 documents · Juan",
+   "file": "voice/chain04-tips/360fd72a.mp3",
+   "dur": 6.14,
    "provider": "kokoro"
   },
   {
@@ -11544,13 +11684,13 @@
    "provider": "kokoro"
   },
   {
-   "id": "dd311396",
+   "id": "96e82796",
    "who": "narrator",
-   "text": "The last invoice was FV-2027-0420: this one is FV-2027-0421.",
+   "text": "The last invoice was FV-2027-0430: this one is FV-2027-0431.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": "voice/chain04-narr-en/dd311396.mp3",
-   "dur": 9.96,
+   "file": "voice/chain04-narr-en/96e82796.mp3",
+   "dur": 10.03,
    "provider": "kokoro"
   },
   {
@@ -11684,23 +11824,23 @@
    "provider": "kokoro"
   },
   {
-   "id": "cc8c558d",
+   "id": "158c76a2",
    "who": "narrator",
-   "text": "CIP: freight 910.02 and insurance 26.72 apart.",
+   "text": "CIP: freight 571.22 and insurance 26.72 apart.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": "voice/chain04-narr-en/cc8c558d.mp3",
-   "dur": 6.85,
+   "file": "voice/chain04-narr-en/158c76a2.mp3",
+   "dur": 6.95,
    "provider": "kokoro"
   },
   {
-   "id": "d032d097",
+   "id": "81bb49c9",
    "who": "narrator",
-   "text": "Your turn: Fill packages, weights, freight and insurance.",
+   "text": "Your turn: Fill packages, weights, freight, insurance and the value of the goods (total minus both).",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": "voice/chain04-narr-en/d032d097.mp3",
-   "dur": 3.33,
+   "file": "voice/chain04-narr-en/81bb49c9.mp3",
+   "dur": 6.27,
    "provider": "kokoro"
   },
   {
@@ -11714,13 +11854,13 @@
    "provider": "kokoro"
   },
   {
-   "id": "bee038df",
+   "id": "8c39a41a",
    "who": "narrator",
-   "text": "London, EUR 4566.52: up to EUR 6,000 the origin goes as a declaration on the invoice.",
+   "text": "London, EUR 5046.73: up to EUR 6,000 the origin goes as a declaration on the invoice.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": "voice/chain04-narr-en/bee038df.mp3",
-   "dur": 8.94,
+   "file": "voice/chain04-narr-en/8c39a41a.mp3",
+   "dur": 8.28,
    "provider": "kokoro"
   },
   {
@@ -11744,13 +11884,13 @@
    "provider": "kokoro"
   },
   {
-   "id": "52d92b9e",
+   "id": "5aa44ab1",
    "who": "narrator",
-   "text": "Two values do not match: Invoice number and Net weight (kg).",
+   "text": "Two values do not match: Consignee and Subheading.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": "voice/chain04-narr-en/52d92b9e.mp3",
-   "dur": 3.93,
+   "file": "voice/chain04-narr-en/5aa44ab1.mp3",
+   "dur": 3.14,
    "provider": "kokoro"
   },
   {
@@ -11784,13 +11924,23 @@
    "provider": "kokoro"
   },
   {
-   "id": "c2e4b3ac",
+   "id": "f21c3d49",
    "who": "narrator",
-   "text": "Invoice number: FV-2027-0421 · Net weight (kg): 284 Your turn: Type each right value and send the request.",
+   "text": "Consignee: Thistle & Co. Imports Ltd · Subheading: 3401.11 Your turn: Type each right value, then one sentence of your own in English: the gross weight of the air waybill, the figure, and «before you issue the final one».",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": "voice/chain04-narr-en/c2e4b3ac.mp3",
-   "dur": 11.31,
+   "file": "voice/chain04-narr-en/f21c3d49.mp3",
+   "dur": 16.73,
+   "provider": "kokoro"
+  },
+  {
+   "id": "4bee1c2c",
+   "who": "narrator",
+   "text": "Send.",
+   "pack": "chain04-narr-en",
+   "packTitle": "Chain · stage 4 documents · tutorials (English)",
+   "file": "voice/chain04-narr-en/4bee1c2c.mp3",
+   "dur": 0.62,
    "provider": "kokoro"
   },
   {
@@ -12194,12 +12344,12 @@
    "provider": "kokoro"
   },
   {
-   "id": "67fb46f1",
+   "id": "7b727556",
    "who": "juan",
-   "text": "Hi, Handing over order PO-2027-413 (invoice FV-2027-0464) for Harbor Lane Imports LLC: • 80 boxes (QB, 10 bunches of 25) of fresh cut roses • 3 pallets, gross 835 kg • Destination: Miami (MIA) • Incoterm® CPT (we contract the freight) • Cargo ready at the plant: Mon Jan 18 · 11:00 • The buyer needs it at destination by: Tue Jan 19 · 10:30 Thanks, Sales",
+   "text": "Hi, Handing over order PO-2027-413 (invoice FV-2027-0454) for Harbor Lane Imports LLC: • 80 boxes (QB, 10 bunches of 25) of fresh cut roses • 3 pallets, gross 835 kg • Destination: Miami (MIA) • Incoterm® CPT (we contract the freight) • Cargo ready at the plant: Mon Jan 18 · 11:00 • The buyer needs it at destination by: Tue Jan 19 · 10:30 Thanks, Sales",
    "pack": "chain05-mail-en",
    "packTitle": "Chain · stage 5 booking · emails",
-   "file": "voice/chain05-mail-en/67fb46f1.mp3",
+   "file": "voice/chain05-mail-en/7b727556.mp3",
    "dur": 39.01,
    "provider": "kokoro"
   },
@@ -13024,13 +13174,13 @@
    "provider": "kokoro"
   },
   {
-   "id": "e90e3ab8",
+   "id": "be47856b",
    "who": "juan",
-   "text": "Hi, Handing over order PO-2027-412 (invoice FV-2027-0434) for Maple Market Trading Inc. for customs clearance: • 80 boxes (QB, 10 bunches of 25) of fresh cut roses • Destination: Toronto (YYZ) (Canada) • Departure: flight AC266, booking AWB-BKG-897119, from El Dorado customs (Bogotá) • Reception cut-off: Thu Jan 21 · 05:00 • The carrier needs the cargo released by Thu Jan 21 · 07:30 • The truck reaches the terminal Wed Jan 20 · 13:30. • The SAE is filed Wed Jan 20 · 10:00 The invoice, the packing list, the phytosanitary certificate and the power of attorney for you, our customs broker, are in the file.",
+   "text": "Hi, Handing over order PO-2027-412 (invoice FV-2027-0473) for Maple Market Trading Inc. for customs clearance: • 80 boxes (QB, 10 bunches of 25) of fresh cut roses • Destination: Toronto (YYZ) (Canada) • Departure: flight AC266, booking AWB-BKG-897119, from El Dorado customs (Bogotá) • Reception cut-off: Thu Jan 21 · 05:00 • The carrier needs the cargo released by Thu Jan 21 · 07:30 • The truck reaches the terminal Wed Jan 20 · 13:30. • The SAE is filed Wed Jan 20 · 10:00 The invoice, the packing list, the phytosanitary certificate and the power of attorney for you, our customs broker, are in the file.",
    "pack": "chain06-mail-en",
    "packTitle": "Chain · stage 6 customs · emails",
-   "file": "voice/chain06-mail-en/e90e3ab8.mp3",
-   "dur": 61.75,
+   "file": "voice/chain06-mail-en/be47856b.mp3",
+   "dur": 62,
    "provider": "kokoro"
   },
   {
@@ -13094,13 +13244,13 @@
    "provider": "kokoro"
   },
   {
-   "id": "74bea592",
+   "id": "49b79ab5",
    "who": "juan",
-   "text": "Hi, Handing over order PO-2027-422 (invoice FV-2027-0435) for Thistle & Co. Imports Ltd for customs clearance: • 250 bags of 70 kg of specialty green coffee, washed arabica • Destination: Felixstowe (United Kingdom) • Departure: vessel MV Río Magdalena, booking BKG723898, from Cartagena customs • Reception cut-off: Sun Jan 24 · 06:00 • The carrier needs the cargo released by Mon Jan 25 · 06:00 • The truck reaches the terminal Sun Jan 24 · 04:00. • The SAE is filed Sat Jan 23 · 08:00 The invoice, the packing list, the phytosanitary certificate and the power of attorney for you, our customs broker, are in the file.",
+   "text": "Hi, Handing over order PO-2027-422 (invoice FV-2027-0411) for Thistle & Co. Imports Ltd for customs clearance: • 13 bags of 70 kg of specialty green coffee, washed arabica • Destination: Felixstowe (United Kingdom) • Departure: vessel MV Río Magdalena, booking BKG723898, from Cartagena customs • Reception cut-off: Sun Jan 24 · 06:00 • The carrier needs the cargo released by Mon Jan 25 · 06:00 • The truck reaches the terminal Sun Jan 24 · 04:00. • The SAE is filed Sat Jan 23 · 08:00 The invoice, the packing list, the phytosanitary certificate and the power of attorney for you, our customs broker, are in the file.",
    "pack": "chain06-mail-en",
    "packTitle": "Chain · stage 6 customs · emails",
-   "file": "voice/chain06-mail-en/74bea592.mp3",
-   "dur": 59.83,
+   "file": "voice/chain06-mail-en/49b79ab5.mp3",
+   "dur": 59.79,
    "provider": "kokoro"
   },
   {
@@ -13134,13 +13284,13 @@
    "provider": "kokoro"
   },
   {
-   "id": "526e4fd9",
+   "id": "85bedb7d",
    "who": "juan",
-   "text": "Hi, Attached is the Coffee Federation re-weighing certificate: the verified gross weight is 18,344.30 kg.",
+   "text": "Hi, Attached is the Coffee Federation re-weighing certificate: the verified gross weight is 958.10 kg.",
    "pack": "chain06-mail-en",
    "packTitle": "Chain · stage 6 customs · emails",
-   "file": "voice/chain06-mail-en/526e4fd9.mp3",
-   "dur": 11.16,
+   "file": "voice/chain06-mail-en/85bedb7d.mp3",
+   "dur": 10.24,
    "provider": "kokoro"
   },
   {
@@ -13304,13 +13454,13 @@
    "provider": "kokoro"
   },
   {
-   "id": "5c2920ff",
+   "id": "7d1be713",
    "who": "narrator",
-   "text": "CIP: total 5399.2, freight 595.66, insurance 24.3.",
+   "text": "CIP: total 5399.2, freight 706.02, insurance 24.3.",
    "pack": "chain06-narr-en",
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
-   "file": "voice/chain06-narr-en/5c2920ff.mp3",
-   "dur": 9.83,
+   "file": "voice/chain06-narr-en/7d1be713.mp3",
+   "dur": 9.37,
    "provider": "kokoro"
   },
   {
@@ -13354,13 +13504,13 @@
    "provider": "kokoro"
   },
   {
-   "id": "a1ac0cbe",
+   "id": "2fa8b955",
    "who": "narrator",
-   "text": "FOB = 5399.2 − 595.66 − 24.3 = 4779.24.",
+   "text": "FOB = 5399.2 − 706.02 − 24.3 = 4668.88.",
    "pack": "chain06-narr-en",
    "packTitle": "Chain · stage 6 customs · tutorials (English)",
-   "file": "voice/chain06-narr-en/a1ac0cbe.mp3",
-   "dur": 13.38,
+   "file": "voice/chain06-narr-en/2fa8b955.mp3",
+   "dur": 13.31,
    "provider": "kokoro"
   },
   {

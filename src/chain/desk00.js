@@ -92,6 +92,7 @@ const D0CSS=`<style>
 .segQ{display:flex;gap:4px;flex-wrap:wrap}.segQ button{min-height:32px!important;padding:3px 10px!important;font:600 12.5px Inter!important;border-radius:6px!important;background:#eef2f6!important;color:#1b2430!important;border:1px solid #c3ccd7!important;box-shadow:none!important}
 .segQ button.on{background:#1f6fd1!important;color:#fff!important;border-color:#1f6fd1!important}
 .prodL{display:grid;grid-template-columns:minmax(0,55%) 1fr;gap:3px 8px;margin:0 0 8px;font-size:13px}.prodL dt{color:#6b5e48}.prodL dd{margin:0;font:700 13.5px 'IBM Plex Mono',monospace}
+.mkT td:first-child{min-width:150px}.mkT td.n small{white-space:normal;font:500 11.5px/1.3 Inter;display:block;min-width:92px}
 @media(max-width:700px){.swot{grid-template-columns:1fr 1fr}.swot .ax,.swot .hd,.swot .ax0{display:none}.mkT{font-size:12.5px}}
 </style>`;
 

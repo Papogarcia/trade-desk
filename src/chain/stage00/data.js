@@ -36,7 +36,7 @@ export const SRC00={
    share: % of Colombian flower exports in 2025 (MinCIT; null = inside «others»); en: English is an official language */
 export const MARKETS00={
  us:{name:P2('United States','Estados Unidos'),city:'Miami',flag:'🇺🇸',mfn:6.8,pref:0,extra:12.5,chk:'2026-12-28',share:77,en:true,lang:P2('English','inglés'),
-  basis:P2('0% under the TPA, plus an additional 12.5% (Section 301) since 24 July 2026; deal to remove it announced, not in force','0 % por el TLC, más 12,5 % adicional (sección 301) desde el 24 jul. 2026; acuerdo para quitarlo anunciado, aún no vigente'),src:'us'},
+  basis:P2('TPA; Section 301 charge since 24 July 2026. Deal to remove it: announced, not in force','TLC; cargo de la sección 301 desde el 24 jul. 2026. Acuerdo para quitarlo: anunciado, aún no vigente'),src:'us'},
  ca:{name:P2('Canada','Canadá'),city:'Toronto',flag:'🇨🇦',mfn:10.5,pref:0,share:3,en:true,lang:P2('English and French','inglés y francés'),
   basis:P2('Canada–Colombia FTA (in force since 2011)','TLC Canadá–Colombia (vigente desde 2011)'),src:'ca'},
  uk:{name:P2('United Kingdom','Reino Unido'),city:'London',flag:'🇬🇧',mfn:8,pref:0,share:3,en:true,lang:P2('English','inglés'),

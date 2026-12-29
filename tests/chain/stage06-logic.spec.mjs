@@ -153,15 +153,15 @@ test('sabotaje 18 y 19: la subpartida pide los seis dígitos completos y «no ap
  many(200,c=>{if(c.term!=='FCA')return;const a=perfect6(c);for(const v of ['N/A','no aplica','—','0'])expect(item(grade6(c,{...a,sae:{...a.sae,freight:v,ins:v}}),'freight').ok).toBe(true)})});
 
 /* evaluación ronda 2 (FALLAS 65–67): con el relevo que producen las etapas 4 y 5 de verdad */
-import {genCase4} from '../../src/chain/stage04/cases.js';
+import {genCase4,gw} from '../../src/chain/stage04/cases.js';
 import {grade4,perfect4} from '../../src/chain/stage04/grade.js';
 import {inheritText6,selMail6} from '../../src/chain/stage06/lessons.js';
 import {blocked6} from '../../src/chain/stage06/grade.js';
 const real=(i,f)=>{const c4=genCase4(3000+i,i%4,'2027-01-15',{}),a4=perfect4(c4);f(a4,c4);const h4=grade4(c4,a4).handoff,c5=genCase5(3000+i,1,'2027-01-18',{from:h4}),h5=grade5(c5,perfect5(c5)).handoff;return {c4,h4,c5,h5,g5:grade5(c5,perfect5(c5)),c:genCase6(i,1,FIX6,{from:h5,inherit:['pl']})}};
 test('ronda 2: el peso o las estibas mal escritos en la etapa 4 llegan como diferencia y manda la lista de empaque',()=>{
- for(let i=0;i<60;i++){const {c4,c,g5}=real(i,(a,c)=>{a.gross=String(c.pl.gross+50);a.pallets=String(c.pl.pallets+6)});expect(g5.score).toBe(100);
-  expect(c.doc.gross).toBe(c4.pl.gross);expect(c.doc.pallets).toBe(c4.pl.pallets);expect(c.invDiff.gross).toBe(c4.pl.gross+50);expect(c.invDiff.pallets).toBe(c4.pl.pallets+6);
-  const a=perfect6(c);expect(grade6(c,a).score).toBe(100);expect(item(grade6(c,{...a,sae:{...a.sae,gross:String(c4.pl.gross+50)}}),'gross').ok).toBe(false);expect(inheritText6({k:'pl'},c)[1]).toContain('no traen')}});
+ for(let i=0;i<60;i++){const {c4,c,g5}=real(i,(a,c)=>{a.gross=String(gw(c)+50);a.pallets=String(c.pl.pallets+6)});expect(g5.score).toBe(100);
+  expect(c.doc.gross).toBe(gw(c4));expect(c.doc.pallets).toBe(c4.pl.pallets);expect(c.invDiff.gross).toBe(gw(c4)+50);expect(c.invDiff.pallets).toBe(c4.pl.pallets+6);
+  const a=perfect6(c);expect(grade6(c,a).score).toBe(100);expect(item(grade6(c,{...a,sae:{...a.sae,gross:String(gw(c4)+50)}}),'gross').ok).toBe(false);expect(inheritText6({k:'pl'},c)[1]).toContain('no traen')}});
 test('ronda 2: un total mal escrito en la etapa 4 no produce un FOB sin sentido y el relevo lo explica',()=>{
  for(let i=0;i<60;i++){const {c4,c}=real(i,a=>{a.total=String(Number(String(a.total).replace(/,/g,''))/10)});expect(c.fob).toBeGreaterThan(0);expect(c.doc.total).toBeCloseTo(c4.pi.total,2);expect(handoverMail6(c,'es')).toContain('se reexpidió')}});
 test('ronda 2: otra aduana o un permiso que falta no dejan la carga autorizada, y el sistema y el aviso lo dicen',()=>{let fito=0;
