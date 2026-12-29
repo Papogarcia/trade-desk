@@ -25,6 +25,8 @@ export const fixOk=(c,m,term)=>{if(!m||m.term!=='fix')return false;const w=Strin
 export const days=v=>{const m=/^\s*(\d+)\s*(days?|d[ií]as?|d)?\.?\s*$/i.exec(String(v==null?'':v));return m?Number(m[1]):NaN};
 export const ownOk=(c,a,m)=>ownOk0(c,a,m,condOk);
 /* the model of the four blanks and the sentence they make */
+/* why the decision fails, by what the student did */
+export const decWhy=(a,c)=>a.dec==='reject'?'decHold':a.dec==='partial'&&c.counter.kind==='inside'&&pct(a.offerD)>=c.counter.d?'decOver':'';
 export const slotsFor=(c,a,m,es)=>ownSlots(c,a,m,es,condOk);
 export const ownSentence=(c,a,m,es)=>ownText(slotsFor(c,a,m,es),es);
 /* the student's own quoted total (the last price line the case needs) */
@@ -80,7 +82,7 @@ export function grade2(c,a){const X=expected2(c,a.term),items=[],miss=new Set(),
  const mdOk=Number.isFinite(md)&&((md>=X.maxD-.15&&md<=X.maxDraw+1e-6)||(Number.isFinite(rawOwn)&&md>=Math.floor(rawOwn*10)/10-.15&&md<=rawOwn+1e-6));add('counter','maxD','floor',mdOk?8:0,8,mdOk,{got:a.maxD,want:X.maxD});
  const m0=a.mail||{};let decOk=X.decs.includes(a.dec)&&(a.dec==='reject'||!!m0.cond&&m0.cond!=='none');const od=pct(a.offerD);
  if(a.dec==='partial')decOk=decOk&&Number.isFinite(od)&&od>0&&od<=X.maxDraw+1e-6&&(c.counter.kind==='above'||od<c.counter.d);
- add('counter','dec','counter',decOk?7:0,7,decOk,{got:a.dec,want:X.decs,od:a.offerD,over:a.dec==='partial'&&c.counter.kind==='inside'&&od>=c.counter.d});
+ add('counter','dec','counter',decOk?7:0,7,decOk,{...(!decOk&&decWhy(a,c)?{why:decWhy(a,c)}:{}),got:a.dec,want:X.decs,od:a.offerD,over:a.dec==='partial'&&c.counter.kind==='inside'&&od>=c.counter.d});
  const floorBroken=(a.dec==='grant'||a.dec==='accept')&&c.counter.kind==='above'||(a.dec==='partial'&&Number.isFinite(od)&&od>X.maxDraw+1e-6);if(floorBroken){miss.add('floor');later.add('floor')}
  /* the reply: position 2, a condition that fits the payment term 1, validity 1, tone 2, lead time 1, Incoterm explained 2 */
  const m=a.mail||{},need=!X.terms.includes(c.askTerm),bits=!m.pos?{}:{pos:m.pos===(a.dec==='accept'?'grant':a.dec),cond:a.dec==='reject'?!m.cond||m.cond==='none':condOk(m.cond,a.pay),valid:m.valid==='30',

@@ -18,7 +18,7 @@ import {LATER00} from '../../src/chain/stage00/data.js';
 import {carryLater,inheritedOf} from '../../src/chain/kit/inherit.js';
 import {num} from '../../src/chain/kit/num.js';
 import {ownSteps} from '../../src/chain/stage02/grade.js';
-import {insulting,ownCheck,hasSlots,ownText} from '../../src/chain/stage02/own.js';
+import {insulting,ownCheck,hasSlots,ownText,deal} from '../../src/chain/stage02/own.js';
 import {slotsFor} from '../../src/chain/stage02/grade.js';
 import {MARKETS00,dutyTxt} from '../../src/chain/stage00/data.js';
 import {placeParse} from '../../src/chain/stage02/place.js';
@@ -307,7 +307,7 @@ test('partida guardada con la frase libre vieja: no se rompe, no se cobra y sale
  a.mail.oDec='give the discount';expect(grade2(c,a).score).toBe(99);expect(mailText2(c,a.mail,a,'en')).not.toContain('mejor precio');
  delete a.mail.oDec;a.mail.own='You are thieves';expect(grade2(c,a).serious).toBe(true);
  a.mail.own='';expect(grade2(c,a).score).toBe(99);delete a.mail.own;expect(()=>grade2(c,a)).not.toThrow();
- expect(ownText({oDec:'keep our price',oPct:'0 %',oCond:'nothing',oFig:'0'},false)).toBe('On this order, we keep our price. Discount: 0%. In return, we ask for nothing.')});
+ expect(ownText({oDec:'keep our price',oPct:'0 %',oCond:'nothing',oFig:'0'},false)).toBe('On this order, we keep our price. Discount: 0%. We ask for nothing in return.')});
 test('consecuencias verdaderas: un flete mal copiado con la cotización bien no es error grave; un CIP alto no deja la carga sin seguro',()=>{
  let n=0;for(let i=0;i<300;i++){const c=genCase2(700+i,2+i%7,B);if(c.want!=='insured')continue;n++;const X=expected2(c);
   let a=perfect2(c,'en');a.frt=f(X.freight-3);let g=grade2(c,a);expect(g.items.filter(x=>!x.ok).map(x=>x.id)).toEqual(['frt']);expect(g.serious).toBe(false);expect(g.later).toEqual([]);
@@ -324,3 +324,15 @@ test('lugar: lo del comprador o del agente no es nuestra planta; Pearson vale; a
   [us,'Our plant, collected by the buyer','farm'],[us,"Seller's premises",'farm'],[us,'Planta del vendedor','farm'],[us,'Nuestra planta, Facatativá','farm'],
   [ca,'Pearson Airport','dest'],[ca,'Aeropuerto Pearson','dest'],[uk,'London, Ontario','other'],[uk,'Londres','dest'],[nl,'Rotterdam Airport','other'],[nl,'Port of Rotterdam','dest'],[qc,'Montreal Airport','other'],[qc,'Port of Montreal','dest']])expect([t,placeParse(c,t)]).toEqual([t,w])});
 test('el arancel del destino del pedido sale de los datos de la etapa 0',()=>{expect(dutyTxt(MARKETS00.us)[1]).toMatch(/%/);expect(MARKETS00.us.name[1]).toBe('Estados Unidos')});
+
+test('ronda 6: sostener el precio habiendo espacio se explica por lo que hizo, y más redacciones naturales valen',()=>{
+ let seen=0;for(let i=0;i<300;i++){const c=genCase2(i+1,i%6,B),a=perfect2(c,'es');if(c.counter.kind!=='inside')continue;seen++;
+  a.dec='reject';const d=grade2(c,a).items.find(x=>x.id==='dec');expect(d.ok).toBe(false);expect(d.why).toBe('decHold');
+  a.dec='grant';a.mail.cond='none';expect(grade2(c,a).items.find(x=>x.id==='dec').why).not.toBe('decHold')}
+ expect(seen).toBeGreaterThan(50);
+ const yes=(t,es,k)=>expect(((deal(t,es)||{})[k]),t).toBeTruthy();
+ for(const t of ['aceptamos lo que piden','les podemos dar el descuento','aceptamos el descuento tal como lo piden','damos el decuento'])yes(t,true,'full');
+ for(const t of ['no les podemos dar descuento','no es posible dar el descuento'])yes(t,true,'keep');for(const t of ['podemos ofrecer hasta 4,5 %','bajamos un poco el precio'])yes(t,true,'give');
+ yes('can offer less',false,'small');yes('are keeping our price',false,'keep');yes('keep the price: no discount',false,'keep');yes('give the discont',false,'full');
+ for(const [t,es] of [['no les podemos dar el descuento',true],['cannot offer the discount',false],['are raising the price',false]])expect(!!(deal(t,es)||{}).full,t).toBe(false);
+ expect(ownText({oDec:'mantenemos el precio',oPct:'0',oCond:'nada',oFig:'0'},true)).toContain('No pedimos nada a cambio')});

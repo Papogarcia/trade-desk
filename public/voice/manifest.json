@@ -11434,13 +11434,13 @@
    "provider": "kokoro"
   },
   {
-   "id": "7e4d4cad",
+   "id": "52dd1149",
    "who": "juan",
-   "text": "Japan: the GSP certificate from DIAN.",
+   "text": "Japan: the GSP certificate from DIAN, only if the product has a GSP rate; if it enters free, none.",
    "pack": "chain04-tips",
    "packTitle": "Chain · stage 4 documents · Juan",
-   "file": "voice/chain04-tips/7e4d4cad.mp3",
-   "dur": 3.18,
+   "file": "voice/chain04-tips/52dd1149.mp3",
+   "dur": 8.13,
    "provider": "kokoro"
   },
   {
@@ -12024,13 +12024,13 @@
    "provider": "kokoro"
   },
   {
-   "id": "8531bbd3",
+   "id": "372c47b3",
    "who": "narrator",
-   "text": "US self-certification, Canada BSF459, EU and UK invoice declaration up to EUR 6,000, GSP certificate (DIAN) for Japan.",
+   "text": "US self-certification, Canada BSF459, EU and UK invoice declaration up to EUR 6,000, GSP certificate (DIAN) for Japan if the product has a GSP rate.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": "voice/chain04-narr-en/8531bbd3.mp3",
-   "dur": 12.12,
+   "file": "voice/chain04-narr-en/372c47b3.mp3",
+   "dur": 14.49,
    "provider": "kokoro"
   },
   {
@@ -12084,13 +12084,13 @@
    "provider": "kokoro"
   },
   {
-   "id": "046ebf7b",
+   "id": "9a9927f2",
    "who": "narrator",
-   "text": "Destination first, then the value in euros for Europe and the UK.",
+   "text": "Destination first; then the value in euros for Europe and the UK, and the product for Japan.",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": "voice/chain04-narr-en/046ebf7b.mp3",
-   "dur": 4.16,
+   "file": "voice/chain04-narr-en/9a9927f2.mp3",
+   "dur": 6.21,
    "provider": "kokoro"
   },
   {

@@ -119,7 +119,7 @@ const inherited=applyInherit(c,Array.isArray(opt.inherit)?opt.inherit:[]);
  if(c.diff>=1&&!opt.noMid&&coin&&other<=1){const was=c.weighed!=null?c.weighed:c.pl.gross;c.mid={gross:r2(was+Math.max(4,Math.round(was*.02)))}}
  c.eur=r2(fobOf(c)*c.rate);
  c.prevInv=`FV-2027-${String(400+Math.floor(r()*80)+idx).padStart(4,'0')}`;c.invNo=c.prevInv.replace(/\d+$/,d=>String(Number(d)+1).padStart(4,'0'));
- const T=truth(c),S=seedErrors(r,c,T,[...inherited,...lateForced(c,T)]);c.wrong=S.wrong;c.errs=S.errs;c.origin=originFor(c.dest,c.eur);
+ const T=truth(c),S=seedErrors(r,c,T,[...inherited,...lateForced(c,T)]);c.wrong=S.wrong;c.errs=S.errs;c.origin=originFor(c.dest,c.eur,c.product);
  return c}
 
 export function tourCase4(){return genCase4(20270115,0,FIX4,{product:'cosmetic',buyer:'b3',qty:40,term:'CIP',nErr:2,noMid:true})}

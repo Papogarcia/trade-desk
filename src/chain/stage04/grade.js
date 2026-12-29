@@ -1,6 +1,6 @@
 /* Cadena exportadora · Etapa 4 — calificación: factura comercial (40), prueba de origen (15) y revisión de los
    borradores de terceros con la corrección pedida (45). Cada error nombra su regla, su fuente y su consecuencia. */
-import {PRODUCTS2,DESTS2,BUYERS2,DESC4,FRESH4,RULE_SRC4} from './data.js';
+import {PRODUCTS2,DESTS2,BUYERS2,originOk4,DESC4,FRESH4,RULE_SRC4} from './data.js';
 import {truth,gw,hsRight,hsDex,hasF,hasI} from './cases.js';
 import {placeParse} from '../stage02/place.js';
 import {num,near} from '../kit/num.js';
@@ -75,8 +75,8 @@ const otherDocs=(c,d,es)=>{const o=[docRe(c,d==='dex'?'awb':'dex',es)];if(d!=='d
 /* how a text value shows up in a sentence */
 function valueRe(f,v){const x=plain(v);
  if(f==='consignee'||f==='buyer')return new RegExp(x.replace(/&/g,' ').split(/[^a-z]+/).filter(Boolean).slice(0,2).join('\\W+(?:(?:&|and)\\W*)?'));
- if(f==='to'){if(x==='toronto (yyz)')return /toronto(?! city)(?: pearson)?|pearson|\byyz\b/;const code=(x.match(/\(([a-z]{3})\)/)||[])[1],name=x.split(/[,(]/)[0].trim();
-  return code?new RegExp(`\\b${name.split(' ').pop()}\\b|\\b${code}\\b`):new RegExp(name.replace('port everglades','everglades').replace('rotterdam','r?otterdam'))}
+ if(f==='to'){if(x==='toronto (yyz)')return /toronto(?! city)(?: pearson)?|pearson|\byyz\b/;const code=(x.match(/\(([a-z]{3})\)/)||[])[1],name=x.split(/[,(]/)[0].trim(),first=name.split(' ').slice(0,-1).join(' ');
+  return code?new RegExp(`${first?`\\b(?:${first} )?`:'\\b'}${name.split(' ').pop()}\\b|\\b${code}\\b`):new RegExp(name.replace('port everglades','(?:port )?everglades').replace('rotterdam','r?otterdam'))}
  if(f==='country')return new RegExp(`(?<![a-z])(?:${COUNTRY4[v].filter(n=>n!=='us').map(n=>n.replace(/\./g,'\\.')).join('|')}${v==='United States'?'|the us':''})(?![a-z])`);
  if(f==='exporter'){const d=String(v).match(/[\d.]+-\d/)[0].replace(/\D/g,'');return new RegExp(`${d.slice(0,3)}[.\\s]?${d.slice(3,6)}[.\\s]?${d.slice(6,9)}(?:-?${d[9]})?`)}
  if(f==='invNo')return new RegExp(`fv[-\\s]?${String(v).slice(3,7)}[-\\s]?${String(v).slice(-4)}`);
@@ -91,7 +91,7 @@ function occurrences(c,t,doc,f){const T=truth(c)[doc][f],W=((c.wrong||{})[doc]||
  return {right:figs.filter(x=>Math.abs(x.v-want)<=tol).map(x=>x.at),old:figs.filter(x=>was.some(v=>Math.abs(x.v-v)<=tol)).map(x=>x.at)}}
 function partsFor(c,t,es,k){const [doc,f]=k.split('.'),F=FIELD4[f],{right,old}=occurrences(c,t,doc,f),other=(f==='gross'?FIELD4.net:f==='net'?FIELD4.gross:null);
  const neg=es?/\bno( es| debe ser)?\s*(usd )?$/:/\bnot( be| to)?\s*(usd )?$/;
- const leads=es?/(\ba|\bpor|\bes|\bson|\ben|\bcomo|debe ser|debe decir|sea de|:)\s*(usd )?$/:/(\bto|\bbe|\bread|\bshow|\bsay|\bis|\bare|\bas|:)\s*(now )?(usd )?$/;
+ const leads=es?/(\ba|\bpor|\bes|\bson|\ben|\bcomo|debe ser|debe decir|sea de|\b(lista de empaque|nuestra lista|la carga|pesamos|pesa)( (tiene|dice|muestra|pesa|pesan))?|:)\s*((el|la) )?((aero)?puerto de )?(usd )?$/:/(\bto|\bbe|\bread|\bshow|\bsay|\bis|\bare|\bas|\b(replace|substitute|change|swap|correct|amend)\b.*\b(with|for|by)|\b(packing list|list|cargo|we|pallets|warehouse|scale) (has|have|shows?|says?|reads?|weighs?|weighed)|:)\s*(now )?(the )?((air)?port of )?(usd )?$/;
  const unit='(?:\\s*(?:kgs?|kilos?|kilograms?|kilogramos?|usd|boxes|cajas|bags|sacos|pallets|estibas))?';
  const instead=new RegExp(`^${unit}\\s*,?\\s*(instead of|rather than|and not|not\\b|en vez de|en lugar de|y no|no\\b)`);
  const wrongSaid=new RegExp(`^${unit}(\\s+(on|in|of|en|de) [a-z0-9\\s/'-]{0,40}?)?\\s+(is|looks|seems|esta|es)\\s+(wrong|incorrect|a mistake|mal\\b|errad|equivocad|incorrect)`);
@@ -101,8 +101,8 @@ function partsFor(c,t,es,k){const [doc,f]=k.split('.'),F=FIELD4[f],{right,old}=o
   doc:docRe(c,doc,es).test(t)&&!otherDocs(c,doc,es).some(re=>re.test(t)),
   data:F[es?3:2].test(t)&&!(other&&other[es?3:2].test(t)),
   figure:right.length>0&&!right.some(bad)&&(!old.length||right.some(([a,b])=>leads.test(t.slice(0,a))||instead.test(t.slice(b)))),
-  cond:(es?/antes de|antes que|para que|a mas tardar|apenas|cuando|\bhoy\b|\bmanana\b|(para|hasta|antes de) las?\b|sin (corregir|cambiar)|luego (emit|envi)|no (emitan|emita)/
-   :/\bbefore\b|\bso (that|we)\b|\bby (\d|noon|midday|monday|tuesday|wednesday|thursday|friday|tomorrow|today|the end|end|eod|cob)|\btoday\b|\bno later than\b|\bwithin (\d|an?\b|one|two|three)|\bas soon as\b|\bonce\b|\buntil\b|\bprior to\b|\bthen (issue|send)\b|\b(not|don.t) issue\b/).test(t),
+  cond:(es?/antes de|antes que|para que|a mas tardar|apenas|cuando|\bhoy\b|\bmanana\b|(para|hasta|antes de) las?\b|sin (corregir|cambiar)|luego (emit|envi)|no (emitan|emita)|(para|hasta|antes de)l? (el |este |la |esta )?(lunes|martes|miercoles|jueves|viernes|sabado|domingo|\d|manana|tarde|noche|cierre|fin)|(lo antes|cuanto antes|lo mas pronto)|de inmediato|inmediatamente|\burgente|previo a|en (\d+|una|dos|tres) (horas?|dias?)|(esta|la) (tarde|manana|noche)|este (lunes|martes|miercoles|jueves|viernes)/
+   :/\bbefore\b|\bso (that|we)\b|\bby (\d|noon|midday|tonight|three|(this|the|next) |(jan|feb|mar|apr|jun|jul|aug|sep|oct|nov|dec)\b|january|february|march|april|may|june|july|august|september|october|november|december|monday|tuesday|wednesday|thursday|friday|tomorrow|today|the end|end|eod|cob)|\btoday\b|\basap\b|\burgent(ly)?\b|\bat the latest\b|\bfor (today|tomorrow|(mon|tues|wednes|thurs|fri)day)\b|\bin (\d+|one|two|three|an?) (hours?|days?)\b|\bimmediately\b|\bright away\b|\bthis (morning|afternoon|evening|week)\b|\b(on|this|next) (monday|tuesday|wednesday|thursday|friday)\b|\bno later than\b|\bwithin (\d|an?\b|one|two|three)|\bas soon as\b|\bonce\b|\buntil\b|\bprior to\b|\bthen (issue|send)\b|\b(not|don.t) issue\b/).test(t),
   clear:!(es?/\bno\s+(\w+\s+)?(cambien|cambie|cambies|corrijan|corrija|corrijas|modifiquen|modifique|actualicen)\b/:/\b(do ?n.?t|do not|never|no need to)\s+(\w+\s+)?(change|amend|correct|update|modify|fix|replace)\b/).test(t)&&!/idiot|stupid|moron|\bdumb\b|incompetent|useless|estupid|imbecil|inutil/.test(t)}}
 /* the difference the sentence is about (the one it gets closest to) and which of its parts it has */
 export function noteTarget(c,text,lang){const t=plain(text).trim(),es=lang==='es';let best=null;
@@ -145,7 +145,7 @@ export function grade4(c,a){const X=expected4(c),items=[],miss=new Set(),later=n
  const f=num(a.freight),i=num(a.ins),fz=v=>!Number.isFinite(v)||v===0;
  add('inv','split','split',5,5,X.split?near(f,X.freight,1)&&near(num(a.goods),X.goods,1)&&(hasI(c.pi.term)?near(i,X.ins,1):fz(i)):Number.isFinite(t)&&fz(f)&&fz(i),{got:[a.freight,a.ins,a.goods].some(v=>String(v??'').trim())?`${a.freight||'—'} / ${a.ins||'—'} / ${a.goods||'—'}`:'—'});
  /* 2 · proof of origin */
- add('origin','origin','origin',15,15,a.origin===X.origin,{got:a.origin});
+ add('origin','origin','origin',15,15,originOk4(c,a.origin),{got:a.origin});
  /* 3 · review of the third-party drafts: each real difference found (7) and corrected with the right value (4); false alarms cost */
  const flags=Object.keys(a.flags||{}).filter(k=>a.flags[k]),fx=a.fix||{};
  const sh=share4(X.errs.length),fa=flags.filter(k=>!X.errs.includes(k)),room=39-sh.reduce((x,[f,p])=>x+f+p,0);
@@ -164,10 +164,10 @@ export function grade4(c,a){const X=expected4(c),items=[],miss=new Set(),later=n
  if(c.mid&&items.filter(x=>gk.slice(0,2).includes(x.id)&&!x.ok&&!x.noise).length===2){const g=items.filter(x=>(gk.includes(x.id)||x.id==='weights')&&!x.ok),at=items.indexOf(g[0]),sum=k=>g.reduce((n,x)=>n+x[k],0);
   const one={id:'mid',rule:'review',ok:false,pts:sum('pts'),max:sum('max'),src:RULE_SRC4.review,parts:g.map(x=>x.id)};items.splice(at,1,one);for(const x of g.slice(1))items.splice(items.indexOf(x),1)}
  /* a high score with one of these is not excellent work */
- const bad=id=>items.some(x=>x.id===id&&!x.ok),serious=bad('total')||bad('term')||bad('pay')||unseen.length>0||fa.length>=3;
+ const bad=id=>items.some(x=>x.id===id&&!x.ok),farQ=bad('qtyunit')&&!(q>=X.qty*.5&&q<=X.qty*2),serious=farQ||bad('total')||bad('term')||bad('pay')||unseen.length>0||fa.length>=3;
  const score=Math.round(parts.inv+parts.origin+parts.review);
  const handoff={stage:4,product:c.product,qty:c.qty,dest:c.dest,destPlace:c.destPlace,buyer:c.buyer,mode:c.mode,ship:c.ship,po:c.po,invNo:String(a.invNo||'').trim().toUpperCase()||c.invNo,invNoOk:String(a.invNo).trim().toUpperCase()===c.invNo,place:a.place,boxes:qn(a.boxes,'box'),
-  inv:{total:t,term:a.term,pay:a.pay,net:qn(a.net,'w'),gross:qn(a.gross,'w'),pallets:qn(a.pallets,'pal'),hs:a.hs,desc:a.desc},pl:{...c.pl,gross:gw(c)},pi:c.pi,origin:a.origin,originOk:a.origin===X.origin,
+  inv:{total:t,term:a.term,pay:a.pay,net:qn(a.net,'w'),gross:qn(a.gross,'w'),pallets:qn(a.pallets,'pal'),hs:a.hs,desc:a.desc},pl:{...c.pl,gross:gw(c)},pi:c.pi,origin:a.origin,originOk:originOk4(c,a.origin),
   docsOk:!miss.has('inv')&&!miss.has('pl'),draftsOk:X.errs.every(k=>flags.includes(k)),falseAlarms:fa.length};
  return {score,max:100,parts,items,miss:[...miss],later:[...later],exp:X,handoff,serious}}
 

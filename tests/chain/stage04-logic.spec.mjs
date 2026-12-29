@@ -21,12 +21,12 @@ test('cada regla tiene su por qué y su fuente fechada; cada consecuencia explot
 
 test('la prueba de origen depende del destino y del valor en euros',()=>{
  expect(originFor('us',99999)).toBe('apc');expect(originFor('ca',10)).toBe('bsf459');expect(originFor('nl',6000)).toBe('invDecl');expect(originFor('nl',6000.01)).toBe('eur1');
- expect(originFor('uk',5999)).toBe('invDecl');expect(originFor('uk',7000)).toBe('eur1');expect(originFor('jp',1000)).toBe('gsp')});
+ expect(originFor('uk',5999)).toBe('invDecl');expect(originFor('uk',7000)).toBe('eur1');expect(originFor('jp',1000,'gulupa')).toBe('gsp');for(const k of ['rose','coffee','cosmetic','swim','physalis'])expect(originFor('jp',1000,k)).toBe('none')});
 
 test('2.000 casos: todo bien da 100, todo vacío da 0, siempre hay 2 o 3 diferencias reales sembradas y todas las pruebas de origen salen',()=>{
  const org=new Set();for(let i=0;i<2000;i++){const c=genCase4(300+i,i%9,B);org.add(c.origin);expect(grade4(c,perfect4(c)).score).toBe(100);expect(grade4(c,emptyAns4()).score).toBe(0);
   expect(c.errs.length).toBeGreaterThanOrEqual(2);expect(c.errs.length).toBeLessThanOrEqual(3);const T=truth(c);for(const k of c.errs){const [d,f]=k.split('.');expect(c.wrong[d][f]).not.toBe(T[d][f])}}
- expect([...org].sort()).toEqual(['apc','bsf459','eur1','gsp','invDecl'])});
+ expect([...org].sort()).toEqual(['apc','bsf459','eur1','gsp','invDecl','none'])});
 
 test('cada error se detecta y deja su consecuencia: proforma vieja, pesos, flete sin separar, origen, diferencia no vista y falsa alarma',()=>{
  const c=tourCase4(),err=(mod,id,lat)=>{const a=perfect4(c);mod(a);const g=grade4(c,a);expect(item(g,id).ok).toBe(false);if(lat)expect(g.later).toContain(lat);expect(g.score).toBeLessThan(100)};
@@ -155,8 +155,8 @@ test('R2-9 con total, Incoterm, pago, consignatario sin ver o muchas falsas alar
  expect(seen).toBeGreaterThan(20)});
 
 test('R2-11 la descripción rechaza otras mercancías y acepta café sin tostar',()=>{
- for(const [p,d] of [['swim','Swimming pools'],['coffee','Coffee mugs'],['coffee','Roasted coffee beans'],['coffee','Coffee beans'],['cosmetic','Soap dispenser'],['rose','Plastic roses, cut'],['rose','Dried cut roses'],['rose','Fresh cut roses not included'],['candy','Candy machines'],['gulupa','Fresh passion fruit pulp, frozen']])expect(descOk({product:p},d),d).toBe(false);
- for(const [p,d] of [['coffee','Coffee beans, not roasted'],['coffee','Green Arabica beans, washed'],['swim','Bikinis for women'],['cosmetic','Natural cosmetic creams, gift sets'],['candy','Sugar confectionery'],['rose','Fresh-cut Colombian roses']])expect(descOk({product:p},d),d).toBe(true)});
+ for(const [p,d] of [['swim','Swimming pools'],['coffee','Coffee mugs'],['coffee','Roasted coffee beans'],['coffee','Coffee beans'],['cosmetic','Soap dispenser'],['cosmetic','Natural cosmetic creams, gift sets'],['rose','Plastic roses, cut'],['rose','Dried cut roses'],['rose','Fresh cut roses not included'],['candy','Candy machines'],['gulupa','Fresh passion fruit pulp, frozen']])expect(descOk({product:p},d),d).toBe(false);
+ for(const [p,d] of [['coffee','Coffee beans, not roasted'],['coffee','Green Arabica beans, washed'],['swim','Bikinis for women'],['cosmetic','Natural soap bars, gift sets'],['candy','Sugar confectionery'],['rose','Fresh-cut Colombian roses']])expect(descOk({product:p},d),d).toBe(true)});
 
 test('R2-12 el neto del borrador nunca supera su bruto',()=>{for(let i=0;i<3000;i++){const c=genCase4(i+1,i%9,B),T=truth(c),net=Number(c.wrong.dex.net??T.dex.net),gross=Number(c.wrong.dex.gross??T.dex.gross);expect(net).toBeLessThanOrEqual(gross)}});
 
@@ -172,3 +172,18 @@ test('R2-16 una corrección en blanco tiene su propia consecuencia',()=>{const c
 
 test('R2-5 subpartida errada desde antes: se marca como tal y no manda copiar la proforma',()=>{const c3=genCase3(31,1,'2027-01-13',{product:'rose'}),h=grade3(c3,perfect3(c3)).handoff;h.product='fl_carn';h.pi={total:5000,unitPrice:5000/h.qty,term:'FCA',placeTxt:'Bogotá',pay:'cia',freight:0,premium:0,hs:'0603.11'};
  const c=genCase4(5,0,B,{from:h});expect(hsRight(c)).toBe('0603.12.90.00');const g=perfectWith(c,a=>a.hs=c.pi.hs);expect(g.exp.hsBad).toBe(true);expect(item(g,'hs').why).toBe('hs');expect(WHY4.hs[1]).not.toMatch(/copia/i)});
+
+test('ronda 3: el destino como sale en pantalla, los plazos y los verbos corrientes valen en la frase; lo invertido no',()=>{
+ const seen=new Set();for(let i=0;i<2500;i++){const c=genCase4(i+1,i%6,B);if(!c.errs.includes('awb.to'))continue;const T=truth(c).awb.to,W=c.wrong.awb.to;if(seen.has(T))continue;seen.add(T);
+  const d=c.mode==='air'?['air waybill','la guía aérea']:['bill of lading','el conocimiento de embarque'];
+  expect(noteOk(c,`Please change the destination on the ${d[0]} from ${W} to ${T} before you issue the final one.`,'en'),T).toBe(true);
+  expect(noteOk(c,`Por favor cambien el destino en ${d[1]} de ${W} a ${T}. Lo necesitamos para el viernes.`,'es'),T).toBe(true);
+  expect(noteOk(c,`Please replace ${W} with ${T} as the destination on the ${d[0]} by January 16.`,'en'),T).toBe(true);
+  expect(noteOk(c,`Please change the destination on the ${d[0]} from ${T} to ${W} before you issue the final one.`,'en'),T).toBe(false);
+  expect(noteOk(c,`Please replace ${T} with ${W} as the destination on the ${d[0]} by January 16.`,'en'),T).toBe(false)}
+ expect(seen.size).toBeGreaterThan(7)});
+test('ronda 3: Japón pide el SGP solo si el producto lo tiene; dulces y rosal aceptan las dos respuestas',()=>{let gsp=0,none=0,open=0;
+ for(let i=0;i<4000;i++){const c=genCase4(i+1,i%6,B);if(c.dest!=='jp')continue;const a=perfect4(c),s=v=>{a.origin=v;return grade4(c,a).score},k=c.product;
+  if(k==='gulupa'){gsp++;expect(s('gsp')).toBe(100);expect(s('none')).toBe(85)}else if(k==='candy'||k==='fl_roseplant'){open++;expect(s('gsp')).toBe(100);expect(s('none')).toBe(100)}else{none++;expect(s('none')).toBe(100);expect(s('gsp')).toBe(85)}}
+ expect(gsp+none+open).toBeGreaterThan(100)});
+test('ronda 3: una cantidad diez veces mayor es un error grave',()=>{for(let i=0;i<50;i++){const c=genCase4(i+1,i%5,B),a=perfect4(c);a.qty=String(c.qty*10);expect(grade4(c,a).serious).toBe(true)}});

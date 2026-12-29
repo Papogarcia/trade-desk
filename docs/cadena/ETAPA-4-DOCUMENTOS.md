@@ -31,7 +31,7 @@ El juego de documentos: factura comercial, lista de empaque, prueba de origen y 
 | Sin puerto de llegada o descripción vaga | Etapa 9: la aduana de destino retiene o pide información. |
 | Flete y seguro no separados en un CIP | Etapa 9: la aduana de destino puede calcular el valor con su propio criterio. |
 | Sin prueba de origen (o la equivocada) | Etapa 9: el comprador paga el arancel pleno en vez del preferencial. |
-| No pedir el certificado SGP para Japón | Etapa 9: el comprador paga el arancel general en vez del SGP. |
+| No pedir el certificado SGP para gulupa a Japón, o pedirlo para un producto que entra libre o no tiene tarifa SGP | Etapa 9: el comprador paga el arancel general, o se pierde tiempo con una prueba que no aplica. |
 | No ver una diferencia en el borrador de la guía | Etapa 7: la carga viaja con un documento que no cuadra y se retiene. |
 
 ## Mecánica (decidida antes de programar)
@@ -56,3 +56,16 @@ El nivel 1 (la caseta) sigue igual en el modo historia. En la cadena, su mecanis
 | O6 | CBSA, «BSF459 – Certificate of Origin – Canada-Colombia Free Trade Agreement» y tabla de pruebas de origen por acuerdo (lo certifica el exportador). https://www.cbsa-asfc.gc.ca/import/origin-origine-eng.html | Canadá |
 | O7 | MOFA de Japón, «List of GSP beneficiaries» (Colombia incluida). https://www.mofa.go.jp/policy/economy/gsp/benef.pdf · DIAN, certificados de origen del Sistema General de Preferencias (código 250). https://www.dian.gov.co/Prensa/Paginas/NG-Procedimiento-para-la-emision-de-Certificados-de-origen-Fisicos-para-exportadores.aspx | Japón (SGP) |
 | O5 | MinCIT, «Colombia y Japón acuerdan reactivar negociación del Acuerdo de Asociación Económica», 27 ago. 2026 (no está vigente). https://www.mincit.gov.co/prensa/noticias/comercio/colombia-y-japon-reactivan-negociacion-epa | Japón |
+
+## Corrección del 29 dic. 2026: Japón y el SGP
+El juego pedía el certificado SGP para todo envío a Japón. Consultado con WebSearch (extractos, no el texto completo):
+- **Colombia es beneficiaria** (n.º 24, al 1 de abril de 2026). https://www.customs.go.jp/english/c-answer_e/pdf/FAX1504e.pdf
+- **Café verde 0901.11: libre** para todo origen. https://www.customs.go.jp/english/tariff/2026_01_01/data/e_09.htm
+- **Vestidos de baño 6112.41: 10,9 %, sin tarifa SGP.** https://www.customs.go.jp/english/tariff/2026_08_08/data/e_61.htm
+- **Flores cortadas: sin arancel** (JETRO). https://www.jetro.go.jp/ext_images/canada/resources/Ecut_flowers.pdf
+- **Maracuyá y afines (gulupa): con tarifa SGP; la lista no trae otras frutas de 0810.90** (manual de la UNCTAD, 1999/2000). https://unctad.org/system/files/official-document/poitcdtsbm42.en.pdf
+- **Jabón de tocador 3401.11: libre** (fuente secundaria).
+
+**Pendiente de validación:** tarifa SGP vigente de la gulupa, dulces 1704.90 y plantas de rosal (el juego acepta las dos respuestas), y la subpartida colombiana del jabón.
+
+**Regla del juego:** donde hay acuerdo vigente, la empresa envía siempre su prueba de origen, aunque el producto ya entre libre.
