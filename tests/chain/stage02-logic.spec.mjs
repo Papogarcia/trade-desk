@@ -233,7 +233,8 @@ test('cadena 0 → 1 → 2 con mercado de la etapa 0, 100 cajas en una proforma 
  const a=perfect2(c,'en');a.piQty=String(c.qty+40);a.piTotal='9999';const g=grade2(c,a);expect(g.handoff.piQty).toBe(c.qty+40);expect(g.later).toContain('piBox');
  const c3=genCase3(20270101,2,B,{from:g.handoff,inherit:['piBox']});expect(c3.piQty).toBe(c.qty+40);
  const h3=grade3(c3,perfect3(c3)).handoff,c4=genCase4(20270101,2,B,{from:h3});
- expect(c4.pi.unitFixed).toBe(true);expect(Math.abs(c4.pi.unitPrice*c4.qty-9999)).toBeLessThan(c4.qty*.006);expect(grade4(c4,perfect4(c4)).score).toBe(100)});
+ /* the total written by hand does not become the price of the sale: the real deal travels beside it */
+ expect(h3.pi.total).toBe(9999);expect(Math.abs(c4.pi.total-g.handoff.agreed.total)).toBeLessThan(c4.qty*.006);expect(Math.abs(c4.pi.unitPrice*c4.qty-c4.pi.total)).toBeLessThan(c4.qty*.006);expect(grade4(c4,perfect4(c4)).score).toBe(100)});
 
 test('un insulto en la frase propia es un tono grosero: anula la respuesta, es error grave y el comprador reacciona',()=>{
  const c=tourCase2(),a=perfect2(c,'en');a.mail.oDec='give the discount, thieves';
@@ -336,3 +337,44 @@ test('ronda 6: sostener el precio habiendo espacio se explica por lo que hizo, y
  yes('can offer less',false,'small');yes('are keeping our price',false,'keep');yes('keep the price: no discount',false,'keep');yes('give the discont',false,'full');
  for(const [t,es] of [['no les podemos dar el descuento',true],['cannot offer the discount',false],['are raising the price',false]])expect(!!(deal(t,es)||{}).full,t).toBe(false);
  expect(ownText({oDec:'mantenemos el precio',oPct:'0',oCond:'nada',oFig:'0'},true)).toContain('No pedimos nada a cambio')});
+
+/* ---------- sabotaje ronda 2 ---------- */
+const B0='2027-01-11';
+const slot=(es,dec,id,v,pay='oa')=>ownCheck({counter:{d:7}},{dec,offerD:dec==='partial'?'4.5':'',pay,elang:es?'es':'en'},{cond:dec==='reject'?'none':pay==='cia'?'adv':'vol',[id]:v},condOk).find(x=>x.id===id).ok;
+test('sabotaje 2-2: la solución corrige el Incoterm solo si hacía falta y dice avión o barco en español',()=>{let ya=0,fix=0;
+ for(let i=0;i<600;i++){const c=genCase2(900+i,i%9,B0);for(const lg of ['es','en']){const a=perfect2(c,lg),m=mailText2(c,a.mail,a,lg),ok=termsOk(c.mode,c.want).includes(c.askTerm);
+  expect(grade2(c,a).score).toBe(100);if(ok){ya++;expect(a.mail.term).toBeUndefined();expect(m).not.toMatch(/en lugar de|instead of/);
+   /* a saved reply with the old correction no longer prints it either */
+   expect(mailText2(c,{...a.mail,term:'fix',tMode:'air',tRule:'CIP',tAsk:'CIP'},a,lg)).not.toMatch(/en lugar de|instead of/)}
+  else{fix++;expect(m).toMatch(lg==='es'?/viaja por (avión|barco), cotizamos/:/travel by (air|sea), we quote/)}}}
+ expect(ya).toBeGreaterThan(100);expect(fix).toBeGreaterThan(400)});
+test('sabotaje 2-3: formas correctas de los huecos que se rechazaban y aceptación suelta con un descuento menor',()=>{
+ for(const [es,dec,l] of [[true,'grant',['accedemos al descuento','damos el descuento con una condición','aceptamos']],[false,'grant',['take 7% off the price','offer you the full 7% discount','grant your discount request','can meet your request','accept']],
+  [true,'partial',['podemos llegar hasta el 4,5 %','damos solo una parte del descuento','ofrecemos un descuento inferior al solicitado','no damos el 7 % pero sí el 4,5 %','aceptamos un descuento menor']],[false,'partial',['can go up to 4.5%','can not give the full discount, but we can offer 4.5%','counter with 4.5%','agree to a smaller discount','offer a smaller percentage']]])for(const v of l)expect([dec,v,slot(es,dec,'oDec',v)]).toEqual([dec,v,true]);
+ for(const [es,l] of [[true,['aceptamos','accedemos','estamos de acuerdo','aceptamos el descuento','accedemos al descuento','aceptamos su contraoferta','podemos llegar hasta el 7 %']],[false,['accept','agree','accept the discount','accept your counter-offer','can meet your request','go up to 7%']]])for(const v of l)expect([v,slot(es,'partial','oDec',v)]).toEqual([v,false]);
+ for(const v of ['no pedimos nada','nada'])expect(slot(true,'reject','oCond',v)).toBe(true);expect(slot(false,'reject','oCond','does not apply')).toBe(true);
+ for(const v of ['en un plazo de 60 días','60dias','60 dias'])expect([v,slot(true,'grant','oFig',v)]).toEqual([v,true]);for(const v of ['60days','60-day'])expect([v,slot(false,'grant','oFig',v)]).toEqual([v,true]);
+ for(const v of ['30dias','600 días','en un plazo de 6 días'])expect([v,slot(true,'grant','oFig',v)]).toEqual([v,false])});
+test('sabotaje 2-7: insultos comunes de Colombia y del inglés; «un descuento miserable» no insulta a nadie',()=>{
+ for(const v of ['hijueputa','malparidos','gonorreas','pendejos','son unos tacaños','basura','bastards','asshole','bitch','¡Miserables!','ustedes son unos miserables','you are miserable','clientes miserables'])expect([v,insulting(v)]).toEqual([v,true]);
+ for(const v of ['un descuento miserable','a miserable discount','mantenemos el precio bruto','give the discount','computadores','un segundo pedido','el precio de la bolsa'])expect([v,insulting(v)]).toEqual([v,false])});
+test('sabotaje 2-8: el puerto exacto vale aunque diga la ciudad; un lugar negado u homónimo no',()=>{const A={mode:'air',destPlace:'Miami (MIA)'},S={mode:'sea',destPlace:'Port Everglades, FL'};
+ for(const v of ['Fort Lauderdale (Port Everglades)','Port Everglades, Fort Lauderdale, FL','Port Everglades'])expect([v,placeParse(S,v)]).toEqual([v,'dest']);
+ for(const v of ['Fort Lauderdale','FLL'])expect(placeParse(S,v)).toBe('other');
+ for(const v of ['no es Miami','cualquier lugar menos Miami','Miami, Oklahoma','not Bogotá','anywhere but Miami','Fort Lauderdale'])expect([v,placeParse(A,v)]).toEqual([v,'other']);
+ expect(placeParse(A,'Aeropuerto de Miami')).toBe('dest');expect(placeParse(A,'nuestra planta')).toBe('farm')});
+test('sabotaje 2-9: el Incoterm acepta aire, vuelo, flight y la regla con puntos',()=>{const c={mode:'air',want:'origin',askTerm:'FOB'};
+ for(const w of ['aire','vuelo','flight','avión','air'])for(const r of ['FCA','FCA.','F.C.A.',' fca '])expect([w,r,fixOk(c,{term:'fix',tMode:w,tRule:r,tAsk:'F.O.B.'},'FCA')]).toEqual([w,r,true]);
+ for(const w of ['barco','tren','vuelo en barco',''])expect(fixOk(c,{term:'fix',tMode:w,tRule:'FCA',tAsk:'FOB'},'FCA')).toBe(false);expect(fixOk(c,{term:'fix',tMode:'air',tRule:'FOB.',tAsk:'FOB'},'FCA')).toBe(false)});
+test('sabotaje: 5.000 casos perfectos de la etapa 2 dan 100',()=>{for(let i=0;i<5000;i++){const c=genCase2(3+i*7,i%11,B0),g=grade2(c,perfect2(c,i%2?'es':'en'));if(g.score!==100||g.later.length)throw new Error(`caso ${i}: ${g.score} ${g.miss} ${g.later}`)}});
+test('relevo: el trato real (no lo escrito en la proforma) sale de la decisión y la etapa 3 lo pasa intacto en pi.agreed',()=>{
+ for(let i=0;i<300;i++){const c=genCase2(50+i,i%9,B0),p=perfect2(c,'en'),X=expected2(c,p.term),h=grade2(c,p).handoff.agreed,t=agreed(c,p.dec,p.offerD,X.quote);
+  expect(h).toEqual({term:p.term,total:t,unitPrice:Math.round(t/c.qty*100)/100,freight:c.want==='origin'?0:X.freight,premium:c.want==='insured'?X.premium:0,place:X.place==='dest'?c.destPlace:c.portName});
+  /* a wrong pro forma does not change it; another decision does */
+  const bad=grade2(c,{...p,piTotal:'99999',piUnit:'1',piQty:'3',term:c.mode==='air'?'FOB':'EXW',place:'other'}).handoff;expect(bad.agreed).toEqual(h);expect(bad.total).toBe(99999);
+  expect(grade2(c,{...p,dec:'reject',offerD:''}).handoff.agreed.total).toBe(X.quote);
+  const c3=genCase3(9,1,B0,{from:bad});expect(c3.pi.agreed).toEqual(h);expect(grade3(c3,perfect3(c3)).handoff.pi.agreed).toEqual(h)}
+ /* the payment term written in the pro forma travels beside the agreed one, equal or not */
+ {const c=genCase2(3,0,B0),p=perfect2(c,'en');for(const w of ['cia','lc',p.pay]){const h=grade2(c,{...p,piPay:w}).handoff,k=genCase3(9,1,B0,{from:h}),q=grade3(k,perfect3(k)).handoff.pi;expect([q.pay,q.piPay]).toEqual([p.pay,w])}}
+ /* a saved handoff from before has no deal: nothing breaks */
+ const c=genCase2(3,0,B0),{agreed:_,...old}=grade2(c,perfect2(c,'en')).handoff,c3=genCase3(9,1,B0,{from:old});expect('agreed' in c3.pi).toBe(false);expect(grade3(c3,perfect3(c3)).score).toBe(100)});

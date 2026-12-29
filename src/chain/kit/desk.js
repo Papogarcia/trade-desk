@@ -4,6 +4,7 @@
    bandeja con la lista del día y el sello, la llegada a la etapa, el teléfono, las reglas con su fuente y la
    solución paso a paso para la clase (teclado ← →). Cada etapa aporta sus vistas, apps y eventos; el resto es igual
    para todas, así el estudiante siempre encuentra el puesto en el mismo orden. */
+import {putWip} from './wip.js';
 import {store} from '../../core/store.js';
 import {app,esc} from '../../core/util.js';
 import {L} from '../../i18n/i18n.js';
@@ -34,6 +35,7 @@ const strip=s=>String(s||'').replace(/<[^>]+>/g,'');
 export {num,near,money,int} from './num.js';
 
 const KCSS=`<style>
+@media(max-height:500px){.dkRoom .dkTray{position:static}.dkRoom .dkJuan{display:none}}
 .kPill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:99px;background:#eef2f6;border:1px solid #c3ccd7;font:600 12px Inter;color:#1b2430}
 .kTbl{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}.kTbl th,.kTbl td{border:1px solid #d3dae3;padding:6px 7px;text-align:left;vertical-align:middle}.kTbl th{background:#e8edf3;font-size:12px}
 .kTbl td.n{font:600 13.5px 'IBM Plex Mono',monospace;white-space:nowrap;text-align:right}.kTbl tr.k-sub td{background:#f6f8fb;font-weight:700}
@@ -64,7 +66,7 @@ export function makeDesk(def){
  function chip(S){const dm=!!S.demo,C=def.chainData();
   return S.tour?L('Induction · day 1','Inducción · día 1'):S.mode==='chain'?L(`Full chain · stage ${def.n} of 9`,`Cadena completa · etapa ${def.n} de 9`):dm?L('Solution · step','Solución · paso')+` ${S.demo.i+1}/${S.demo.n}`:L('Practice · case','Práctica · caso')+` ${C.idx+1}`}
 
- function vDesk(){const S=st(),c=S.c,u=S.ui,dm=!!S.demo,tip=juanTip(S)||['',''];
+ function vDesk(){keepCaret();const S=st(),c=S.c,u=S.ui,dm=!!S.demo,tip=juanTip(S)||['',''];
   const apps=def.apps.map(([k,n,col,bd])=>[k,n,col,bd?bd(S):0]);const unread=apps.reduce((a,x)=>a+(x[0]==='mail'?x[3]:0),0);
   const cnt=def.counter?def.counter(S):null,arrive=!dm&&!u.arrived;
   const view=u.doc&&def.views[u.doc]?def.views[u.doc](S):`<div class="dkPaper" style="max-width:560px"><h3>${L('Your desk','Tu escritorio')}</h3><p class="dkHint" style="font-size:14px">${T(def.emptyDesk)}</p></div>`;
@@ -72,7 +74,7 @@ export function makeDesk(def){
   const w0=document.querySelector('.dkRoom[data-stage="'+def.n+'"] .dkWin'),pg=u.app+'|'+(u.mail||''),top=w0&&w0.dataset.pg===pg?w0.scrollTop:0;
   app.innerHTML=CSS+DCSS+KCSS+(def.css||'')+`<main class="cz dkRoom ${dm||S.tour?'demo':''}" data-stage="${def.n}">
   <div class="dkScene ${store.sceneBig?'big':''}"><div class="dkView"><canvas class="stlive" data-scene="${def.scene}" aria-hidden="true"></canvas></div>${sceneBtn()}
-   <div class="dkPlaque czTop"><button class="dkIco" id="czBk" aria-label="${dm?L('Exit the solution','Salir de la solución'):L('Exit (the case is lost)','Salir (se pierde el caso)')}" title="${dm?L('Exit the solution','Salir de la solución'):L('Exit','Salir')}">‹</button>
+   <div class="dkPlaque czTop"><button class="dkIco" id="czBk" aria-label="${dm?L('Exit the solution','Salir de la solución'):L('Exit','Salir')}" title="${dm?L('Exit the solution','Salir de la solución'):L('Exit','Salir')}">‹</button>
     <span class="role"><b>${esc(T(def.role))}</b><small>${esc(def.company(c))} · <span class="chip">${chip(S)}</span></small></span><span class="sp"></span>
     <span class="dkClock" title="${L('Office time','Hora en la oficina')}">${clock(u.min,def.startMin)}</span>${cnt?`<span class="dkShip">${esc(T(cnt[0]))}<b style="color:#bfe3c9">${esc(cnt[1])}</b></span>`:''}
     <button class="dkIco" id="czGuide" title="${L('Rules','Reglas')}" aria-label="${L('Rules','Reglas')}">${svgIcon('guide')}</button><button class="dkIco" id="czHelp" title="${L('How to play','Cómo se juega')}" aria-label="${L('How to play','Cómo se juega')}">?</button></div>
@@ -100,26 +102,31 @@ export function makeDesk(def){
 
  /* the case in progress is saved as the student works, so a reload or a closed tab loses nothing (practice and chain) */
  const wkey='s'+String(def.n).padStart(2,'0');let wipT=0;
- function saveWip(S){if(!S||S.stg!==def.n||S.demo||S.tour||S.screen!=='desk'||!['practice','chain'].includes(S.mode)||!S.c)return;clearTimeout(wipT);
-  wipT=setTimeout(()=>{if(S.screen!=='desk'||S.stg!==def.n||S.stamping)return;try{const C=chainData(),D=C[wkey]||(C[wkey]={});const u=S.ui;D.wip={mode:S.mode,c:S.c,ans:S.ans,ui:{seen:u.seen,app:u.app,doc:u.doc,pane:u.pane,mail:u.mail,min:u.min,hints:u.hints,inhShut:!!u.inhShut,arrived:true},t0:S.t0,saved:Date.now()};saveG()}catch(e){}},300)}
+ const wipable=S=>S&&S.stg===def.n&&!S.demo&&!S.tour&&S.screen==='desk'&&['practice','chain'].includes(S.mode)&&S.c&&!S.stamping;
+ function writeWip(S){if(!wipable(S))return;try{const C=chainData(),D=C[wkey]||(C[wkey]={});const u=S.ui;putWip(D,{mode:S.mode,c:S.c,ans:S.ans,ui:{seen:u.seen,app:u.app,doc:u.doc,pane:u.pane,mail:u.mail,min:u.min,hints:u.hints,inhShut:!!u.inhShut,arrived:true},t0:S.t0,saved:Date.now()});saveG()}catch(e){}}
+ function saveWip(S){if(!wipable(S))return;clearTimeout(wipT);wipT=setTimeout(()=>{wipT=0;writeWip(S)},300)}
+ /* closing or reloading the page before that pause must not lose the last thing typed */
+ if(typeof window!=='undefined')window.addEventListener('pagehide',()=>{const S=st();if(wipT&&wipable(S)){clearTimeout(wipT);wipT=0;writeWip(S)}});
  /* keyboard users keep their place: after each re-render the focus goes back to the control they were on */
- let focusKey=null;
+ let focusKey=null,caret=null;
+ /* where the cursor was in the field being typed: a redraw must not send it back to the first digit */
+ const keepCaret=()=>{caret=null;const a=document.activeElement;try{if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.selectionStart!=null)caret={key:keyOf(a),s:a.selectionStart,e:a.selectionEnd}}catch(_){}};
  const ce=v=>(window.CSS&&window.CSS.escape?window.CSS.escape(v):String(v).replace(/["\\]/g,'\\$&'));
  const keyOf=el=>{if(!el||el===document.body)return null;if(el.id)return '#'+ce(el.id);for(const k of ['offer','sym','room','km','app','obj','mail','les','pane','flag','fix','tk','rq'])if(el.dataset&&el.dataset[k]!=null)return `[data-${k}="${ce(el.dataset[k])}"]`;
   if(el.name&&el.value!=null&&el.tagName==='INPUT')return `input[name="${ce(el.name)}"][value="${ce(el.value)}"]`;return null};
  if(typeof document!=='undefined')document.addEventListener('focusin',e=>{const S=st();if(S&&S.stg===def.n&&S.screen==='desk'&&e.target.closest&&e.target.closest('.cz'))focusKey=keyOf(e.target)});
- function restoreFocus(S){if(!focusKey||S.screen!=='desk')return;const a=document.activeElement;if(a&&a!==document.body&&a.isConnected)return;const el=document.querySelector(focusKey);if(el&&!el.disabled)try{el.focus({preventScroll:true})}catch(_){}}
+ function restoreFocus(S){if(!focusKey||S.screen!=='desk')return;const a=document.activeElement;if(a&&a!==document.body&&a.isConnected)return;const el=document.querySelector(focusKey);if(el&&!el.disabled)try{el.focus({preventScroll:true});if(caret&&caret.key===focusKey&&el.setSelectionRange)el.setSelectionRange(Math.min(caret.s,el.value.length),Math.min(caret.e,el.value.length))}catch(_){}}
  function refresh(S){saveWip(S);if(S.tour)tourCheck(S);const b=document.getElementById('seal');if(b)b.disabled=!ready(S)||!!S.demo;
   const s2=document.querySelector('.dkSteps');if(s2)s2.innerHTML=steps(S).map(([k,n,y])=>`<span class="${y?'y':''}">${esc(T(n))}</span>`).join('');
   const n=document.querySelector('.dkNow');if(n)n.innerHTML=nowLine(S);if(def.onRefresh)def.onRefresh(S)}
 
  function wire(S){const u=S.ui,on=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};
-  on('czBk',()=>{if(S.tour){quitTour(S);return}if(S.demo){exitDemo(S);return}A.select();modal(`<h2>${L('Leave this case?','¿Salir de este caso?')}</h2><p>${['practice','chain'].includes(S.mode)?L('Your work is saved: you can continue this case later from the stage menu.','Tu trabajo queda guardado: puedes seguir este caso después desde el menú de la etapa.'):L('The case is not saved. You can start a new one any time.','El caso no se guarda. Puedes empezar otro cuando quieras.')}</p>`,L('Leave','Salir'),()=>{endTour(S);S.screen='hub';render()},L('Stay','Quedarme'),{safe:true})});
+  on('czBk',()=>{if(S.tour){quitTour(S);return}if(S.demo){exitDemo(S);return}A.select();modal(`<h2>${L('Leave this case?','¿Salir de este caso?')}</h2><p>${['practice','chain'].includes(S.mode)?store.noSave?L('This browser is not saving your progress: if you leave, this case is lost.','Este navegador no está guardando tu avance: si sales, este caso se pierde.'):L('Your work is saved: you can continue this case later from the stage menu.','Tu trabajo queda guardado: puedes seguir este caso después desde el menú de la etapa.'):L('The case is not saved. You can start a new one any time.','El caso no se guarda. Puedes empezar otro cuando quieras.')}</p>`,L('Leave','Salir'),()=>{endTour(S);S.screen='hub';render()},L('Stay','Quedarme'),{safe:true})});
   document.querySelectorAll('[data-pane]').forEach(b=>{if(b.tagName==='BUTTON')b.onclick=()=>{u.pane=b.dataset.pane;A.select();render()}});
   document.querySelectorAll('[data-obj]').forEach(b=>b.onclick=()=>{const k=b.dataset.obj;if(k==='phone'){callJuan(S);return}u.doc=u.doc===k?null:k;if(u.doc)u.seen[k]=true;spend(S,1);A.paper();render()});
   document.querySelectorAll('[data-app]').forEach(b=>b.onclick=()=>{u.app=b.dataset.app;if(u.app==='mail'){u.mail=null;u.reply=false}u.seen['app:'+u.app]=true;A.tick();render()});
-  document.querySelectorAll('[data-mail]').forEach(b=>b.onclick=()=>{u.mail=b.dataset.mail;if(!u.seen[u.mail])spend(S,2);u.seen[u.mail]=true;A.paper();render()});
-  on('mBack',()=>{u.mail=null;u.reply=false;render()});on('mReply',()=>{u.reply=true;render();const t=document.querySelector('#em,.dkCompose input,.dkCompose select');if(t&&!t.readOnly)t.focus()});
+  document.querySelectorAll('[data-mail]').forEach(b=>b.onclick=()=>{u.mail=b.dataset.mail;if(!u.seen[u.mail])spend(S,2);u.seen[u.mail]=true;A.paper();render();const bk=document.getElementById('mBack');if(bk)bk.focus({preventScroll:true})});
+  on('mBack',()=>{const k=u.mail;u.mail=null;u.reply=false;render();const m=document.querySelector(`[data-mail="${ce(k||'')}"]`);if(m)m.focus({preventScroll:true})});on('mReply',()=>{u.reply=true;render();const t=document.querySelector('#em,.dkCompose input,.dkCompose select');if(t&&!t.readOnly)t.focus()});
   {const d=document.getElementById('kInh');if(d)d.ontoggle=()=>{u.inhShut=!d.open;saveWip(S)}}
   on('seal',()=>{if(ready(S)&&!S.demo)def.seal()});on('czGuide',()=>rulesModal());on('czHelp',()=>helpModal());
   if(!S.demo)def.wire(S,()=>refresh(S));

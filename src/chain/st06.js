@@ -88,7 +88,7 @@ function viewFile(S){const c=S.c,ex=(id,t,no,note)=>`<tr><td>${t}</td><td>${no?`
  <table class="pkT"><tr><th>${L('Document','Documento')}</th><th>${L('Number','Número')}</th><th>${L('Note','Nota')}</th></tr>
   ${ex('inv',L('Commercial invoice','Factura comercial'),c.doc.invNo,L('issued in stage 4','expedida en la etapa 4'))}
   ${ex('mandate',L('Power of attorney (mandato) to the agency','Mandato a la agencia de aduanas'),'MAN-0412',L('in force','vigente'))}
-  ${c.permits.fito?ex('fito',L('ICA phytosanitary certificate for export','Certificado fitosanitario de exportación del ICA'),c.permits.fito,L(`for invoice ${c.doc.invNo}`,`para la factura ${c.doc.invNo}`)):''}
+  ${c.permits.fito?ex('fito',L('ICA phytosanitary certificate for export','Certificado fitosanitario de exportación del ICA'),c.permits.fito,L(`for invoice ${esc(c.doc.invNo)}`,`para la factura ${esc(c.doc.invNo)}`)):''}
   ${c.permits.fnc?ex('fnc',L('Coffee Federation: export notice, contribution, re-weighing and quality sample','Federación Nacional de Cafeteros: anuncio de exportación, contribución, repeso y muestra de calidad'),c.permits.fnc,L('procedures done','trámites hechos')):''}
   ${ex('reg',L('Registration with the anti-narcotics police (VUCE)','Inscripción ante la Policía Antinarcóticos (VUCE)'),c.noPolice?'':c.regNo,c.noPolice?L('<b>pending</b>','<b>pendiente</b>'):L('in force; not a support of the SAE','vigente; no es soporte de la SAE'))}
   ${c.extraDocs.includes('origin')?ex('origin',L('Certificate of origin','Certificado de origen'),c.originNo,L("for the buyer's import",'para la importación del comprador')):''}

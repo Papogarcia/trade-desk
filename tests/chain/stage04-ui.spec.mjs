@@ -7,6 +7,10 @@ import {genCase3} from '../../src/chain/stage03/cases.js';
 import {grade3,perfect3} from '../../src/chain/stage03/grade.js';
 import {LATER3} from '../../src/chain/stage03/data.js';
 import {carryLater} from '../../src/chain/kit/inherit.js';
+import {genCase4} from '../../src/chain/stage04/cases.js';
+import {grade4,perfect4} from '../../src/chain/stage04/grade.js';
+import {genCase5} from '../../src/chain/stage05/cases.js';
+import {grade5,perfect5} from '../../src/chain/stage05/grade.js';
 const store=(s04={},sim='en',lang='es',extra={})=>({'tradeDesk.game':JSON.stringify({lang,chainSim:sim,mute:true,music:false,storySeen:true,slots:[null,null],chain:{induct:'2026-12-01',s00:{induct:'2026-12-01'},s04:{induct:'2026-12-01',cine:'2026-12-01',...s04},...extra}})});
 const tap=(page,mob)=>async sel=>{const el=page.locator(sel).first();if(mob)await el.tap();else await el.click()};
 const stepIs=async(page,n)=>expect(page.locator('#dkNarrBox .nCount')).toHaveText(new RegExp('(^| )'+n+'/'),{timeout:6000});
@@ -102,3 +106,36 @@ test('ronda 2: solo la casilla que no se entiende lleva aviso, las cifras largas
  for(const w of mob?[390]:[1280,1366,1920]){if(!mob)await page.setViewportSize({width:w,height:900});
   expect(await page.evaluate(()=>['in_hs','in_total','in_unit','in_qty'].filter(id=>{const i=document.getElementById(id);return i.scrollWidth>i.clientWidth+1})),'ancho '+w).toEqual([])}
  expect(e).toEqual([])});
+
+/* ---------- sabotaje, ronda 1 ---------- */
+/* a coffee shipment from the real stages 2 and 3: wrong total, a place nobody knows, CFR, and a packing list that fails the scale */
+function badChain(){const c2=genCase2(2,3,'2027-01-11',{product:'coffee'}),a2=perfect2(c2,'en');a2.term='CFR';a2.placeTxt='Airport of destination';a2.piTotal='98423.33';const g2=grade2(c2,a2);
+ const c3=genCase3(2,1,'2027-01-13',{from:g2.handoff}),a3=perfect3(c3);a3.plGross=String(+a3.plGross*1.2);const g3=grade3(c3,a3),C={};
+ carryLater(C,2,g2.later.map(k=>({k,st:LATER2[k].st,t:LATER2[k].t})));carryLater(C,3,g3.later.map(k=>({k,st:LATER3[k].st,t:LATER3[k].t})));
+ return {lastHandoff:g3.handoff,pendingLater:C.pendingLater}}
+test('sabotaje 1: CFR se puede escoger, el lugar errado se avisa, los textos mandan a la orden de compra y a la báscula, y el café va en sacos',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob),P=pane(page,mob);
+ const e=await openGame(page,{storage:store({},'en','es',badChain())});await open4(page,go);await go('#mChain');await expect(page.locator('#kInh')).toContainText(/orden de compra/);
+ let {c,p}=await X(page);expect(c.pi.term).toBe('CFR');
+ await P('desk');await go('[data-obj="pi"]');await expect(page.locator('.dkPaper')).toContainText('98,423.33');await expect(page.locator('.dkPaper')).toContainText('no es un lugar válido');
+ await go('[data-obj="pl"]');await expect(page.locator('.dkPaper')).toContainText('Sacos');await expect(page.locator('.dkPaper')).not.toContainText(/Caja|—/);
+ await P('pc');for(const id of ['po','scale','fwd','agency']){await go('[data-app="mail"]');await go(`[data-mail="${id}"]`)}
+ await expect(page.locator('.dkTray').first()).toContainText('orden de compra');await expect(page.locator('.dkTray').first()).toContainText('báscula');
+ await go('[data-app="inv"]');await fillInv(page,p);await expect(page.locator('#selTerm4')).toHaveValue('CFR');p=(await X(page)).p;
+ /* the mistakes the texts used to send to: the wrong pro forma and the packing list */
+ await fill(page,'#in_total','98423.33');await fill(page,'#in_gross',String(c.pl.gross));await fill(page,'#in_place','Airport of destination');
+ await go('[data-app="origin"]');await go(`input[name=org][value=${p.origin}]`);await go('[data-app="review"]');for(const k of c.errs)await go(`[data-flag="${k}"]`);
+ await go('[data-app="send"]');for(const k of c.errs)await fill(page,`input[data-fix="${k}"]`,p.fix[k]);await fill(page,'#note4',p.note);await go('#sendFix');await go('#seal');
+ await expect(page.locator('.z-score .z-big')).toHaveText('88',{timeout:6000});const all=(await page.locator('.z-item').allInnerTexts()).join('\n');
+ expect(all).toContain('orden de compra');expect(all).toContain('manda el último pesaje');expect(all).toContain('La proforma traía Airport of destination');expect(all).not.toContain('proforma final');
+ await go('#czSol');await stepIs(page,1);expect(e).toEqual([])});
+
+test('sabotaje 1: un caso guardado con la prueba de origen vieja se retoma con la tabla de hoy',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob);
+ let c;for(let s=1;;s++){c=genCase4(s,1,'2027-01-15');if(c.dest==='jp'&&c.product==='rose')break}c.origin='gsp';
+ const e=await openGame(page,{storage:store({idx:3,wip:{mode:'practice',c,ans:{},ui:{}}})});await open4(page,go);await go('#mPractice');await go('#mOk');await expect(page.locator('.dkTray').first()).toBeVisible();
+ const {p}=await X(page);expect(p.origin).toBe('none');expect(await page.evaluate(()=>{const S=window.__td.chainState(),g=window.__td.s04.grade(S.c,window.__td.s04.perfect(S.c));return g.score})).toBe(100);expect(e).toEqual([])});
+
+test('sabotaje 1: un número de factura con HTML no entra como etiqueta en la etapa 6',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob);
+ const c=genCase4(7,1,'2027-01-15',{product:'rose',buyer:'b1'}),g4=grade4(c,{...perfect4(c),invNo:'FV<img src=x onerror="window.__pwn=1">'}),c5=genCase5(7,1,'2027-01-18',{from:g4.handoff}),h=grade5(c5,perfect5(c5,'en')).handoff;expect(h.invNo).toContain('<IMG');
+ const e=await openGame(page,{storage:store({},'en','es',{lastHandoff:h,s05:{induct:'x',cine:'x'},s06:{induct:'x',cine:'x'}})});await go('#press');await go('#chainBtn');await go('.czSt[data-st="6"]');await go('#mChain');await expect(page.locator('.dkTray').first()).toBeVisible();
+ let fito=false;for(const o of await page.locator('.dkObj').evaluateAll(x=>x.map(y=>y.dataset.obj)))if(o!=='phone'){const el=page.locator(`.dkObj[data-obj="${o}"]`);await el.click();fito=fito||/fitosanitario/i.test(await page.locator('.dkPaper').innerText())&&/FV<IMG/.test(await page.locator('.dkPaper').innerText());expect(await page.locator('img[src="X" i]').count(),o).toBe(0)}
+ expect(fito).toBe(true);expect(await page.evaluate(()=>window.__pwn)).toBeUndefined();expect(e).toEqual([])});

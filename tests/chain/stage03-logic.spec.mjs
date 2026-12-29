@@ -2,7 +2,7 @@
    Responde con pruebas la sección G de la etapa 3 en docs/RUBRICA-ETAPAS.md que no necesita pantalla (G2–G5). */
 import {test,expect} from '@playwright/test';
 import {genCase3,tourCase3,demoCase3,plan,planWith,okOffer,bestOffer} from '../../src/chain/stage03/cases.js';
-import {val,unread,destOk} from '../../src/chain/stage03/grade.js';
+import {val,unread,destOk,isAmb,prOf3} from '../../src/chain/stage03/grade.js';
 import {grade3,perfect3,emptyAns3,expected3,MAX3} from '../../src/chain/stage03/grade.js';
 import {PRODUCTS2,PACK3,PALLETS3,PLAN3,planFor,RULE3,WHY3,SRC3,RULE_SRC3,LATER3,tempRange,roomOf} from '../../src/chain/stage03/data.js';
 import {genCase2} from '../../src/chain/stage02/cases.js';
@@ -97,7 +97,7 @@ test('dificultad por escalones: primero lotes claros y sin cambios; después lot
  let edge=0,ev=0,hardEdge=0;const subtle=new Set(['noTreat','noCountry','badCode','hand']);
  for(let i=0;i<400;i++){const a=genCase3(i,0,B),b=genCase3(i,3,B);expect(a.lotKind).not.toBe('edge');expect(a.event).toBeUndefined();expect(['noMark','hand','sticker']).toContain(a.offers.find(o=>o.type==='wood'&&o.fault!=='none').fault);
   expect(subtle.has(b.offers.find(o=>o.type==='wood'&&o.fault!=='none').fault)).toBe(true);if(b.lotKind==='edge')hardEdge++;if(b.event)ev++}
- expect(hardEdge).toBeGreaterThan(150);expect(ev).toBeGreaterThan(200)});
+ /* the exact limit still comes out, but no longer in most cases (copying Ac paid) */expect(hardEdge).toBeGreaterThan(40);expect(ev).toBeGreaterThan(200)});
 
 test('el cambio de altura a mitad del turno obliga a rehacer camas, estibas, peso y lista',()=>{let n=0;
  for(let i=0;i<600;i++){const c=genCase3(i,3,B);if(!c.event)continue;n++;const old=perfect3({...c,event:undefined}),g=grade3(c,perfect3(c));expect(g.score).toBe(100);
@@ -188,3 +188,31 @@ test('unidades en inglés: kilograms, centimeters, degrees',()=>{
  expect(unread({temp:'46 degrees F'},'temp')).toBe(true)});
 test('destino del rótulo: Pearson International vale; London (Ontario) y un aeropuerto en carga marítima no',()=>{
  expect(destOk({mode:'air',destPlace:'Toronto (YYZ)'},'Pearson International Airport')).toBe(true);expect(destOk({mode:'air',destPlace:'London Heathrow (LHR)'},'London, Ontario')).toBe(false);expect(destOk({mode:'sea',destPlace:'Montreal, QC'},'Montreal Airport')).toBe(false)});
+
+/* ---------- sabotaje ronda 1 ---------- */
+test('sabotaje 3-4: el relevo de un lote retenido dice que se reinspeccionó; el aceptado no',()=>{let h=0;
+ for(let i=0;i<200;i++){const c=genCase3(40+i,i%4,B),g=grade3(c,perfect3(c));expect(g.handoff.reinspected).toBe(!g.handoff.released);if(g.handoff.reinspected)h++}expect(h).toBeGreaterThan(40)});
+test('sabotaje 3-5: «ambiente», «ambient» y «amb» valen como el botón; en la bodega seca también 15–25 °C',()=>{const c=genCase3(5,0,B,{product:'coffee',event:false}),p=perfect3(c),sc=(t,room='dry')=>grade3(c,{...p,temp:t,room}).parts.cold;
+ for(const t of ['amb','ambiente','Ambient','AMB.','temperatura ambiente','15','18','25 °C','20,5']){expect([t,sc(t)]).toEqual([t,15]);expect(unread({temp:t},'temp')).toBe(false)}
+ for(const t of ['14','26','5','','frío'])expect([t,sc(t)]).toEqual([t,8]);expect(unread({temp:'frío'},'temp')).toBe(true);
+ expect(sc('18','fruit')).toBe(3);expect(grade3(c,{...p,temp:'5'}).items.find(i=>i.id==='temp').why).toBe('ambient');expect(grade3(c,{...p,temp:'Ambiente'}).handoff.temp).toBe('amb');
+ const r=genCase3(5,0,B,{product:'rose',event:false});expect(grade3(r,{...perfect3(r),temp:'ambiente'}).parts.cold).toBe(8);expect(isAmb('ambientes fríos')).toBe(false)});
+test('sabotaje 3-6: un relevo dañado se repara y se puede jugar a 100; uno sano no cambia',()=>{const ok={stage:2,po:'PO-1',product:'rose',qty:100,mode:'air',term:'FCA',place:'bog',destPlace:'Miami (MIA)',dest:'us',buyer:'b6',ship:'2027-01-20'};
+ const g=genCase3(9,1,B,{from:ok});expect([g.qty,g.dest,g.destPlace,g.buyer,g.ship,g.patched]).toEqual([100,'us','Miami (MIA)','b6','2027-01-20',undefined]);
+ for(const bad of [{qty:0},{qty:-5},{qty:null},{qty:undefined},{qty:NaN},{qty:'x'},{qty:.2},{dest:undefined},{dest:'zz'},{dest:null,destPlace:null},{dest:'constructor'},{buyer:undefined},{buyer:'zz'},{buyer:null,dest:null,qty:null,ship:null},{ship:'x'},{destPlace:7}]){
+  const c=genCase3(9,1,B,{from:{...ok,...bad}});expect(c.product).toBe('rose');expect(c.ref).toBe('PO-1');expect(Number.isInteger(c.qty)&&c.qty>0).toBe(true);expect(c.destPlace).toMatch(/\(\w{3}\)/);expect(c.ship).toMatch(/^\d{4}-/);expect([JSON.stringify(bad),grade3(c,perfect3(c)).score]).toEqual([JSON.stringify(bad),100])}});
+test('sabotaje 3-8: más del doble de las estibas necesarias es error grave y pierde el crédito por arrastre',()=>{let n=0;
+ for(let i=0;i<400;i++){const c=genCase3(3+i,i%5,B),p=perfect3(c),X=expected3(c,p),kg=PRODUCTS2[c.product].kg,ta=PALLETS3[X.pal].tare,w=c.qty*(kg+ta);if(c.qty<=2*X.pallets)continue;n++;
+  const g=grade3(c,{...p,perLayer:'1',layers:'1',perPallet:'1',pallets:String(c.qty),full:String(kg+ta),plPallets:String(c.qty),plGross:String(w)});expect(g.parts.plan).toBe(0);expect(g.wastePal).toBe(true);expect(g.serious).toBe(true);expect(g.score).toBeLessThan(75)}
+ expect(n).toBeGreaterThan(300);
+ /* one wrong figure whose plan stays under the double keeps its carried credit */
+ const c=genCase3(8,0,B,{product:'cosmetic',qty:40,maxH:160,event:false,offers:{cheap:'wood',fault:'hand'}}),p=perfect3(c),X=expected3(c,p),pp=X.perLayer*(X.layers-1),k=Math.ceil(c.qty/pp),g=grade3(c,{...p,layers:String(X.layers-1),perPallet:String(pp),pallets:String(k),full:String(pp*PRODUCTS2.cosmetic.kg+PALLETS3[X.pal].tare)});
+ expect(k).toBeLessThanOrEqual(2*X.pallets);expect(g.wastePal).toBe(false);expect(g.parts.plan).toBe(20)});
+test('sabotaje 3-10: copiar Ac de la tabla y aceptar acierta como mucho en el 30 % de los casos, y el límite sigue saliendo',()=>{
+ for(const i of [0,1,2,3]){let ac=0,rej=0,zero=0;const N=2000;for(let s=1;s<=N;s++){const c=genCase3(s,i,B);if(c.defective===c.plan.ac)ac++;if(c.defective>c.plan.ac)rej++;if(!c.defective)zero++}
+  expect(ac/N).toBeLessThan(.3);expect(rej/N).toBeGreaterThan(.25);expect(rej/N).toBeLessThan(.6);if(i)expect(ac/N).toBeGreaterThan(.15)}});
+test('sabotaje 3-11: en peso por caja, medidas y temperatura un solo separador es decimal',()=>{
+ for(const [k,v,n] of [['lGross','8,500',8.5],['lGross','8.500 kg',8.5],['lNet','7,100',7.1],['lL','50,000',50],['lH','30.000 cm',30],['temp','0,500',.5],['temp','5.250 °C',5.25]])expect([k,v,val({[k]:v},k)]).toEqual([k,v,n]);
+ expect(val({plGross:'1.250'},'plGross')).toBe(1250)});
+test('sabotaje 3-14: el código del profesor lleva el producto',()=>{const c=genCase3(4,1,B);expect(prOf3(c)).toBe(c.product)});
+test('sabotaje: 5.000 casos perfectos de la etapa 3 dan 100 sin consecuencias',()=>{for(let i=0;i<5000;i++){const c=genCase3(3+i*7,i%9,B),g=grade3(c,perfect3(c));if(g.score!==100||g.later.length||g.serious)throw new Error(`caso ${i}: ${g.score} ${g.miss} ${g.later}`)}});

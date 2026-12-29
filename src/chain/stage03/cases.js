@@ -23,8 +23,9 @@ export function bestOffer(c){return c.offers.filter(okOffer).sort((a,b)=>a.price
 
 /* the inspector's log: one line per defect found; some units carry two defects; minor defects do not count */
 function inspection(r,c,pl){const fam=DEFECTS3[PACK3[c.product].defects],pick=a=>a[Math.floor(r()*a.length)];
- /* the true number of defective units, around the acceptance number so the decision is real */
- const kind=c.lotKind,d=kind==='accept'?Math.max(0,pl.ac-Math.floor(r()*Math.min(2,pl.ac+1))):kind==='edge'?pl.ac:pl.re+Math.floor(r()*2);
+ /* the true number of defective units: an accepted lot has any number from 0 to Ac (copying Ac from the table must not
+    pay), «edge» is exactly Ac and a rejected lot has Re or one more */
+ const kind=c.lotKind,d=kind==='accept'?Math.floor(r()*(pl.ac+1)):kind==='edge'?pl.ac:pl.re+Math.floor(r()*2);
  const dd=Math.min(d,pl.n),units=new Set();while(units.size<dd)units.add(1+Math.floor(r()*pl.n));
  const minors=new Set();const nMin=Math.min(2+Math.floor(r()*3),pl.n-dd);while(minors.size<nMin){const u=1+Math.floor(r()*pl.n);if(!units.has(u))minors.add(u)}
  const log=[];[...units].forEach((u,i)=>{log.push({u,d:pick(fam.maj),maj:true});if(i%3===1)log.push({u,d:pick(fam.min),maj:false});if(i%4===2)log.push({u,d:pick(fam.maj),maj:true})});
@@ -56,22 +57,26 @@ export function genCase3(seed,idx,base,opt={}){const r=rng(seed*7919+idx*104729+
  const diff=opt.diff!=null?opt.diff:Math.min(3,Math.max(0,idx|0));
  const from=opt.from&&opt.from.stage===2&&PRODUCTS2[opt.from.product]?opt.from:null;
  const product=opt.product||(from?from.product:pick(ORDER)),p=PRODUCTS2[product],k=PACK3[product];
- const bId=opt.buyer||(from?from.buyer:pick(BUYERS2.filter(b=>buyerFits(b,product))).id),buyer=BUYERS2.find(b=>b.id===bId)||BUYERS2[0],dest=from?from.dest:buyer.dest;
+ /* a chain shipment that lost its buyer, destination or quantity (an old or damaged save) gets them from the usual buyer,
+    as stage 4 does; what is fine stays as it came */
+ const fDest=from&&Object.hasOwn(DESTS2,String(from.dest))?from.dest:null,fQty=from&&Number.isFinite(from.qty)&&Math.round(from.qty)>0?Math.round(from.qty):null;
+ const bId=opt.buyer||(from?from.buyer:pick(BUYERS2.filter(b=>buyerFits(b,product))).id),buyer=BUYERS2.find(b=>b.id===bId)||from&&BUYERS2.find(b=>b.dest===fDest&&buyerFits(b,product))||BUYERS2[0],dest=fDest||buyer.dest;
  const mode=p.mode;
- let qty=opt.qty||(from?from.qty:product==='coffee'?pick([250,275,300]):product==='candy'?pick([700,900,1100]):product==='rose'?pick([60,80,100,120]):product==='swim'||product==='cosmetic'?pick([30,40,50]):pick([200,250,300,400]));
+ let qty=opt.qty||fQty||(product==='coffee'?pick([250,275,300]):product==='candy'?pick([700,900,1100]):product==='rose'?pick([60,80,100,120]):product==='swim'||product==='cosmetic'?pick([30,40,50]):pick([200,250,300,400]));
  /* the inspection lot must fall in the plan table: the lot is the shipment, in inspection units */
  /* the inspection lot is the shipment in inspection units; the plan table covers 16 to 10,000 (a huge chain order is inspected in boxes) */
  let lot=qty*k.per;if(lot>10000&&!from){qty=Math.floor(10000/k.per);lot=qty*k.per}
  const iuBox=lot>10000;if(iuBox)lot=Math.min(10000,qty);
  const [h0,h1]=MAXH3[mode],maxH=opt.maxH||(h0+Math.round(r()*(h1-h0)/10)*10);
  const aqls=AQLS3.filter(a=>planFor(lot,a)),aql=opt.aql&&planFor(lot,opt.aql)?opt.aql:pick(aqls.includes('2.5')?['2.5','2.5','1.5','4.0'].filter(a=>aqls.includes(a)):aqls);
- const pl=planFor(lot,aql),lotKind=opt.lotKind||pick(diff===0?['accept','reject']:diff===1?['accept','accept','edge','reject']:['accept','edge','edge','reject']);
+ const pl=planFor(lot,aql),lotKind=opt.lotKind||pick(diff===0?['accept','reject']:diff===1?['accept','accept','accept','edge','reject','reject']:['accept','accept','accept','edge','reject','reject','reject']);
  const c={diff,iuBox,ref:from&&from.po?from.po:`PO-2027-${String(410+idx*5+Math.floor(r()*4)).padStart(3,'0')}`,base,product,buyer:buyer.id,dest,mode,qty,lot,maxH,aql,lotKind,
-  destPlace:from&&from.destPlace?from.destPlace:(mode==='air'?DESTS2[dest].air:DESTS2[dest].sea),term:from?from.term:null,ship:from&&from.ship?from.ship:addDays(base,mode==='air'?5:14),
+  destPlace:fDest&&typeof from.destPlace==='string'&&from.destPlace?from.destPlace:(mode==='air'?DESTS2[dest].air:DESTS2[dest].sea),term:from?from.term:null,ship:from&&/^\d{4}-\d{2}-\d{2}$/.test(from.ship)?from.ship:addDays(base,mode==='air'?5:14),
   mark:buyer.co.split(/\s+/)[0].toUpperCase().replace(/[^A-Z]/g,'').slice(0,8)+'/'+(dest.toUpperCase()),fromChain:!!from};
+ if(from&&(!fDest||!fQty||!BUYERS2.some(b=>b.id===from.buyer)))c.patched=true;
  c.offers=offers(r,opt.offers,diff);
  const ins=inspection(r,c,pl);c.defective=ins.defective;c.log=ins.log;c.plan=pl;
- if(from)c.pi={total:from.total,unitPrice:from.unitPrice,term:from.term,place:from.place,placeTxt:from.placeTxt,pay:from.pay,freight:from.freight,premium:from.premium,hs:from.hs,cond:from.cond};
+ if(from)c.pi={total:from.total,unitPrice:from.unitPrice,term:from.term,place:from.place,placeTxt:from.placeTxt,pay:from.pay,freight:from.freight,premium:from.premium,hs:from.hs,cond:from.cond,...(from.agreed?{agreed:from.agreed}:{}),...(from.piPay?{piPay:from.piPay}:{})};
  if(from){c.carry={termOk:from.termOk!==false,priceOk:from.priceOk!==false,payOk:from.payOk!==false,insOk:from.insOk!==false,piOk:from.piOk!==false}}
  /* mistake of stage 2 in the full chain: the pro forma declared another number of boxes and the buyer repeats it */
  if(from&&(opt.inherit||[]).includes('piBox')&&Number.isFinite(from.piQty)&&from.piQty>0&&from.piQty!==qty)c.piQty=from.piQty;

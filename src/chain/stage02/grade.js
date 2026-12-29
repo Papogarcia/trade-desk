@@ -19,8 +19,8 @@ const r2=n=>Math.round(n*100)/100;
 export const placesOk=(c,term)=>term==='EXW'?['farm']:term==='FCA'?[c.port,'farm']:/^F/.test(term)?[c.port]:/^[CD]/.test(term)?['dest']:[c.port];
 export const placeOk=(c,term)=>placesOk(c,term)[0];
 /* the typed Incoterm correction: the mode word, the rule quoted (valid and the one on the quote) and the rule asked */
-export const fixOk=(c,m,term)=>{if(!m||m.term!=='fix')return false;const w=String(m.tMode||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),air=/\b(air|airplane|aeroplane|plane|aircraft|avion|aereo|aerea)\b/.test(w),sea=/\b(sea|ship|ocean|vessel|barco|buque|mar|maritime|maritimo|maritima)\b/.test(w);
- const ok=c.mode==='air'?air&&!sea:sea&&!air,r=String(m.tRule||'').trim().toUpperCase(),q=String(m.tAsk||'').trim().toUpperCase();const T=termsOk(c.mode,c.want);return ok&&T.includes(r)&&(r===String(term||'').toUpperCase()||!T.includes(term))&&q===c.askTerm};
+export const fixOk=(c,m,term)=>{if(!m||m.term!=='fix')return false;const w=String(m.tMode||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),air=/\b(air|airplanes?|aeroplanes?|planes?|aircraft|airfreight|flights?|avion|aviones|aereo|aerea|aire|vuelos?)\b/.test(w),sea=/\b(sea|ships?|ocean|vessels?|barcos?|buques?|mar|maritime|maritimo|maritima)\b/.test(w);
+ const ok=c.mode==='air'?air&&!sea:sea&&!air,rule=v=>String(v||'').toUpperCase().replace(/[^A-Z]/g,''),r=rule(m.tRule),q=rule(m.tAsk);const T=termsOk(c.mode,c.want);return ok&&T.includes(r)&&(r===String(term||'').toUpperCase()||!T.includes(term))&&q===c.askTerm};
 /* a lead time may carry its unit: «14», «14 days», «14 días» */
 export const days=v=>{const m=/^\s*(\d+)\s*(days?|d[ií]as?|d)?\.?\s*$/i.exec(String(v==null?'':v));return m?Number(m[1]):NaN};
 export const ownOk=(c,a,m)=>ownOk0(c,a,m,condOk);
@@ -106,7 +106,11 @@ export function grade2(c,a){const X=expected2(c,a.term),items=[],miss=new Set(),
  const res=outcome(c,a);
  /* errors that no total can hide behind «excellent» */
  const serious=!tOk||floorBroken||rude||low||piFar;
- const handoff={stage:2,piQty:num(a.piQty)>0?num(a.piQty):null,profit:res.profit,buyerQty:res.qty,lead:c.lead,piLead:days(a.piLead)>0?days(a.piLead):null,floorOk:!floorBroken,po:c.po||null,unitPrice:Number.isFinite(un)?un:null,freight:X.freight,premium:/CIP|CIF/.test(a.term||'')?X.premium:0,placeTxt:a.placeTxt||'',cond:(a.mail||{}).cond||null,hs:c.hs||PRODUCTS2[c.product].hs,currency:'USD',origin:'Colombia',market:c.dest,product:c.product,qty:c.qty,unit:PRODUCTS2[c.product].unit,mode:c.mode,term:a.term,place:a.place,destPlace:c.destPlace,dest:c.dest,buyer:c.buyer,total:Number.isFinite(tot)?tot:total,pay:a.pay,ship:c.ship,valid:a.piValid,termOk:tOk,insOk:c.want!=='insured'||items.find(i=>i.id==='cip').ok||!cipLow,payOk:payOK,priceOk:!low,piOk:pvOk&&ppOk};
+ /* the real deal, worked out by the game from the student's decision (not what the pro forma says): the buyer's purchase
+    order of stage 4 is written with it. Freight and insurance only when the price carries them. */
+ const dealPlace=pOk?a.place:pWant,deal={term:tOk?a.term:X.term,total,unitPrice:r2(total/c.qty),freight:c.want==='origin'?0:X.freight,premium:c.want==='insured'?X.premium:0,
+  place:dealPlace==='dest'?c.destPlace:dealPlace==='farm'?`Our plant, ${PRODUCTS2[c.product].origin[0]}`:c.portName};
+ const handoff={stage:2,agreed:deal,piPay:a.piPay||null,piQty:num(a.piQty)>0?num(a.piQty):null,profit:res.profit,buyerQty:res.qty,lead:c.lead,piLead:days(a.piLead)>0?days(a.piLead):null,floorOk:!floorBroken,po:c.po||null,unitPrice:Number.isFinite(un)?un:null,freight:X.freight,premium:/CIP|CIF/.test(a.term||'')?X.premium:0,placeTxt:a.placeTxt||'',cond:(a.mail||{}).cond||null,hs:c.hs||PRODUCTS2[c.product].hs,currency:'USD',origin:'Colombia',market:c.dest,product:c.product,qty:c.qty,unit:PRODUCTS2[c.product].unit,mode:c.mode,term:a.term,place:a.place,destPlace:c.destPlace,dest:c.dest,buyer:c.buyer,total:Number.isFinite(tot)?tot:total,pay:a.pay,ship:c.ship,valid:a.piValid,termOk:tOk,insOk:c.want!=='insured'||items.find(i=>i.id==='cip').ok||!cipLow,payOk:payOK,priceOk:!low,piOk:pvOk&&ppOk};
  return {score,max:100,parts,items,miss:[...miss],later:[...later],exp:X,handoff,serious,carried}}
 
 /* what the buyer does with the final offer and what the sale earns (game estimate, the rule is shown before deciding):
@@ -121,11 +125,13 @@ export function outcome(c,a){const asked=c.counter.d,need=r2(asked*KEEP2[c.profi
   cost=r2(P.cost+(atPlant?0:c.inland)+c.export+(c.want==='origin'?0:P.thc+P.freight)+ins)}
  return {rude,hard,asked,off,need,share,qty,sales,cost,profit:r2(sales-cost)}}
 
+export const modeWord=(c,es)=>c.mode==='air'?(es?'avión':'air'):es?'barco':'sea';
 /* everything right, for tests and the class solution */
 export function perfect2(c,elang){const X=expected2(c),a=emptyAns2(elang),f=n=>n.toFixed(2);
  Object.assign(a,{term:X.term,place:X.place,exw:f(X.exw),fca:f(X.first),frt:f(X.freight),cpt:f(X.cpt),cip:f(X.cip),pay:X.pay,maxD:X.maxD.toFixed(1),dec:X.dec,offerD:X.dec==='partial'?X.maxD.toFixed(1):''});
  a.cls='counter';
- a.mail={greet:0,term:'fix',reason:'right',tone:'polite',lead:String(c.lead),tMode:c.mode==='air'?'air':'sea',tRule:X.term,tAsk:c.askTerm,pos:X.dec,cond:X.dec==='reject'?'none':X.pay==='cia'?'adv':'vol',valid:'30'};
+ /* the Incoterm is only corrected when the buyer asked for one that does not fit */
+ a.mail={greet:0,...(X.terms.includes(c.askTerm)?{}:{term:'fix',reason:'right',tMode:modeWord(c,elang==='es'),tRule:X.term,tAsk:c.askTerm}),tone:'polite',lead:String(c.lead),pos:X.dec,cond:X.dec==='reject'?'none':X.pay==='cia'?'adv':'vol',valid:'30'};
  Object.assign(a.mail,slotsFor(c,a,a.mail,elang==='es'));
  const tot=agreed(c,a.dec,a.offerD,X.quote),unit=r2(tot/c.qty);Object.assign(a,{piQty:String(c.qty),piTotal:f(r2(unit*c.qty)),piUnit:f(unit),piValid:c.valid,piPay:X.pay,piLead:String(c.lead)});return a}
 

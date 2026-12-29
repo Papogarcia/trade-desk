@@ -1,6 +1,8 @@
 /* Cadena exportadora · etapa 3 (empaque y cadena de frío): recorridos reales en computador y en celular.
    Responde con pruebas la sección G de la etapa 3 en docs/RUBRICA-ETAPAS.md (G1, G5, G6 y parte de G2). */
 import {test,expect} from '@playwright/test';import {openGame} from '../helpers/game.mjs';
+import {genCase3} from '../../src/chain/stage03/cases.js';
+import {perfect3,expected3} from '../../src/chain/stage03/grade.js';
 const store=(s03={},sim='en',lang='es',extra={})=>({'tradeDesk.game':JSON.stringify({lang,chainSim:sim,mute:true,music:false,storySeen:true,slots:[null,null],chain:{induct:'2026-12-01',s00:{induct:'2026-12-01'},s03:{induct:'2026-12-01',cine:'2026-12-01',...s03},...extra}})});
 const tap=(page,mob)=>async sel=>{const el=page.locator(sel).first();if(mob)await el.tap();else await el.click()};
 const stepIs=async(page,n)=>expect(page.locator('#dkNarrBox .nCount')).toHaveText(new RegExp('(^| )'+n+'/'),{timeout:6000});
@@ -128,4 +130,48 @@ test('evaluación ronda 3: Juan habla del error que hubo, plan y lista distintos
  await run("a.mail.def='99'");await expect(J).toContainText('registro de inspección');await expect(J).not.toContainText('renglones');
  await run("a.qDef='99'");await expect(J).toContainText('renglones');
  await run("a.pallets=String(+a.pallets+1)");await expect(page.locator('#planList')).toContainText('el de tu lista');await expect(page.locator('.z-item')).toHaveCount(1);
+ expect(e).toEqual([])});
+
+/* ---------- sabotaje ronda 1: typed with the keyboard, key by key ---------- */
+const setCase=(page,c,ans={},app='plan')=>page.evaluate(([c,ans,app])=>{const S=window.__td.chainState();S.c=c;S.ans={...S.ans,...ans};S.ui.app=app;S.ui.mail=null;S.ui.seen={buyer:true,fwd:true,...(ans.ev?{chg:true}:{})};window.__td.render()},[c,ans,app]);
+const begin=async(page,ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob),P=pane(page,mob),e=await openGame(page,{storage:store({idx:2})});await openStage3(page,go);await go('#mPractice');await expect(page.locator('.dkScene canvas')).toBeVisible();await expect(page.locator('#dkArr')).toHaveCount(0,{timeout:9000});await P('pc');return {e,go,P}};
+
+test('sabotaje 3-1 y 3-19: las camas se teclean y se borran como cualquier casilla; los decimales se marcan',async({page},ti)=>{const {e,go}=await begin(page,ti);
+ const c=genCase3(3,0,'2026-12-29',{product:'physalis',buyer:'b4',qty:200,maxH:150,event:false}),p=perfect3(c);await setCase(page,c,{offer:p.offer});const box=page.locator('#in_layers');
+ await go('#in_layers');await page.keyboard.type('12',{delay:90});await expect(box).toHaveValue('12');await expect(page.locator('#plH')).toContainText('con 12 camas');await page.keyboard.press('Backspace');await expect(box).toHaveValue('1');await page.keyboard.press('Backspace');await expect(box).toHaveValue('');await expect(page.locator('#plH')).toBeHidden();
+ await page.keyboard.type('99',{delay:60});await expect(page.locator('#plH')).toContainText('pasa la máxima de 150 cm');await page.keyboard.press('Backspace');await page.keyboard.press('Backspace');
+ await page.keyboard.type('5,3',{delay:60});await expect(box).toHaveValue('5,3');await expect(box).toHaveClass(/k-bad/);await expect(page.locator('#plH')).toContainText('Las camas son enteras');expect(e).toEqual([])});
+
+test('sabotaje 3-1: en la inducción se teclea 12 en Camas y el paso avanza',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob),e=await openGame(page,{storage:store({induct:''})});await openStage3(page,go);await go('#mPractice');await go('#mOk');
+ await stepIs(page,1);await go('#tNext');await stepIs(page,2);await go('#tNext');await stepIs(page,3);await go('[data-app="mail"]');await go('[data-mail="buyer"]');await stepIs(page,4);await go('[data-app="mail"]');await go('[data-mail="fwd"]');const {p}=await X(page);
+ await stepIs(page,5);await go('[data-app="catalog"]');await go(`[data-offer="${p.offer}"]`);await stepIs(page,6);await go('[data-obj="specs"]');await stepIs(page,7);await go('[data-app="plan"]');await page.locator('#in_perLayer').focus();await page.keyboard.type(p.perLayer,{delay:80});
+ await stepIs(page,8);await page.locator('#in_layers').focus();await page.keyboard.type('12',{delay:120});await expect(page.locator('#in_layers')).toHaveValue('12');await stepIs(page,9);expect(e).toEqual([])});
+
+test('sabotaje 3-2: con cambio de altura (y sin él) cada paso de la solución explica la cifra que escribe en la casilla',async({page},ti)=>{const {e,go}=await begin(page,ti);
+ for(const event of [true,false]){const c=genCase3(3,2,'2026-12-29',{product:'cosmetic',buyer:'b1',qty:40,maxH:160,event}),p=perfect3(c),X=expected3(c,p);await setCase(page,c,p,'list');await go('#seal');await expect(page.locator('.z-score .z-big')).toHaveText('100',{timeout:6000});
+  await go('#czSol');const n=+(await page.locator('#dkNarrBox .nCount').textContent()).split('/')[1],K=[],V={};let chg=0;
+  for(let i=1;i<=n;i++){await stepIs(page,i);const s=await page.evaluate(()=>({k:[...document.querySelectorAll('.nKeys>span')].map(x=>x.innerText).join(' ; '),v:Object.fromEntries([...document.querySelectorAll('.dkWin input.kIn')].map(x=>[x.id.slice(3),x.value])),m:(document.querySelector('.dkRead')||{}).innerText||''}));
+   K.push(s.k);if(Object.values(s.v).some(Boolean))Object.assign(V,s.v);if(s.m.includes(String(event?c.event.maxH:'—')))chg++;
+   if(s.v.perPallet&&!s.v.full)expect(s.k).toMatch(new RegExp(`→ ${s.v.layers} ;.*= ${s.v.perPallet} ;.*→ ${s.v.pallets}$`));if(s.v.full)expect(s.k).toContain(`= ${s.v.full.replace('.',',')} kg`);if(s.v.plGross){expect(s.k).toContain(`${s.v.plPallets} estibas`);expect(s.k).toContain(s.v.plGross.replace('.',','))}
+   if(i<n)await go('#dNext')}
+  expect(V.layers).toBe(String(X.layers));expect(chg).toBe(event?1:0);if(event)expect(K.join()).toContain(`Antes 160 cm, ahora ${c.event.maxH} cm`);await go('#dQuit');await go('#czAgain');await expect(page.locator('.dkRoom')).toBeVisible();await expect(page.locator('#dkArr')).toHaveCount(0,{timeout:9000});if(ti.project.use.hasTouch&&await page.locator('.dkSwitch button[data-pane="pc"]').isVisible())await go('.dkSwitch button[data-pane="pc"]')}
+ expect(e).toEqual([])});
+
+test('sabotaje 3-4, 3-5, 3-8 y 3-14: lote retenido, «ambiente» tecleado, plan de una caja por estiba y producto en el código',async({page},ti)=>{const {e,go}=await begin(page,ti);
+ const d=genCase3(3,0,'2026-12-29',{product:'rose',lotKind:'accept',event:false}),q=perfect3(d);
+ await setCase(page,d,{...q,perLayer:'1',layers:'1',perPallet:'1',pallets:String(d.qty),plPallets:String(d.qty)},'list');await go('#seal');await expect(page.locator('#wastePal')).toContainText('error grave',{timeout:6000});await expect(page.locator('.czJuan')).toContainText('más del doble');
+ await go('#czAgain');await expect(page.locator('.dkRoom')).toBeVisible();await expect(page.locator('#dkArr')).toHaveCount(0,{timeout:9000});if(ti.project.use.hasTouch&&await page.locator('.dkSwitch button[data-pane="pc"]').isVisible())await go('.dkSwitch button[data-pane="pc"]');
+ const c=genCase3(3,2,'2026-12-29',{product:'coffee',lotKind:'reject',event:false}),p=perfect3(c);await setCase(page,c,{...p,temp:''},'cold');await page.evaluate(()=>{window.__td.chainState().mode='chain'});
+ await go('#in_temp');await page.keyboard.type('frio',{delay:30});await expect(page.locator('.dkNow')).toContainText('usa el botón Ambiente (sin frío)');for(let i=0;i<4;i++)await page.keyboard.press('Backspace');await page.keyboard.type('ambiente',{delay:30});await expect(page.locator('#in_temp')).toHaveValue('ambiente');await expect(page.locator('#in_temp')).not.toHaveClass(/k-bad/);
+ await go('#seal');await expect(page.locator('.z-score .z-big')).toHaveText('100',{timeout:6000});await expect(page.locator('.czJuan')).toContainText('Bien retenido');await expect(page.locator('main.cz')).toContainText('reinspeccionado y despachado (estimado del juego)');
+ const code=(await page.locator('#rcode').textContent()).trim().slice(5).replace(/-/g,'+').replace(/_/g,'/');expect(JSON.parse(Buffer.from(code,'base64').toString('utf8')).pr).toBe('coffee'); expect(e).toEqual([])});
+
+test('sabotaje 3-15, 3-16 y 3-20: la foto se describe sin dar la respuesta, la marca cabe en su marco y el repaso cambia de cifras',async({page},ti)=>{const {e,go}=await begin(page,ti);
+ for(const fault of ['noTreat','noCountry','hand','sticker','badCode','noMark']){await setCase(page,genCase3(3,2,'2026-12-29',{product:'rose',event:false,offers:{fault}}),{},'catalog');
+  const r=await page.evaluate(()=>[...document.querySelectorAll('.offer svg')].map(s=>({a:s.getAttribute('aria-label'),x:Math.max(0,...[...s.querySelectorAll('text')].filter(t=>!/Comic/.test(t.getAttribute('font-family'))).map(t=>{const b=t.getBBox();return b.x+b.width}))})));
+  expect(r.length).toBe(4);for(const x of r){expect(x.a).toMatch(/^Foto: /);expect(x.a).not.toMatch(/falta|válid|complet|código ISO|no es/i);expect(x.x).toBeLessThan(93)}}
+ await go('#czBk');await go('#mOk');const rules=['layers','pallets','cheap','aql'];
+ for(const rule of rules){const seen=new Set();for(let i=0;i<4;i++){await page.evaluate(k=>{window.__td.G.chain.s03.nb={[k]:9}},rule);await go('#czProg');await go('#czReview');
+   const o=await page.locator('.z-opt').allTextContents();expect(o.length).toBe(3);expect(new Set(o).size).toBe(3);seen.add(await page.locator('.czCard p').first().textContent()+o.slice().sort().join());await go('#czBk')}
+  expect([rule,seen.size>1]).toEqual([rule,true])}
  expect(e).toEqual([])});

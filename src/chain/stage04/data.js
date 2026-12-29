@@ -22,8 +22,10 @@ export const ORIGIN_ORDER4=['apc','bsf459','invDecl','eur1','gsp','none'];
    other fruit of 0810.90 is not in the GSP list. Not confirmed for candies and rose plants: both answers are accepted there. */
 export const JP4={gulupa:'gsp',physalis:'noGsp',swim:'noGsp',coffee:'free',cosmetic:'free',candy:'open',fl_roseplant:'open'};
 export const jpKind=p=>JP4[p]||'free';
-export const originOk4=(c,v)=>v===c.origin||c.dest==='jp'&&jpKind(c.product)==='open'&&(v==='gsp'||v==='none');
+export const originOk4=(c,v)=>v===originNow(c)||c.dest==='jp'&&jpKind(c.product)==='open'&&(v==='gsp'||v==='none');
 export function originFor(dest,eur,product='gulupa'){if(dest==='us')return 'apc';if(dest==='ca')return 'bsf459';if(dest==='uk'||dest==='nl')return eur<=6000?'invDecl':'eur1';if(dest==='jp')return jpKind(product)==='gsp'?'gsp':'none';return 'none'}
+/* always with today's table: a saved case may carry the proof of an older one */
+export const originNow=c=>originFor(c.dest,c.eur,c.product);
 export const AGREE4={us:P2('Colombia–US Trade Promotion Agreement (in force)','Acuerdo de Promoción Comercial Colombia–EE. UU. (vigente)'),ca:P2('Canada–Colombia FTA (in force)','TLC Canadá–Colombia (vigente)'),
  uk:P2('UK–Colombia, Ecuador and Peru Trade Agreement (in force)','Acuerdo comercial Reino Unido–Colombia, Ecuador y Perú (vigente)'),nl:P2('EU–Colombia, Peru and Ecuador Trade Agreement (in force)','Acuerdo comercial UE–Colombia, Perú y Ecuador (vigente)'),
  jp:P2('No agreement in force (EPA negotiation reactivated in August 2026), but Colombia is a beneficiary of Japan\'s GSP, which covers only some products','Sin acuerdo vigente (negociación del EPA reactivada en agosto de 2026), pero Colombia es beneficiaria del SGP de Japón, que cubre solo algunos productos')};
@@ -50,6 +52,9 @@ export const RULE4={
  note:P2('Write one of the corrections in your own words: the document, the data, the right value and a condition (by when, or what happens before the final one).','Escribe una de las correcciones con tus palabras: el documento, el dato, el valor correcto y una condición (para cuándo, o qué debe pasar antes del definitivo).'),
  alarm:P2('Flag only real differences: a false alarm delays the shipment for nothing.','Marca solo diferencias reales: una falsa alarma demora el embarque por nada.')};
 export const WHY4={
+ invPo:P2('The buyer pays what the purchase order says: when the pro forma went out with a mistake, the order they sent corrects it and the invoice follows it.','El comprador paga lo que dice su orden de compra: si la proforma salió con un error, la orden que envió lo corrige y la factura la sigue.'),
+ plNew:P2('Customs compares the papers with the scale: the last certified weighing replaces the earlier figure.','La aduana compara los papeles con la báscula: el último pesaje certificado reemplaza la cifra anterior.'),
+ place:P2('Each Incoterm® names one kind of place: if an earlier paper carried one that does not fit, the invoice takes the right one.','Cada Incoterm® nombra un tipo de lugar: si un papel anterior traía uno que no corresponde, la factura lleva el correcto.'),
  hs:P2('The subheading classifies the goods: if an earlier paper carried a wrong one, the invoice takes the one that fits the goods.','La subpartida clasifica la mercancía: si un papel anterior traía una errada, la factura lleva la que corresponde a la mercancía.'),
  inv:P2('The bank, the buyer and both customs compare the invoice with the pro forma: any difference stops the payment or the goods.','El banco, el comprador y las dos aduanas comparan la factura con la proforma: cualquier diferencia frena el pago o la mercancía.'),
  port:P2('Customs at destination uses it to receive the entry.','La aduana de destino lo usa para recibir la declaración.'),

@@ -130,7 +130,13 @@ export function modelEmailEs(c){const P=productOf(c),g=c.defects.map(d=>d[0]),B=
 export function resultCode(name,c,g,when,secs){const o={k:'tdc',v:2,st:0,n:String(name||'').slice(0,40),sc:g.score,p:g.parts,m:g.miss,pr:c.product.id,d:when,s:secs|0};
  const b=btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return 'TDC1-'+b}
 export function readResultCode(s){const m=String(s||'').trim().match(/^TDC1-([A-Za-z0-9_-]+)$/);if(!m)return null;
- try{const o=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')))));return o&&o.k==='tdc'?o:null}catch(e){return null}}
+ try{const o=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')))));return cleanCode(o)}catch(e){return null}}
+/* the code comes from outside: only known stages, scores from 0 to 100, numeric parts and a list of short rule names get in */
+function cleanCode(o){if(!o||typeof o!=='object'||o.k!=='tdc')return null;const st=o.st==null?0:o.st;if(!(st===0||/^d[0-9]$/.test(String(st))))return null;
+ const n=x=>typeof x==='number'&&Number.isFinite(x);if(!n(o.sc)||o.sc<0||o.sc>100)return null;
+ const p={};if(o.p!=null){if(typeof o.p!=='object'||Array.isArray(o.p))return null;for(const [k,v] of Object.entries(o.p)){if(!/^\w{1,20}$/.test(k)||!n(v)||v<0||v>100)return null;p[k]=v}}
+ if(o.m!=null&&!Array.isArray(o.m))return null;const m=(o.m||[]).filter(x=>typeof x==='string').slice(0,40).map(x=>x.slice(0,40));
+ return {...o,st,p,m,n:String(o.n==null?'':o.n).slice(0,40),pr:o.pr==null?'':String(o.pr).slice(0,40),d:String(o.d||'').slice(0,20),s:n(o.s)?Math.max(0,o.s|0):0}}
 
 /* the email kit: three correct options for each part of the reply, for students who are still learning
    to write a business email (always in the induction; optional, «with help», in the other cases) */

@@ -24,8 +24,9 @@ import {st,T,CSS,chainData} from '../view.js';
 
 export {resultCode} from './code.js';
 import {resultCode} from './code.js';
-import {carryLater,inheritedOf} from './inherit.js';
+import {carryLater,inheritedOf,keepHandoff} from './inherit.js';
 import {inheritedHTML} from './desk.js';
+import {wipOf,dropWip} from './wip.js';
 
 /* lesson options are shown in a fixed shuffled order (the right one is not always first); data-o keeps the original index */
 export function lessonOrder(Lz,k,i){const n=Lz.opts[k].length,h=[...String(Lz.q&&Lz.q[0]||i)].reduce((x,ch)=>(x*31+ch.charCodeAt(0))>>>0,7+i);const ord=[...Array(n).keys()];for(let m=n-1;m>0;m--){const j=(h>>>(m*3))%(m+1);[ord[m],ord[j]]=[ord[j],ord[m]]}if(n>1&&ord[0]===Lz.a&&(h%3)!==0){const t=ord[0];ord[0]=ord[1];ord[1]=t}return ord}
@@ -34,24 +35,31 @@ export function makeStage(def){
  for(const [k,v] of Object.entries(def.GLOSS||{}))if(!GLOSS[k])GLOSS[k]=v;
  /* the arrival cinematic of the stage: plays once, the first time the student opens a case here */
  if(def.cine)CINE[def.cine.id]=def.cine.scene;
- function data(){const C=chainData();const D=C[key]&&typeof C[key]==='object'?C[key]:(C[key]={});
-  D.idx=D.idx|0;D.runs=Array.isArray(D.runs)?D.runs:[];D.nb=D.nb&&typeof D.nb==='object'?D.nb:{};D.best=D.best|0;D.induct=D.induct||'';D.lessons=!!D.lessons;D.badges=D.badges&&typeof D.badges==='object'&&!Array.isArray(D.badges)?D.badges:{};return D}
+ function data(){const C=chainData();const D=C[key]&&typeof C[key]==='object'&&!Array.isArray(C[key])?C[key]:(C[key]={});
+  D.idx=D.idx|0;D.runs=Array.isArray(D.runs)?D.runs.filter(r=>r&&typeof r==='object'):[];D.nb=D.nb&&typeof D.nb==='object'?D.nb:{};D.best=D.best|0;D.induct=D.induct||'';D.lessons=!!D.lessons;D.badges=D.badges&&typeof D.badges==='object'&&!Array.isArray(D.badges)?D.badges:{};return D}
 
- function start(mode){const D=data(),S=st(),flag='asked'+key;
+ /* the shipment this stage received: kept per stage, so repeating a stage works on the same one */
+ const prevOf=()=>{const C=chainData(),H=C.handoffs&&typeof C.handoffs==='object'?C.handoffs:{};return H[def.n-1]||C.lastHandoff||null};
+ const poOf=h=>h&&(h.po||h.ref)||'';
+ const oldWip=w=>{const p=prevOf();return !!(w.mode==='chain'&&poOf(p)&&w.c.ref&&poOf(p)!==w.c.ref)};
+ function start(mode,fresh){const D=data(),S=st(),flag='asked'+key;
   if((mode==='chain'||mode==='practice')&&!D.induct&&!S[flag]){S[flag]=true;A.select();
    modal(`<h2>${L('Your first day?','¿Es tu primer día?')}</h2><p style="text-align:left">${T(def.inductPitch)}</p>`,L('Start the induction','Hacer la inducción'),()=>start('tour'),L('I know the job','Ya conozco el puesto'));
    const no=document.getElementById('mNo');if(no)no.onclick=()=>{document.getElementById('layer').innerHTML='';start(mode)};return}
   if(def.cine&&mode!=='demo'&&!D.cine&&!store.G.noCine){D.cine=today();saveG();playCinematic(def.cine.id,{onEnd:()=>{S.screen='hub';go('chain');start(mode)},back:'chain'});return}
-  /* a case left half done: continue it or start a new one */
-  if((mode==='practice'||mode==='chain')&&D.wip&&D.wip.mode===mode&&D.wip.c&&!S['wipAsked'+key]){S['wipAsked'+key]=true;A.select();
-   modal(`<h2>${L('Continue where you left off?','¿Sigues donde ibas?')}</h2><p>${L('You have a case of this stage half done. Your answers are saved.','Tienes un caso de esta etapa a medio hacer. Tus respuestas están guardadas.')}</p>`,L('Continue the case','Seguir el caso'),()=>{const w=D.wip;
-    Object.assign(S,{stg:def.n,screen:'desk',mode:w.mode,c:w.c,ans:{...def.emptyAns(EL()),...w.ans},ui:{...def.desk.newUi(),...w.ui},g:null,demo:null,keep:null,t0:Date.now()-Math.max(0,(w.saved||Date.now())-(w.t0||Date.now())),calls:w.calls||0,spent:w.spent||0});S['wipAsked'+key]=false;render()},L('Start a new one','Empezar uno nuevo'));
-   const no=document.getElementById('mNo');if(no)no.onclick=()=>{document.getElementById('layer').innerHTML='';delete D.wip;saveG();S['wipAsked'+key]=false;start(mode)};return}
-  S['wipAsked'+key]=false;
- const base=today(),prev=chainData().lastHandoff||null;let c;
+  /* a case left half done: continue it or start a new one (one saved case per mode; closing the window decides nothing) */
+  if((mode==='practice'||mode==='chain')&&!fresh){const w=wipOf(D,mode);if(w){A.select();
+   modal(`<h2>${L('Continue where you left off?','¿Sigues donde ibas?')}</h2><p>${L('You have a case of this stage half done. Your answers are saved.','Tienes un caso de esta etapa a medio hacer. Tus respuestas están guardadas.')}${w.c.ref?` <b>${esc(w.c.ref)}</b>`:''}</p>${oldWip(w)?`<p>${L('Careful: a newer shipment has already arrived from the previous stage. If you continue this one, it takes its place in the chain.','Ojo: ya llegó un envío más nuevo de la etapa anterior. Si sigues este, toma su lugar en la cadena.')}</p>`:''}`,L('Continue the case','Seguir el caso'),()=>{try{
+    Object.assign(S,{stg:def.n,screen:'desk',mode:w.mode,c:w.c,ans:{...def.emptyAns(EL()),...w.ans},ui:{...def.desk.newUi(),...w.ui,seen:{...def.desk.newUi().seen,...((w.ui||{}).seen||{})}},g:null,demo:null,keep:null,t0:Date.now()-Math.max(0,(w.saved||Date.now())-(w.t0||Date.now())),calls:w.calls||0,spent:w.spent||0});render()}
+    catch(e){dropWip(D,mode);saveG();S.c=null;S.screen='hub';render();toast(L('That saved case was damaged and could not be opened. Start a new one.','Ese caso guardado estaba dañado y no se pudo abrir. Empieza uno nuevo.'))}},L('Start a new one','Empezar uno nuevo'));
+   const no=document.getElementById('mNo');if(no)no.onclick=()=>{document.getElementById('layer').innerHTML='';dropWip(D,mode);saveG();start(mode,true)};return}}
+ const base=today(),prev=prevOf();let c;
   /* what earlier stages of this same shipment left wrong and shows up here (each stage saves it when it closes) */
-  const inh=mode==='chain'&&prev?inheritedOf(chainData().pendingLater,def.n):[];
-  if(mode==='chain'){c=def.genCase(20270101+D.runs.length,Math.max(1,D.runs.filter(r=>r.mode==='chain').length+1),base,{from:prev,inherit:inh.map(x=>x.k)});c.inherit=inh}
+  let inh=mode==='chain'&&prev&&prev.stage===(def.n===2?0:def.n-1)?inheritedOf(chainData().pendingLater,def.n):[];
+  if(mode==='chain'){const seed=20270101+D.runs.length,lv=Math.max(1,D.runs.filter(r=>r.mode==='chain').length+1);
+   try{c=def.genCase(seed,lv,base,{from:prev,inherit:inh.map(x=>x.k)})}
+   catch(e){inh=[];c=def.genCase(seed,lv,base,{});toast(L('The shipment of the previous stage was damaged: here is a new one.','El envío de la etapa anterior estaba dañado: aquí va uno nuevo.'))}
+   c.inherit=inh}
   else if(mode==='demo')c=def.demoCase();
   else if(mode==='tour')c=def.tourCase();
   else c=def.genCase((Date.now()%100000)+7,D.idx,base,{});
@@ -65,21 +73,22 @@ export function makeStage(def){
   if(g.score===100)give('perfect');if(g.score>90&&!g.serious&&!(S.ui.hints|0))give('solo');return got}
  const BADGES={...def.BADGES,perfect:[`Flawless ${def.badgeNoun[0]}`,`${def.badgeNoun[1]} impecable`,'100 points in one case','100 puntos en un caso'],solo:['On my own','Por mi cuenta','A case above 90 without calling Juan','Un caso de más de 90 sin llamar a Juan']};
 
- function seal(){const S=st();if(S.stamping||!S.c||S.stg!==def.n)return;S.stamping=true;{const D0=data();if(D0.wip&&D0.wip.c===S.c||D0.wip&&D0.wip.c&&D0.wip.c.ref===S.c.ref)delete D0.wip}try{A.stamp()}catch(e){A.good()}
+ function seal(){const S=st();if(S.stamping||!S.c||S.stg!==def.n)return;S.stamping=true;if(['practice','chain'].includes(S.mode))dropWip(data(),S.mode);try{A.stamp()}catch(e){A.good()}
   const g=def.grade(S.c,S.ans);S.g=g;S.secs=Math.round((Date.now()-S.t0)/1000);
   const o=document.createElement('div');o.className='czSlam';o.setAttribute('aria-hidden','true');o.innerHTML=`<b style="color:#8a2b23">${esc(T(def.slam))}</b>`;document.body.appendChild(o);
   /* the induction is guided: it does not count for the best score, the notebook or the badges */
   const D=data(),guided=S.mode==='tour';if(S.mode==='practice')D.idx++;if(!guided)for(const r of g.miss)D.nb[r]=(D.nb[r]||0)+1;
   if(!guided)D.best=Math.max(D.best,g.score);D.runs.push({d:today(),mode:S.mode,sc:g.score,m:g.miss,secs:S.secs,hints:S.ui.hints|0});if(D.runs.length>200)D.runs=D.runs.slice(-200);
   if(S.tour){D.induct=today();D.idx=Math.max(D.idx,1);endTour(S)}
-  S.newBadges=guided?[]:award(D,S,g);S.guided=guided;if(S.mode==='chain'){const C=chainData();C.lastHandoff=g.handoff;C.lastStage=def.n;carryLater(C,def.n,g.later.map(k=>({k,st:def.LATER[k].st,t:def.LATER[k].t})))}
+  S.newBadges=guided?[]:award(D,S,g);S.guided=guided;if(S.mode==='chain'){const C=chainData();C.lastHandoff=g.handoff;C.lastStage=def.n;keepHandoff(C,def.n,g.handoff);carryLater(C,def.n,g.later.map(k=>({k,st:def.LATER[k].st,t:def.LATER[k].t})))}
+  D.last={d:today(),mode:S.mode,sc:g.score,ref:S.c.ref||'',code:resultCode('d'+def.n,chainData().name,S.c,g,today(),S.secs,def.prOf?def.prOf(S.c):'',guided?'tour':undefined)};
   saveG();setTimeout(()=>{o.remove();S.stamping=false;S.screen='result';render();window.scrollTo(0,0)},store.RM?350:1100)}
 
  /* ---------- result ---------- */
  function itemHTML(i,S){const ex=def.itemText?def.itemText(i,S):{};const title=ex.title||esc(T(def.RULE[i.rule]));
   return `<div class="z-item z-no"><h4>${title}</h4>${ex.what?`<p>${ex.what}</p>`:''}${ex.right?`<p>${ex.right}</p>`:''}<p>${esc(T(def.WHY[i.why&&def.WHY[i.why]?i.why:i.rule]))}</p><p class="z-src">${L('Source','Fuente')}: ${esc(T(def.SRC[(i.src&&def.SRC[i.src])?i.src:def.RULE_SRC[i.rule]]))}</p></div>`}
  function vResult(){const S=st(),c=S.c,g=S.g,C=chainData(),D=data();
-  const lab=g.score>=90&&g.serious?L('Good score, but with a serious error','Buen puntaje, pero con un error grave'):g.score>=90?L('Excellent work','Excelente trabajo'):g.score>=70?L('Good, with details to fix','Bien, con detalles por corregir'):L('Needs practice','Hay que practicar más');
+  const lab=g.score>=90&&g.serious?L('Good score, but with a serious error','Buen puntaje, pero con un error grave'):g.score>=70&&g.serious?L('It works, but with a serious error','Pasa, pero con un error grave'):g.score>=90?L('Excellent work','Excelente trabajo'):g.score>=70?L('Good, with details to fix','Bien, con detalles por corregir'):L('Needs practice','Hay que practicar más');
   const bad=g.items.filter(i=>!i.ok),code=resultCode('d'+def.n,C.name,c,g,today(),S.secs,def.prOf?def.prOf(c):'',S.guided?'tour':undefined);const js=def.juanSays(g,S),nx=CHAIN_STAGES[def.n+1];
   app.innerHTML=CSS+(def.css||'')+`<main class="cz">
   <div class="czTop"><button class="btn2 czBack" id="czHub">‹ ${L('Export chain','Cadena exportadora')}</button><span class="z-sp"></span><span class="chip">${esc(c.ref)}</span></div>

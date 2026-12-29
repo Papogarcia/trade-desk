@@ -1,6 +1,8 @@
 /* Cadena exportadora · etapa 2 (negociación y venta): recorridos reales en computador y en celular.
    Responde con pruebas la sección G de la etapa 2 en docs/RUBRICA-ETAPAS.md (G1, G5, G6 y parte de G2). */
 import {test,expect} from '@playwright/test';import {openGame} from '../helpers/game.mjs';
+import {genCase2} from '../../src/chain/stage02/cases.js';
+import {perfect2} from '../../src/chain/stage02/grade.js';
 const store=(s02={},sim='en',lang='es',extra={})=>({'tradeDesk.game':JSON.stringify({lang,chainSim:sim,mute:true,music:false,storySeen:true,slots:[null,null],chain:{induct:'2026-12-01',s00:{induct:'2026-12-01'},s02:{induct:'2026-12-01',cine:'2026-12-01',...s02},...extra}})});
 const tap=(page,mob)=>async sel=>{const el=page.locator(sel).first();if(mob)await el.tap();else await el.click()};
 const stepIs=async(page,n)=>expect(page.locator('#dkNarrBox .nCount')).toHaveText(new RegExp('(^| )'+n+'/'),{timeout:6000});
@@ -225,3 +227,42 @@ test('salir de la etapa 1 antes de la llamada inicial no lanza error ni suena co
  /* the arrival card has just been closed (the call is due in a moment) and the desk already belongs to stage 2 */
  await page.evaluate(()=>{document.getElementById('dkArr').click();const S=window.__td.chainState();S.stg=2;const c={...S.c};delete c.order;delete c.buyer;c.product='swim';S.c=c});
  await expect(page.locator('#dkArr')).toHaveCount(0);await page.waitForTimeout(300);await expect(page.locator('.dkCall')).toHaveCount(0);expect(e).toEqual([])});
+
+/* ---------- sabotaje ronda 2: typed with the keyboard, key by key ---------- */
+const setCase=(page,c,ans={},app='sheet')=>page.evaluate(([c,ans,app])=>{const S=window.__td.chainState();S.c=c;S.ans={...S.ans,...ans};S.ui.app=app;S.ui.mail=null;S.ui.seen={rfq:true,counter:true};window.__td.render()},[c,ans,app]);
+const begin=async(page,ti,sim,over={})=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob),P=pane(page,mob),st=store({idx:3},sim);if(over.name){const g=JSON.parse(st['tradeDesk.game']);g.chain.name=over.name;st['tradeDesk.game']=JSON.stringify(g)}
+ const e=await openGame(page,{storage:st});await openStage2(page,go);await go('#mPractice');await expect(page.locator('.dkScene canvas')).toBeVisible();await expect(page.locator('#dkArr')).toHaveCount(0,{timeout:9000});await P('pc');return {e,go,P,mob}};
+
+test('sabotaje 2-1: la tarifa nueva llega mientras se teclea el CPT y no toca lo escrito',async({page},ti)=>{const {e,go}=await begin(page,ti,'en');
+ const c=genCase2(7,1,'2026-12-29',{want:'freight',product:'rose'}),p=perfect2(c,'en');expect(c.upd.k).toBe('rate');await setCase(page,c,{exw:p.exw,fca:p.fca});
+ for(const delay of [60,180]){await page.evaluate(()=>{const S=window.__td.chainState();S.ans={...S.ans,upd:false,frt:'',cpt:''};window.__td.render()});
+  await go('#in_frt');await page.keyboard.type('812.5',{delay:40});await page.keyboard.press('Tab');await page.keyboard.type('18882.80',{delay});
+  await page.waitForTimeout(450);await expect(page.locator('#in_cpt')).toHaveValue('18882.80');await expect(page.locator('#in_cpt')).toBeFocused();
+  expect(await page.evaluate(()=>window.__td.chainState().ans.cpt)).toBe('18882.80');
+  /* the notice is there all the same */
+  await expect(page.locator('#updBox')).toHaveCount(1);await expect(page.locator('.qsRow.dep .depT')).toHaveCount(2);await expect(page.locator('.dkApp[data-app="mail"] .bd')).toHaveText('1')}
+ await go('[data-app="mail"]');await expect(page.locator('[data-mail="upd"]')).toBeVisible();expect(e).toEqual([])});
+
+test('sabotaje 2-2: la solución no corrige un Incoterm que estaba bien y en español dice avión o barco',async({page},ti)=>{const {e,go}=await begin(page,ti,'es');
+ for(const askTerm of ['CIP','CIF']){const c=genCase2(7,2,'2026-12-29',{askTerm,want:'insured'}),p=perfect2(c,'es');await setCase(page,c,{...p,elang:'es'},'nego');
+  await expect(page.locator('[data-kit="term"]')).toHaveCount(askTerm==='CIP'?0:1);await go('#seal');await expect(page.locator('.z-score .z-big')).toHaveText('100',{timeout:6000});await go('#czSol');
+  for(let i=0;i<14&&!(await page.locator('.dkNarr h3').textContent()).includes('Decidir y responder');i++)await go('#dNext');
+  const t=await page.locator('#mprev').textContent();if(askTerm==='CIP')expect(t).not.toContain('en lugar de');else expect(t).toMatch(/viaja por avión, cotizamos CIP en lugar de CIF/);expect(t).not.toMatch(/por (air|sea)/);
+  await go('#dQuit');await go('#czAgain');await expect(page.locator('.dkRoom')).toBeVisible();await expect(page.locator('#dkArr')).toHaveCount(0,{timeout:9000});if(ti.project.use.hasTouch&&await page.locator('.dkSwitch button[data-pane="pc"]').isVisible())await go('.dkSwitch button[data-pane="pc"]')}
+ expect(e).toEqual([])});
+
+test('sabotaje 2-3, 2-4 y 2-5: los huecos vacíos se nombran sin bloquear el sello, la firma no cambia al teclear y una aceptación suelta no cuadra con un descuento menor',async({page},ti)=>{const name='Luis $& Ñ',{e,go}=await begin(page,ti,'en',{name});
+ const c=genCase2(11,4,'2026-12-29',{want:'origin',product:'rose',counter:'above',profile:'good',update:false}),p=perfect2(c,'en');expect(p.dec).toBe('partial');
+ await setCase(page,c,{...p,elang:'en',mail:{...p.mail,oDec:'',oPct:'',oCond:'',oFig:''}},'nego');
+ await expect(page.locator('.dkSteps')).toContainText('huecos vacíos: qué hacemos, cifra del descuento, lo que pedimos a cambio, cifra de la condición');await expect(page.locator('.dkNow')).toContainText('le faltan huecos');await expect(page.locator('#seal')).toBeEnabled();
+ await go('#in_oDec');await page.keyboard.type('accept',{delay:30});await expect(page.locator('#in_oDec')).toHaveValue('accept');await expect(page.locator('#mprev')).toContainText(name);await expect(page.locator('#mprev')).not.toContainText('[Your name]');
+ await expect(page.locator('.dkSteps')).toContainText('huecos vacíos: cifra del descuento');for(const k of ['oPct','oCond','oFig']){await go('#in_'+k);await page.keyboard.type(p.mail[k],{delay:15})}
+ await expect(page.locator('.dkSteps')).not.toContainText('huecos vacíos');await expect(page.locator('.dkNow')).toContainText('Todo listo');await go('#seal');
+ await expect(page.locator('.z-score .z-big')).toHaveText('99',{timeout:6000});await expect(page.locator('.ownFix li')).toHaveCount(1);await expect(page.locator('.ownFix [data-slot="oDec"]')).toContainText('algo distinto de tu decisión');expect(e).toEqual([])});
+
+test('sabotaje 2-6: al cambiar el idioma a mitad, la respuesta vacía pasa al nuevo; con algo escrito se queda y avisa',async({page},ti)=>{const {e,go}=await begin(page,ti,'es');
+ const c=genCase2(11,4,'2026-12-29',{want:'origin',product:'rose',update:false}),p=perfect2(c,'es'),lang=sim=>page.evaluate(s=>{window.__td.G.chainSim=s;window.__td.render()},sim);
+ await setCase(page,c,{...p,elang:'es',mail:{}},'nego');await expect(page.locator('.ownS')).toHaveAttribute('lang','es');
+ await lang('en');await expect(page.locator('.ownS')).toHaveAttribute('lang','en');await expect(page.locator('#langNote')).toHaveCount(0);
+ await go('#in_oDec');await page.keyboard.type('keep our price');await lang('es');
+ await expect(page.locator('.ownS')).toHaveAttribute('lang','en');await expect(page.locator('#langNote')).toContainText('siguen en inglés');await expect(page.locator('#in_oDec')).toHaveValue('keep our price');expect(e).toEqual([])});

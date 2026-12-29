@@ -3,7 +3,7 @@
    brief: lecciones de la etapa 0 con Juan. desk: la mesa de trabajo de la etapa 0. result: la calificación,
    la retroalimentación por regla y lo que pasará más adelante. review: el repaso del cuaderno de errores.
    Sin días ni familia. El progreso se guarda aparte de las partidas (store.G.chain). */
-import {carryLater} from './kit/inherit.js';
+import {carryLater,keepHandoff} from './kit/inherit.js';
 import {store} from '../core/store.js';
 import {app,esc,today} from '../core/util.js';
 import {L,ix} from '../i18n/i18n.js';
@@ -146,7 +146,11 @@ export function vChain(){const S=st();chainData();document.body.classList.remove
  const M=MOD(S.stg);({hub:vHub,brief:M.vBrief,guide:vGuide,desk:M.vDesk,result:M.vResult,review:M.vReview})[S.screen||'hub']();
  wireKeys()}
 
-let keysOn=false;function wireKeys(){if(keysOn)return;keysOn=true;
+/* the browser's Back works like the ‹ button instead of leaving the game */
+let guard=false;const arm=()=>{if(guard)return;try{history.pushState({td:1},'');guard=true}catch(_){}};
+let keysOn=false;function wireKeys(){arm();if(keysOn)return;keysOn=true;
+ window.addEventListener('popstate',()=>{if(!guard)return;guard=false;if(store.view!=='chain')return;const m=document.querySelector('#layer .modal');
+  if(m){const b=document.getElementById('mNo')||document.getElementById('mX');if(b)b.click()}else backFrom();if(store.view==='chain')arm()});
  document.addEventListener('keydown',e=>{if(store.view!=='chain'||e.ctrlKey||e.metaKey||e.altKey)return;const a=document.activeElement,typing=a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName);
   /* Escape inside a field only leaves the field; an Escape that already closed a window does not also open «leave this case?» */
   if(e.key==='Escape'){if(e.defaultPrevented)return;if(typing){e.preventDefault();a.blur();return}if(!document.querySelector('#layer .modal')){e.preventDefault();backFrom()}}
@@ -272,8 +276,10 @@ function progressModal(sn){const M=MOD(sn),C=M.chainData(),BG=M.BADGES;const nbN
   <div class="czStats"><span>${L('Best score','Mejor puntaje')}: <b>${C.best}</b>/100</span><span>${L('Cases','Casos')}: <b>${C.runs.length}</b></span><span>${L('Errors to review','Errores por repasar')}: <b>${nbN}</b></span></div>
   <div class="z-badges" aria-label="${L('Badges','Insignias')}">${Object.keys(BG).map(k=>{const on=(C.badges||{})[k];return `<span class="z-badge" style="${on?'':'opacity:.45;filter:grayscale(1);animation:none'}">${on?'🏅':'🔒'} <b>${esc(T([BG[k][0],BG[k][1]]))}</b><small>${esc(T([BG[k][2],BG[k][3]]))}</small></span>`}).join('')}</div>
   <p style="margin:8px 0 0;color:var(--soft);font-size:13px">${L(`Stage ${sn} · ${CHAIN_STAGES[sn].t[0]}`,`Etapa ${sn} · ${CHAIN_STAGES[sn].t[1]}`)}</p><div class="czName" style="margin-top:12px"><label for="czN">${L('Your name (for the teacher\'s result code)','Tu nombre (para el código de resultado del profesor)')}</label><input id="czN" maxlength="40" value="${esc(chainData().name)}" autocomplete="name"></div>
+  ${C.last&&C.last.code?`<div style="margin-top:12px"><b>${L('Last result','Último resultado')}: ${C.last.sc|0}/100</b> · ${esc(C.last.ref||'')} · ${esc(C.last.d||'')} <button class="btn2" id="czLast">${L('Copy its code','Copiar su código')}</button><div class="z-code" id="czLastCode" hidden>${esc(C.last.code)}</div></div>`:''}
   <button class="btn2" id="czReview" style="margin-top:12px" ${nbN?'':'disabled'}>${L('Review my errors','Repasar mis errores')}${nbN?` (${nbN})`:''}</button></div>`,L('Close','Cerrar'),null,null,{wide:true});
  const n=document.getElementById('czN'),CC=chainData();n.onchange=()=>{CC.name=n.value.trim().slice(0,40);saveG()};
+ const lc=document.getElementById('czLast');if(lc)lc.onclick=()=>{const box=document.getElementById('czLastCode'),no=()=>{box.hidden=false;toast(L('Select the code and copy it.','Selecciona el código y cópialo.'))};try{navigator.clipboard.writeText(C.last.code).then(()=>toast(L('Code copied.','Código copiado.')),no)}catch(e){no()}};
  const r=document.getElementById('czReview');if(r)r.onclick=()=>{CC.name=n.value.trim().slice(0,40);saveG();document.getElementById('layer').innerHTML='';M.startReview()}}
 
 /* ---------- starting a case ---------- */
@@ -323,7 +329,7 @@ export function seal(){const S=st();if(S.stamping||!S.c)return;S.stamping=true;t
  C.best=Math.max(C.best,g.score);C.runs.push({d:today(),mode:S.mode,sc:g.score,pr:S.c.product.id,m:g.miss,secs:S.secs,hints:S.ui.hints|0,eh:S.ans.emailHelp?1:0});if(C.runs.length>200)C.runs=C.runs.slice(-200);
  if(S.tour){C.induct=today();C.idx=Math.max(C.idx,1);endTour(S)}
  S.newBadges=awardBadges(C,S,g);if(S.mode==='chain'){/* the market chosen in stage 0 travels on to the sales desk */
-  C.lastHandoff={...g.handoff,market0:(C.s00&&C.s00.lastHandoff&&C.s00.lastHandoff.market)||null};carryLater(C,1,g.later.map(x=>({k:x.id,st:x.st,t:x.t})))}saveG();
+  C.lastHandoff={...g.handoff,market0:(C.s00&&C.s00.lastHandoff&&C.s00.lastHandoff.market)||null};keepHandoff(C,1,C.lastHandoff);carryLater(C,1,g.later.map(x=>({k:x.id,st:x.st,t:x.t})))}saveG();
  setTimeout(()=>{o.remove();S.stamping=false;S.screen='result';render();window.scrollTo(0,0)},store.RM?350:1100)}
 /* badges of the trade (saved apart from the story) */
 export const BADGES0={perfect:['Perfect file','Expediente perfecto','100 points in one case','100 puntos en un caso'],eagle:['Eagle eye','Ojo de águila','Found every problem, no false alarms (2 or more problems)','Encontró todos los problemas sin falsas alarmas (2 o más)'],

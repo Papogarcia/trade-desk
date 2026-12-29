@@ -53,7 +53,7 @@ function render(){const R=rows(),C=classStats(R),act=R.filter(r=>!r.excluded),ex
   <div id="detail">${detail(R.find(r=>r.name===st.sel))}</div></section>
 
  <section class="card" id="chainSec"><div class="row" style="justify-content:space-between"><h2>${L('Export chain · stages 0 and 1 (internal test)','Cadena exportadora · etapas 0 y 1 (prueba interna)')}</h2><button id="addC" class="b2">${L('Add a result code (TDC1)','Agregar un código de resultado (TDC1)')}</button></div>
-  <p class="muted small">${L('Each student copies the code shown at the end of a case. Rows marked «sample» are fictional.','Cada estudiante copia el código que aparece al final de un caso. Las filas marcadas «ejemplo» son ficticias.')}</p>
+  <p class="muted small">${L('Each student copies the code shown at the end of a case. Rows marked «sample» are fictional. The code is not signed: it helps to follow the class, it is not proof for a grade.','Cada estudiante copia el código que aparece al final de un caso. Las filas marcadas «ejemplo» son ficticias. El código no va firmado: sirve para seguir a la clase, no como prueba para una nota.')}</p>
   ${chainTable00()}${Object.keys(TEACH).map(kitTable).join('')}${chainTable()}</section>
  <p class="foot muted small">${L('Prepared for: accounts (Supabase), results per class and activity, and sending scores with LTI 1.3. Not connected yet: today everything stays in each browser.','Preparado para: cuentas (Supabase), resultados por clase y actividad, y envío de notas con LTI 1.3. Todavía no está conectado: hoy todo queda en cada navegador.')}</p>
 </main>`;
@@ -87,7 +87,8 @@ function wire(){const $=s=>document.querySelector(s);
  $('#csv').onclick=()=>{const csv='\ufeff'+toCSV(rows(),{classId:'demo-ejemplo',activityId:'trade-desk',lang:ix()});const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='trade-desk-datos-de-ejemplo.csv';document.body.appendChild(a);a.click();a.remove()};
  document.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{const k=b.dataset.sort;if(st.sort===k)st.dir*=-1;else{st.sort=k;st.dir=k==='name'?1:-1}render()});
  document.querySelectorAll('tbody tr[data-n]').forEach(tr=>{const pick=()=>{st.sel=tr.dataset.n;render()};tr.onclick=pick;tr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}}});
- $('#addC').onclick=()=>{const code=prompt(L('Paste the result code (it starts with TDC1-):','Pega el código de resultado (empieza por TDC1-):'));if(!code)return;const o=readResultCode(code);if(!o){alert(L('That code could not be read.','No se pudo leer ese código.'));return}st.chain.push(o);render();document.getElementById('chainSec').scrollIntoView()};
+ $('#addC').onclick=()=>{const code=prompt(L('Paste the result code (it starts with TDC1-):','Pega el código de resultado (empieza por TDC1-):'));if(!code)return;const o=readResultCode(code);if(!o){alert(L('That code could not be read.','No se pudo leer ese código.'));return}
+  if(st.chain.some(x=>x.code===code.trim())){alert(L('That code is already in the list.','Ese código ya está en la lista.'));return}st.chain.push({...o,code:code.trim()});render();document.getElementById('chainSec').scrollIntoView()};
  $('#add').onclick=()=>{const code=prompt(L('Paste the save code (game menu, "Save code"):','Pega el código de partida (en el juego: Guardar → Código de partida):'));if(!code)return;
   try{const S=decodeSaveCode(code);S.demoRow=false;st.extra.push(S);st.sel=S.name;render()}catch(_){alert(L('That code could not be read.','No se pudo leer ese código.'))}}}
 

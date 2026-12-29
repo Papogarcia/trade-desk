@@ -1,8 +1,9 @@
 /* Cadena exportadora · Etapa 4 — calificación: factura comercial (40), prueba de origen (15) y revisión de los
    borradores de terceros con la corrección pedida (45). Cada error nombra su regla, su fuente y su consecuencia. */
-import {PRODUCTS2,DESTS2,BUYERS2,originOk4,DESC4,FRESH4,RULE_SRC4} from './data.js';
-import {truth,gw,hsRight,hsDex,hasF,hasI} from './cases.js';
+import {PRODUCTS2,DESTS2,BUYERS2,originOk4,originNow,DESC4,FRESH4,RULE_SRC4} from './data.js';
+import {truth,gw,hsRight,hsDex,hasF,hasI,placeWant,placeIs,placeBad,rightPlace} from './cases.js';
 import {placeParse} from '../stage02/place.js';
+import {insulting} from '../stage02/own.js';
 import {num,near} from '../kit/num.js';
 export const MAX4={inv:40,origin:15,review:45};
 export const emptyAns4=lg=>({elang:lg==='es'?'es':'en',note:'',goods:'',midOn:false,invNo:'',port:'',desc:'',hs:'',qty:'',unit:'',total:'',term:'',place:'',pay:'',pallets:'',boxes:'',net:'',gross:'',freight:'',ins:'',origin:'',flags:{},fix:{},sent:false});
@@ -12,6 +13,9 @@ export const fieldsOf=c=>[...Object.keys(truth(c).awb).map(f=>'awb.'+f),...Objec
 /* numbers written with their own unit («612 kg», «80 boxes»); another unit is not understood */
 const UNIT4={w:'kgs?|kilos?|kilogramos?|kilograms?',box:'box(?:es)?|cajas?|cartons?|cartones|bags?|sacos?|bultos?',pal:'pallets?|estibas?|pieces?|piezas?'};
 export const qn=(v,u)=>num(u?String(v??'').trim().replace(new RegExp(`\\s*(?:${UNIT4[u]})\\.?$`,'i'),''):v);
+/* one separator and three figures («284.000») can be thousands or decimals: it is read as decimals only when that is exactly
+   the right figure, so a value a thousand times larger never counts */
+export const asNum=(v,want,u,tol=.011)=>{const n=qn(v,u),m=/^\D*(\d+)[.,](\d{3})\D*$/.exec(String(v??''));if(!m||!Number.isFinite(n))return n;const d=Number(m[1]+'.'+m[2]);return Math.abs(d-want)<=tol?d:n};
 const KIND4={qty:'box',boxes:'box',pallets:'pal',pieces:'pal',net:'w',gross:'w'};
 export const numOf=(k,v)=>qn(v,KIND4[k]);
 export const NUMERIC4=['qty','unit','total','pallets','boxes','net','gross','freight','ins','goods','value','pieces'];
@@ -26,6 +30,17 @@ const COUNTRY4={'United States':['united states','united states of america','usa
 const squash=v=>plain(v).replace(/[^a-z0-9]+/g,'');
 /* «not X», «instead of X»: what the student discards is not part of the answer */
 const dropNeg=g=>g.replace(/(?:^|[,;(]\s*|\s)(?:instead of|rather than|not|en vez de|en lugar de|y no)\s+[^,;()]*$/i,'');
+/* two values joined by «or», or a value that is denied, is no answer */
+const ALT=/\b(or|o|u|either|except|excepto|salvo|menos|but|cualquier\w*|any\w*)\b/;
+/* airports and ports a student could list one after another; each group belongs to one place */
+const HUBS=[['us',/\bmiami\b|\bmia\b/],['us',/everglades|fort lauderdale|\bfll\b/],['us',/jacksonville/],['ca',/toronto|pearson|\byyz\b|\bytz\b/],['ca',/montreal|\byul\b/],['ca',/vancouver|\byvr\b|halifax/],['uk',/\blondon\b|londres|heathrow|gatwick|\blhr\b|\blgw\b/],['uk',/felixstowe/],['uk',/southampton/],
+ ['nl',/amsterdam|schiphol|\bams\b/],['nl',/rott?erdam|\brtm\b/],['be',/antwerp|amberes/],['jp',/\btokyo\b|\btokio\b|narita|haneda|\bnrt\b|\bhnd\b/],['jp',/yokohama/],['jp',/\bkobe\b/],['jp',/osaka|kansai|\bkix\b/],['x',/new york|nueva york|newark|\b(jfk|ewr)\b/],['x',/los angeles|\blax\b/],['x',/chicago|o'?hare/],['x',/houston|atlanta|\bdallas\b/],
+ ['x',/frankfurt|hamburgo?\b/],['x',/\bparis\b|\bmadrid\b/],['co',/bogota|el dorado|\bbog\b/],['co',/cartagena|buenaventura/]];
+/* the text names the destination of the case and no other place: a neighbouring city of the same country may come along
+   («Port Everglades, Miami»), but not as another option */
+function oneDest(cc,got){const t=plain(got),is=x=>placeParse(cc,x)==='dest',own=plain(cc.destPlace),home=HUBS.find(h=>h[1].test(own)),others=HUBS.filter(h=>h!==home&&h[1].test(t));
+ if(!is(got)||others.some(h=>!home||h[0]!==home[0]))return false;if(others.length&&/\/|;|\b(and|y|e)\b/.test(t))return false;
+ const parts=t.split(/\b(?:or|o|either|u)\b/).map(x=>x.trim()).filter(Boolean);return parts.length<2||parts.every(is)}
 const prodOf=want=>Object.values(PRODUCTS2).find(p=>String(want).endsWith(p.name[0]));
 /* the goods line: the right number (and no other), no other unit and no words about other goods */
 function goodsOk(want,got){const q=num(String(want).match(/^\d+/)[0]),p=prodOf(want),id=Object.keys(PRODUCTS2).find(k=>PRODUCTS2[k]===p),
@@ -39,25 +54,40 @@ function goodsOk(want,got){const q=num(String(want).match(/^\d+/)[0]),p=prodOf(w
 /* a typed correction says the right value: subheadings by digits, places by the place, countries in any of their usual
    names, numbers by value (with their unit), names without minding dots; copying the wrong value back is never right */
 export function fixOk(want,got,wrong,field){const g0=String(got??'').trim();if(!g0)return false;if(wrong!=null&&norm(g0)===norm(wrong))return false;
- if(field==='hs'||!field&&/^\d{4}\.\d{2}/.test(String(want))){const w=String(want).replace(/\D/g,''),g=g0.replace(/\D/g,'');return g.length>=6&&(g===w||(g.startsWith(w)||w.startsWith(g))&&g.slice(0,6)===w.slice(0,6)&&g.length>=w.length)}
- if(field==='to'){const t=plain(dropNeg(g0));if(/everglades/.test(plain(want))&&/everglades/.test(t)||/\(yyz\)/.test(plain(want))&&/pearson|\byyz\b/.test(t))return true;return placeParse({mode:/\([A-Z]{3}\)/.test(String(want))?'air':'sea',destPlace:String(want)},dropNeg(g0))==='dest'}
- if(field==='gross'||field==='net'){const a=num(want),b=qn(g0,'w');return Number.isFinite(b)&&Math.abs(a-b)<=.5}
+ if(field==='hs'||!field&&/^\d{4}\.\d{2}/.test(String(want))){const left=plain(dropNeg(g0)).replace(/\b(hs|code|sub ?heading|tariff|subpartida|codigo|arancelaria|the|la|el|to|a|is|es|be|ser|must|should|debe|correct|correcta)\b/g,' ').replace(/[:«»"]/g,' ').trim();
+  /* one code and nothing else */
+  if(!/^\d{4}[., -]?\d{2}(?:[., -]?\d{2}){0,2}\.?$/.test(left))return false;const w=String(want).replace(/\D/g,''),g=left.replace(/\D/g,'');return g.length>=6&&(g===w||(g.startsWith(w)||w.startsWith(g))&&g.slice(0,6)===w.slice(0,6)&&g.length>=w.length)}
+ if(field==='to')return oneDest({mode:/\([A-Z]{3}\)/.test(String(want))?'air':'sea',destPlace:String(want)},dropNeg(g0));
+ if(field==='gross'||field==='net'){const a=num(want),b=asNum(g0,a,'w',.5);return Number.isFinite(b)&&Math.abs(a-b)<=.5}
  if(field==='country'&&COUNTRY4[want]){const g=squash(dropNeg(g0).replace(/^(the|el|la)\s+/i,''));return COUNTRY4[want].some(x=>squash(x)===g)}
  if(field==='goods')return goodsOk(want,g0);
  if(field==='exporter'){const d=dropNeg(g0).replace(/\D/g,''),n=String(want).match(/[\d.]+-\d/)[0].replace(/\D/g,'');return d===n||d===n.slice(0,-1)}
  if(field==='invNo'){const d=dropNeg(g0).replace(/\D/g,'');return d===String(want).replace(/\D/g,'')}
  if(KIND4[field]){const b=qn(g0,KIND4[field]);return Number.isFinite(b)&&b===num(want)}
  if(/^\s*(no|not)\b/i.test(g0))return false;
- return fixOk0(want,g0)}
-function fixOk0(want,got){const a=num(want),b=num(got);if(Number.isFinite(a)&&/^[\d.,\s]+$/.test(String(want)))return Number.isFinite(b)&&Math.abs(a-b)<=0.011;
+ /* a name: only that one, with no «or» and no other buyer next to it */
+ const name=dropNeg(g0),t=plain(name);if(/[a-z]/.test(plain(want))&&(ALT.test(t)||BUYERS2.some(b=>{const k=plain(b.co).split(/[^a-z]+/).filter(Boolean).slice(0,2).join(' ');return !plain(want).replace(/[^a-z]+/g,' ').includes(k)&&t.replace(/[^a-z]+/g,' ').includes(k)})))return false;
+ return fixOk0(want,name)}
+function fixOk0(want,got){const a=num(want),b=asNum(got,a);if(Number.isFinite(a)&&/^[\d.,\s]+$/.test(String(want)))return Number.isFinite(b)&&Math.abs(a-b)<=0.011;
  const nd=v=>norm(String(v).replace(/\./g,'')),w=nd(want),g=nd(got);if(!g)return false;if(g===w)return true;const ws=w.split(' ').filter(x=>x.length>2&&!/^(inc|llc|ltd|the|and|nit)$/.test(x));return ws.length>0&&ws.every(x=>g.includes(x))}
 /* a description that names other goods is wrong even if it carries the right word */
 const BAD_DESC={all:/\b(pools?|mugs?|dispensers?|machines?|dvd|opera|toys?|cocaine|not included)\b/,fresh:/\b(plastic|artificial|silk|dried|frozen|pulp|juice|canned)\b/,
  coffee:/\b(roast\w*|instant|soluble|ground)\b/,fl_preserved:/\b(plastic|artificial|silk)\b/};
+/* goods of the game by family; one of them may be named only as a scent, a flavour or a colour of the goods («rose soap») */
+const FAM=[['rose',/\broses?\b/g],['carn',/\bcarnations?\b/g],['chrys',/\b(?:chrysanthemums?|pompons?)\b/g],['alstro',/\balstroemerias?\b/g],['gyp',/\bgypsophilas?\b|\bbaby'?s ?breath\b/g],['hydr',/\bhydrangeas?\b/g],['plant',/\b(?:plants|cuttings?|seedlings?)\b/g],
+ ['gulupa',/\bpassion ?fruits?\b|\bgulupas?\b/g],['physalis',/\b(?:cape )?gooseberr(?:y|ies)\b|\bphysalis\b|\buchuvas?\b/g],['cosmetic',/\bsoaps?\b/g],['coffee',/\bcoffees?\b/g],['candy',/\bcand(?:y|ies)\b|\blollipops?\b/g],['swim',/\bswimwear\b|\bswimsuits?\b|\bbikinis?\b/g]];
+const famsOf=p=>({fl_carnMini:['carn'],fl_carn:['carn'],fl_pompon:['chrys'],fl_disbud:['chrys'],fl_preserved:['rose'],fl_roseplant:['rose','plant']}[p]||[p.replace('fl_','')]);
+const TRAIT=/\b(scent\w*|fragran\w*|perfum\w*|flavou?r\w*|aromas?|notes?|colou?r\w*|extract|essence|oil|print\w*|pattern\w*|shaped|pink|infused)\b/;
+export function otherGoods(p,t){const own=famsOf(p),mine=FAM.filter(f=>own.includes(f[0])),alien=FAM.filter(f=>!own.includes(f[0])&&(f[1].lastIndex=0,f[1].test(t)));if(!alien.length)return false;if(alien.length>1||FRESH4(p))return true;
+ const a=alien[0][1].source,o=mine.map(f=>f[1].source).join('|');return !(TRAIT.test(t)||new RegExp(`(?:${a}) (?:hard |green )?(?:${o})`).test(t))}
 export const descOk=(c,d)=>{const t=String(d||'').toLowerCase().replace(/\b(not|non)[ -]roasted\b|\bunroasted\b/g,'green'),words=t.trim().split(/\s+/).filter(Boolean);
- return words.length>=2&&!BAD_DESC.all.test(t)&&!(BAD_DESC[c.product]&&BAD_DESC[c.product].test(t))&&!(FRESH4(c.product)&&BAD_DESC.fresh.test(t))&&(DESC4[c.product]||[]).every(re=>re.test(t))&&(!FRESH4(c.product)||/\b(fresh|cut)\b/.test(t))&&!/^[\d.\s]+$/.test(t)};
-export const portOk=(c,t)=>placeParse({mode:c.mode,destPlace:c.destPlace},t)==='dest';
-export const termPlaceOk=(c,term,place)=>{if(term!==c.pi.term)return false;const want=placeParse({mode:c.mode,destPlace:c.destPlace},c.pi.place),got=placeParse({mode:c.mode,destPlace:c.destPlace},place);return !!got&&got!=='other'&&(got===want||(!c.pi.place&&got!==''))};
+ return words.length>=2&&!otherGoods(c.product,plain(t))&&!BAD_DESC.all.test(t)&&!(BAD_DESC[c.product]&&BAD_DESC[c.product].test(t))&&!(FRESH4(c.product)&&BAD_DESC.fresh.test(t))&&(DESC4[c.product]||[]).every(re=>re.test(t))&&(!FRESH4(c.product)||/\b(fresh|cut)\b/.test(t))&&!/^[\d.\s]+$/.test(t)};
+export const portOk=(c,t)=>oneDest({mode:c.mode,destPlace:c.destPlace},t);
+/* the place of the pro forma, or the right one of the term when that one does not fit it */
+export const termPlaceOk=(c,term,place)=>{if(term!==c.pi.term)return false;const got=placeIs(c,place),want=placeIs(c,c.pi.place),fit=placeWant(c);if(!got||got==='other')return false;
+ return placeBad(c)?fit.includes(got):got===want||!fit.includes(want)&&fit.includes(got)};
+/* the invoice number by its figures: «FV 2027 0476», «fv20270476» or «2027-0476» are the same number */
+export const invNoOk=(c,v)=>{const t=String(v??'').trim().toUpperCase();return /^(FV)?[\s\d.\/\-\u2010-\u2015\u2212]+$/.test(t)&&t.replace(/\D/g,'')===c.invNo.replace(/\D/g,'')};
 
 /* the line the analyst writes in their own words about ONE of the real differences of the case (any of them): the
    document where it is, the data, the right value and a condition (by when, or what happens before the final one) */
@@ -85,10 +115,13 @@ function valueRe(f,v){const x=plain(v);
 const spans=(t,re)=>[...t.matchAll(new RegExp(re.source,'g'))].map(m=>[m.index,m.index+m[0].length]);
 function occurrences(c,t,doc,f){const T=truth(c)[doc][f],W=((c.wrong||{})[doc]||{})[f],re=valueRe(f,T);
  if(re)return {right:spans(t,re),old:W!=null?spans(t,valueRe(f,W)):[]};
- const figs=[...t.matchAll(/\d[\d.,]*/g)].map(m=>{const s=m[0].replace(/[.,]+$/,'');return {v:num(s),at:[m.index,m.index+s.length]}}).filter(x=>!/^\s*(hours?|horas?|days?|dias|h\b|[ap]\.? ?m\b)/.test(t.slice(x.at[1])));
+ const figs=[...t.matchAll(/\d[\d.,]*/g)].map(m=>{const s=m[0].replace(/[.,]+$/,'');return {s,v:num(s),at:[m.index,m.index+s.length]}}).filter(x=>!/^\s*(hours?|horas?|days?|dias|h\b|[ap]\.? ?m\b)/.test(t.slice(x.at[1])));
  const lead=v=>num(String(v).match(/^[\d.]+/)?.[0]??v),want=lead(T),tol=f==='gross'||f==='net'?.5:f==='value'||f==='freight'||f==='ins'?.011:0;
+ if(tol)for(const x of figs)x.v=asNum(x.s,want,undefined,tol);
  const was=[W,...(f==='gross'?[c.pl.gross,c.weighed]:[])].filter(v=>v!=null).map(lead).filter(v=>Number.isFinite(v)&&Math.abs(v-want)>tol);
  return {right:figs.filter(x=>Math.abs(x.v-want)<=tol).map(x=>x.at),old:figs.filter(x=>was.some(v=>Math.abs(x.v-v)<=tol)).map(x=>x.at)}}
+/* the same word three times in a row, or a threat, is not a request */
+const SERIES=/\b([a-z0-9]+)(?:[\s,;!]+\1\b){2,}/,THREAT=/\b(kill|murder|shoot|stab|bomb|beat you|hurt you|burn (?:you|your)|destroy you|you will (?:regret|pay for)|matar\w*|los mato|lo mato|la mato|te mato|golpear\w*|bomba|quemar\w*|van a pagarla|se (?:van a )?arrepentir\w*)\b/;
 function partsFor(c,t,es,k){const [doc,f]=k.split('.'),F=FIELD4[f],{right,old}=occurrences(c,t,doc,f),other=(f==='gross'?FIELD4.net:f==='net'?FIELD4.gross:null);
  const neg=es?/\bno( es| son| seria| (debe|deberia|deben|deberian|tiene que|tendria que) (ser|decir|estar en|estar))?\s*(usd )?$/:/\bnot( be| to| to be| read| say)?\s*(usd )?$/;
  const leads=es?/(\ba|\bpor|\bes|\bson|\ben|\bcomo|(debe|deberia|deben|deberian|tiene que|tendria que|ha de) (ser|decir|estar en|estar|figurar|aparecer|quedar en|quedar|leerse|ir)|\bseria|\bsino|debia ser|debio ser|sea de|\b(lista de empaque|nuestra lista|la carga|pesamos|pesa)( (tiene|dice|muestra|pesa|pesan))?|:)\s*((el|la) )?((aero)?puerto de )?(usd )?$/:/(\bto|\bbe|should have been|\bread|\bshow|\bsay|\bis|\bare|\bas|\b(replace|substitute|change|swap|correct|amend)\b.*\b(with|for|by)|\b(packing list|list|cargo|we|pallets|warehouse|scale) (has|have|shows?|says?|reads?|weighs?|weighed)|:)\s*(now )?(the )?((air)?port of )?(usd )?$/;
@@ -97,13 +130,13 @@ function partsFor(c,t,es,k){const [doc,f]=k.split('.'),F=FIELD4[f],{right,old}=o
  const wrongSaid=new RegExp(`^${unit}(\\s+(on|in|of|en|de) [a-z0-9\\s/'-]{0,40}?)?\\s+(is|looks|seems|esta|es)\\s+(wrong|incorrect|a mistake|mal\\b|errad|equivocad|incorrect)`);
  const badUnit=/^\s*(lbs?|pounds?|libras?|tons?|tonnes?|toneladas?|mt|g|grams?|gramos)\b/;
  const bad=([a,b])=>neg.test(t.slice(0,a))||wrongSaid.test(t.slice(b))||(f==='gross'||f==='net')&&badUnit.test(t.slice(b));
- return {words:t.split(/\s+/).filter(Boolean).length>=8,
+ return {words:t.split(/\s+/).filter(Boolean).length>=8&&!SERIES.test(t),
   doc:docRe(c,doc,es).test(t)&&!otherDocs(c,doc,es).some(re=>re.test(t)),
   data:F[es?3:2].test(t)&&!(other&&other[es?3:2].test(t)),
   figure:right.length>0&&!right.some(bad)&&(!old.length||right.some(([a,b])=>leads.test(t.slice(0,a))||instead.test(t.slice(b)))),
   cond:(es?/antes de|antes que|para que|a mas tardar|apenas|cuando|\bhoy\b|\bmanana\b|(para|hasta|antes de) las?\b|sin (corregir|cambiar)|luego (emit|envi)|no (emitan|emita)|(para|hasta|antes de)l? (el |este |la |esta )?(lunes|martes|miercoles|jueves|viernes|sabado|domingo|\d|manana|tarde|noche|cierre|fin)|(lo antes|cuanto antes|lo mas pronto)|de inmediato|inmediatamente|\burgente|a la mayor brevedad|lo mas (pronto|rapido)|al mediodia|a primera hora|previo a|en (\d+|una|dos|tres) (horas?|dias?)|(esta|la) (tarde|manana|noche)|este (lunes|martes|miercoles|jueves|viernes)/
    :/\bbefore\b|\bso (that|we)\b|\bby (\d|noon|midday|tonight|three|(this|the|next) |(jan|feb|mar|apr|jun|jul|aug|sep|oct|nov|dec)\b|january|february|march|april|may|june|july|august|september|october|november|december|monday|tuesday|wednesday|thursday|friday|tomorrow|today|the end|end|eod|cob)|\btoday\b|\basap\b|\burgent(ly)?\b|\bat the latest\b|\bas quickly as possible\b|\bfirst thing\b|\bat noon\b|\bfor (today|tomorrow|(mon|tues|wednes|thurs|fri)day)\b|\bin (\d+|one|two|three|an?) (hours?|days?)\b|\bimmediately\b|\bright away\b|\bthis (morning|afternoon|evening|week)\b|\b(on|this|next) (monday|tuesday|wednesday|thursday|friday)\b|\bno later than\b|\bwithin (\d|an?\b|one|two|three)|\bas soon as\b|\bonce\b|\buntil\b|\bprior to\b|\bthen (issue|send)\b|\b(not|don.t) issue\b/).test(t),
-  clear:!(es?/\bno\s+(\w+\s+)?(cambien|cambie|cambies|corrijan|corrija|corrijas|modifiquen|modifique|actualicen)\b/:/\b(do ?n.?t|do not|never|no need to)\s+(\w+\s+)?(change|amend|correct|update|modify|fix|replace)\b/).test(t)&&!/idiot|stupid|moron|\bdumb\b|incompetent|useless|estupid|imbecil|inutil/.test(t)}}
+  clear:!(es?/\bno\s+(\w+\s+)?(cambien|cambie|cambies|corrijan|corrija|corrijas|modifiquen|modifique|actualicen)\b/:/\b(do ?n.?t|do not|never|no need to)\s+(\w+\s+)?(change|amend|correct|update|modify|fix|replace)\b/).test(t)&&!/idiot|stupid|moron|\bdumb\b|incompetent|useless|estupid|imbecil|inutil/.test(t)&&!THREAT.test(t)&&!insulting(t)}}
 /* the difference the sentence is about (the one it gets closest to) and which of its parts it has */
 export function noteTarget(c,text,lang){const t=plain(text).trim(),es=lang==='es';let best=null;
  for(const k of noteKeys(c)){const p=partsFor(c,t,es,k),n=Object.values(p).filter(Boolean).length*2+(p.data?1:0);if(!best||n>best.n)best={k,p,n}}
@@ -124,26 +157,27 @@ export function share4(n){if(n<=3)return Array.from({length:n},()=>[7,4]);const 
 
 const d6=v=>String(v??'').replace(/\D/g,'').slice(0,6);
 export function expected4(c){const T=truth(c),split=hasF(c.pi.term);
- return {T,invNo:c.invNo,hs:hsRight(c),qty:c.qty,unit:c.pi.unitPrice,total:c.pi.total,term:c.pi.term,place:c.pi.place,pay:c.pi.pay,pallets:c.pl.pallets,boxes:c.qty,net:c.pl.net,gross:gw(c),
-  split,freight:split?c.pi.freight:0,ins:hasI(c.pi.term)?c.pi.premium:0,goods:r2(c.pi.total-(split?c.pi.freight:0)-(hasI(c.pi.term)?c.pi.premium:0)),hsBad:d6(c.pi.hs)!==d6(hsRight(c)),origin:c.origin,errs:c.errs.slice()}}
+ return {T,invNo:c.invNo,hs:hsRight(c),qty:c.qty,unit:c.pi.unitPrice,total:c.pi.total,term:c.pi.term,place:rightPlace(c),placeBad:placeBad(c),po:!!c.piBad,reweighed:!!(c.mid||c.weighed!=null),pay:c.pi.pay,pallets:c.pl.pallets,boxes:c.qty,net:c.pl.net,gross:gw(c),
+  split,freight:split?c.pi.freight:0,ins:hasI(c.pi.term)?c.pi.premium:0,goods:r2(c.pi.total-(split?c.pi.freight:0)-(hasI(c.pi.term)?c.pi.premium:0)),hsBad:d6(c.pi.hs)!==d6(hsRight(c)),origin:originNow(c),errs:c.errs.slice()}}
 
 export function grade4(c,a){const X=expected4(c),items=[],miss=new Set(),later=new Set(),parts={inv:0,origin:0,review:0};
  const add=(part,id,rule,pts,max,ok,more={})=>{parts[part]+=ok?pts:(more.partial||0);items.push({id,rule,ok,pts:ok?pts:(more.partial||0),max,src:more.src||RULE_SRC4[rule],...more});if(!ok){miss.add(rule);if(more.lat!==null)later.add(more.lat||rule)}};
  /* 1 · commercial invoice */
- add('inv','invNo','inv',2,2,String(a.invNo).trim().toUpperCase()===c.invNo,{got:a.invNo,lat:'invNo'});
+ const po=X.po?{why:'invPo'}:{},numOk=invNoOk(c,a.invNo);
+ add('inv','invNo','inv',2,2,numOk,{got:a.invNo,lat:'invNo'});
  const abroad=c.dest!=='us'?{src:'pi'}:{};
  add('inv','port','port',4,4,portOk(c,a.port),{got:a.port,...abroad});
  add('inv','desc','desc',5,5,descOk(c,a.desc),{got:a.desc,...abroad});
  const hs=String(a.hs).replace(/\D/g,''),hw=String(X.hs).replace(/\D/g,''),h10=String(hsDex(c)).replace(/\D/g,'');add('inv','hs','inv',3,3,hs.length>=6&&hs.length<=10&&hs.startsWith(hw.slice(0,6))&&(hs.length===6||(h10.length>6?h10:hw).startsWith(hs)||(h10.length<=6&&hw.length<=6)),{got:a.hs,lat:'hsInv',...(X.hsBad?{why:'hs',src:'class'}:{})});
- const q=qn(a.qty,'box'),u=num(a.unit),t=num(a.total);
- add('inv','qtyunit','inv',4,4,q===X.qty&&unitOk(a.unit,X.unit),{got:`${a.qty} × ${a.unit}`});
- add('inv','total','inv',4,4,near(t,X.total,1),{got:a.total});
- add('inv','term','inv',4,4,termPlaceOk(c,a.term,a.place),{got:`${a.term} ${a.place}`,lat:'term'});
- add('inv','pay','inv',2,2,a.pay===X.pay,{got:a.pay,lat:'pay'});
+ const q=qn(a.qty,'box'),u=num(a.unit),t=asNum(a.total,X.total),net=asNum(a.net,X.net,'w',.5),gross=asNum(a.gross,X.gross,'w',.5);
+ add('inv','qtyunit','inv',4,4,q===X.qty&&unitOk(a.unit,X.unit),{got:`${a.qty} × ${a.unit}`,...po});
+ add('inv','total','inv',4,4,near(t,X.total,.01),{got:a.total,...po});
+ add('inv','term','inv',4,4,termPlaceOk(c,a.term,a.place),{got:`${a.term} ${a.place}`,lat:'term',...(X.placeBad?{why:'place'}:po)});
+ add('inv','pay','inv',2,2,a.pay===X.pay,{got:a.pay,lat:'pay',...po});
  add('inv','pkgs','pl',3,3,qn(a.pallets,'pal')===X.pallets&&qn(a.boxes,'box')===X.boxes,{got:`${a.pallets} / ${a.boxes}`});
- add('inv','weights','pl',4,4,near(qn(a.net,'w'),X.net,.5)&&near(qn(a.gross,'w'),X.gross,.5),{got:`${a.net} / ${a.gross}`});
- const f=num(a.freight),i=num(a.ins),fz=v=>!Number.isFinite(v)||v===0;
- add('inv','split','split',5,5,X.split?near(f,X.freight,1)&&near(num(a.goods),X.goods,1)&&(hasI(c.pi.term)?near(i,X.ins,1):fz(i)):Number.isFinite(t)&&fz(f)&&fz(i),{got:[a.freight,a.ins,a.goods].some(v=>String(v??'').trim())?`${a.freight||'—'} / ${a.ins||'—'} / ${a.goods||'—'}`:'—'});
+ add('inv','weights','pl',4,4,near(net,X.net,.5)&&near(gross,X.gross,.5),{got:`${a.net} / ${a.gross}`,...(X.reweighed?{why:'plNew'}:{})});
+ const f=asNum(a.freight,X.freight,undefined,1),i=asNum(a.ins,X.ins,undefined,1),fz=v=>!Number.isFinite(v)||v===0;
+ add('inv','split','split',5,5,X.split?near(f,X.freight,1)&&near(asNum(a.goods,X.goods,undefined,1),X.goods,1)&&(hasI(c.pi.term)?near(i,X.ins,1):fz(i)):Number.isFinite(t)&&fz(f)&&fz(i),{got:[a.freight,a.ins,a.goods].some(v=>String(v??'').trim())?`${a.freight||'—'} / ${a.ins||'—'} / ${a.goods||'—'}`:'—'});
  /* 2 · proof of origin */
  add('origin','origin','origin',15,15,originOk4(c,a.origin),{got:a.origin,...(X.origin==='none'&&a.origin&&a.origin!=='none'?{why:'originNone',lat:'originNone'}:c.dest!=='jp'?(c.product==='coffee'?{why:'originPolicy',lat:'originPolicy'}:{why:'originIf',lat:'originIf'}):{})});
  /* 3 · review of the third-party drafts: each real difference found (7) and corrected with the right value (4); false alarms cost */
@@ -166,14 +200,14 @@ export function grade4(c,a){const X=expected4(c),items=[],miss=new Set(),later=n
  /* a high score with one of these is not excellent work */
  const bad=id=>items.some(x=>x.id===id&&!x.ok),farQ=bad('qtyunit')&&!(q>=X.qty*.5&&q<=X.qty*2),serious=farQ||bad('total')||bad('term')||bad('pay')||unseen.length>0||fa.length>=3;
  const score=Math.round(parts.inv+parts.origin+parts.review);
- const handoff={stage:4,product:c.product,qty:c.qty,dest:c.dest,destPlace:c.destPlace,buyer:c.buyer,mode:c.mode,ship:c.ship,po:c.po,invNo:String(a.invNo||'').trim().toUpperCase()||c.invNo,invNoOk:String(a.invNo).trim().toUpperCase()===c.invNo,place:a.place,boxes:qn(a.boxes,'box'),
-  inv:{total:t,term:a.term,pay:a.pay,net:qn(a.net,'w'),gross:qn(a.gross,'w'),pallets:qn(a.pallets,'pal'),hs:a.hs,desc:a.desc},pl:{...c.pl,gross:gw(c)},pi:c.pi,origin:a.origin,originOk:originOk4(c,a.origin),
+ const handoff={stage:4,product:c.product,qty:c.qty,dest:c.dest,destPlace:c.destPlace,buyer:c.buyer,mode:c.mode,ship:c.ship,po:c.po,invNo:numOk?c.invNo:String(a.invNo||'').trim().toUpperCase()||c.invNo,invNoOk:numOk,place:a.place,boxes:qn(a.boxes,'box'),
+  inv:{total:t,term:a.term,pay:a.pay,net,gross,pallets:qn(a.pallets,'pal'),hs:a.hs,desc:a.desc},pl:{...c.pl,gross:gw(c)},pi:c.pi,origin:a.origin,originOk:originOk4(c,a.origin),
   docsOk:!miss.has('inv')&&!miss.has('pl'),draftsOk:X.errs.every(k=>flags.includes(k)),falseAlarms:fa.length};
  return {score,max:100,parts,items,miss:[...miss],later:[...later],exp:X,handoff,serious}}
 
 export function perfect4(c){const X=expected4(c),P=PRODUCTS2[c.product];
  return {midOn:!!c.mid,note:noteFor(c,'en'),goods:X.split?X.goods.toFixed(2):'',
-  invNo:c.invNo,port:c.destPlace,desc:`${FRESH4(c.product)?'Fresh ':''}${P.name[0].replace(/^Fresh /,'')}, ${c.qty} ${P.box?'boxes':'bags'}`,hs:X.hs,qty:String(X.qty),unit:Math.round(X.unit*100)===X.unit*100?X.unit.toFixed(2):String(X.unit),total:X.total.toFixed(2),term:X.term,place:c.pi.place||(c.pi.term==='FCA'?c.portName:c.destPlace),pay:X.pay,
+  invNo:c.invNo,port:c.destPlace,desc:`${FRESH4(c.product)?'Fresh ':''}${P.name[0].replace(/^Fresh /,'')}, ${c.qty} ${P.box?'boxes':'bags'}`,hs:X.hs,qty:String(X.qty),unit:Math.round(X.unit*100)===X.unit*100?X.unit.toFixed(2):String(X.unit),total:X.total.toFixed(2),term:X.term,place:X.place,pay:X.pay,
   pallets:String(X.pallets),boxes:String(X.boxes),net:String(X.net),gross:String(X.gross),freight:X.split?X.freight.toFixed(2):'',ins:hasI(c.pi.term)?X.ins.toFixed(2):'',origin:X.origin,
   flags:Object.fromEntries(X.errs.map(k=>[k,true])),fix:Object.fromEntries(X.errs.map(k=>{const [d,f]=k.split('.');return [k,X.T[d][f]]})),sent:true}}
 export const prOf4=c=>c.product;

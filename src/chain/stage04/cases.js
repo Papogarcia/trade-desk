@@ -1,10 +1,12 @@
 /* Cadena exportadora · Etapa 4 — casos: la proforma y la lista de empaque que llegan (del envío propio o de práctica),
    el talonario de facturas, la tasa del día y los dos borradores de terceros con diferencias sembradas. */
 import {PRODUCTS2,DESTS2,BUYERS2,originFor} from './data.js';
+import {PAYMENTS2} from '../stage02/data.js';
 import {genCase3,plan,bestOffer} from '../stage03/cases.js';
 import {PACK3,PALLETS3,boxOf} from '../stage03/data.js';
 import {rng,addDays} from '../stage0/cases.js';
 import {hsOf6} from '../stage06/data.js';
+import {placeParse} from '../stage02/place.js';
 export const FIX4='2027-01-15';
 const r2=n=>Math.round(n*100)/100,r4=n=>Math.round(n*1e4)/1e4;
 export const COMPANY4={name:'Ruta Andina Export S.A.S.',nit:'901.482.337-5',city:'Bogotá, Colombia'};
@@ -20,6 +22,14 @@ const d6=s=>String(s??'').replace(/\D/g,'').slice(0,6);
    one the export declaration takes, when the classification of stage 0 gives it */
 export const hsRight=c=>{const h=hsOf6(c.product);return h&&d6(h)!==d6(c.pi.hs)?h:c.pi.hs};
 export const hsDex=c=>{const h=String(hsOf6(c.product)||'');return h.replace(/\D/g,'').length===10?h:hsRight(c)};
+/* the named place of the pro forma may be one that no Incoterm of this shipment takes: then, like a wrong subheading, it is
+   told and the invoice carries the right place of the term (in any of its forms) */
+export const placeWant=c=>{const port=c.mode==='air'?'bog':/buenaventura/i.test(c.portName||'')?'bun':'ctg',t=c.pi.term;return t==='EXW'?['farm']:t==='FCA'?[port,'farm']:/^F/.test(t)?[port]:['dest']};
+export const placeIs=(c,t)=>placeParse({mode:c.mode,destPlace:c.destPlace},t);
+export const placeBad=c=>['','other'].includes(placeIs(c,c.pi.place));
+export const rightPlace=c=>{if(!placeBad(c))return c.pi.place;const w=placeWant(c)[0];
+ if(String(c.dealPlace||'').length>4&&placeWant(c).includes(placeIs(c,c.dealPlace)))return c.dealPlace;
+ return w==='farm'?`Our plant, ${PRODUCTS2[c.product].origin[0]}`:w==='dest'?c.destPlace:c.portName};
 export function truth(c){const p=PRODUCTS2[c.product],b=BUYERS2.find(x=>x.id===c.buyer),D=DESTS2[c.dest];
  return {awb:{shipper:COMPANY4.name,consignee:b.co,from:c.mode==='air'?'Bogotá (BOG)':c.portName,to:c.destPlace,pieces:String(c.pl.pallets),gross:String(gw(c)),goods:`${c.qty} ${p.box?'boxes':'bags'} · ${p.name[0]}`},
   dex:{exporter:`${COMPANY4.name} · NIT ${COMPANY4.nit}`,buyer:b.co,country:D.country[0],hs:hsDex(c),qty:String(c.qty),net:String(c.pl.net),gross:String(gw(c)),invNo:c.invNo,value:fobOf(c).toFixed(2),freight:(hasF(c.pi.term)?(c.pi.freight||0):0).toFixed(2),ins:(hasI(c.pi.term)?(c.pi.premium||0):0).toFixed(2)}}}
@@ -58,12 +68,14 @@ function seedErrors(r,c,T,forced){const pick=a=>a[Math.floor(r()*a.length)],othe
 
 /* what the mistakes of earlier stages change in this case (each one is told on the desk with its own words) */
 export const INH4=['sig','ica','piDiff','longValid','noValid','weight'];
-function applyInherit(c,inh){const forced=[];c.inhKeys=inh.filter(k=>INH4.includes(k));const has=k=>c.inhKeys.includes(k),split=hasF(c.pi.term);
+function applyInherit(c,inh,deal){const forced=[];c.inhKeys=inh.filter(k=>INH4.includes(k));const has=k=>c.inhKeys.includes(k),split=hasF(c.pi.term);
  /* the freight went up while an offer stayed open: a price that includes it keeps the total and shows the new freight */
- if(has('longValid')||has('noValid')){if(split){c.pi.oldFreight=c.pi.freight;c.pi.freight=r2((c.pi.freight||c.pi.total*.08)*1.2);forced.push(['dex','freight',(c.pi.oldFreight||0).toFixed(2)])}
+ if(has('longValid')||has('noValid')){if(split){c.pi.oldFreight=c.pi.freight;{const f=c.pi.freight||c.pi.total*.08;c.pi.freight=r2(Math.min(f*1.2,f+fobOf(c)*.5))}forced.push(['dex','freight',(c.pi.oldFreight||0).toFixed(2)])}
   else{c.newList=r2(c.pi.total*1.06);forced.push(['dex','value',c.newList.toFixed(2)])}}
  /* the pro forma that went out had a wrong figure: the buyer's purchase order says what was agreed */
- if(has('piDiff')){const pay=c.pi.pay==='lc'?'oa':'lc';c.piBad={total:r2(c.pi.total*1.04),unit:r2(c.pi.unitPrice*1.04),pay}}
+ if(has('piDiff')&&!c.piBad){const pay=c.pi.pay==='lc'?'oa':'lc';
+  /* with the real deal known and the right figures written, the mistake was in another data: no figure is made up */
+  c.piBad=deal?{total:c.pi.total,unit:c.pi.unitPrice,pay:deal.piOk?c.pi.pay:PAYMENTS2[deal.piPay]?deal.piPay:pay}:{total:r2(c.pi.total*1.04),unit:r2(c.pi.unitPrice*1.04),pay}}
  /* the packing list did not match the scale: the terminal weighed again */
  if(has('weight')){c.weighed=r2(c.pl.gross+Math.max(6,Math.round(c.pl.gross*.03)));forced.push(['awb','gross',String(c.pl.gross)])}
  return forced}
@@ -75,20 +87,29 @@ function lateForced(c,T){const out=[],has=k=>(c.inhKeys||[]).includes(k);
 
 const ORDER=['rose','gulupa','physalis','cosmetic','coffee','candy','swim'];
 export function genCase4(seed,idx,base,opt={}){const r=rng(seed*7907+idx*65537+11),pick=a=>a[Math.floor(r()*a.length)];
- const from=opt.from&&opt.from.stage===3&&PRODUCTS2[opt.from.product]?opt.from:null;let c;
- if(from){const P=from.pi||{};
+ const from=opt.from&&opt.from.stage===3&&PRODUCTS2[opt.from.product]?opt.from:null;let c,deal=null;
+ if(from){const P=from.pi||{},n=v=>typeof v==='number'&&Number.isFinite(v)&&v>0?v:null,whole=v=>Number.isInteger(n(v))?v:null;
+  /* an impossible figure (zero, negative, half a pallet, more pallets than boxes) counts as a blank */
   /* a chain shipment that lost its buyer, destination or quantity gets them from the product's usual buyer (noted as a gap) */
   const fb=BUYERS2.find(b=>b.id===from.buyer)||BUYERS2.find(b=>b.dest===from.dest&&!b.chain)||BUYERS2[0];
-  c={product:from.product,qty:Number.isFinite(from.qty)&&from.qty>0?from.qty:null,buyer:fb.id,dest:from.dest||fb.dest,destPlace:from.destPlace||(PRODUCTS2[from.product].mode==='air'?DESTS2[from.dest||fb.dest].air:DESTS2[from.dest||fb.dest].sea),mode:from.mode,ship:from.ship,po:from.po||from.ref,
-   pl:{pallets:Number.isFinite(from.pallets)?from.pallets:null,net:Number.isFinite(from.totNet)?from.totNet:null,gross:Number.isFinite(from.totGross)?from.totGross:null,type:from.palletType},
-   pi:{total:P.total,unitPrice:P.unitPrice,term:P.term||'FCA',place:P.placeTxt||'',pay:P.pay||'cia',freight:P.freight||0,premium:P.premium||0,hs:P.hs||PRODUCTS2[from.product].hs},fromChain:true};
+  c={product:from.product,qty:whole(from.qty),buyer:fb.id,dest:from.dest||fb.dest,destPlace:from.destPlace||(PRODUCTS2[from.product].mode==='air'?DESTS2[from.dest||fb.dest].air:DESTS2[from.dest||fb.dest].sea),mode:/^(air|sea)$/.test(from.mode)?from.mode:PRODUCTS2[from.product].mode,ship:from.ship,po:from.po||from.ref,
+   pl:{pallets:whole(from.pallets),net:n(from.totNet),gross:n(from.totGross),type:from.palletType},
+   pi:{total:n(P.total)&&r2(P.total),unitPrice:n(P.unitPrice),term:P.term||'FCA',place:P.placeTxt||'',pay:P.pay||'cia',freight:n(P.freight)||0,premium:n(P.premium)||0,hs:P.hs||PRODUCTS2[from.product].hs},fromChain:true};
   /* a chain shipment whose earlier stages left blanks gets the values a careful colleague would have written (noted on the desk) */
   const c3=genCase3(seed,idx,base,{product:c.product,qty:c.qty,buyer:c.buyer}),pp=plan({...c3,pallet:c.pl.type||bestOffer(c3).type});let gap=!from.buyer||!from.dest||c.qty==null;if(c.qty==null)c.qty=c3.qty;
-  if(c.pl.pallets==null){c.pl.pallets=pp.pallets;gap=true}if(c.pl.net==null){c.pl.net=pp.totNet;gap=true}if(c.pl.gross==null){c.pl.gross=pp.totGross;gap=true}
-  if(!Number.isFinite(c.pi.total)){gap=true;const u=r2((PRODUCTS2[c.product].cost[0]+PRODUCTS2[c.product].cost[1])/2/0.72);c.pi.unitPrice=u;c.pi.total=r2(u*c.qty)}
+  if(c.pl.pallets==null||c.pl.pallets>c.qty){c.pl.pallets=pp.pallets;gap=true}if(c.pl.net==null){c.pl.net=pp.totNet;gap=true}
+  /* the gross weight is always above the net one */
+  if(c.pl.gross==null||c.pl.gross<=c.pl.net){c.pl.gross=pp.totGross;gap=true}if(c.pl.gross<=c.pl.net)c.pl.net=pp.totNet;
+  /* the real deal of stage 2 (the relay carries it since Dec 2026): the buyer's purchase order says it and it is the one that
+     goes on; the pro forma shows what the student wrote. Within the rounding of the unit price both are the same deal */
+  const A=P.agreed&&typeof P.agreed==='object'?P.agreed:{},apart=(f,p)=>(hasF(c.pi.term)?f:0)+(hasI(c.pi.term)?p:0),af=n(A.freight)||c.pi.freight,ap=n(A.premium)||c.pi.premium;c.dealPlace=typeof A.place==='string'?A.place:'';
+  if(n(A.total)&&A.total>apart(af,ap)){deal={piPay:P.piPay,piOk:!!(from.carry&&from.carry.piOk)};c.pi.freight=af;c.pi.premium=ap;const w={total:c.pi.total,unit:c.pi.unitPrice};
+   if(!(w.total!=null&&Math.abs(w.total-A.total)<=Math.max(1,c.qty*.005+.01)&&w.unit!=null&&Math.abs(w.unit-A.total/c.qty)<=.011)){c.piBad={...w,pay:c.pi.pay};/* the order is written as quantity × unit price in cents, like a right pro forma */const u=r2(n(A.unitPrice)||A.total/c.qty),t=r2(u*c.qty);if(Math.abs(t-A.total)<=c.qty*.005+.01){c.pi.unitPrice=u;c.pi.total=t}else{c.pi.total=r2(A.total);c.pi.unitPrice=r4(c.pi.total/c.qty)}}}
+  /* a total that does not even pay its own freight and insurance is a blank too */
+  if(c.pi.total==null||c.pi.total/c.qty<.01||c.pi.total<=apart(c.pi.freight,c.pi.premium)){gap=true;const u=r2((PRODUCTS2[c.product].cost[0]+PRODUCTS2[c.product].cost[1])/2/0.72);c.pi.total=r2(u*c.qty+apart(c.pi.freight,c.pi.premium));c.pi.unitPrice=r4(c.pi.total/c.qty)}
   /* a price that includes freight or insurance without its figure: game estimate (10 % freight, 0.45 % insurance) */
   if(hasF(c.pi.term)&&!(c.pi.freight>0)){c.pi.freight=r2(c.pi.total*.1);gap=true}if(hasI(c.pi.term)&&!(c.pi.premium>0)){c.pi.premium=r2(c.pi.total*.0045);gap=true}
-  if(!Number.isFinite(c.pi.unitPrice))c.pi.unitPrice=r4(c.pi.total/c.qty);
+  if(c.pi.unitPrice==null)c.pi.unitPrice=r4(c.pi.total/c.qty);
   /* a pro forma whose unit price times quantity does not give its total: the total the buyer accepted governs */
   else if(Math.abs(r2(c.pi.unitPrice*c.qty)-c.pi.total)>1){c.pi.unitPrice=r4(c.pi.total/c.qty);c.pi.unitFixed=true}c.patched=gap}
  else{const c3=genCase3(seed,idx,base,{product:opt.product,buyer:opt.buyer,qty:opt.qty}),off=bestOffer(c3),pp=plan({...c3,pallet:off.type}),p=PRODUCTS2[c3.product];
@@ -102,12 +123,14 @@ export function genCase4(seed,idx,base,opt={}){const r=rng(seed*7907+idx*65537+1
   if(term!=='FCA'){c.pi.freight=r2(c.pi.total*pct);c.pi.premium=term==='CIP'?r2(c.pi.total*0.0045):0}else{c.pi.freight=0;c.pi.premium=0}
   if(r()<.4)c.pi.listTotal=r2(c.pi.total/(1-pick([.03,.04,.05])))}
  /* the port of departure of a sea shipment is the one of the pro forma */
- c.portName=c.mode==='air'?'Bogotá (BOG)':/buenaventura/i.test(c.pi.place||'')?'Buenaventura (Colombia)':'Cartagena (Colombia)';c.base=base;c.ref=c.po;
+ c.portName=c.mode==='air'?'Bogotá (BOG)':/buenaventura/i.test(c.pi.place||'')||/buenaventura|^bun$/i.test(c.dealPlace||'')||from&&(from.pi||{}).place==='bun'?'Buenaventura (Colombia)':'Cartagena (Colombia)';c.base=base;c.ref=c.po;
+ /* a relay with the kind of place but without its text */
+ if(from&&!String(c.pi.place).trim()&&placeWant(c).includes((from.pi||{}).place))c.pi.place=rightPlace(c);
  if(c.rate==null)c.rate=Math.round((0.89+r()*0.06)*1000)/1000;
  /* difficulty grows with the case number: two clean differences first; then a change mid-shift; then three differences */
  c.diff=opt.diff!=null?opt.diff:Math.max(0,Math.min(3,idx|0));
  c.nErr=opt.nErr||(c.diff<1?2:c.diff>=3?3:null);
-const inherited=applyInherit(c,Array.isArray(opt.inherit)?opt.inherit:[]);
+ const inherited=applyInherit(c,Array.isArray(opt.inherit)?opt.inherit:[],deal);
  /* a case never carries more than three differences: with four inherited ones the price or freight one is left out of the
     drafts (the change itself and its mail stay) */
  const late=['sig','ica'].filter(k=>c.inhKeys.includes(k)).length,price=inherited.findIndex(x=>x[1]==='value'||x[1]==='freight');
