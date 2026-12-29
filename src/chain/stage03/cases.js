@@ -76,7 +76,7 @@ export function genCase3(seed,idx,base,opt={}){const r=rng(seed*7919+idx*104729+
  if(from&&(!fDest||!fQty||!BUYERS2.some(b=>b.id===from.buyer)))c.patched=true;
  c.offers=offers(r,opt.offers,diff);
  const ins=inspection(r,c,pl);c.defective=ins.defective;c.log=ins.log;c.plan=pl;
- if(from)c.pi={total:from.total,unitPrice:from.unitPrice,term:from.term,place:from.place,placeTxt:from.placeTxt,pay:from.pay,freight:from.freight,premium:from.premium,hs:from.hs,cond:from.cond,...(from.agreed?{agreed:from.agreed}:{}),...(from.piPay?{piPay:from.piPay}:{})};
+ if(from)c.pi={total:from.total,unitPrice:from.unitPrice,term:from.term,place:from.place,placeTxt:from.placeTxt,pay:from.pay,freight:from.freight,premium:from.premium,hs:from.hs,cond:from.cond,...(from.agreed?{agreed:from.agreed}:{}),...(from.piPay?{piPay:from.piPay}:{}),...(from.pf?{pf:from.pf}:{}),...(from.port?{port:from.port}:{})};
  if(from){c.carry={termOk:from.termOk!==false,priceOk:from.priceOk!==false,payOk:from.payOk!==false,insOk:from.insOk!==false,piOk:from.piOk!==false}}
  /* mistake of stage 2 in the full chain: the pro forma declared another number of boxes and the buyer repeats it */
  if(from&&(opt.inherit||[]).includes('piBox')&&Number.isFinite(from.piQty)&&from.piQty>0&&from.piQty!==qty)c.piQty=from.piQty;

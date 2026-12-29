@@ -31,8 +31,8 @@ export const AGREE4={us:P2('Colombia–US Trade Promotion Agreement (in force)',
  jp:P2('No agreement in force (EPA negotiation reactivated in August 2026), but Colombia is a beneficiary of Japan\'s GSP, which covers only some products','Sin acuerdo vigente (negociación del EPA reactivada en agosto de 2026), pero Colombia es beneficiaria del SGP de Japón, que cubre solo algunos productos')};
 
 /* words a clear commercial description must carry, by product (English) */
-export const DESC4={rose:[/\broses?\b/],gulupa:[/passion ?fruit|gulupa/],physalis:[/gooseberr|physalis|golden ?berr|uchuva/],cosmetic:[/soap/],coffee:[/coffee|arabica/,/green|raw|arabica|verde/],candy:[/cand(y|ies)|lollipop|confectionery/],swim:[/swim|bathing|bikini/],
- fl_carnMini:[/carnation/],fl_carn:[/carnation/],fl_pompon:[/chrysanthemum|pompon/],fl_disbud:[/chrysanthemum|disbud/],fl_alstro:[/alstroemeria/],fl_gyp:[/gypsophila|baby'?s ?breath/],fl_hydr:[/hydrangea/],fl_preserved:[/preserved/,/roses?/],fl_roseplant:[/plants?|cuttings?/,/roses?/]};
+export const DESC4={rose:[/\broses?\b/],gulupa:[/passion ?fruit|gulupa/],physalis:[/gooseberr|physalis|golden ?berr|uchuva/],cosmetic:[/soap/],coffee:[/coffee|arabica/,/green|raw|arabica|verde/],candy:[/cand(y|ies)|loll[iy]pop|confectionery|\bsweets\b|caramels\b|toffees?\b|bonbons?\b/],swim:[/swim|bathing|bikini/],
+ fl_carnMini:[/carnation/],fl_carn:[/carnation/],fl_pompon:[/chrysanthemum|pompon|pom pom|pom pon/],fl_disbud:[/chrysanthemum|disbud/],fl_alstro:[/alstroemeria/],fl_gyp:[/gypsophila|baby'?s ?breath/],fl_hydr:[/hydrangea/],fl_preserved:[/preserved/,/roses?/],fl_roseplant:[/plants?|cuttings?/,/roses?/]};
 export const FRESH4=p=>/^(rose|gulupa|physalis)$/.test(p)||(p.startsWith('fl_')&&!['fl_preserved','fl_roseplant'].includes(p));
 
 /* the fields of the third-party drafts */

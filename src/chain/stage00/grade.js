@@ -101,5 +101,5 @@ export function perfect00(c,lang='en'){const X=expected00(c),a=emptyAns00(lang);
  a.cap=String(X.free);a.capOk=X.enough?'yes':'no';a.q1=c.q1.a;a.q2=c.q2.ai;c.strats.forEach((s,i)=>a.strat[i]=s.k);a.ready=X.ready;a.market=X.market;a.email=model00(c,lang);return a}
 
 /* the teacher's result code: same format as stage 1, with st:'d0' */
-export function resultCode00(name,c,g,when,secs){const o={k:'tdc',v:2,st:'d0',n:String(name||'').slice(0,40),sc:g.score,p:g.parts,m:g.miss,pr:c.goal,d:when,s:secs|0};
+export function resultCode00(name,c,g,when,secs,md){const o={k:'tdc',v:2,st:'d0',n:String(name||'').slice(0,40),sc:g.score,p:g.parts,m:g.miss,pr:c.goal,d:when,s:secs|0};if(md)o.md=md;
  return 'TDC1-'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}

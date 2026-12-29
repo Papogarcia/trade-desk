@@ -27,7 +27,8 @@ test('primer día de la etapa 2: la inducción explica el puesto, el estudiante 
  await stepIs(page,9);await go('[data-app="sheet"]');await fill(page,'#in_exw',p.exw);
  await stepIs(page,10);await fill(page,'#in_fca',p.fca.replace('.',','));
  await stepIs(page,11);await go('[data-app="credit"]');await go('input[name=pay][value=oa]');
- await stepIs(page,12);await go('[data-app="mail"]');await go('[data-mail="counter"]');
+ await stepIs(page,12);await go('[data-app="mail"]');/* with another mail open, the way back to the inbox is lit */const lit=()=>page.evaluate(()=>[window.__td.chainState().tour.tg,getComputedStyle(document.getElementById('dkHole')).display!=='none']);
+ await page.evaluate(()=>{window.__td.chainState().ui.mail='rfq';window.__td.render()});await expect.poll(lit).toEqual(['#mBack',true]);await go('#mBack');await expect.poll(lit).toEqual(['.dkMail[data-mail="counter"]',true]);await go('[data-mail="counter"]');
  await stepIs(page,13);await go('[data-app="nego"]');await go('input[name=cls][value=counter]');
  await stepIs(page,14);await fill(page,'#in_maxD',p.maxD);
  await stepIs(page,15);await go('input[name=dec][value=grant]');

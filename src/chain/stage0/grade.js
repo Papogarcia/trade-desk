@@ -127,10 +127,11 @@ export function modelEmailEs(c){const P=productOf(c),g=c.defects.map(d=>d[0]),B=
   :E.resched?`Antes de despachar debemos ${listEs(g)}. Estos trámites estarán listos el ${R}, así que proponemos despachar el ${R} en lugar del ${S}. Pedimos disculpas por el cambio.`
   :`Antes de despachar debemos ${listEs(g)}. Esto estará listo el ${R}, así que confirmamos el despacho el ${S}, según lo previsto.`;
  return `Estimada ${B}:\n\nGracias por su pedido ${c.ref}. La mercancía (${P.name[1].toLowerCase()}) se clasifica en la subpartida ${P.code}.\n\n${status}\n\nSobre sus preguntas: todas las flores cortadas importadas deben quedar disponibles para inspección en el primer puerto de llegada de EE. UU. (Miami) hasta que las liberen, así que conviene prever ese tiempo. Para pedir la preferencia del TPA les enviaremos una certificación de origen con los datos mínimos exigidos.\n\nCordial saludo,\n[Tu nombre]\nAsistente de comercio exterior, ${COMPANY0.name}`}
-export function resultCode(name,c,g,when,secs){const o={k:'tdc',v:2,st:0,n:String(name||'').slice(0,40),sc:g.score,p:g.parts,m:g.miss,pr:c.product.id,d:when,s:secs|0};
+export function resultCode(name,c,g,when,secs,md){const o={k:'tdc',v:2,st:0,n:String(name||'').slice(0,40),sc:g.score,p:g.parts,m:g.miss,pr:c.product.id,d:when,s:secs|0};if(md)o.md=md;
  const b=btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return 'TDC1-'+b}
-export function readResultCode(s){const m=String(s||'').trim().match(/^TDC1-([A-Za-z0-9_-]+)$/);if(!m)return null;
- try{const o=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')))));return cleanCode(o)}catch(e){return null}}
+export function readResultCode(s){/* it may come from a mail: with text around it, quotes or a line break in the middle */
+ const t=String(s||''),ms=[t,t.replace(/\s+/g,'')].map(x=>x.match(/TDC1-([A-Za-z0-9_-]+)/)).filter(Boolean);for(const m of ms){const o=decode(m);if(o)return o}return null}
+function decode(m){try{const o=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')))));return cleanCode(o)}catch(e){return null}}
 /* the code comes from outside: only known stages, scores from 0 to 100, numeric parts and a list of short rule names get in */
 function cleanCode(o){if(!o||typeof o!=='object'||o.k!=='tdc')return null;const st=o.st==null?0:o.st;if(!(st===0||/^d[0-9]$/.test(String(st))))return null;
  const n=x=>typeof x==='number'&&Number.isFinite(x);if(!n(o.sc)||o.sc<0||o.sc>100)return null;

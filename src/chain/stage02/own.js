@@ -111,7 +111,7 @@ export function ownText(m,es){if(!hasSlots(m))return String((m||{}).own||'').tri
 export function ownCheck(c,a,m,condOk=()=>true){m=m||{};const es=a.elang==='es',want=ownSlots(c,a,m,es,condOk),d=a.dec==='reject'?0:a.dec==='partial'?pct(a.offerD):Number(c.counter.d),kinds=condsFor(a,m,condOk);
  const D=deal(m.oDec,es),C=condIn(m.oCond,es),same=x=>Math.abs(x-d)<.001,p=pctIn(m.oPct),nil=NONE.test(clean(m.oPct));
  const figs=D&&D.figs.length?D.figs.every(x=>a.dec==='reject'?x===Number(c.counter.d):same(x)):true;
- const dOk=!!D&&figs&&(a.dec==='reject'?D.keep:a.dec==='partial'?(D.small||D.give&&!(D.yes&&!D.figs.length)):a.dec==='grant'||a.dec==='accept'?(D.full||D.give):false);
+ const dOk=!!D&&figs&&(a.dec==='reject'?D.keep:a.dec==='partial'?(D.small||D.give&&D.figs.length>0):a.dec==='grant'||a.dec==='accept'?(D.full||D.give):false);
  const kind=kinds.includes(C.kind)?C.kind:kinds[0],cf=firstNum(m.oFig);
  const ok={oDec:dOk,oPct:a.dec==='reject'?nil||p===0:d>0&&same(p),oCond:kinds.includes(C.kind),oFig:figOk(m.oFig,kind)};
  const cross={oPct:kind==='adv'&&p===50&&!same(50)||kind==='vol'&&p===60,oCond:!!C.cross,oFig:!ok.oFig&&d>0&&same(cf),oDec:!!D&&!figs};

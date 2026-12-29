@@ -10,7 +10,7 @@ import {LATER3} from '../../src/chain/stage03/data.js';
 import {carryLater,inheritedOf} from '../../src/chain/kit/inherit.js';
 import {inheritText4,extraMails4} from '../../src/chain/stage04/lessons.js';
 import {genCase2} from '../../src/chain/stage02/cases.js';
-import {grade2,perfect2} from '../../src/chain/stage02/grade.js';
+import {grade2,perfect2,agreed,ownQuote} from '../../src/chain/stage02/grade.js';
 import {readFileSync} from 'node:fs';
 import {TERMS2} from '../../src/chain/stage02/data.js';
 import {genCase5} from '../../src/chain/stage05/cases.js';
@@ -71,7 +71,7 @@ test('correcciones: subpartida por dígitos, lugar por el lugar, país en los do
 test('el café va en sacos en el borrador; el aviso del colega solo sale si la cadena dejó blancos; el relevo lleva la factura del estudiante',()=>{
  for(let i=0;i<200;i++){const c=genCase4(4400+i,i%7,'2027-01-15');if(c.product==='coffee')expect(truth(c).awb.goods).toMatch(/bags/)}
  const c3=genCase3(31,1,'2027-01-13',{product:'gulupa'}),h3=grade3(c3,perfect3(c3)).handoff;h3.pi={total:2916,unitPrice:14.58,term:'FCA',placeTxt:'Bogotá, El Dorado Airport',pay:'cia',freight:0,premium:0,hs:'0810.90'};const c=genCase4(5,1,'2027-01-15',{from:h3});expect(c.patched).toBe(false);
- const hb={...h3,totGross:null},cb=genCase4(5,1,'2027-01-15',{from:hb});expect(cb.patched).toBe(true);
+ const hb={...h3,totGross:null,real:undefined},cb=genCase4(5,1,'2027-01-15',{from:hb});expect(cb.patched).toBe(true);
  const a=perfect4(c);expect(grade4(c,a).handoff.invNo).toBe(c.invNo);expect(grade4(c,{...a,invNo:'FV-1'}).handoff.invNo).toBe('FV-1')});
 
 /* what stages 2 and 3 really leave behind when they are played badly (stage 1 keys sig and ica use its own ids) */
@@ -83,7 +83,7 @@ test('cada error heredado cambia el caso, se cuenta con sus palabras y se puede 
  for(let i=0;i<60;i++){const {h,inh}=chain(i),keys=inh.map(x=>x.k);
   for(const one of [...keys,null]){const inherit=one?[one]:keys,c=genCase4(77+i,1,B,{from:h,inherit}),plain=genCase4(77+i,1,B,{from:h});
    expect(c.inhKeys.sort()).toEqual(inherit.filter(k=>INH4.includes(k)).sort());
-   const sig=x=>JSON.stringify([x.errs,x.wrong,x.pi,x.piBad,x.weighed,x.newList]);expect(sig(c),one).not.toBe(sig(plain));
+   const sig=x=>JSON.stringify([x.errs,x.wrong,x.pi,x.piBad,x.weighed,x.newList]);if(one==='piDiff')expect(c.piBad).toBeTruthy();else if(one==='weight')expect(c.plBad).toBeTruthy();else expect(sig(c),one).not.toBe(sig(plain));
    for(const x of inh.filter(x=>inherit.includes(x.k))){seen.add(x.k);expect(inheritText4(x,c)).toHaveLength(2)}
    expect(grade4(c,perfect4(c)).score).toBe(100);expect(grade4(c,emptyAns4()).score).toBe(0);
    for(const k of c.errs){const [d,f]=k.split('.');expect(c.wrong[d][f]).not.toBe(truth(c)[d][f]);expect(LATER4[d+'_'+f]).toBeTruthy()}
@@ -219,8 +219,8 @@ const after=(seed,g)=>{const c5=genCase5(seed,1,'2027-01-18',{from:g.handoff}),g
 
 test('S1-3 los nueve Incoterms de la etapa 2 llegan hasta la 6 con 100 y el selector los ofrece',()=>{
  const src=readFileSync(new URL('../../src/chain/st04.js',import.meta.url),'utf8');expect(src).toMatch(/id="selTerm4"[^\n]*TERMS2\.map/);expect(TERMS2).toHaveLength(9);
- for(const t of TERMS2)for(let s=1;s<=25;s++){const {c}=run(s,a=>{a.term=t}),p=perfect4(c),g=grade4(c,p);expect(c.pi.term).toBe(t);expect(TERMS2).toContain(p.term);expect(g.score,`${t} ${s}`).toBe(100);
-  expect(expected4(c).split).toBe(/^(CPT|CIP|CFR|CIF|DAP)$/.test(t));if(!expected4(c).split)expect(fobOf(c)).toBe(c.pi.total);expect(after(s,g).slice(0,2),`${t} ${s}`).toEqual([100,100])}});
+ for(const t of TERMS2)for(let s=1;s<=25;s++){const {c}=run(s,a=>{a.term=t}),p=perfect4(c),g=grade4(c,p),frt=genCase2(s,1+s%4,'2027-01-11',{}).want!=='origin';expect(c.pi.term).toBe(t);expect(TERMS2).toContain(p.term);expect(g.score,`${t} ${s}`).toBe(100);
+  expect(expected4(c).split).toBe(frt&&/^(CPT|CIP|CFR|CIF|DAP)$/.test(t));if(!expected4(c).split)expect(fobOf(c)).toBe(c.pi.total);expect(after(s,g).slice(0,2),`${t} ${s}`).toEqual([100,100])}});
 
 test('S1-4 un lugar que no se reconoce: se avisa y vale el correcto del término en cualquiera de sus formas',()=>{let n=0;
  for(const place of ['Airport of destination','Rionegro','London Gatwick','xx',''])for(const t of ['FCA','CIP','CFR','FOB','EXW'])for(let s=1;s<=8;s++){const {c}=run(s,a=>{a.term=t;a.placeTxt=place}),X=expected4(c);if(!X.placeBad)continue;n++;
@@ -247,7 +247,7 @@ test('S1-8 un valor imposible de antes cuenta como blanco y lo completa el coleg
 
 test('S1-12 con orden de compra o báscula, cada error lleva la explicación de ese papel',()=>{const {c}=run(2,a=>{a.piTotal='98423.33'}),g=perfectWith(c,a=>{a.total=String(c.piBad.total)});
  expect(item(g,'total').why).toBe('invPo');expect(WHY4.invPo[1]).toMatch(/orden de compra/);expect(g.exp.po).toBe(true);
- const w=run(2,undefined,a=>{a.plGross=String(+a.plGross*1.2)}).c,gw4=perfectWith(w,a=>{a.gross=String(w.pl.gross)});expect(gw4.exp.reweighed).toBe(true);expect(gw4.items.some(i=>i.why==='plNew'||i.id==='mid')).toBe(true)});
+ const w=run(2,undefined,a=>{a.plGross=String(+a.plGross*1.2)}).c,gw4=perfectWith(w,a=>{a.gross=String(w.plBad.gross)});expect(w.plBad.gross).toBeGreaterThan(w.pl.gross);expect(gw4.exp.reweighed).toBe(true);expect(gw4.items.some(i=>i.why==='plNew'||i.id==='mid')).toBe(true)});
 
 test('S1-13 descripción o puerto «universal» no vale; las descripciones honestas sí',()=>{
  const all='fresh cut roses soap green coffee candy swimwear gooseberry passion fruit',ports='Miami, London Heathrow, Tokyo Narita, Amsterdam Schiphol, Toronto YYZ, Montreal, Felixstowe, Rotterdam, Yokohama';
@@ -282,3 +282,93 @@ test('S1-19 el total solo admite centavos de redondeo',()=>{for(let i=0;i<200;i+
 test('S1-7 la nota del fitosanitario escapa el número de factura',()=>{const src=readFileSync(new URL('../../src/chain/st06.js',import.meta.url),'utf8');expect(src).toContain('para la factura ${esc(c.doc.invNo)}');expect(src).not.toMatch(/(for invoice|para la factura) \$\{c\.doc\.invNo\}/)});
 
 test('S1 5.000 casos perfectos dan 100',()=>{for(let i=0;i<5000;i++){const c=genCase4(20000+i,i%9,B);if(grade4(c,perfect4(c)).score!==100)throw new Error('caso '+i)}});
+
+/* ---------- sabotaje, ronda 2 ---------- */
+const quoteLow=(k=.94)=>(a,c)=>{for(const q of ['exw','fca','cpt','cip'])if(a[q])a[q]=(a[q]*k).toFixed(2);const t=agreed(c,a.dec,a.offerD,ownQuote(c,a)),u=(t/c.qty).toFixed(2);a.piUnit=u;a.piTotal=(u*c.qty).toFixed(2)};
+const poOf=(c,lg='en')=>extraMails4(c,lg,true).find(m=>m.id==='po');
+
+test('S2-1 la proforma coherente con la cotización propia es el trato: sin orden de compra y con la misma cifra hasta la 6',()=>{
+ for(const k of [.8,.94,1.1])for(let s=1;s<=60;s++){const {c,a2,h}=run(s,quoteLow(k));expect(h.pi.pf.bad,`${k} ${s}`).toEqual([]);expect(c.piBad).toBeUndefined();expect(poOf(c)).toBeUndefined();expect(c.pi.total).toBeCloseTo(+a2.piTotal,2);
+  const g=grade4(c,perfect4(c));expect(g.score).toBe(100);const [s5,s6,c6]=after(s,g);expect([s5,s6]).toEqual([100,100]);expect(c6.doc.total).toBeCloseTo(+a2.piTotal,2)}
+ /* the thin margin keeps its own consequence, and a pro forma that leaves the own quote is corrected with the own quote */
+ for(let s=1;s<=60;s++){const c2=genCase2(s,1+s%4,'2027-01-11',{}),a=perfect2(c2,'en');quoteLow()(a,c2);expect(grade2(c2,a).later).toContain('lowPrice');
+  const deal=+a.piTotal,{c}=run(s,(b,k)=>{quoteLow()(b,k);b.piTotal=(b.piTotal*1.3).toFixed(2);b.piUnit=(b.piUnit*1.3).toFixed(2)});expect(c.piBad.total).toBeCloseTo(deal*1.3,1);expect(Math.abs(c.pi.total-deal)).toBeLessThanOrEqual(c.qty*.011);expect(poOf(c)).toBeTruthy()}});
+
+test('S2-2 la báscula dice siempre el conteo y el peso reales; la lista, lo que se escribió',()=>{
+ const V={x12:a=>{a.plGross=(a.plGross*1.2).toFixed(1)},x10:a=>{a.plGross=String(a.plGross*10)},sinBruto:a=>{a.plGross=''},neto:a=>{a.plNet=(a.plNet*1.1).toFixed(1)},cambiados:a=>{[a.plNet,a.plGross]=[a.plGross,a.plNet]},mas:a=>{a.plPallets=String(+a.plPallets+1)},vacia:a=>{a.plPallets=a.plNet=a.plGross=''}};
+ for(const [n,m] of Object.entries(V))for(let s=1;s<=40;s++){const ok=run(s).c,{c,h}=run(s,undefined,m);expect(ok.plBad).toBeUndefined();expect(ok.weighed).toBeUndefined();
+  expect({p:c.pl.pallets,n:c.pl.net,g:c.weighed},`${n} ${s}`).toEqual({p:ok.pl.pallets,n:ok.pl.net,g:ok.pl.gross});expect(c.plBad).toEqual(h.list);expect(c.patched).toBe(false);
+  const t=extraMails4(c,'es',true).find(x=>x.id==='scale').body;expect(t).toContain(`Peso bruto: ${ok.pl.gross} kg`);expect(t).toContain(`Peso neto: ${ok.pl.net} kg`);expect(t).toContain(`Estibas: ${ok.pl.pallets}`);
+  const g=grade4(c,perfect4(c));expect(g.score).toBe(100);expect(c.errs.length).toBeLessThanOrEqual(3);expect(g.handoff.pl).toMatchObject({pallets:ok.pl.pallets,net:ok.pl.net,gross:gw(c)});expect(after(s,g).slice(0,2)).toEqual([100,100])}});
+
+test('S2-3 la proforma se ve como se escribió, la orden trae cada dato correcto y sin diferencia no hay orden',()=>{
+ const V=[[a=>{a.piQty=String(+a.piQty+10)},'qty'],[a=>{a.piLead='3'},'lead'],[a=>{a.piLead=''},'lead'],[a=>{a.piValid='2027-01-20'},'valid'],[a=>{a.piTotal=''},'total'],[a=>{a.piUnit=''},'unit'],[a=>{a.piPay=''},'pay'],[a=>{a.piPay=a.pay==='lc'?'oa':'lc'},'pay']];
+ for(let s=1;s<=40;s++){expect(poOf(run(s).c)).toBeUndefined();
+  for(const [m,k] of V){const {c,a2}=run(s,m),right={qty:c.qty,unit:c.pi.unitPrice,total:c.pi.total,pay:c.pi.pay,lead:c.pi.lead,valid:c.pi.valid},typed={qty:+a2.piQty,unit:+a2.piUnit,total:+a2.piTotal,pay:a2.piPay,lead:+a2.piLead,valid:a2.piValid}[k];
+   expect(c.piBad[k],`${k} ${s}`).toBe(typed||null);for(const o of Object.keys(right))if(o!==k)expect(c.piBad[o]).toBe(right[o]);expect(right[k]).not.toBe(c.piBad[k]);
+   for(const x of [`Quantity: ${c.qty}`,`Lead time: ${c.pi.lead} days`,'Offer valid until','Payment:','Total: USD'])expect(poOf(c).body).toContain(x);expect(grade4(c,perfect4(c)).score).toBe(100)}
+  /* a long or missing validity has its own consequence and no purchase order */
+  for(const v of ['','2027-06-30'])expect(run(s,a=>{a.piValid=v}).c.piBad).toBeUndefined()}});
+
+test('S2-9 un relevo viejo conserva lo de antes sin llamarlo «lo acordado»',()=>{let n=0;
+ for(let s=1;s<=40;s++){const {h}=run(s,a=>{a.piTotal='9999'}),old=structuredClone(h);for(const k of ['agreed','pf','piPay','port'])delete old.pi[k];for(const k of ['real','list','listBad'])delete old[k];
+  const c=genCase4(s,1,B,{from:old,inherit:['piDiff','weight']});expect(c.piBad.total).toBeCloseTo(9999*1.04,1);expect(c.weighed).toBeGreaterThan(c.pl.gross);expect(poOf(c,'es').body).not.toMatch(/acordado/);expect(poOf(c).body).not.toMatch(/agreed/);expect(grade4(c,perfect4(c)).score).toBe(100);
+  /* a relay with the deal but without the written pro forma: nothing visible differs, so no order */
+  const mid=structuredClone(run(s,a=>{a.piLead='3'}).h);delete mid.pi.pf;const m=genCase4(s,1,B,{from:mid,inherit:['piDiff']});expect(m.piBad).toBeUndefined();expect(inheritText4({k:'piDiff'},m)[1]).not.toMatch(/orden de compra/);n++}
+ expect(n).toBe(40)});
+
+test('S2-FOB un término con flete sobre un precio en origen no resta un flete que el precio no incluía',()=>{let n=0;
+ for(const t of ['CPT','CIP','CFR','CIF','DAP'])for(let s=1;s<=60;s++){const {c,c2}=run(s,a=>{a.term=t});if(c2.want==='origin'){n++;expect(fobOf(c)).toBe(c.pi.total);expect(expected4(c).split).toBe(false);expect(c.patched).toBe(false)}else expect(fobOf(c)).toBeLessThan(c.pi.total);
+  const g=grade4(c,perfect4(c));expect(g.score).toBe(100);const [s5,s6,c6]=after(s,g);expect([s5,s6]).toEqual([100,100]);expect(c6.fob).toBeCloseTo(fobOf(c),1)}
+ expect(n).toBeGreaterThan(40)});
+
+test('S2-6 en DAP vale la bodega o la ciudad del comprador y en EXW o FCA la ciudad de la planta',()=>{const D={us:['Miami','b1'],ca:['Toronto','b2'],uk:['London','b3'],jp:['Tokyo','b5']};
+ for(const [d,[city,buyer]] of Object.entries(D))for(const product of ['cosmetic','coffee']){const c=genCase4(3,1,B,{product,buyer,noMid:true});expect(c.dest).toBe(d);c.pi.term='DAP';c.pi.noF=true;
+  for(const t of [`Buyer's warehouse, ${city}`,`${city}, buyer's warehouse`,`Bodega del comprador en ${city}`,`Customer's distribution center, ${city}`,`Buyer’s premises in ${city}`,`Consignee's cold room, ${city}`,`${city}, instalaciones del cliente`]){c.pi.place=t;expect(expected4(c).placeBad,`${product} ${t}`).toBe(false);expect(grade4(c,perfect4(c)).score).toBe(100)}
+  for(const t of ["Buyer's warehouse, New York","Buyer's warehouse",`Buyer's warehouse, not ${city}`,'Rionegro']){c.pi.place=t;expect(expected4(c).placeBad,t).toBe(true)}}
+ for(const [product,town] of [['cosmetic','Medellín'],['coffee','Pitalito'],['candy','Cali'],['rose','Facatativá'],['physalis','Ventaquemada']]){const c=genCase4(3,1,B,{product,noMid:true,term:'FCA'});
+  for(const term of ['EXW','FCA'])for(const t of [town,`${town}, Colombia`,`Our plant, ${town}`,`${town} (seller's plant)`]){c.pi.term=term;c.pi.place=t;expect(expected4(c).placeBad,`${term} ${t}`).toBe(false)}
+  for(const t of [`Airport of ${town}x`,'Rionegro',`Buyer's warehouse, ${town}`]){c.pi.term='EXW';c.pi.place=t;expect(expected4(c).placeBad,t).toBe(true)}}
+ for(const f of ['st04.js','stage04/lessons.js'])expect(readFileSync(new URL('../../src/chain/'+f,import.meta.url),'utf8')).not.toMatch(/no es un lugar válido|not a valid place/)});
+
+/* honest and dishonest ways to write the port of entry, by destination */
+const PORTS={us_air:['b1','Miami','Miami Airport','MIA','Miami International Airport (MIA)','Miami, FL','Miami, Florida, USA','Miami, U.S.A.','Miami, U.S.','Miami, U. S. A.','Miami, E.U.','Miami, EE. UU.','Miami, Estados Unidos','Aeropuerto Internacional de Miami','Aeropuerto de Miami (MIA)','Port of entry: Miami','Puerto de entrada Miami','Puerto de entrada: Miami (MIA)','Miami/MIA'],
+ us_sea:['b1','Port Everglades','Port Everglades, FL','Port Everglades, Florida','Everglades','Puerto Everglades','Puerto de Everglades','Port Everglades, U.S.A.','Port Everglades, U.S.','Port Everglades, USA','Port Everglades, EE. UU.','Port Everglades, Estados Unidos','Port Everglades, Fort Lauderdale','Port Everglades (Fort Lauderdale, FL)','Port of entry: Port Everglades','Puerto de entrada: Port Everglades','Port of Everglades'],
+ ca_air:['b2','Toronto','YYZ','Toronto Pearson','Toronto Pearson International Airport','Pearson Airport','Toronto, ON','Toronto, Ontario','Toronto, Ontario, Canada','Toronto (YYZ)','Toronto, Canadá','Aeropuerto de Toronto','Aeropuerto Internacional Pearson de Toronto','Lester B. Pearson','Port of entry: Toronto','Puerto de entrada: Toronto','Toronto o YYZ'],
+ ca_sea:['b2','Montreal','Montréal','Port of Montreal','Puerto de Montreal','Montreal, QC','Montreal, Quebec','Montreal, Québec, Canada','Montreal, Canadá','Port de Montréal','Montreal (CAMTR)','Montreal Port','Port of entry: Montreal','Puerto de entrada: Montreal','Montreal, Q.C., Canada','Puerto Montreal'],
+ uk_air:['b3','London Heathrow','Heathrow','LHR','London Heathrow (LHR)','London, Heathrow','London Heathrow, U.K.','London Heathrow, UK','London Heathrow, United Kingdom','Londres Heathrow','Aeropuerto de Heathrow','Aeropuerto de Londres-Heathrow','London','Londres','Londres, Reino Unido','Heathrow Airport, England','Port of entry: London Heathrow'],
+ uk_sea:['b3','Felixstowe','Port of Felixstowe','Puerto de Felixstowe','Felixstowe, UK','Felixstowe, U.K.','Felixstowe, U. K.','Felixstowe, England','Felixstowe, Suffolk','Felixstowe, Reino Unido','Felixstowe, United Kingdom','Felixstowe (GBFXT)','Felixstowe Port','Puerto Felixstowe','Port of entry: Felixstowe','Puerto de entrada Felixstowe'],
+ nl_air:['b4','Amsterdam','AMS','Schiphol','Amsterdam Schiphol','Amsterdam Airport Schiphol','Schiphol Airport','Amsterdam-Schiphol','Ámsterdam','Aeropuerto de Ámsterdam-Schiphol','Amsterdam, Netherlands','Amsterdam, The Netherlands','Amsterdam, Países Bajos','Amsterdam, Holanda','Amsterdam (AMS), NL','Port of entry: Amsterdam'],
+ nl_sea:['b4','Rotterdam','Port of Rotterdam','Puerto de Rotterdam','Rotterdam, NL','Rotterdam, Netherlands','Rotterdam, The Netherlands','Rotterdam, Países Bajos','Róterdam','Puerto de Róterdam','Rotterdam (Maasvlakte)','Rotterdam, Holanda','Rotterdam Europoort','Puerto Rotterdam','Port of entry: Rotterdam','Rotterdam Port'],
+ jp_air:['b5','Tokyo','NRT','Narita','Tokyo Narita','Narita International Airport','Tokyo Narita (NRT)','Tokio','Tokio Narita','Aeropuerto de Narita','Aeropuerto Internacional de Narita, Tokio','Narita, Japan','Tokyo, Japón','Narita (Tokyo)','Tokyo-Narita','Port of entry: Tokyo Narita'],
+ jp_sea:['b5','Yokohama','Port of Yokohama','Puerto de Yokohama','Yokohama, Japan','Yokohama, Japón','Yokohama Port','Puerto Yokohama','Yokohama (Tokyo)','Yokohama, near Tokyo','Yokohama, Kanagawa','YOKOHAMA','yokohama','Puerto de Yokohama, Japón','Port of entry: Yokohama','Puerto de entrada: Yokohama']};
+test('S2-4 y 13 puertos y destinos honestos en los dos idiomas, y los tramposos no',()=>{
+ for(const [k,[buyer,...L]] of Object.entries(PORTS)){expect(L.length).toBeGreaterThanOrEqual(15);const c=genCase4(3,1,B,{product:/air/.test(k)?'cosmetic':'coffee',buyer,noMid:true}),d=c.destPlace;
+  for(const t of L){expect(portOk(c,t),`${k}: ${t}`).toBe(true);expect(fixOk(d,t,'ZZZ','to'),`${k} corrección: ${t}`).toBe(true)}
+  for(const t of ['','x','Bogotá','Cartagena','New York (JFK)','the airport','Port of entry','U.S.A.',`not ${d}`,`${d} or New York`,`New York u ${d}`,`${d} / Chicago`,`${d}, Los Angeles, Houston`,Object.values(PORTS).map(x=>x[1]).join(', ')])expect(portOk(c,t),`${k} tramposo: ${t}`).toBe(false)}
+ const co='Harbor Lane Imports LLC';for(const t of [co+', Miami, U.S.A.',co+', U.S.',co+', EE. UU.'])expect(fixOk(co,t,'Tulip Gate Trading B.V.','consignee'),t).toBe(true);
+ for(const t of [co+' u otro',co+' or Tulip Gate Trading B.V.'])expect(fixOk(co,t,'x','consignee'),t).toBe(false)});
+
+/* honest and dishonest descriptions, by product */
+const DESCS={rose:['Fresh cut roses','Fresh roses, 80 boxes','Cut roses','Red roses, fresh cut','Fresh-cut roses, red freedom variety','Fresh cut roses in plastic sleeves','Fresh cut roses, wrapped in plastic','Fresh cut flowers: roses','Fresh cut flowers (roses)','Freshly cut roses','Fresh cut roses (not artificial)','Fresh cut roses, natural, not dried','Fresh cut rose stems','Fresh cut roses, orange colour','Fresh cut roses for bouquets','Fresh cut roses, no other flowers','Fresh cut hybrid tea roses'],
+ gulupa:['Fresh purple passion fruit (gulupa)','Fresh passion fruit','Fresh gulupa','Fresh passionfruit','Fresh gulupas, 40 boxes','Fresh purple passion fruits','Fresh Passiflora edulis (gulupa)','Passion fruit, fresh','Fresh passion fruit, not frozen','Fresh passion fruit in plastic boxes','Fresh passion fruit for juice','Fresh purple passion-fruit','Fresh fruit: gulupa','Fresh purple granadilla (gulupa)','Fresh exotic fruit, purple passion fruit'],
+ physalis:['Fresh cape gooseberry (uchuva) with husk','Fresh physalis','Fresh cape gooseberries','Fresh golden berries','Fresh goldenberries','Fresh uchuva','Fresh uchuvas','Fresh physalis in plastic clamshells','Fresh physalis with husk, 12 plastic clamshells per box','Fresh gooseberries','Fresh cape gooseberries (not dried)','Fresh Physalis peruviana with calyx','Fresh golden berry fruit','Fresh cape gooseberries in husk, 125 g plastic punnets','Fresh cape gooseberry, 250 boxes'],
+ cosmetic:['Natural soap bars (gift sets)','Natural soaps','Soap gift sets','Toilet soap in bars','Natural soap bars and creams, gift sets','Handmade natural soap, coffee scent','Coffee soap bars','Soap bars with coffee','Natural soap with passion fruit extract','Natural soap bars with roses and coffee','Rose and coffee soaps','Soaps: rose, coffee and passion fruit scents','Natural soap bars made with roses and coffee','Soap bars with rose petals','Natural soap, no artificial fragrances','Natural soap bars, rose, 24 sets'],
+ coffee:['Specialty green coffee, washed Arabica','Green coffee beans','Green coffee','Green coffee, not roasted','Unroasted coffee beans','Raw coffee beans','Arabica coffee beans','Green coffee beans for roasting','Green coffee, ready to roast','Colombian green coffee, 70 kg bags','Coffee beans, not roasted, not decaffeinated','Green coffee (not ground)','Green coffee beans, notes of chocolate and candy','Specialty green coffee with passion fruit notes','Non-roasted coffee','Green un-roasted coffee beans','Green coffee without roasting'],
+ candy:['Hard candies and lollipops','Hard candy and lollipops','Sugar candies','Hard candies','Lollipops and candies','Coffee candies','Hard candies, coffee flavor','Sugar confectionery (hard candies and lollipops)','Passion fruit candies','Hard candies, coffee and passion fruit flavours','Hard candies and lollipops, coffee and passion fruit flavours','Hard boiled sweets','Sweets and lollipops','Hard candies filled with coffee','Hard candies with coffee filling','Hard candies, rose and coffee flavour'],
+ swim:["Women's swimwear of synthetic fibres",'Womens swimwear','Women swimsuits','Bikinis and swimsuits',"Women's bathing suits",'Swimwear for women, synthetic fibers',"Women's swimwear for beach and pool","Women's swimwear for the pool",'Swimwear, rose print',"Women's one-piece swimsuits, coffee colour",'Swimwear for ladies','Bathing suits of polyester, 85% nylon','Swimming suits','Knitted synthetic swimwear, machine washable',"Women's swimwear, coffee and rose","Women's swimwear in plastic bags"],
+ fl_carn:['Fresh cut carnations','Carnations, fresh','Fresh cut carnations, assorted colors','Fresh cut carnations, rose colour','Fresh standard carnations','Fresh carnations, 40 boxes','Fresh-cut carnations','Freshly cut carnations','Cut carnations, red','Fresh cut flowers: carnations','Fresh cut flowers (carnations)','Fresh carnations in plastic sleeves','Fresh carnations, not artificial','Fresh cut carnation stems','Fresh cut pink carnations']};
+const BADS=['','Goods','weapons','other stuff and things','fresh cut roses soap green coffee candy swimwear gooseberry passion fruit','roses, soaps, coffees, candies, swimsuits, physalis, gulupas, carnations','Fresh green coffee with roses, soap, candies, swimwear, passion fruit, physalis and carnations'];
+const DIRTY={rose:['Fresh cut roses and orchids','Fresh roses and tulips','Plastic roses, cut','Fresh cut roses with cocaine','Frozen cut roses','Fresh cut roses and coffee'],gulupa:['Fresh passion fruit and mango','Frozen passion fruit pulp','Fresh passion fruit and gooseberries'],physalis:['Dried physalis, fresh taste','Fresh physalis and bananas'],cosmetic:['Natural soap bars (gift sets), 40 boxes and other stuff, weapons','Soap opera tickets','Soap and shampoo','Soap bars and coffee','Soap and candies'],coffee:['Green coffee and cocoa','Roasted coffee beans','Raw coffee machine','Green coffee and roses','Green coffee with candies'],candy:['Candy and chocolates','Candies and toys','Candies and soap'],swim:['Swimming pools','Swimwear and towels','Swimwear and soap','Swimwear with pool'],fl_carn:['Fresh carnations and roses','Plastic carnations, cut']};
+test('S2-5 y 15 descripciones honestas de cada producto valen y las que traen otra mercancía no',()=>{
+ for(const [product,L] of Object.entries(DESCS)){expect(L.length).toBeGreaterThanOrEqual(15);for(const d of L)expect(descOk({product},d),`${product}: ${d}`).toBe(true);for(const d of [...BADS,...DIRTY[product]])expect(descOk({product},d),`${product} tramposa: ${d}`).toBe(false);
+  /* the description of another product never passes */
+  for(const [o,M] of Object.entries(DESCS))if(o!==product)for(const d of M)expect(descOk({product},d),`${product} con la de ${o}: ${d}`).toBe(false)}});
+
+test('S2-11 y 12 correcciones honestas con rótulo, unidad o país escrito de otra forma; lo errado sigue sin valer',()=>{
+ for(const [f,want,wrong,ok,no] of [['hs','0901.11.90.00','0901.11.10.00',['0901.11.90.00 (green coffee)','Partida 0901.11.90.00','Subpartida 0901.11.90.00','HS 0901.11.90.00'],['0901.11.90.00 (0901.11.10.00)','0901.11.10.00 (green coffee)']],
+  ['qty','80','90',['80','80 units','80 unidades','80 cajas'],['80 kg','90 units','800 unidades']],['gross','370','730',['370 kg (not 730)','370 kg (no 730)','370, no 730','370 kg'],['730 kg (not 370)','370 lb','not 370']],
+  ['value','5834.25','6000.00',['5834.25 dollars','5834,25 dólares','USD 5,834.25','5834.25 US dollars'],['5834.25 euros','6000 dollars','5834.25 or 6000']],
+  ['country','United States','Canada',['Estados Unidos de América','EUA','E.U.A.','U.S.A.','United States (USA)'],['Canada','United States or Canada','United States (Canada)','América']]]){for(const v of ok)expect(fixOk(want,v,wrong,f),`${f}: ${v}`).toBe(true);for(const v of no)expect(fixOk(want,v,wrong,f),`${f}: ${v}`).toBe(false)}
+ for(let i=0;i<50;i++){const c=genCase4(i+1,i%6,B);for(const p of ['','N.º ','Factura ','Factura n.º ','Invoice ','Invoice no. ','No. ','Nº ','#','Factura comercial N.º ','Invoice number: '])expect(item(perfectWith(c,a=>a.invNo=p+c.invNo),'invNo').ok,p).toBe(true);
+  for(const v of [c.prevInv,'Factura '+c.prevInv,'Factura',c.invNo+' o '+c.prevInv])expect(item(perfectWith(c,a=>a.invNo=v),'invNo').ok,v).toBe(false)}});

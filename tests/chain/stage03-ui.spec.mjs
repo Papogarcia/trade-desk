@@ -17,7 +17,8 @@ test('primer día de la etapa 3: la inducción explica el puesto, el estudiante 
  const nx=()=>go('#tNext');
  await stepIs(page,1);await nx();await stepIs(page,2);await nx();
  await stepIs(page,3);await go('[data-app="mail"]');await go('[data-mail="buyer"]');
- await stepIs(page,4);await go('[data-app="mail"]');await go('[data-mail="fwd"]');
+ /* with the buyer's mail still open, the way back to the inbox is lit */const lit=()=>page.evaluate(()=>[window.__td.chainState().tour.tg,getComputedStyle(document.getElementById('dkHole')).display!=='none']);
+ await stepIs(page,4);await expect.poll(lit).toEqual(['#mBack',true]);await go('#mBack');await expect.poll(lit).toEqual(['.dkMail[data-mail="fwd"]',true]);await go('[data-mail="fwd"]');
  const {c,p}=await X(page);expect(c.product).toBe('physalis');
  /* a non-compliant pallet shows the warning and keeps the step */
  await stepIs(page,5);await go('[data-app="catalog"]');const bad=c.offers.find(o=>o.type==='wood'&&o.fault!=='none');await go(`[data-offer="${bad.id}"]`);await expect(page.locator('.tWarn')).toBeVisible();await go(`[data-offer="${p.offer}"]`);

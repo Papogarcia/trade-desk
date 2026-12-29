@@ -24,7 +24,8 @@ import {st,T,CSS,chainData} from '../view.js';
 
 export {resultCode} from './code.js';
 import {resultCode} from './code.js';
-import {carryLater,inheritedOf,keepHandoff} from './inherit.js';
+import {codeHelp,nameBox,wireName} from './codeBox.js';
+import {carryLater,inheritedOf,keepHandoff,adoptOld,findHandoff} from './inherit.js';
 import {inheritedHTML} from './desk.js';
 import {wipOf,dropWip} from './wip.js';
 
@@ -39,27 +40,35 @@ export function makeStage(def){
   D.idx=D.idx|0;D.runs=Array.isArray(D.runs)?D.runs.filter(r=>r&&typeof r==='object'):[];D.nb=D.nb&&typeof D.nb==='object'?D.nb:{};D.best=D.best|0;D.induct=D.induct||'';D.lessons=!!D.lessons;D.badges=D.badges&&typeof D.badges==='object'&&!Array.isArray(D.badges)?D.badges:{};return D}
 
  /* the shipment this stage received: kept per stage, so repeating a stage works on the same one */
- const prevOf=()=>{const C=chainData(),H=C.handoffs&&typeof C.handoffs==='object'?C.handoffs:{};return H[def.n-1]||C.lastHandoff||null};
+ const prevOf=()=>{const C=chainData();adoptOld(C);return findHandoff(C,def.n).h};
  const poOf=h=>h&&(h.po||h.ref)||'';
- const oldWip=w=>{const p=prevOf();return !!(w.mode==='chain'&&poOf(p)&&w.c.ref&&poOf(p)!==w.c.ref)};
- function start(mode,fresh){const D=data(),S=st(),flag='asked'+key;
-  if((mode==='chain'||mode==='practice')&&!D.induct&&!S[flag]){S[flag]=true;A.select();
-   modal(`<h2>${L('Your first day?','¿Es tu primer día?')}</h2><p style="text-align:left">${T(def.inductPitch)}</p>`,L('Start the induction','Hacer la inducción'),()=>start('tour'),L('I know the job','Ya conozco el puesto'));
-   const no=document.getElementById('mNo');if(no)no.onclick=()=>{document.getElementById('layer').innerHTML='';start(mode)};return}
+ /* '' = the case matches what the previous stage handed over; 'new' = another shipment arrived; 'redone' = that stage was closed again */
+ const oldWip=w=>{if(w.mode!=='chain')return '';const C=chainData(),p=prevOf(),mine=[w.c.po,w.c.ref].filter(Boolean);if(!p||!poOf(p)||!mine.length)return '';
+  if(!mine.includes(poOf(p)))return 'new';const at=(C.handAt||{})[def.n-1];return at&&w.c.fromAt&&at!==w.c.fromAt?'redone':''};
+ function start(mode,fresh,skip){const D=data(),S=st(),flag='asked'+key;
+  if((mode==='chain'||mode==='practice')&&!D.induct&&!S[flag]){A.select();
+   modal(`<h2>${L('Your first day?','¿Es tu primer día?')}</h2><p style="text-align:left">${T(def.inductPitch)}</p>`,L('Start the induction','Hacer la inducción'),()=>{S[flag]=true;start('tour')},L('I know the job','Ya conozco el puesto'));
+   const no=document.getElementById('mNo');if(no)no.onclick=()=>{S[flag]=true;document.getElementById('layer').innerHTML='';start(mode)};return}
   if(def.cine&&mode!=='demo'&&!D.cine&&!store.G.noCine){D.cine=today();saveG();playCinematic(def.cine.id,{onEnd:()=>{S.screen='hub';go('chain');start(mode)},back:'chain'});return}
   /* a case left half done: continue it or start a new one (one saved case per mode; closing the window decides nothing) */
   if((mode==='practice'||mode==='chain')&&!fresh){const w=wipOf(D,mode);if(w){A.select();
-   modal(`<h2>${L('Continue where you left off?','¿Sigues donde ibas?')}</h2><p>${L('You have a case of this stage half done. Your answers are saved.','Tienes un caso de esta etapa a medio hacer. Tus respuestas están guardadas.')}${w.c.ref?` <b>${esc(w.c.ref)}</b>`:''}</p>${oldWip(w)?`<p>${L('Careful: a newer shipment has already arrived from the previous stage. If you continue this one, it takes its place in the chain.','Ojo: ya llegó un envío más nuevo de la etapa anterior. Si sigues este, toma su lugar en la cadena.')}</p>`:''}`,L('Continue the case','Seguir el caso'),()=>{try{
+   modal(`<h2>${L('Continue where you left off?','¿Sigues donde ibas?')}</h2><p>${L('You have a case of this stage half done. Your answers are saved.','Tienes un caso de esta etapa a medio hacer. Tus respuestas están guardadas.')}${w.c.ref?` <b>${esc(w.c.ref)}</b>`:''}</p>${{new:`<p>${L('Careful: a newer shipment has already arrived from the previous stage. If you continue this one, it takes its place in the chain.','Ojo: ya llegó un envío más nuevo de la etapa anterior. Si sigues este, toma su lugar en la cadena.')}</p>`,redone:`<p>${L('Careful: you closed the previous stage again. This case still uses the old version; to work with the corrected one, start a new one.','Ojo: cerraste otra vez la etapa anterior. Este caso usa la versión vieja; para trabajar con la corregida, empieza uno nuevo.')}</p>`}[oldWip(w)]||''}`,L('Continue the case','Seguir el caso'),()=>{try{
     Object.assign(S,{stg:def.n,screen:'desk',mode:w.mode,c:w.c,ans:{...def.emptyAns(EL()),...w.ans},ui:{...def.desk.newUi(),...w.ui,seen:{...def.desk.newUi().seen,...((w.ui||{}).seen||{})}},g:null,demo:null,keep:null,t0:Date.now()-Math.max(0,(w.saved||Date.now())-(w.t0||Date.now())),calls:w.calls||0,spent:w.spent||0});render()}
     catch(e){dropWip(D,mode);saveG();S.c=null;S.screen='hub';render();toast(L('That saved case was damaged and could not be opened. Start a new one.','Ese caso guardado estaba dañado y no se pudo abrir. Empieza uno nuevo.'))}},L('Start a new one','Empezar uno nuevo'));
    const no=document.getElementById('mNo');if(no)no.onclick=()=>{document.getElementById('layer').innerHTML='';dropWip(D,mode);saveG();start(mode,true)};return}}
+  /* playing the chain without the shipment of the previous stage: say so, and offer the stage that is missing */
+  if(mode==='chain'&&!skip){const C=chainData();adoptOld(C);const F=findHandoff(C,def.n);
+   if(!F.h&&F.back){const k=F.back,m=k+1,ok=CHAIN_STAGES[m]&&CHAIN_STAGES[m].ready;A.select();
+    modal(`<h2>${L('This shipment is not here yet','Este envío todavía no llega aquí')}</h2><p style="text-align:left">${L(`The last stage closed for your shipment is stage ${k}. It must go through stage ${m} before it reaches this one.`,`La última etapa cerrada de tu envío es la ${k}. Falta pasar por la ${m} para que llegue aquí.`)}</p>`,ok?L(`Go to stage ${m}`,`Ir a la etapa ${m}`):L('Play another shipment','Jugar con otro envío'),()=>{if(ok){S.sel=m;import('../view.js').then(v=>v.startStageN(m,'chain'))}else start(mode,true,true)},ok?L('Play another shipment','Jugar con otro envío'):L('Back','Volver'));
+    if(ok){const no=document.getElementById('mNo');if(no)no.onclick=()=>{document.getElementById('layer').innerHTML='';start(mode,true,true)}}return}
+   if(!F.h&&def.n>1)setTimeout(()=>toast(L('No shipment has arrived from the previous stage: this one is a new example.','No ha llegado ningún envío de la etapa anterior: este es un ejemplo nuevo.')),store.RM?800:3000)}
  const base=today(),prev=prevOf();let c;
   /* what earlier stages of this same shipment left wrong and shows up here (each stage saves it when it closes) */
-  let inh=mode==='chain'&&prev&&prev.stage===(def.n===2?0:def.n-1)?inheritedOf(chainData().pendingLater,def.n):[];
+  let inh=mode==='chain'&&prev?inheritedOf(chainData().pendingLater,def.n):[];
   if(mode==='chain'){const seed=20270101+D.runs.length,lv=Math.max(1,D.runs.filter(r=>r.mode==='chain').length+1);
    try{c=def.genCase(seed,lv,base,{from:prev,inherit:inh.map(x=>x.k)})}
    catch(e){inh=[];c=def.genCase(seed,lv,base,{});toast(L('The shipment of the previous stage was damaged: here is a new one.','El envío de la etapa anterior estaba dañado: aquí va uno nuevo.'))}
-   c.inherit=inh}
+   c.inherit=inh;const at=prev&&(chainData().handAt||{})[def.n-1];if(at)c.fromAt=at}
   else if(mode==='demo')c=def.demoCase();
   else if(mode==='tour')c=def.tourCase();
   else c=def.genCase((Date.now()%100000)+7,D.idx,base,{});
@@ -81,7 +90,7 @@ export function makeStage(def){
   if(!guided)D.best=Math.max(D.best,g.score);D.runs.push({d:today(),mode:S.mode,sc:g.score,m:g.miss,secs:S.secs,hints:S.ui.hints|0});if(D.runs.length>200)D.runs=D.runs.slice(-200);
   if(S.tour){D.induct=today();D.idx=Math.max(D.idx,1);endTour(S)}
   S.newBadges=guided?[]:award(D,S,g);S.guided=guided;if(S.mode==='chain'){const C=chainData();C.lastHandoff=g.handoff;C.lastStage=def.n;keepHandoff(C,def.n,g.handoff);carryLater(C,def.n,g.later.map(k=>({k,st:def.LATER[k].st,t:def.LATER[k].t})))}
-  D.last={d:today(),mode:S.mode,sc:g.score,ref:S.c.ref||'',code:resultCode('d'+def.n,chainData().name,S.c,g,today(),S.secs,def.prOf?def.prOf(S.c):'',guided?'tour':undefined)};
+  D.last={d:today(),mode:S.mode,sc:g.score,ref:S.c.ref||'',st:'d'+def.n,p:g.parts,m:g.miss,secs:S.secs,pr:def.prOf?def.prOf(S.c):'',md:guided?'tour':undefined};
   saveG();setTimeout(()=>{o.remove();S.stamping=false;S.screen='result';render();window.scrollTo(0,0)},store.RM?350:1100)}
 
  /* ---------- result ---------- */
@@ -89,7 +98,7 @@ export function makeStage(def){
   return `<div class="z-item z-no"><h4>${title}</h4>${ex.what?`<p>${ex.what}</p>`:''}${ex.right?`<p>${ex.right}</p>`:''}<p>${esc(T(def.WHY[i.why&&def.WHY[i.why]?i.why:i.rule]))}</p><p class="z-src">${L('Source','Fuente')}: ${esc(T(def.SRC[(i.src&&def.SRC[i.src])?i.src:def.RULE_SRC[i.rule]]))}</p></div>`}
  function vResult(){const S=st(),c=S.c,g=S.g,C=chainData(),D=data();
   const lab=g.score>=90&&g.serious?L('Good score, but with a serious error','Buen puntaje, pero con un error grave'):g.score>=70&&g.serious?L('It works, but with a serious error','Pasa, pero con un error grave'):g.score>=90?L('Excellent work','Excelente trabajo'):g.score>=70?L('Good, with details to fix','Bien, con detalles por corregir'):L('Needs practice','Hay que practicar más');
-  const bad=g.items.filter(i=>!i.ok),code=resultCode('d'+def.n,C.name,c,g,today(),S.secs,def.prOf?def.prOf(c):'',S.guided?'tour':undefined);const js=def.juanSays(g,S),nx=CHAIN_STAGES[def.n+1];
+  const bad=g.items.filter(i=>!i.ok),mk=()=>resultCode('d'+def.n,C.name,c,g,today(),S.secs,def.prOf?def.prOf(c):'',S.guided?'tour':undefined),code=mk();const js=def.juanSays(g,S),nx=CHAIN_STAGES[def.n+1];
   app.innerHTML=CSS+(def.css||'')+`<main class="cz">
   <div class="czTop"><button class="btn2 czBack" id="czHub">‹ ${L('Export chain','Cadena exportadora')}</button><span class="z-sp"></span><span class="chip">${esc(c.ref)}</span></div>
   <div class="czJuan" style="border:1px solid var(--line);border-radius:12px;margin-bottom:10px"><span class="czAv" aria-hidden="true">${sp('boss',3)}</span><p><b>Juan:</b> ${T(js)} ${sayBtn(js[0])}</p></div>
@@ -101,15 +110,15 @@ export function makeStage(def){
   ${g.later.length?`<h2 style="margin:18px 0 8px">${L('What this would cause later in the chain','Lo que esto causaría más adelante en la cadena')}</h2><div class="z-later">${g.later.map(k=>{const x=def.LATER[k];return `<div><span class="z-stn">${L('St.','Et.')} ${x.st}</span><span><b>${esc(T(CHAIN_STAGES[x.st].role))}</b> · ${esc(T(x.t))}</span></div>`}).join('')}</div>`:`<p class="z-lead" style="margin:14px 0">${L('Nothing from this stage will cause problems later in the chain.','Nada de esta etapa causará problemas más adelante en la cadena.')}</p>`}
   ${(c.inherit||[]).length?`<h2 style="margin:18px 0 8px">${L('What came from earlier stages','Lo que venía de etapas anteriores')}</h2><div class="z-later" id="inhRes">${inheritedHTML(c.inherit,def.desk.inheritText&&(x=>def.desk.inheritText(x,c)))}</div>`:''}
   ${S.mode==='chain'&&nx?`<div class="czCard" style="margin-top:14px"><h3>${L(`Handover to stage ${nx.n}`,`Relevo a la etapa ${nx.n}`)}</h3>${def.handoffHTML(g.handoff)}<p style="margin:6px 0 0;color:var(--soft)">${L(`Next: stage ${nx.n}, ${nx.t[0]} (${nx.role[0].toLowerCase()}).`,`Sigue: etapa ${nx.n}, ${nx.t[1]} (${nx.role[1].toLowerCase()}).`)}</p></div>`:''}
-  <div class="czCard" style="margin-top:14px"><h3>${L('Result code for the teacher','Código de resultado para el profesor')}</h3><p style="margin:4px 0 8px;color:var(--soft);font-size:14px">${C.name?L('Copy it and send it to your teacher. It only has your name, the score and the rules you missed.','Cópialo y envíaselo a tu profesor. Solo tiene tu nombre, el puntaje y las reglas que fallaste.'):L('Write your name in the chain menu so the code carries it.','Escribe tu nombre en el menú de la cadena para que el código lo lleve.')}</p><div class="z-code" id="rcode">${esc(code)}</div><button class="btn2" id="cpy" style="margin-top:8px">${L('Copy code','Copiar código')}</button></div>
+  <div class="czCard" style="margin-top:14px"><h3>${L('Result code for the teacher','Código de resultado para el profesor')}</h3><p style="margin:4px 0 8px;color:var(--soft);font-size:14px">${codeHelp(C)}</p>${nameBox(C)}<div class="z-code" id="rcode">${esc(code)}</div><button class="btn2" id="cpy" style="margin-top:8px">${L('Copy code','Copiar código')}</button></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:14px"><button class="btn2" id="czSol">${L('See this case solved','Ver este caso resuelto')}</button>${S.mode==='practice'?`<button class="btn" id="czAgain">${L('Next case','Siguiente caso')} ›</button>`:S.mode==='chain'&&nx&&nx.ready?`<button class="btn" id="czNextSt">${L(`Go on to stage ${nx.n}`,`Seguir a la etapa ${nx.n}`)} ›</button>`:`<button class="btn" id="czHub2">${L('Back to the chain','Volver a la cadena')}</button>`}</div>
   </main>`;
   const on=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};
-  on('czHub',()=>{A.select();S.screen='hub';render()});on('czHub2',()=>{A.select();S.screen='hub';render()});
+  wireName(C,mk);on('czHub',()=>{A.select();S.screen='hub';render()});on('czHub2',()=>{A.select();S.screen='hub';render()});
   on('czAgain',()=>{A.select();start('practice')});
   on('czNextSt',()=>{A.select();S.sel=def.n+1;import('../view.js').then(m=>m.startStageN(def.n+1,'chain'))});
   on('czSol',()=>{A.select();S.keep={g,ans:S.ans,ui:S.ui};S.screen='desk';def.desk.startDemo(S,'result');render()});
-  on('cpy',()=>{try{navigator.clipboard.writeText(code).then(()=>toast(L('Code copied.','Código copiado.')),()=>toast(L('Select the code and copy it.','Selecciona el código y cópialo.')))}catch(e){toast(L('Select the code and copy it.','Selecciona el código y cópialo.'))}});
+  on('cpy',()=>{try{navigator.clipboard.writeText(document.getElementById('rcode').textContent).then(()=>toast(L('Code copied.','Código copiado.')),()=>toast(L('Select the code and copy it.','Selecciona el código y cópialo.')))}catch(e){toast(L('Select the code and copy it.','Selecciona el código y cópialo.'))}});
   if(def.wireResult)def.wireResult(S);A[g.score>=70?'good':'bad']()}
 
  /* ---------- lessons with Juan ---------- */

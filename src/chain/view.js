@@ -3,6 +3,8 @@
    brief: lecciones de la etapa 0 con Juan. desk: la mesa de trabajo de la etapa 0. result: la calificación,
    la retroalimentación por regla y lo que pasará más adelante. review: el repaso del cuaderno de errores.
    Sin días ni familia. El progreso se guarda aparte de las partidas (store.G.chain). */
+import {codeHelp,nameBox,wireName} from './kit/codeBox.js';
+import {resultCode as kitCode} from './kit/code.js';
 import {carryLater,keepHandoff} from './kit/inherit.js';
 import {store} from '../core/store.js';
 import {app,esc,today} from '../core/util.js';
@@ -149,15 +151,19 @@ export function vChain(){const S=st();chainData();document.body.classList.remove
 /* the browser's Back works like the ‹ button instead of leaving the game */
 let guard=false;const arm=()=>{if(guard)return;try{history.pushState({td:1},'');guard=true}catch(_){}};
 let keysOn=false;function wireKeys(){arm();if(keysOn)return;keysOn=true;
- window.addEventListener('popstate',()=>{if(!guard)return;guard=false;if(store.view!=='chain')return;const m=document.querySelector('#layer .modal');
-  if(m){const b=document.getElementById('mNo')||document.getElementById('mX');if(b)b.click()}else backFrom();if(store.view==='chain')arm()});
+ window.addEventListener('popstate',()=>{if(!guard)return;guard=false;
+  if(store.view==='cinematic'){const b=document.getElementById('cinSkip');if(b)b.click();if(store.view==='chain')arm();return}
+  /* already out of the chain: this Back belongs to the page that was there before */
+  if(store.view!=='chain'){try{history.back()}catch(_){}return}
+  /* the × never decides anything; the second button of some windows does («start a new one») */
+  const m=document.querySelector('#layer .modal');if(m){const b=document.getElementById('mX');if(b)b.click()}else backFrom();if(store.view==='chain'||store.view==='cinematic')arm()});
  document.addEventListener('keydown',e=>{if(store.view!=='chain'||e.ctrlKey||e.metaKey||e.altKey)return;const a=document.activeElement,typing=a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName);
   /* Escape inside a field only leaves the field; an Escape that already closed a window does not also open «leave this case?» */
   if(e.key==='Escape'){if(e.defaultPrevented)return;if(typing){e.preventDefault();a.blur();return}if(!document.querySelector('#layer .modal')){e.preventDefault();backFrom()}}
   if(typing||document.querySelector('#layer .modal'))return;
   })}
-function backFrom(){const S=st();if(S.screen==='hub'){go('title');return}
- if(S.screen==='desk'){const b=document.getElementById('czBk');if(b)b.click();return}
+function backFrom(){const S=st();if(S.stamping)return;if(S.screen==='hub'){go('title');return}
+ if(S.screen==='desk'||S.screen==='brief'||S.screen==='review'){const b=document.getElementById('czBk');if(b)b.click();return}
  S.screen='hub';S.demo=null;render()}
 
 /* ---------- hub: the chain map and the modes ---------- */
@@ -271,23 +277,25 @@ function vHub(){const S=st();const z=(S.sel||0)===0,C=MOD(S.sel||0).chainData();
 /* scales the menu panel (and Juan above it) so everything fits below the route board */
 function fitHub(){const m=document.querySelector('.chHub .chMain'),p=m&&m.querySelector('.panel');if(!p)return;p.style.transform='';p.style.marginTop='';
  const top=104,av=m.clientHeight-6,k=Math.max(.5,Math.min(1,av/(p.offsetHeight+top)));p.style.marginTop=Math.round(top*k)+'px';if(k<1)p.style.transform=`scale(${k.toFixed(3)})`}
-function progressModal(sn){const M=MOD(sn),C=M.chainData(),BG=M.BADGES;const nbN=Object.values(C.nb).reduce((a,b)=>a+b,0);A.select();
+function progressModal(sn){const M=MOD(sn),C=M.chainData(),BG=M.BADGES;
+ /* the code is made when it is copied, with the name of now */
+ const lastCode=()=>{const x=C.last;return x&&x.p?kitCode(x.st,chainData().name,null,{score:x.sc,parts:x.p,miss:x.m||[]},x.d,x.secs,x.pr,x.md):x&&x.code||''};const nbN=Object.values(C.nb).reduce((a,b)=>a+b,0);A.select();
  modal(`<div class="chProg" style="text-align:left"><h2>${L('My progress','Mi progreso')}</h2>
   <div class="czStats"><span>${L('Best score','Mejor puntaje')}: <b>${C.best}</b>/100</span><span>${L('Cases','Casos')}: <b>${C.runs.length}</b></span><span>${L('Errors to review','Errores por repasar')}: <b>${nbN}</b></span></div>
   <div class="z-badges" aria-label="${L('Badges','Insignias')}">${Object.keys(BG).map(k=>{const on=(C.badges||{})[k];return `<span class="z-badge" style="${on?'':'opacity:.45;filter:grayscale(1);animation:none'}">${on?'🏅':'🔒'} <b>${esc(T([BG[k][0],BG[k][1]]))}</b><small>${esc(T([BG[k][2],BG[k][3]]))}</small></span>`}).join('')}</div>
   <p style="margin:8px 0 0;color:var(--soft);font-size:13px">${L(`Stage ${sn} · ${CHAIN_STAGES[sn].t[0]}`,`Etapa ${sn} · ${CHAIN_STAGES[sn].t[1]}`)}</p><div class="czName" style="margin-top:12px"><label for="czN">${L('Your name (for the teacher\'s result code)','Tu nombre (para el código de resultado del profesor)')}</label><input id="czN" maxlength="40" value="${esc(chainData().name)}" autocomplete="name"></div>
-  ${C.last&&C.last.code?`<div style="margin-top:12px"><b>${L('Last result','Último resultado')}: ${C.last.sc|0}/100</b> · ${esc(C.last.ref||'')} · ${esc(C.last.d||'')} <button class="btn2" id="czLast">${L('Copy its code','Copiar su código')}</button><div class="z-code" id="czLastCode" hidden>${esc(C.last.code)}</div></div>`:''}
+  ${lastCode()?`<div style="margin-top:12px"><b>${L('Last result','Último resultado')}: ${C.last.sc|0}/100</b> · ${esc(C.last.ref||'')} · ${esc(C.last.d||'')} <button class="btn2" id="czLast">${L('Copy its code','Copiar su código')}</button><div class="z-code" id="czLastCode" hidden>${esc(lastCode())}</div></div>`:''}
   <button class="btn2" id="czReview" style="margin-top:12px" ${nbN?'':'disabled'}>${L('Review my errors','Repasar mis errores')}${nbN?` (${nbN})`:''}</button></div>`,L('Close','Cerrar'),null,null,{wide:true});
  const n=document.getElementById('czN'),CC=chainData();n.onchange=()=>{CC.name=n.value.trim().slice(0,40);saveG()};
- const lc=document.getElementById('czLast');if(lc)lc.onclick=()=>{const box=document.getElementById('czLastCode'),no=()=>{box.hidden=false;toast(L('Select the code and copy it.','Selecciona el código y cópialo.'))};try{navigator.clipboard.writeText(C.last.code).then(()=>toast(L('Code copied.','Código copiado.')),no)}catch(e){no()}};
+ const lc=document.getElementById('czLast');if(lc)lc.onclick=()=>{const box=document.getElementById('czLastCode');CC.name=n.value.trim().slice(0,40);saveG();box.textContent=lastCode();const no=()=>{box.hidden=false;toast(L('Select the code and copy it.','Selecciona el código y cópialo.'))};try{navigator.clipboard.writeText(lastCode()).then(()=>toast(L('Code copied.','Código copiado.')),no)}catch(e){no()}};
  const r=document.getElementById('czReview');if(r)r.onclick=()=>{CC.name=n.value.trim().slice(0,40);saveG();document.getElementById('layer').innerHTML='';M.startReview()}}
 
 /* ---------- starting a case ---------- */
 export const startStage1=m=>start(m);
 function start(mode){const C=chainData(),S=st();S.stg=1;
- if((mode==='chain'||mode==='practice')&&!C.induct&&!S.asked){S.asked=true;A.select();
-  modal(`<h2>${L('Your first day?','¿Es tu primer día?')}</h2><p style="text-align:left">${L('In the <b>induction</b> Juan shows you the job on a real case: what each part of the desk is for, what you compare and where each thing goes. You do every step yourself (about 8 minutes).','En la <b>inducción</b> Juan te muestra el puesto sobre un caso real: para qué sirve cada parte del escritorio, qué se compara y dónde va cada cosa. Tú haces cada paso (unos 8 minutos).')}</p>`,L('Start the induction','Hacer la inducción'),()=>start('tour'),L('I know the job','Ya conozco el puesto'));
-  const no=document.getElementById('mNo');if(no)no.onclick=()=>{document.getElementById('layer').innerHTML='';start(mode)};return}
+ if((mode==='chain'||mode==='practice')&&!C.induct&&!S.asked){A.select();
+  modal(`<h2>${L('Your first day?','¿Es tu primer día?')}</h2><p style="text-align:left">${L('In the <b>induction</b> Juan shows you the job on a real case: what each part of the desk is for, what you compare and where each thing goes. You do every step yourself (about 8 minutes).','En la <b>inducción</b> Juan te muestra el puesto sobre un caso real: para qué sirve cada parte del escritorio, qué se compara y dónde va cada cosa. Tú haces cada paso (unos 8 minutos).')}</p>`,L('Start the induction','Hacer la inducción'),()=>{S.asked=true;start('tour')},L('I know the job','Ya conozco el puesto'));
+  const no=document.getElementById('mNo');if(no)no.onclick=()=>{S.asked=true;document.getElementById('layer').innerHTML='';start(mode)};return}
  const base=today();let c;
  if(mode==='chain')c=genCase0(20270101+C.runs.length,Math.min(3,1+C.runs.filter(r=>r.mode==='chain').length),base,{product:'rose'});
  else if(mode==='demo')c=demoCase();
@@ -327,7 +335,7 @@ export function seal(){const S=st();if(S.stamping||!S.c)return;S.stamping=true;t
  const o=document.createElement('div');o.className='czSlam';o.setAttribute('aria-hidden','true');o.innerHTML=`<b style="color:#8a2b23">${L('FILE CLOSED','EXPEDIENTE CERRADO')}</b>`;document.body.appendChild(o);
  const C=chainData();if(S.mode==='practice')C.idx++;for(const r of g.miss)C.nb[r]=(C.nb[r]||0)+1;
  C.best=Math.max(C.best,g.score);C.runs.push({d:today(),mode:S.mode,sc:g.score,pr:S.c.product.id,m:g.miss,secs:S.secs,hints:S.ui.hints|0,eh:S.ans.emailHelp?1:0});if(C.runs.length>200)C.runs=C.runs.slice(-200);
- if(S.tour){C.induct=today();C.idx=Math.max(C.idx,1);endTour(S)}
+ S.guided=!!S.tour;if(S.tour){C.induct=today();C.idx=Math.max(C.idx,1);endTour(S)}
  S.newBadges=awardBadges(C,S,g);if(S.mode==='chain'){/* the market chosen in stage 0 travels on to the sales desk */
   C.lastHandoff={...g.handoff,market0:(C.s00&&C.s00.lastHandoff&&C.s00.lastHandoff.market)||null};keepHandoff(C,1,C.lastHandoff);carryLater(C,1,g.later.map(x=>({k:x.id,st:x.st,t:x.t})))}saveG();
  setTimeout(()=>{o.remove();S.stamping=false;S.screen='result';render();window.scrollTo(0,0)},store.RM?350:1100)}
@@ -347,7 +355,7 @@ function vResult(){const S=st(),c=S.c,g=S.g,P=productOf(c),C=chainData();
  const lab=g.score>=90?L('Excellent work','Excelente trabajo'):g.score>=70?L('Good, with details to fix','Bien, con detalles por corregir'):L('Needs practice','Hay que practicar más');
  const parts=[['hs',L('Classification','Clasificación')],['file',L('Company file','Expediente')],['q',L('Buyer\'s questions','Preguntas del comprador')],['email',S.ans&&S.ans.elang==='es'?L('Email','Correo'):L('Email in English','Correo en inglés')],['dec',L('Shipping date','Fecha de despacho')]];
  const bad=g.items.filter(i=>!i.ok);const E=g.items.find(i=>i.id==='email');
- const code=resultCode(C.name,c,g,today(),S.secs);
+ const mk=()=>resultCode(C.name,c,g,today(),S.secs,S.guided?'tour':undefined),code=mk();setTimeout(()=>wireName(C,mk),0);
  app.innerHTML=CSS+`<main class="cz">
  <div class="czTop"><button class="btn2 czBack" id="czHub">‹ ${L('Export chain','Cadena exportadora')}</button><span class="z-sp"></span><span class="chip">${esc(c.ref)} · ${esc(P.name[0])}</span></div>
  <div class="czJuan" style="border:1px solid var(--line);border-radius:12px;margin-bottom:10px"><span class="czAv" aria-hidden="true">${sp('boss',3)}</span><p><b>Juan:</b> ${T(juanSays(g,c))} ${sayBtn(juanSays(g,c)[0])}</p></div>
@@ -361,14 +369,14 @@ function vResult(){const S=st(),c=S.c,g=S.g,P=productOf(c),C=chainData();
   <div class="czCard"><h3>${L('Model email','Correo modelo')}</h3><pre>${esc(modelEmail(c,S.ans.elang||'en').replace('[Your name]',C.name||'[Your name]').replace('[Tu nombre]',C.name||'[Tu nombre]'))}</pre></div></div>
  ${g.later.length?`<h2 style="margin:18px 0 8px">${L('What this would cause later in the chain','Lo que esto causaría más adelante en la cadena')}</h2><div class="z-later">${g.later.map(x=>`<div><span class="z-stn">${L('St.','Et.')} ${x.st}</span><span><b>${esc(T(CHAIN_STAGES[x.st].role))}</b> · ${esc(T(x.t))}</span></div>`).join('')}</div>`:`<p class="z-lead" style="margin:14px 0">${L('Nothing from this stage will cause problems later in the chain.','Nada de esta etapa causará problemas más adelante en la cadena.')}</p>`}
  ${S.mode==='chain'?`<div class="czCard" style="margin-top:14px"><h3>${L('Shipment file: goes on to stage 2','Expediente del envío: pasa a la etapa 2')}</h3><p style="margin:6px 0">${L('Subheading declared','Subpartida declarada')}: <b>${esc(g.handoff.hs||'—')}</b> ${g.handoff.hsOk?'✓':'✗'} · ${L('Pending registrations','Registros pendientes')}: <b>${g.handoff.gaps.length?g.handoff.gaps.map(k=>esc(T(CARDS0[k].t))).join(', '):L('none','ninguno')}</b> · ${L('Certification of origin','Certificación de origen')}: <b>${g.handoff.originCert?L('yes','sí'):L('no','no')}</b></p><p style="margin:0;color:var(--soft)">${CHAIN_STAGES[2].ready?L('Next: stage 2, Negotiation and sale (international sales executive): the buyer asks for the quote.','Sigue: etapa 2, Negociación y venta (ejecutivo de ventas internacionales): el comprador pide la cotización.'):L('Next: stage 2, Negotiation and sale (international sales executive). Coming soon: this file is saved for it.','Sigue: etapa 2, Negociación y venta (ejecutivo de ventas internacionales). Próximamente: este expediente queda guardado para esa etapa.')}</p></div>`:''}
- <div class="czCard" style="margin-top:14px"><h3>${L('Result code for the teacher','Código de resultado para el profesor')}</h3><p style="margin:4px 0 8px;color:var(--soft);font-size:14px">${C.name?L('Copy it and send it to your teacher. It only has your name, the score and the rules you missed.','Cópialo y envíaselo a tu profesor. Solo tiene tu nombre, el puntaje y las reglas que fallaste.'):L('Write your name in the chain menu so the code carries it.','Escribe tu nombre en el menú de la cadena para que el código lo lleve.')}</p><div class="z-code" id="rcode">${esc(code)}</div><button class="btn2" id="cpy" style="margin-top:8px">${L('Copy code','Copiar código')}</button></div>
+ <div class="czCard" style="margin-top:14px"><h3>${L('Result code for the teacher','Código de resultado para el profesor')}</h3><p style="margin:4px 0 8px;color:var(--soft);font-size:14px">${codeHelp(C)}</p>${nameBox(C)}<div class="z-code" id="rcode">${esc(code)}</div><button class="btn2" id="cpy" style="margin-top:8px">${L('Copy code','Copiar código')}</button></div>
  <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:14px"><button class="btn2" id="czSol">${L('See this case solved','Ver este caso resuelto')}</button>${S.mode==='practice'?`<button class="btn" id="czAgain">${L('Next case','Siguiente caso')} ›</button>`:S.mode==='chain'&&CHAIN_STAGES[2].ready?`<button class="btn" id="czNextSt">${L('Go on to stage 2','Seguir a la etapa 2')} ›</button>`:`<button class="btn" id="czHub2">${L('Back to the chain','Volver a la cadena')}</button>`}</div>
  </main>`;
  const on=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};
  on('czHub',()=>{A.select();S.screen='hub';render()});on('czHub2',()=>{A.select();S.screen='hub';render()});
  on('czAgain',()=>{A.select();start('practice')});on('czNextSt',()=>{A.select();S.sel=2;MOD(2).start('chain')});
  on('czSol',()=>{A.select();S.keep={g,ans:S.ans,ui:S.ui};S.screen='desk';startDemo(S,'result');render()});
- on('cpy',()=>{try{navigator.clipboard.writeText(code).then(()=>toast(L('Code copied.','Código copiado.')),()=>toast(L('Select the code and copy it.','Selecciona el código y cópialo.')))}catch(e){toast(L('Select the code and copy it.','Selecciona el código y cópialo.'))}});
+ on('cpy',()=>{try{navigator.clipboard.writeText(document.getElementById('rcode').textContent).then(()=>toast(L('Code copied.','Código copiado.')),()=>toast(L('Select the code and copy it.','Selecciona el código y cópialo.')))}catch(e){toast(L('Select the code and copy it.','Selecciona el código y cópialo.'))}});
  A[g.score>=70?'good':'bad']()}
 
 function juanSays(g,c){const m=g.miss,P=(en,es)=>[en,es];

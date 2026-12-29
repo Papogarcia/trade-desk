@@ -369,7 +369,7 @@ test('sabotaje 2-9: el Incoterm acepta aire, vuelo, flight y la regla con puntos
 test('sabotaje: 5.000 casos perfectos de la etapa 2 dan 100',()=>{for(let i=0;i<5000;i++){const c=genCase2(3+i*7,i%11,B0),g=grade2(c,perfect2(c,i%2?'es':'en'));if(g.score!==100||g.later.length)throw new Error(`caso ${i}: ${g.score} ${g.miss} ${g.later}`)}});
 test('relevo: el trato real (no lo escrito en la proforma) sale de la decisión y la etapa 3 lo pasa intacto en pi.agreed',()=>{
  for(let i=0;i<300;i++){const c=genCase2(50+i,i%9,B0),p=perfect2(c,'en'),X=expected2(c,p.term),h=grade2(c,p).handoff.agreed,t=agreed(c,p.dec,p.offerD,X.quote);
-  expect(h).toEqual({term:p.term,total:t,unitPrice:Math.round(t/c.qty*100)/100,freight:c.want==='origin'?0:X.freight,premium:c.want==='insured'?X.premium:0,place:X.place==='dest'?c.destPlace:c.portName});
+  expect(h).toEqual({qty:c.qty,lead:c.lead,valid:c.valid,pay:p.pay,term:p.term,total:t,unitPrice:Math.round(t/c.qty*100)/100,freight:c.want==='origin'?0:X.freight,premium:c.want==='insured'?X.premium:0,place:X.place==='dest'?c.destPlace:c.portName});
   /* a wrong pro forma does not change it; another decision does */
   const bad=grade2(c,{...p,piTotal:'99999',piUnit:'1',piQty:'3',term:c.mode==='air'?'FOB':'EXW',place:'other'}).handoff;expect(bad.agreed).toEqual(h);expect(bad.total).toBe(99999);
   expect(grade2(c,{...p,dec:'reject',offerD:''}).handoff.agreed.total).toBe(X.quote);
@@ -378,3 +378,9 @@ test('relevo: el trato real (no lo escrito en la proforma) sale de la decisión 
  {const c=genCase2(3,0,B0),p=perfect2(c,'en');for(const w of ['cia','lc',p.pay]){const h=grade2(c,{...p,piPay:w}).handoff,k=genCase3(9,1,B0,{from:h}),q=grade3(k,perfect3(k)).handoff.pi;expect([q.pay,q.piPay]).toEqual([p.pay,w])}}
  /* a saved handoff from before has no deal: nothing breaks */
  const c=genCase2(3,0,B0),{agreed:_,...old}=grade2(c,perfect2(c,'en')).handoff,c3=genCase3(9,1,B0,{from:old});expect('agreed' in c3.pi).toBe(false);expect(grade3(c3,perfect3(c3)).score).toBe(100)});
+
+test('sabotaje 3-13: con un descuento menor, el hueco lo dice («menor», «parcial») o trae la cifra',()=>{const c=genCase2(5,2,'2027-01-11',{counter:'inside'});
+ const ok=(es,v)=>{const a=perfect2(c,es?'es':'en');a.dec='partial';a.offerD='0.5';a.mail.pos='partial';Object.assign(a.mail,slotsFor(c,a,a.mail,es),{oDec:v});return ownCheck(c,a,a.mail).find(x=>x.id==='oDec').ok};
+ for(const v of ['damos el descuento','les damos el descuento','aceptamos','bajamos el precio'])expect(ok(true,v),v).toBe(false);for(const v of ['give the discount','lower the price','accept'])expect(ok(false,v),v).toBe(false);
+ for(const v of ['ofrecemos un descuento menor','damos un descuento parcial','damos el 0,5 %','les damos un descuento de 0,5 %'])expect(ok(true,v),v).toBe(true);for(const v of ['offer a smaller discount','give a partial discount','give a 0.5% discount'])expect(ok(false,v),v).toBe(true)});
+test('sabotaje 4: 5.000 casos perfectos de la etapa 2 dan 100 y su proforma no tiene diferencias',()=>{for(let i=0;i<5000;i++){const c=genCase2(40000+i,i%9,'2027-01-11'),g=grade2(c,perfect2(c,i%2?'es':'en'));if(g.score!==100||g.handoff.pf.bad.length)throw new Error('caso '+i)}});

@@ -124,7 +124,8 @@ test('error heredado: una proforma de la etapa 2 con otro número de cajas cambi
 
 test('relevo a la etapa 4: estibas, pesos y medidas escritos por el estudiante, no los de la solución',()=>{
  const c=tourCase3(),a=perfect3(c);a.plPallets='7';a.plNet='111';a.plGross='222';const h=grade3(c,a).handoff;expect(h.pallets).toBe(7);expect(h.palletDims[0]).toBe(120);expect(h.palletDims[2]).toBeLessThanOrEqual(c.maxH);
- const c4=genCase4(1,1,'2027-01-15',{from:h});expect(c4.pl).toMatchObject({pallets:7,net:111,gross:222})});
+ const c4=genCase4(1,1,'2027-01-15',{from:h});const X=expected3(c,a);expect(c4.plBad).toEqual({pallets:7,net:111,gross:222});expect(c4.pl).toMatchObject({pallets:X.pallets,net:X.totNet,gross:X.totGross});expect(h.real).toEqual({pallets:X.pallets,net:X.totNet,gross:X.totGross});
+ /* a relay of before carries only the list */const {real,list,listBad,...old}=h;expect(genCase4(1,1,'2027-01-15',{from:old}).pl).toMatchObject({pallets:7,net:111,gross:222})});
 
 test('ningún texto de la etapa 3 enseña que solo valen HT o MB',async()=>{const fs=await import('node:fs');for(const f of ['cases','data','grade','lessons'].map(x=>`src/chain/stage03/${x}.js`).concat('src/chain/st03.js'))expect(fs.readFileSync(f,'utf8')).not.toMatch(/HT o MB|HT or MB|HT<\/b> (heat|calor) (or|o) <b>MB/)});
 
@@ -216,3 +217,4 @@ test('sabotaje 3-11: en peso por caja, medidas y temperatura un solo separador e
  expect(val({plGross:'1.250'},'plGross')).toBe(1250)});
 test('sabotaje 3-14: el código del profesor lleva el producto',()=>{const c=genCase3(4,1,B);expect(prOf3(c)).toBe(c.product)});
 test('sabotaje: 5.000 casos perfectos de la etapa 3 dan 100 sin consecuencias',()=>{for(let i=0;i<5000;i++){const c=genCase3(3+i*7,i%9,B),g=grade3(c,perfect3(c));if(g.score!==100||g.later.length||g.serious)throw new Error(`caso ${i}: ${g.score} ${g.miss} ${g.later}`)}});
+test('sabotaje 4: 5.000 casos perfectos de la etapa 3 dan 100 y su lista es la real',()=>{for(let i=0;i<5000;i++){const c=genCase3(50000+i,i%9,'2027-01-13'),g=grade3(c,perfect3(c));if(g.score!==100||g.handoff.listBad)throw new Error('caso '+i)}});

@@ -91,14 +91,17 @@ export function grade2(c,a){const X=expected2(c,a.term),items=[],miss=new Set(),
  const W={pos:1,own:1,cond:1,valid:1,tone:2,lead:1,fix:1,reason:1},rude=m.tone==='blunt'||rudeOwn(m),mailPts=rude?0:Object.entries(bits).reduce((x,[k,ok])=>x+(ok?W[k]:0),0);
  add('counter','mail','mail',mailPts,9,mailPts===9,{need,m,bits,rude,slots:ownCheck(c,{...a,dec:a.dec||X.dec,offerD:a.dec?a.offerD:X.maxD},m,condOk)});
  /* 5 · pro forma */
- const total=agreed(c,a.dec,a.offerD,X.quote),tot=num(a.piTotal),own=Number.isFinite(oq)&&oq>0?agreed(c,a.dec,a.offerD,oq):NaN;
+ const total=agreed(c,a.dec,a.offerD,X.quote),tot=num(a.piTotal),own=Number.isFinite(oq)&&oq>0?near(oq,X.quote,1)?total:agreed(c,a.dec,a.offerD,oq):NaN;
  /* the pro forma is right with the right quote, or consistent with the student's own quote (no second penalty) */
- const base=near(tot,total,1)||near(tot,c.qty*r2(total/c.qty),.011)?total:Number.isFinite(own)&&(near(tot,own,1)||near(tot,c.qty*r2(own/c.qty),.011))?own:total,qOk=num(a.piQty)===c.qty,un=num(a.piUnit),unOk=near(un,r2(base/c.qty),.011);
+ const un=num(a.piUnit),apart=(c.want==='origin'?0:X.freight)+(c.want==='insured'?X.premium:0),ownFin=Number.isFinite(own),sameT=w=>near(tot,w,1)||near(tot,c.qty*r2(w/c.qty),.011),sameU=w=>near(un,r2(w/c.qty),.011);
+ /* a pro forma that fits neither is compared with what the student quoted: that is the price the buyer accepted (unless it
+    does not even cover the freight it includes) */
+ const base=sameT(total)?total:ownFin&&sameT(own)?own:sameU(total)?total:ownFin&&(sameU(own)||own>apart)?own:total,qOk=num(a.piQty)===c.qty,unOk=near(un,r2(base/c.qty),.011);
  /* a real pro forma: total = quantity × unit price (rounded to cents), or the agreed total within USD 1 */
  const toOk=near(tot,base,1)||(unOk&&near(tot,r2(c.qty*un),.011));
  /* a unit price or a total more than 10 % away from the deal: the buyer would pay that figure */
  const far=(g,w)=>Number.isFinite(g)&&Math.abs(g-w)>w*.1,piFar=far(tot,base)||far(un,base/c.qty);
- const pvOk=qOk&&toOk&&unOk;add('pi','piVals','pi',(qOk?3:0)+(toOk?4:0)+(unOk?3:0),10,pvOk,{qOk,toOk,unOk,total,far:piFar}); if(!pvOk)later.add('piDiff');if(!qOk&&num(a.piQty)>0)later.add('piBox');
+ const pvOk=qOk&&toOk&&unOk;add('pi','piVals','pi',(qOk?3:0)+(toOk?4:0)+(unOk?3:0),10,pvOk,{qOk,toOk,unOk,total:base,far:piFar}); if(!pvOk)later.add('piDiff');if(!qOk&&num(a.piQty)>0)later.add('piBox');
  const nd=a.piValid?daysBetween(c.base,a.piValid):NaN,inPol=Number.isFinite(nd)&&nd>0&&nd<=POLICY2.validity,clash=inPol&&(a.mail||{}).valid==='30'&&a.piValid!==c.valid,vOk=inPol&&!clash;add('pi','piValid','valid',vOk?3:0,3,vOk,{days:nd,clash});if(!vOk)later.add(clash?'piDiff':Number.isFinite(nd)&&nd>POLICY2.validity?'longValid':'noValid');
  const ppOk=!!a.piPay&&a.piPay===a.pay;add('pi','piPay','pi',ppOk?3:0,3,ppOk);if(!ppOk)later.add('piDiff');
  const ldOk=days(a.piLead)===c.lead;add('pi','piLead','lead',ldOk?2:0,2,ldOk,{got:a.piLead,want:c.lead});if(!ldOk)later.add('piDiff');
@@ -106,11 +109,16 @@ export function grade2(c,a){const X=expected2(c,a.term),items=[],miss=new Set(),
  const res=outcome(c,a);
  /* errors that no total can hide behind «excellent» */
  const serious=!tOk||floorBroken||rude||low||piFar;
- /* the real deal, worked out by the game from the student's decision (not what the pro forma says): the buyer's purchase
-    order of stage 4 is written with it. Freight and insurance only when the price carries them. */
- const dealPlace=pOk?a.place:pWant,deal={term:tOk?a.term:X.term,total,unitPrice:r2(total/c.qty),freight:c.want==='origin'?0:X.freight,premium:c.want==='insured'?X.premium:0,
+ /* the real deal: the price the student quoted and the buyer accepted (the right one when the pro forma carries it, or when
+    the quote does not cover its own freight). The buyer's purchase order of stage 4 is written with it, and only when the pro
+    forma differs (pf.bad). Freight and insurance only when the price carries them. */
+ const viable=base>apart,dealT=viable?base:total;if(!viable)later.add('piDiff');
+ const dealPlace=pOk?a.place:pWant,deal={term:tOk?a.term:X.term,total:dealT,unitPrice:r2(dealT/c.qty),qty:c.qty,lead:c.lead,valid:clash?c.valid:a.piValid||null,pay:a.pay||(X.pays.includes(a.piPay)?a.piPay:X.pay),freight:c.want==='origin'?0:X.freight,premium:c.want==='insured'?X.premium:0,
   place:dealPlace==='dest'?c.destPlace:dealPlace==='farm'?`Our plant, ${PRODUCTS2[c.product].origin[0]}`:c.portName};
- const handoff={stage:2,agreed:deal,piPay:a.piPay||null,piQty:num(a.piQty)>0?num(a.piQty):null,profit:res.profit,buyerQty:res.qty,lead:c.lead,piLead:days(a.piLead)>0?days(a.piLead):null,floorOk:!floorBroken,po:c.po||null,unitPrice:Number.isFinite(un)?un:null,freight:X.freight,premium:/CIP|CIF/.test(a.term||'')?X.premium:0,placeTxt:a.placeTxt||'',cond:(a.mail||{}).cond||null,hs:c.hs||PRODUCTS2[c.product].hs,currency:'USD',origin:'Colombia',market:c.dest,product:c.product,qty:c.qty,unit:PRODUCTS2[c.product].unit,mode:c.mode,term:a.term,place:a.place,destPlace:c.destPlace,dest:c.dest,buyer:c.buyer,total:Number.isFinite(tot)?tot:total,pay:a.pay,ship:c.ship,valid:a.piValid,termOk:tOk,insOk:c.want!=='insured'||items.find(i=>i.id==='cip').ok||!cipLow,payOk:payOK,priceOk:!low,piOk:pvOk&&ppOk};
+ /* the pro forma exactly as it was written (null = left blank) and which of its data do not match the deal */
+ const typed=v=>Number.isFinite(v)?v:null,pf={qty:typed(num(a.piQty)),unit:typed(un),total:typed(tot),valid:a.piValid||null,pay:a.piPay||null,lead:typed(days(a.piLead)),
+  bad:[['qty',!qOk],['unit',!unOk||!viable],['total',!toOk||!viable],['valid',clash],['pay',!ppOk],['lead',!ldOk]].filter(x=>x[1]).map(x=>x[0])};
+ const handoff={stage:2,agreed:deal,pf,port:c.port,piPay:a.piPay||null,piQty:num(a.piQty)>0?num(a.piQty):null,profit:res.profit,buyerQty:res.qty,lead:c.lead,piLead:days(a.piLead)>0?days(a.piLead):null,floorOk:!floorBroken,po:c.po||null,unitPrice:Number.isFinite(un)?un:null,freight:X.freight,premium:/CIP|CIF/.test(a.term||'')?X.premium:0,placeTxt:a.placeTxt||'',cond:(a.mail||{}).cond||null,hs:c.hs||PRODUCTS2[c.product].hs,currency:'USD',origin:'Colombia',market:c.dest,product:c.product,qty:c.qty,unit:PRODUCTS2[c.product].unit,mode:c.mode,term:a.term,place:a.place,destPlace:c.destPlace,dest:c.dest,buyer:c.buyer,total:Number.isFinite(tot)?tot:dealT,pay:a.pay,ship:c.ship,valid:a.piValid,termOk:tOk,insOk:c.want!=='insured'||items.find(i=>i.id==='cip').ok||!cipLow,payOk:payOK,priceOk:!low,piOk:pvOk&&ppOk};
  return {score,max:100,parts,items,miss:[...miss],later:[...later],exp:X,handoff,serious,carried}}
 
 /* what the buyer does with the final offer and what the sale earns (game estimate, the rule is shown before deciding):

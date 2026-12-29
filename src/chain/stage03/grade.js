@@ -93,13 +93,16 @@ export function grade3(c,a){const X=expected3(c,a),items=[],miss=new Set(),later
  /* the booking and the documents read the list: with a true list, a wrong number of pallets or weight in the plan stays in
     the plan (a badly stacked pallet still costs) */
  if(listTrue){if(!['perLayer','layers'].some(id=>!items.find(i=>i.id===id).ok))later.delete('count');if(items.find(i=>i.id==='plNet').ok)later.delete('weight')}
+ /* a list that differs from the true count or weights is found on the scale, even when it follows the student's own plan */
+ const listBad=!(listTrue&&items.find(i=>i.id==='plNet').ok);if(listBad)later.add('weight');
  const m=a.mail||{},want=X.qDec==='accept'?['pass','ship']:['fail','hold'];
  add('list','mail',1,m.res===want[0]&&m.act===want[1],'aql',['Reply to the buyer with the true result','Respuesta al comprador con el resultado real'],'aqlMail',null,'badMail');
  add('list','mailFig',1,num(m.def)===c.defective&&num(m.ac)===X.qAc,'aql',['The figures in the reply (defective units and Ac)','Las cifras de la respuesta (defectuosas y Ac)'],'aqlMail',null,'figures');
  for(const k of Object.keys(MAX3))parts[k]=items.filter(i=>i.part===k).reduce((s,i)=>s+i.pts,0);
  const score=Object.values(parts).reduce((s,v)=>s+v,0);
  const pal=off?PALLETS3[off.type]:null,palletDims=pal&&Number.isFinite(ly)?[...pal.base,pal.h+ly*boxOf(c.product)[2]]:null;
- const handoff={stage:3,palletDims,product:c.product,qty:c.qty,dest:c.dest,destPlace:c.destPlace,buyer:c.buyer,mode:c.mode,term:c.term,ship:c.ship,ref:c.ref,
+ const typed=v=>Number.isFinite(v)?v:null;
+ const handoff={stage:3,/* the true count and weights, worked out by the game, beside the list as it was written (null = blank) */real:{pallets:X.pallets,net:X.totNet,gross:X.totGross},list:{pallets:typed(lq),net:typed(val(a,'plNet')),gross:typed(val(a,'plGross'))},listBad,palletDims,product:c.product,qty:c.qty,dest:c.dest,destPlace:c.destPlace,buyer:c.buyer,mode:c.mode,term:c.term,ship:c.ship,ref:c.ref,
   pallets:Number.isFinite(num(a.plPallets))?num(a.plPallets):Number.isFinite(pa)?pa:null,palletBase:off?PALLETS3[off.type].base:null,palletType:off?off.type:null,totNet:val(a,'plNet'),totGross:val(a,'plGross'),dims:dims,maxH:X.maxH,
   heightOk:!over,ispmOk:comp,originOk:originOk(a.lOrigin),symsOk:symOk,tempOk:tOk&&!eth,released:a.qDec==='accept',/* a held lot is sorted, inspected again and leaves (game estimate) */reinspected:a.qDec==='reject',lotOk:decOk,room:a.room,temp:Number.isFinite(val(a,'temp'))?String(val(a,'temp')):isAmb(a.temp)?'amb':a.temp,logger:!!a.logger,marks:{mark:a.lMark,dest:a.lDest,po:a.lPO,origin:a.lOrigin,syms:(a.syms||[]).slice()},carry:c.carry||null,pi:c.pi||null,mark:c.mark,boxDims:boxOf(c.product),netBox:PACK3[c.product].net,grossBox:PRODUCTS2[c.product].kg,po:c.ref};
  /* errors that no total can hide behind «excellent» */

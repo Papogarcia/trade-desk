@@ -87,3 +87,12 @@ test('evaluación ronda 1: unidades y signos se aceptan; confirmar sin mirar no 
   const bad={...a,req:{...a.req,pieces:'99',gross:'1',shc:'AVI',equip:c.mode==='sea'?(c.reefer?'20DV':'20RF'):a.req.equip},ch:c.mode==='air'?'1':a.ch,flags:{},fix:{}};
   expect(effErrs(c,bad).length).toBeGreaterThan(0);expect(grade5(c,bad).parts.review).toBeLessThan(10)});
  const c=genCase5(55,2,B,{mode:'sea',product:'coffee'}),a=perfect5(c),T=requestTruth(c,a),nm=T.vessel.split(' · ')[0];expect(fixOk5(T.vessel,nm,false,c,'vessel')).toBe(true);expect(fixOk5(T.vessel,'MV Otra',false,c,'vessel')).toBe(false)});
+
+/* the port of departure is one from stage 2 to stage 5 */
+test('sabotaje 4-7: el puerto de salida de la cotización y la factura es el de la reserva; un relevo sin puerto conserva el de antes',async()=>{
+ const imp=async(n,f)=>import(`../../src/chain/stage0${n}/${f}.js`),[c2,g2,c3,g3,c4,g4]=[await imp(2,'cases'),await imp(2,'grade'),await imp(3,'cases'),await imp(3,'grade'),await imp(4,'cases'),await imp(4,'grade')];const seen={};
+ for(let s=1;s<=200;s++){const a=c2.genCase2(s,1+s%4,'2027-01-11',{});if(a.mode!=='sea')continue;const b=c3.genCase3(s,1,'2027-01-13',{from:g2.grade2(a,g2.perfect2(a,'en')).handoff}),d=c4.genCase4(s,1,'2027-01-15',{from:g3.grade3(b,g3.perfect3(b)).handoff}),h=g4.grade4(d,g4.perfect4(d)).handoff,e=genCase5(s,1,'2027-01-18',{from:h});
+  expect(h.port).toBe(a.port);expect(d.portName).toContain(e.portName);expect(e.port).toBe(a.port);expect(grade5(e,perfect5(e,'en')).score).toBe(100);seen[a.port+(a.dest==='jp'?' jp':'')]=1;
+  const old={...h,port:undefined,place:'',pi:{...h.pi,place:''}};expect(genCase5(s,1,'2027-01-18',{from:old}).port).toBe(a.dest==='jp'?'bun':'ctg')}
+ expect(Object.keys(seen)).toEqual(expect.arrayContaining(['ctg','bun','ctg jp','bun jp']))});
+test('sabotaje 4: 5.000 casos perfectos dan 100',()=>{for(let i=0;i<5000;i++){const c=genCase5(30000+i,i%9,'2027-01-18');if(grade5(c,perfect5(c,'en')).score!==100)throw new Error('caso '+i)}});

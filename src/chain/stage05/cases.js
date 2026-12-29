@@ -80,7 +80,9 @@ export function genCase5(seed,idx,base,opt={}){const r=rng(seed*7927+idx*99991+1
  if(c.product==='avocado'&&c.doc4&&c.doc4.pi){const p=c.doc4.pi;p.term=c.term;p.freight=c.term!=='FCA'?r2(p.total*pick([.07,.09,.11])):0;p.premium=c.term==='CIP'?r2(p.total*0.0045):0;if(c.term!=='FCA')p.total=r2(p.total+p.freight+p.premium)}c.weBook=/^[CD]/.test(c.term);c.buyerFwd=!c.weBook?pick(['Northline Freight','Harbor Gate Logistics','Bluewater Forwarding']):null;
  const P=prod5(c.product);c.mode=P.mode;c.base=base;c.ref=c.po;c.diff=opt.diff!=null?opt.diff:Math.min(3,idx);
  c.destPlace=c.mode==='air'?DESTS2[c.dest].air:DESTS2[c.dest].sea;c.pal=[120,100,c.palH];
- c.port=c.mode==='air'?'bog':(opt.port||(c.dest==='jp'?'bun':'ctg'));c.portName=c.mode==='air'?'Bogotá, El Dorado (BOG)':c.port==='ctg'?'Cartagena':'Buenaventura';
+ /* the port of the invoice; an older handover without it may still name it in its place */
+ const said=from?[from.port,from.pi&&from.pi.place,from.place].map(x=>/^bun$|buenaventura/i.test(x||'')?'bun':/^ctg$|cartagena/i.test(x||'')?'ctg':'').find(Boolean):'';
+ c.port=c.mode==='air'?'bog':(opt.port||said||(c.dest==='jp'?'bun':'ctg'));c.portName=c.mode==='air'?'Bogotá, El Dorado (BOG)':c.port==='ctg'?'Cartagena':'Buenaventura';
  c.drive=DRIVE5[c.port];c.reefer=c.mode==='sea'&&needsCold5(c.product);c.temp=temp5(c.product);c.vent=vent5(c.product);
  c.size=c.mode==='sea'?(c.product==='coffee'?'20':'40'):null;c.equip=c.mode==='sea'?c.size+(c.reefer?'RF':'DV'):null;
  if(c.mode==='air'){c.ready=pick([9,10,11,12]);const tr=TRANSIT_AIR5[c.dest]||6;c.deadline=c.ready+c.drive+6+tr+pick([12,16,20,26]);c.opts=airOptions(r,c,c.diff)}

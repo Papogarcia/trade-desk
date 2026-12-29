@@ -25,7 +25,7 @@ test('primer día de la etapa 4: la inducción explica el puesto, el estudiante 
  const e=await openGame(page,{storage:store({induct:''})});await open4(page,go);await go('#mPractice');await expect(page.locator('.modal h2')).toContainText('primer día');await go('#mOk');
  const nx=()=>go('#tNext');await stepIs(page,1);await nx();
  await stepIs(page,2);await go('[data-obj="pi"]');
- await stepIs(page,3);await go('[data-app="mail"]');await go('[data-mail="fwd"]');await go('[data-app="mail"]');await go('[data-mail="agency"]');
+ await stepIs(page,3);await go('[data-app="mail"]');await go('[data-mail="fwd"]');await expect.poll(()=>page.evaluate(()=>window.__td.chainState().tour.tg)).toBe('#mBack');await go('#mBack');await go('[data-mail="agency"]');
  const {c,p}=await X(page);expect(c.product).toBe('cosmetic');expect(c.origin).toBe('invDecl');
  await stepIs(page,4);await go('[data-app="inv"]');await fill(page,'#in_invNo',p.invNo);await fill(page,'#in_port',p.port);
  await stepIs(page,5);await fill(page,'#in_desc','Natural soap bars and creams, gift sets');await fill(page,'#in_hs',p.hs);
@@ -116,13 +116,13 @@ function badChain(){const c2=genCase2(2,3,'2027-01-11',{product:'coffee'}),a2=pe
 test('sabotaje 1: CFR se puede escoger, el lugar errado se avisa, los textos mandan a la orden de compra y a la báscula, y el café va en sacos',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob),P=pane(page,mob);
  const e=await openGame(page,{storage:store({},'en','es',badChain())});await open4(page,go);await go('#mChain');await expect(page.locator('#kInh')).toContainText(/orden de compra/);
  let {c,p}=await X(page);expect(c.pi.term).toBe('CFR');
- await P('desk');await go('[data-obj="pi"]');await expect(page.locator('.dkPaper')).toContainText('98,423.33');await expect(page.locator('.dkPaper')).toContainText('no es un lugar válido');
+ await P('desk');await go('[data-obj="pi"]');await expect(page.locator('.dkPaper')).toContainText('98,423.33');await expect(page.locator('.dkPaper')).toContainText('no es el lugar del trato');
  await go('[data-obj="pl"]');await expect(page.locator('.dkPaper')).toContainText('Sacos');await expect(page.locator('.dkPaper')).not.toContainText(/Caja|—/);
  await P('pc');for(const id of ['po','scale','fwd','agency']){await go('[data-app="mail"]');await go(`[data-mail="${id}"]`)}
  await expect(page.locator('.dkTray').first()).toContainText('orden de compra');await expect(page.locator('.dkTray').first()).toContainText('báscula');
  await go('[data-app="inv"]');await fillInv(page,p);await expect(page.locator('#selTerm4')).toHaveValue('CFR');p=(await X(page)).p;
  /* the mistakes the texts used to send to: the wrong pro forma and the packing list */
- await fill(page,'#in_total','98423.33');await fill(page,'#in_gross',String(c.pl.gross));await fill(page,'#in_place','Airport of destination');
+ await fill(page,'#in_total','98423.33');await fill(page,'#in_gross',String(c.plBad.gross));await fill(page,'#in_place','Airport of destination');
  await go('[data-app="origin"]');await go(`input[name=org][value=${p.origin}]`);await go('[data-app="review"]');for(const k of c.errs)await go(`[data-flag="${k}"]`);
  await go('[data-app="send"]');for(const k of c.errs)await fill(page,`input[data-fix="${k}"]`,p.fix[k]);await fill(page,'#note4',p.note);await go('#sendFix');await go('#seal');
  await expect(page.locator('.z-score .z-big')).toHaveText('88',{timeout:6000});const all=(await page.locator('.z-item').allInnerTexts()).join('\n');
@@ -139,3 +139,24 @@ test('sabotaje 1: un número de factura con HTML no entra como etiqueta en la et
  const e=await openGame(page,{storage:store({},'en','es',{lastHandoff:h,s05:{induct:'x',cine:'x'},s06:{induct:'x',cine:'x'}})});await go('#press');await go('#chainBtn');await go('.czSt[data-st="6"]');await go('#mChain');await expect(page.locator('.dkTray').first()).toBeVisible();
  let fito=false;for(const o of await page.locator('.dkObj').evaluateAll(x=>x.map(y=>y.dataset.obj)))if(o!=='phone'){const el=page.locator(`.dkObj[data-obj="${o}"]`);await el.click();fito=fito||/fitosanitario/i.test(await page.locator('.dkPaper').innerText())&&/FV<IMG/.test(await page.locator('.dkPaper').innerText());expect(await page.locator('img[src="X" i]').count(),o).toBe(0)}
  expect(fito).toBe(true);expect(await page.evaluate(()=>window.__pwn)).toBeUndefined();expect(e).toEqual([])});
+
+/* ---------- sabotaje, ronda 2 ---------- */
+function realChain(mut2,mut3=()=>{},seed=1){const c2=genCase2(seed,1+seed%4,'2027-01-11',{}),a2=perfect2(c2,'en');mut2(a2,c2);const g2=grade2(c2,a2),c3=genCase3(seed,1,'2027-01-13',{from:g2.handoff}),a3=perfect3(c3);mut3(a3);const g3=grade3(c3,a3),C={};
+ carryLater(C,2,g2.later.map(k=>({k,st:LATER2[k].st,t:LATER2[k].t})));carryLater(C,3,g3.later.map(k=>({k,st:LATER3[k].st,t:LATER3[k].t})));return {a2,a3,real:g3.handoff.real,extra:{lastHandoff:g3.handoff,pendingLater:C.pendingLater}}}
+test('sabotaje 2-1, 2, 3 y 6: cada papel muestra lo que se escribió, y la orden y la báscula lo real',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob),P=pane(page,mob);
+ const {a2,real,extra}=realChain(a=>{a.piQty=String(+a.piQty+10);a.piPay='';a.piLead='3';a.placeTxt='Airport of destination'},a=>{a.plGross=(a.plGross*1.2).toFixed(1);a.plNet=''});
+ const e=await openGame(page,{storage:store({},'en','es',extra)});await open4(page,go);await go('#mChain');const {c}=await X(page);
+ await P('desk');await go('[data-obj="pi"]');const pi=page.locator('.dkPaper');await expect(pi).toContainText(`${a2.piQty} `);await expect(pi).toContainText('3 días');await expect(pi.locator('tr',{hasText:'Forma de pago'})).toContainText('—');await expect(pi).toContainText('no es el lugar del trato');await expect(pi).not.toContainText('no es un lugar válido');
+ await go('[data-obj="pl"]');const pl=page.locator('.dkPaper');await expect(pl.locator('tr',{hasText:'Peso neto'})).toContainText('—');await expect(pl).toContainText('tiquete de báscula');
+ await P('pc');await go('[data-app="mail"]');await go('[data-mail="po"]');await expect(page.locator('.dkRead')).toContainText(`Quantity: ${c.qty}`);await expect(page.locator('.dkRead')).toContainText(`Lead time: ${c.pi.lead} days`);
+ await go('[data-app="mail"]');if(await page.locator('#mBack').isVisible())await go('#mBack');await go('[data-mail="scale"]');await expect(page.locator('.dkRead')).toContainText(`Gross weight: ${real.gross} kg`);await expect(page.locator('.dkRead')).toContainText(`Net weight: ${real.net} kg`);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)).toBeLessThanOrEqual(0);expect(e).toEqual([])});
+test('sabotaje 2-1: la proforma coherente con un precio propio bajo no trae orden de compra ni aviso de proforma',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob),P=pane(page,mob);
+ const {a2,extra}=realChain(a=>{for(const q of ['exw','fca','cpt','cip'])if(a[q])a[q]=(a[q]*.94).toFixed(2);const u=(a.piUnit*.94).toFixed(2);a.piUnit=u;a.piTotal=(u*a.piQty).toFixed(2)});
+ const e=await openGame(page,{storage:store({},'en','es',extra)});await open4(page,go);await go('#mChain');const {c}=await X(page);expect(c.pi.total).toBeCloseTo(+a2.piTotal,2);
+ await P('pc');await go('[data-app="mail"]');await expect(page.locator('[data-mail="fwd"]')).toBeVisible();await expect(page.locator('[data-mail="po"]')).toHaveCount(0);expect(e).toEqual([])});
+test('sabotaje 2-10: la solución dice que corrige el lugar y la subpartida',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob);
+ const {extra}=realChain(a=>{a.placeTxt='Airport of destination'});extra.lastHandoff.pi.hs='0101.21';
+ const e=await openGame(page,{storage:store({},'en','es',extra)});await open4(page,go);await go('#mChain');await expect(page.locator('.dkTray').first()).toBeVisible();
+ await page.evaluate(()=>{const S=window.__td.chainState();Object.assign(S.ans,window.__td.s04.perfect(S.c),{note:'x'});for(const k of ['fwd','agency','app:review','rvDex','rvAwb'])S.ui.seen[k]=true;window.__td.render()});await go('#seal');await go('#czSol');await stepIs(page,1);await go('#dNext');await stepIs(page,2);
+ await expect(page.locator('#dkNarrBox')).toContainText('el lugar se corrige');await expect(page.locator('#dkNarrBox')).toContainText('sale de la clasificación');expect(e).toEqual([])});

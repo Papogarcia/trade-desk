@@ -1,7 +1,7 @@
 /* Kit común de las etapas 2 a 9: guardado, relevo por etapa, botón Atrás, cursor y código del profesor.
    Sale de los sabotajes de las etapas 3 y 4 (docs/sabotaje/ETAPA-3-RONDA-1.md y ETAPA-4-RONDA-1.md). */
 import {test,expect} from '@playwright/test';import {openGame} from '../helpers/game.mjs';
-import {keepHandoff} from '../../src/chain/kit/inherit.js';import {wipOf,putWip,dropWip} from '../../src/chain/kit/wip.js';
+import {keepHandoff,adoptOld,findHandoff} from '../../src/chain/kit/inherit.js';import {wipOf,putWip,dropWip} from '../../src/chain/kit/wip.js';
 import {readResultCode} from '../../src/chain/stage0/grade.js';import {resultCode} from '../../src/chain/kit/code.js';
 const store=(chain={},s06={})=>({'tradeDesk.game':JSON.stringify({lang:'es',chainSim:'es',mute:true,music:false,storySeen:true,slots:[null,null],chain:{induct:'2026-12-01',s00:{induct:'2026-12-01'},s06:{induct:'2026-12-01',cine:'2026-12-01',...s06},...chain}})});
 const tap=(page,mob)=>async sel=>{const el=page.locator(sel).locator('visible=true').first();if(mob)await el.tap();else await el.click()};
@@ -50,9 +50,27 @@ test('al redibujar, el cursor sigue donde estaba',async({page},ti)=>{test.skip(!
 test('el último resultado y su código quedan en Progreso después de recargar',async({page},ti)=>{const go=tap(page,!!ti.project.use.hasTouch);
  await openGame(page,{storage:store(S4)});await open(page,go,4);await go('#mPractice');await desk(page);
  await page.evaluate(()=>{const S=window.__td.chainState();S.ans=window.__td.s04.perfect(S.c);for(const k of ['buyer','ops','fwd','agency','app:review','rvDex','rvAwb'])S.ui.seen[k]=true;S.ans.sent=true;S.ans.midOn=true;window.__td.render()});await expect(page.locator('#seal')).toBeEnabled();await go('#seal');await expect(page.locator('#rcode')).toBeVisible({timeout:8000});const code=await page.locator('#rcode').textContent();
- await page.reload();await page.waitForFunction(()=>window.__td);await open(page,go,4);await go('#czProg');await expect(page.locator('#czLastCode')).toHaveText(code)});
+ await page.locator('#rcN').fill('Ana Pérez');const named=await page.locator('#rcode').textContent();expect(named).not.toBe(code);expect(readResultCode(named).n).toBe('Ana Pérez');
+ await page.reload();await page.waitForFunction(()=>window.__td);await open(page,go,4);await go('#czProg');await page.locator('#czN').fill('Luisa');await go('#czLast');
+ await expect.poll(async()=>readResultCode(await page.locator('#czLastCode').textContent())).toMatchObject({n:'Luisa',st:'d4',sc:100})});
 test('panel del profesor: un código manipulado no entra y uno repetido se rechaza',async({page},ti)=>{test.skip(!!ti.project.use.hasTouch,'solo escritorio');
  const good=enc({k:'tdc',v:2,st:'d4',n:'<b>Ana</b>',sc:84,p:{inv:30},m:[],pr:'rose',d:'2026-12-29',s:60}),bad=enc({k:'tdc',v:2,st:'d4',n:'x',sc:84,p:{inv:'<img src=x onerror="window.__pwn=1">'},m:[]});
  let next=bad;const msgs=[];page.on('dialog',d=>{if(d.type()==='prompt')d.accept(next);else{msgs.push(d.message());d.accept()}});
  await page.goto('profesor.html');await page.locator('#addC').click();await page.waitForTimeout(300);expect(await page.evaluate(()=>window.__pwn)).toBeUndefined();expect(msgs[0]).toContain('No se pudo leer');
  next=good;await page.locator('#addC').click();await expect(page.locator('#chainSec')).toContainText('<b>Ana</b>');await page.locator('#addC').click();await page.waitForTimeout(200);expect(msgs[1]).toContain('ya está en la lista')});
+
+test('lógica: partidas viejas adoptan su último relevo y se sabe qué etapa falta',()=>{const C={lastHandoff:{stage:2,po:'A'}};adoptOld(C);expect(findHandoff(C,3).h.po).toBe('A');expect(findHandoff(C,5)).toEqual({h:null,back:2});expect(findHandoff(C,2)).toEqual({h:null,back:0});
+ const D={lastHandoff:{stage:0,ref:'B'}};adoptOld(D);expect(findHandoff(D,2).h.ref).toBe('B');adoptOld({});expect(findHandoff({},4)).toEqual({h:null,back:0})});
+test('lógica: el código se lee aunque venga dentro de un correo o partido en dos líneas',()=>{const c=enc({k:'tdc',v:2,st:'d3',n:'Ana',sc:70,p:{},m:[],s:9});
+ for(const t of [c,` ${c}\n`,`"${c}"`,`Profe, este es mi código: ${c} gracias`,c.slice(0,30)+'\n'+c.slice(30)])expect(readResultCode(t),t).toMatchObject({sc:70})});
+test('Atrás en «¿Sigues donde ibas?» y en «¿Es tu primer día?» no decide nada',async({page},ti)=>{const go=tap(page,!!ti.project.use.hasTouch);
+ await openGame(page,{storage:store()});await open(page,go);await go('#mChain');await desk(page);const r=await ref(page);await leave(page,go);
+ await go('#mChain');await expect(page.locator('.modal h2')).toContainText('Sigues donde ibas');await expect(page.locator('.modal')).not.toContainText('Ojo');await page.evaluate(()=>history.back());await expect(page.locator('.modal')).toHaveCount(0);await expect(page.locator('#mPractice')).toBeVisible();
+ expect((await saved(page)).wips.chain.c.ref).toBe(r);
+ await go('.czSt[data-st="5"]');await go('#mPractice');await expect(page.locator('.modal h2')).toContainText('primer día');await page.evaluate(()=>history.back());await expect(page.locator('.modal')).toHaveCount(0);await expect(page.locator('#mPractice')).toBeVisible();
+ await go('#mPractice');await expect(page.locator('.modal h2')).toContainText('primer día')});
+test('saltarse una etapa avisa y ofrece la que falta; repetir la anterior se nota al retomar',async({page},ti)=>{const go=tap(page,!!ti.project.use.hasTouch);
+ const h={stage:3,product:'rose',qty:100,dest:'us',buyer:'b1',mode:'air',po:'PO-1',pallets:3,totNet:500,totGross:620,pi:{total:4000,unitPrice:40,term:'FCA',pay:'cia'}};
+ await openGame(page,{storage:store({...S4,handoffs:{3:h},handAt:{3:1},lastHandoff:h})});await open(page,go,6);await go('#mChain');await expect(page.locator('.modal')).toContainText('Falta pasar por la 4');await go('#mOk');await desk(page);
+ await expect(page.locator('.dkRoom')).toHaveAttribute('data-stage','4');await leave(page,go);
+ await page.evaluate(()=>{window.__td.G.chain.handAt[3]=99});await go('#mChain');await expect(page.locator('.modal')).toContainText('cerraste otra vez')});
