@@ -236,6 +236,8 @@ function drawHuman(p,kind,o){
    case 'forward':{e=[shX+side*7,shY+U*.62];w=[e[0]+side*F*1.05,e[1]-1.5];hk='point';hd=[side,0];ts=-1;break}
    case 'cross':{e=[shX+side*2.2,shY+U+1];w=[shX-side*(sw*.7),shY+U-(side>0?4:1)];hk='fist';hd=[-side,-.2];ts=-1;break}
    case 'hip':{e=[shX+side*8,shY+U*.75];w=[shX+side*2.2,shY+U+5];hk='fist';hd=[-side*.9,.5];ts=-1;break}
+   /* sitting behind a desk: elbows out, hands resting on the top */
+   case 'desk':{const br_=still?0:sin(t*1.9+ph+side*.4)*.5;e=[shX+side*4.5,shY+U+2];w=[shX-side*4.5,shY+U+13+br_];hk='relaxed';hd=[-side*.8,.6];ts=-1;break}
    case 'hold':{e=[shX+side*1.5,shY+U];w=[e[0]-side*7,e[1]+2];hk='open';hd=[-side,.3];ts=-1;break}
    case 'stir':{const s=wob(2,6);e=[shX+side*1.5,shY+U];w=[e[0]-side*6+s,e[1]+1];hk='fist';hd=[-side,0];ts=-1;
     extra=()=>{p.r(Math.round(w[0]-side*3.5),Math.round(w[1])-12,2,15,'#8a5a32');p.r(Math.round(w[0]-side*3.5)-1,Math.round(w[1])-14,4,3,'#8a5a32')};break}
@@ -287,7 +289,7 @@ function drawHuman(p,kind,o){
 }
 const MEM=new Map();
 const POSES={idle:['down','down'],wave:['down','up'],point:['down','forward'],cross:['cross','cross'],hip:['hip','hip'],handhip:['down','hip'],
- hold:['hold','hold'],stir:['down','stir'],knit:['knit','knit'],write:['down','write'],cane:['down','cane'],thumb:['down','thumb'],cheer:['up','up']};
+ hold:['hold','hold'],stir:['down','stir'],knit:['knit','knit'],write:['down','write'],cane:['down','cane'],thumb:['down','thumb'],cheer:['up','up'],desk:['desk','desk'],desktalk:['desk','explain']};
 
 function drawTorso(p,S,C,ux,ty,sw,hw,o,t){const h=S.torso,cx=0;
  const topC=C.top||C.jacket;

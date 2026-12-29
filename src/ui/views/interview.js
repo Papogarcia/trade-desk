@@ -60,39 +60,11 @@ export function vTrain(){
 }
 export const officeCss=`<style>
 .office{max-width:1000px;margin:0 auto;padding:20px 16px 60px}
-.owall{position:relative;height:270px;background:linear-gradient(#4a4152,#3b3443);border:6px solid #0d0c11;border-bottom:0;border-radius:8px 8px 0 0;overflow:hidden}
-.owin{position:absolute;left:5%;top:24px;width:26%;height:120px;background:linear-gradient(#f4a483,#fde2b8);border:6px solid #2b2735;overflow:hidden}
-.owin .tw{position:absolute;left:58%;bottom:0}.owin .pl{position:absolute;left:8%;top:22%}
-.owin::after{content:'';position:absolute;left:50%;top:0;bottom:0;width:4px;background:#2b2735}
-.shelf{position:absolute;right:5%;top:30px;width:22%;height:130px;background:#5a4331;border:4px solid #2b2735;display:grid;grid-template-rows:repeat(3,1fr);gap:4px;padding:4px}
-.shelf i{display:flex;gap:2px;align-items:flex-end}.shelf b{display:block;width:8px;background:var(--c);height:var(--h)}
-.diploma{position:absolute;left:40%;top:26px;width:72px;height:54px;background:var(--paper);border:5px solid #8a6238;font-family:'Pixelify Sans';font-size:10px;color:#2a241c;display:grid;place-items:center;text-align:center;line-height:1}
-.oflag{position:absolute;left:34%;top:100px}.oplant{position:absolute;right:30%;bottom:6px}
+.owall{position:relative;height:380px;background:#3b3443;border:6px solid #0d0c11;border-radius:8px;overflow:hidden}
 .olive{position:absolute;inset:0;width:100%;height:100%;display:block}
-.jbig{z-index:1;position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);line-height:0;filter:drop-shadow(0 6px 0 #0005)}
-.jbig svg+svg{display:none}.jbig.talk svg:first-child{display:none}.jbig.talk svg+svg{display:block}
-.fboard{position:absolute;left:4%;top:22px;width:34%;background:#0b0c10;border:5px solid #2b2735;font:12px 'IBM Plex Mono',monospace;color:var(--gold);padding:6px 8px;line-height:1.7}.fboard i{display:grid;grid-template-columns:1.2fr .8fr 1fr 1.3fr;font-style:normal}.fboard .rd{color:#ff6a5e}
-.scr{position:absolute;right:5%;top:26px;width:22%;background:#0f1a14;border:6px solid #2b2f36;border-radius:4px;color:#a7e3b0;font:11px 'IBM Plex Mono',monospace;padding:6px;line-height:1.6}.scr.s2{top:128px;right:12%;width:16%}.blinkc{animation:blink 1s steps(2) infinite}
-.owall.ops{height:300px}
-.ops .fboard{left:3%;top:16px;width:33%}
-.ops .scr{right:3%;top:16px;width:19%}.ops .scr.s2{top:132px;right:3%;width:19%}
-.scr .ln{display:block;opacity:0;animation:lnIn 7s var(--d) infinite}
-@keyframes lnIn{0%{opacity:0}6%,80%{opacity:1}92%,100%{opacity:0}}
-.alt{position:relative;display:inline-block}.alt b{font-weight:400}.alt b+b{position:absolute;left:0;top:0;opacity:0}.alt b{animation:altA 6s infinite}.alt b+b{animation:altB 6s infinite}.alt .gr{color:#7fe08a}
-@keyframes altA{0%,45%{opacity:1}50%,95%{opacity:0}100%{opacity:1}}@keyframes altB{0%,45%{opacity:0}50%,95%{opacity:1}100%{opacity:0}}
-.omap{position:absolute;left:3%;top:170px;width:33%;height:110px;border:5px solid #2b2735;background:#163049;line-height:0;box-shadow:0 4px 0 #0005}
-.inco{position:absolute;left:63%;top:16px;width:14%;min-width:104px;background:#f3ead3;color:#2a241c;border:4px solid #8a6238;padding:6px 7px;font:10.5px/1.35 'IBM Plex Mono',monospace;box-shadow:0 4px 0 #0005}
-.inco b{display:block;font:700 12px 'Pixelify Sans';color:#8f2c45;margin-bottom:3px}.inco small{display:block;font:700 9.5px Inter;color:#3e7fb8;margin-top:4px}.inco em{display:block;margin-top:5px;font:700 9.5px Inter;color:#c0392b;font-style:normal}
-.oclock{position:absolute;left:calc(50% - 22px);top:10px;width:44px;height:44px;border-radius:50%;background:#f3ead3;border:4px solid #2b2735;box-shadow:0 3px 0 #0006}
-.oclock i{position:absolute;left:50%;bottom:50%;width:3px;margin-left:-1.5px;background:#2a241c;transform-origin:50% 100%;border-radius:2px}
-.oclock .hm{height:13px;transform:rotate(40deg)}.oclock .hs{height:16px;width:2px;background:#c0392b;animation:tick 60s steps(60) infinite}
-@keyframes tick{to{transform:rotate(360deg)}}
-.oclock.l1{left:62%;top:22px}
-.cab{position:absolute;right:3%;bottom:0;width:10%;min-width:64px;height:58px;background:#6b6f7a;border:4px solid #2b2735;border-bottom:0;display:grid;grid-template-rows:repeat(3,1fr);gap:3px;padding:4px}
-.cab i{background:#565a64;border-radius:2px;position:relative}.cab i::after{content:'';position:absolute;left:40%;top:40%;width:20%;height:3px;background:#c9c9c9}
-@media(max-width:600px){.scr,.fboard,.cab{display:none}.owall.ops{height:220px}.ops .omap{top:14px;width:36%;height:82px}.ops .inco{left:auto;right:3%;width:30%;min-width:0;font-size:9px}.ops .inco em{display:none}.oclock.l1,.ops .oclock{display:none}}
-.odesk{position:relative;background:linear-gradient(#7a5a3c,#5a4331);border:6px solid #0d0c11;border-top:6px solid #8a6238;height:44px;display:flex;align-items:center;justify-content:center}
-.plate{background:#2b2735;color:var(--gold);font-family:'Pixelify Sans';padding:3px 12px;font-size:15px;border:2px solid #c9a227}
+/* Juan and his name plate are painted in the canvas: #jbig only carries the talking signal, .odesk the text for screen readers */
+.jbig{display:none}
+.odesk{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .ocard{background:var(--panelA);border:4px solid #0d0c11;border-radius:8px;padding:18px;box-shadow:0 8px 0 #0d0c11;margin-top:-4px}
 .ocard h1{font-size:clamp(28px,4.5vw,40px);margin-bottom:4px}
 .ls{display:grid;gap:10px;margin-top:16px}
@@ -106,28 +78,10 @@ export const officeCss=`<style>
 .opt{display:block;width:100%;text-align:left;margin:8px 0;background:var(--wall2);color:var(--ink);font-weight:600;box-shadow:0 4px 0 #0d0c11;font-size:17px}
 .opt.good{background:var(--ok);color:#fff}.opt.bad{background:var(--no);color:#fff}
 .opt .k{font-family:'Pixelify Sans';color:var(--gold);margin-right:8px}
-@media(max-width:600px){.owall{height:210px}}
+@media(max-width:600px){.owall{height:330px}}
 </style>`;
-export const ROUTEMAP=`<svg viewBox="0 0 200 112" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect width="200" height="112" fill="#163049"/>
-<path d="M8 22 L40 14 L70 16 L86 24 L84 34 L74 40 L70 50 L60 54 L52 52 L46 46 L30 44 L18 36 Z" fill="#3e7a4f"/>
-<path d="M58 56 L66 54 L72 60 L70 66 L64 64 Z" fill="#3e7a4f"/>
-<path d="M60 70 L74 66 L90 74 L96 86 L88 100 L78 110 L70 110 L66 96 L58 84 Z" fill="#3e7a4f"/>
-<path d="M112 18 L150 12 L190 18 L194 40 L170 46 L150 40 L130 44 L114 34 Z" fill="#3e7a4f" opacity=".7"/>
-<path d="M118 50 L140 48 L150 64 L140 90 L128 92 L120 70 Z" fill="#3e7a4f" opacity=".7"/>
-<g stroke="#f2b84b" stroke-width="1" stroke-dasharray="2 2" fill="none"><path d="M64 74 Q60 60 66 48"/><path d="M64 74 Q70 50 76 30"/><path d="M64 74 Q56 56 48 44"/><path d="M64 74 Q60 52 62 40"/><path d="M64 74 Q40 54 20 38"/></g>
-<g fill="#fff"><circle cx="64" cy="74" r="2.4" fill="#f2b84b"/><circle cx="66" cy="48" r="1.6"/><circle cx="76" cy="30" r="1.6"/><circle cx="48" cy="44" r="1.6"/><circle cx="62" cy="40" r="1.6"/><circle cx="20" cy="38" r="1.6"/></g>
-<g font-family="monospace" font-size="6" fill="#e6f2ff"><text x="67" y="79">BOG</text><text x="69" y="49">MIA</text><text x="79" y="30">JFK</text><text x="34" y="44">IAH</text><text x="55" y="37">ATL</text><text x="10" y="34">LAX</text></g>
-<g><path d="M-3 -2 L3 0 L-3 2 Z" fill="#fff"><animateMotion dur="7s" repeatCount="indefinite" rotate="auto" path="M64 74 Q70 50 76 30"/></path></g>
-<text x="4" y="108" font-family="monospace" font-size="6.5" fill="#f2b84b">EXPORT ROUTES · 2027</text></svg>`;
-export const INCOPOSTER=`<div class="inco"><b>INCOTERMS&reg; 2020</b><small>Any mode</small><span>EXW FCA CPT CIP<br>DAP DPU DDP</span><small>Sea &amp; inland waterway</small><span>FAS FOB CFR CIF</span><em>Air cargo? Never FOB.</em></div>`;
-export const OCLOCK=`<div class="oclock"><i class="hm"></i><i class="hs"></i></div>`;
-export function officeDecor(talk){if(store.ivLevel===2)return `<div class="fboard"><b>DEPARTURES · CARGO</b>${[['SA812','MIA','21:00','ON TIME'],['AF240','JFK','22:30','BOOKED'],['CC118','LAX','23:15','FULL'],['CB305','ATL','00:40','ON TIME'],['SA907','IAH','01:20','DELAYED']].map((r,k)=>`<i><span>${r[0]}</span><span>${r[1]}</span><span>${r[2]}</span>${k===0?'<span class="alt"><b>ON TIME</b><b class="gr">BOARDING</b></span>':`<span class="${r[3]==='FULL'||r[3]==='DELAYED'?'rd':''}">${r[3]}</span>`}</i>`).join('')}</div>
- <div class="omap">${ROUTEMAP}</div>${OCLOCK}${INCOPOSTER}
- <div class="scr">RATE MIA 2.05<br>SPACE 1,240 KG<br>COLD ROOM: YES<br>CUT-OFF 18:00<br><span class="blinkc">_</span></div><div class="scr s2"><span class="ln" style="--d:0s">BK-48213 OK</span><span class="ln" style="--d:1.5s">BK-48214 OK</span><span class="ln" style="--d:3s">BK-48215 OK</span><span class="ln" style="--d:4.5s">BK-48216 ...</span></div>
- <div class="cab"><i></i><i></i><i></i></div><span class="oflag" style="left:39%;top:150px">${sp('flag',4)}</span><div class="jbig ${talk?'talk':''}" id="jbig">${sp('boss',15)}${sp('bossTalk',15)}</div>`;const sh=[['#e0577a',30],['#3e7fb8',24],['#f2b84b',28],['#3e9b57',22],['#c9c9c9',30],['#7b5ea7',26]];
- setTimeout(mountOfficeLive,0);
- return `<canvas class="olive" aria-hidden="true"></canvas>
- <div class="jbig ${talk?'talk':''}" id="jbig">${sp('boss',15)}${sp('bossTalk',15)}</div>`}
+export function officeDecor(talk){setTimeout(mountOfficeLive,0);
+ return `<canvas class="olive" aria-hidden="true"></canvas><div class="jbig ${talk?'talk':''}" id="jbig"></div>`}
 
 /* V5.1: a real short job interview in English, after the review with Juan */
 export const JOBQ1=[

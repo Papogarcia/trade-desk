@@ -24,18 +24,20 @@ export const JUAN_CARD={name:['JUAN','JUAN'],role:['Export Manager · El Dorado 
  ['🚫',["Can't stand: a wrong chargeable weight",'No soporta: un peso cobrable mal calculado']]],
  short:['Demanding but fair · loves strong coffee and tidy papers · can\'t stand a wrong chargeable weight','Exigente pero justo · ama el tinto cargado y los papeles en orden · no soporta un peso cobrable mal calculado']};
 
+const tall=()=>typeof innerWidth==='number'&&innerWidth<700&&innerHeight>innerWidth;
 export const CINE={
  /* ---------- introduction ---------- */
  intro:{title:['Story','Historia'],shots:[
   {bg:'airport',sky:1,music:'night',sfx:'plane',plane:{from:[-.2,.62],to:[1.15,.12],dur:8,s:1},lines:[{who:'narrator',t:STORY[0].t}]},
   /* the family, one by one, in the apartment */
-  {bg:'home',music:'home',cam:{from:[2,-120,-14],to:[1.12,-14,0],dur:6},
+  {bg:'home',music:'home',get cam(){return {from:[2,-120,-14],to:[tall()?.98:1.12,-14,0],dur:6}},
    actors:[{id:'mom',char:'mom',x:-138,pose:'stir',expr:'smile',tag:true,tagAt:2.2},
     {id:'sis',char:'sis',x:-6,dy:-2,seated:true,behind:true,pose:'write',expr:'neutral',tag:true,tagAt:3.2},
     {id:'gma',char:'gma',x:108,seated:true,pose:'knit',expr:'smile',tag:true,tagAt:4.2},
     {id:'dog',char:'dog',x:44,dy:8,tag:true,tagAt:5.2}],
    lines:[{who:'narrator',t:part(STORY[1].t,0,1)}]},
-  {bg:'home',music:'home',cam:{from:[1.12,-14,0],to:[2.3,4,6],dur:5},
+  /* a phone in portrait stays wider, so Mom does not fall outside the picture */
+  {bg:'home',music:'home',get cam(){return tall()?{from:[.98,-14,0],to:[1.35,4,4],dur:5}:{from:[1.12,-14,0],to:[2.3,4,6],dur:5}},
    actors:[{id:'mom',char:'mom',x:-138,to:{x:-46},dur:2.2,pose:'idle',expr:'sad'},{id:'sis',char:'sis',x:-6,dy:-2,seated:true,behind:true,pose:'write'},{id:'gma',char:'gma',x:108,seated:true,pose:'knit'},{id:'dog',char:'dog',x:44,dy:8}],
    props:[{x:66,y:30,delay:1.4,html:()=>paperNote(L('BILLS','CUENTAS'),[L('Rent','Arriendo')+' $20',L('Food','Comida')+' $12',L('Power and water','Luz y agua')+' $8',L('Bus','Bus')+' $5'],-4)}],
    lines:[{who:'narrator',t:part(STORY[1].t,1,9)}]},

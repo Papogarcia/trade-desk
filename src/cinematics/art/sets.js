@@ -11,6 +11,7 @@ import {dk,lt,mix,hash} from './pen.js';
 /* furniture and materials: every piece of the story sets comes from here */
 import {compact,sh,tex,still,rrPath,box,soft,contact,drop,depth,panel,handle,knob,rivet,cable,beam,slab,turnedLeg,metalLeg,fabric,leather,desk,coffeeTable,diningTable,plate,cup,woodChair,officeChair,execChair,visitorChair,sofa,armchair,books,vase,trophy,boxFile,bookshelf,fileCabinet,credenza,bed,fridge,stove,counter,shade,floorLamp,tableLamp,pendant,rug,picture,curtain,rod,plant,tv,coatRack,opsConsole,boothCounter,schoolDesk} from './furniture.js';
 import {worker,tug as apronTug,highLoader,cat,bird} from './actors.js';
+import {drawCharacter} from './characters.js';
 
 const sin=Math.sin;
 export function drawSet(p,name,o){const f=SETS[name]||SETS.black;f(p,o)}
@@ -594,7 +595,7 @@ export function addSet(name,fn,top='#2c3142',bottom='#2c3142'){SETS[name]=fn;SET
 /* ================= JUAN'S OFFICE, BEHIND HIM DURING THE REVIEW AND THE INTERVIEW =================
    The back wall of his office as one live picture, H=90 units high and as wide as the screen allows.
    Juan himself is drawn by the page, in front of it, at the centre. now: the player's clock (Date). */
-export function drawOfficeWall(p,{W,H=90,t=0,now=null}){const cx=W/2,wide=W>=230,narrow=W<170;
+export function drawOfficeWall(p,{W,H=90,t=0,now=null,chair=true}){const cx=W/2,wide=W>=230,narrow=W<170;
  /* the wall: warm paint with a faint pattern, a picture rail, and wood panelling below */
  p.grad(0,0,W,H,[[0,'#3a3346'],[.6,'#4a4152'],[1,'#3e3646']]);
  for(let x=3;x<W;x+=9)for(let y=8;y<62;y+=9)p.alpha(.07,()=>p.r(x+((y/9)%2)*4.5,y,1,1,'#f2e6d0'));
@@ -628,7 +629,7 @@ export function drawOfficeWall(p,{W,H=90,t=0,now=null}){const cx=W/2,wide=W>=230
   if(wide){const px=dx-1,py=dy+22;frameArt(p,px,py,14,10,'#bfe3f5','#2b2735');p.r(px,py+6,14,4,'#7aa86a');for(let k=0;k<4;k++){const hx=px+2+k*3.2;p.r(hx,py+3,2,4,['#2b4a8a','#c8326a','#3e8a5a','#c9a24a'][k]);p.r(hx+.3,py+1.6,1.4,1.6,'#c08a5a')}}}
 
  /* ---- right of his head: the clock, with the player's own time ---- */
- {const kx=cx+(narrow?24:38),ky=17,r=7.2,d=now||new Date(),hh=d.getHours()%12+d.getMinutes()/60,mm=d.getMinutes()+d.getSeconds()/60,ss=d.getSeconds()+(d.getMilliseconds?d.getMilliseconds()/1000:0);
+ {const kx=cx+(narrow?(chair?24:0):38),ky=narrow&&!chair?15:17,r=7.2,d=now||new Date(),hh=d.getHours()%12+d.getMinutes()/60,mm=d.getMinutes()+d.getSeconds()/60,ss=d.getSeconds()+(d.getMilliseconds?d.getMilliseconds()/1000:0);
   p.ell(kx,ky+1,r+1,r+1,'#00000033');p.ell(kx,ky,r+1,r+1,'#2b2735');p.ell(kx,ky,r,r,'#f3ead3');p.ell(kx-1,ky-1,r-2,r-2,'#fbf4e4');
   for(let k=0;k<12;k++){const a=k/12*Math.PI*2,L=k%3?1:1.8;for(let q=0;q<L;q+=.5)p.px(kx+Math.sin(a)*(r-1-q),ky-Math.cos(a)*(r-1-q),'#3a3346')}
   const hand=(ang,len,col,w)=>{const c=p.c;c.save();c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.beginPath();c.moveTo(kx,ky);c.lineTo(kx+Math.sin(ang)*len,ky-Math.cos(ang)*len);c.stroke();c.restore()};
@@ -660,7 +661,84 @@ export function drawOfficeWall(p,{W,H=90,t=0,now=null}){const cx=W/2,wide=W>=230
   const pxl=narrow?W-10:bx+bw+(wide?6:4);if(pxl<W-4)plant(p,Math.min(pxl+6,W-8),ly+1,.9,'#b5643a');
   else plant(p,bx-6,ly+1,.75,'#3e7fb8')}
  /* his chair, tall buttoned leather: it frames Juan, who is drawn by the page in front of it */
- execChair(p,cx,104,{col:'#4a2a20',s:1.12});
+ if(chair)execChair(p,cx,104,{col:'#4a2a20',s:1.12});
+}
+
+/* ================= THE REVIEW AND INTERVIEW SCENE =================
+   One picture: the room (Juan's office, or the operations room on level 2), Juan in his chair from the
+   waist up and his desk in front. W and H are world units of the whole canvas. */
+export function drawJuanScene(p,{W,H=150,t=0,now=null,level=1,talk=false,still=false,lang='es'}){
+ const c=p.c,cx=W/2,narrow=W<200,es=lang==='es',T=H-(narrow?36:40),js=narrow?1.46:1.55;
+ if(level===2)drawOpsWall(p,{W,H,t,now,lang,T});
+ else{const k=narrow?1.12:1.22,floor=96*k;
+  grad(p,0,floor-8,W,H-floor+8,'#4a3224','#2e1f18');for(let x=((cx%22)+22)%22-22;x<W;x+=22)p.r(x,floor-4,.8,H-floor+4,'rgba(0,0,0,.3)');tex(p,'wood',0,floor-8,W,H-floor+8,1);
+  c.save();c.scale(k,k);drawOfficeWall(p,{W:W/k,H:100,t,now,chair:false});c.restore();
+  grad(p,0,floor,W,8,'rgba(0,0,0,.4)','rgba(0,0,0,0)')}
+ /* Juan's chair, Juan, the desk, and his hands over the edge of it */
+ const dw=Math.min(narrow?W-8:214,W-8),dx=cx-dw/2,V=[cx,H*.35],back=T-4.2,fy=back+23.8*js;
+ execChair(p,cx,fy+1,{col:'#4a2a20',s:narrow?.98:1.04});
+ const juan=()=>{c.save();c.translate(cx,fy);c.scale(js,js);drawCharacter(p,'juan',0,0,{t,seated:true,pose:talk?'desktalk':'desk',talk,expr:talk?'neutral':'smile',still,shadow:false,id:'iv-juan'});c.restore()};
+ juan();
+ box(p,dx+8,T+6,dw-16,H-T-9,'#3a261a',{r:.6});
+ desk(p,dx,H-3,dw,{h:H-3-T,col:'#5e3a26',V});
+ p.clip(cx-40,0,80,T-1.4,juan);
+ /* on the desk: the lit lamp, the telephone, stamped papers, the leather folder and his coffee */
+ const lx=dx+(narrow?13:24);tableLamp(p,lx,T-1,{col:'#2e6a50',s:narrow?1:1.25,glow:narrow?28:40});
+ const paper=(x,y,w,ink,round)=>{p.poly([[x+2,y-3.2],[x+w+2,y-3.2],[x+w,y],[x,y]],'#f4efe0');p.r(x,y,w,.7,'#b9ae98');for(let i=0;i<3;i++)p.r(x+4+i*.4,y-2.5+i*.8,w*.5,.35,'#8a8478');
+  c.save();c.strokeStyle=ink;c.lineWidth=.55;c.beginPath();if(round)c.ellipse(x+w-3,y-1.6,2.6,1.3,0,0,Math.PI*2);else c.rect(x+w-6,y-2.6,5.4,2);c.stroke();c.restore()};
+ if(!narrow){paper(dx+42,T-.6,20,'#2e7d4f',false);paper(dx+45,T-1.6,20,'#c0392b',true)}
+ /* the folder lies in front of him, open a little, with its stitching and a brass corner */
+ {const fx=cx-15;p.poly([[fx+3,T-3.6],[fx+27,T-3.6],[fx+30,T],[fx,T]],'#6a2f28');p.r(fx,T,30,1.3,'#3c1a16');for(let x=fx+3;x<fx+28;x+=2)p.r(x,T-.8,1,.35,'#d8a878');p.poly([[fx+24,T-3.6],[fx+27,T-3.6],[fx+28,T-2.2],[fx+26,T-2.2]],'#d8a848')}
+ {const ex=dx+dw-(narrow?17:46);paper(ex-(narrow?14:26),T-.8,narrow?12:19,'#c0392b',true);
+  soft(p,ex+8,T-.4,11,1.6,.4);box(p,ex,T-5,16,4.6,'#25252d',{r:1.2});for(let i=0;i<6;i++)p.r(ex+7+(i%3)*2.6,T-4.2+(i>2)*1.5,1.4,.8,'#c9ccd3');box(p,ex-1,T-7.6,18,2.8,'#16161c',{r:1.4});p.r(ex,T-7.2,16,.6,'#5a5a68');cable(p,ex+16,T-4,ex+19,T-1,2)}
+ if(!narrow){cup(p,dx+dw-20,T-.8,t);box(p,dx+dw-66,T-3,7,2.4,'#5a3a28',{r:.8});p.r(dx+dw-64,T-6.4,3,3.6,'#8a5a32');p.ell(dx+dw-62.5,T-6.8,2,1.3,'#a86a3a')}
+ /* the bronze name plate on the front of the desk */
+ {const name='JUAN · '+(level===2?'OPERATIONS':'EXPORT MANAGER'),fs=narrow?6:6.6,w=name.length*fs*.54+12,x=cx-w/2,y=T+10;
+  drop(p,x,y,w,fs+6,.4);box(p,x-1.4,y-1.4,w+2.8,fs+8.8,'#6a4a22',{r:1.4});grad(p,x,y,w,fs+6,'#c9974a','#7a5224');p.r(x,y,w,.7,'#f6d898');p.r(x,y+fs+5.2,w,.8,'#4a3014');
+  for(const sx of [x+2.4,x+w-3.4])rivet(p,sx,y+(fs+6)/2-.5,'#e8c478');p.text(name,cx+.4,y+3.4,'#f8e4b0',fs,undefined,'center');p.text(name,cx,y+2.9,'#2a1a08',fs,undefined,'center')}
+}
+
+/* level 2: the operations room, with the day's departures, the routes, the Incoterms and the consoles */
+export function drawOpsWall(p,{W,H=150,t=0,now=null,lang='es',T=H-40}){
+ const c=p.c,cx=W/2,narrow=W<200,es=lang==='es',floor=T+8;
+ /* figures must read at a glance: a plain monospaced face on the boards and the poster */
+ const MONO="'IBM Plex Mono',monospace",say=(s,x,y,col,size,align)=>p.text(s,x,y,col,size,MONO,align);
+ p.grad(0,0,W,floor,[[0,'#182436'],[.55,'#28384e'],[1,'#1e2a3c']]);tex(p,'plaster',0,0,W,floor,.8);
+ for(let x=((cx%46)+46)%46;x<W;x+=46){p.r(x,6,.8,floor-10,'rgba(0,0,0,.3)');p.r(x+.8,6,.5,floor-10,'rgba(255,255,255,.07)')}
+ p.r(0,0,W,3,'#10161f');p.r(0,3,W,1,'#4a607c');
+ for(const lx of [cx-W*.3,cx+W*.3]){box(p,lx-12,3,24,3,'#dfe8ee',{r:1});beam(p,[[lx-10,6],[lx+10,6],[lx+28,60],[lx-28,60]],6,60,'#cfe6ff',.09);p.glow(lx,7,26,'#d8ecff',.2)}
+ grad(p,0,floor,W,H-floor,'#232c3a','#141922');tex(p,'concrete',0,floor,W,H-floor,1);p.r(0,floor,W,1,'#5a6c84');
+ /* the departures board */
+ {const bw=narrow?Math.min(66,cx-6):112,bh=narrow?33:56,x=narrow?3:Math.max(4,cx-166),y=8,fs=narrow?4.2:5.4;
+  drop(p,x,y,bw,bh,.45);box(p,x-2,y-2,bw+4,bh+4,'#2b3342',{r:1.6});p.r(x,y,bw,bh,'#0b0d12');
+  say(es?'SALIDAS · CARGA':'DEPARTURES · CARGO',x+3,y+2,'#f2c84b',fs);
+  const blink=Math.floor(t/3)%2,rows=[['SA812','MIA','21:00',blink?'BOARDING':'ON TIME'],['AF240','JFK','22:30','BOOKED'],['CC118','LAX','23:15','FULL'],['CB305','ATL','00:40','ON TIME'],['SA907','IAH','01:20','DELAYED']].slice(0,narrow?4:5);
+  rows.forEach((r,i)=>{const yy=y+(narrow?8.6:12)+i*(narrow?5.8:8.4),col=r[3]==='FULL'||r[3]==='DELAYED'?'#ff6a5e':r[3]==='BOARDING'?'#7fe08a':'#f2c84b';
+   p.r(x+2,yy+fs+.8,bw-4,.4,'#232833');(narrow?[[r[0],0],[r[1],.36],[r[3],.57]]:[[r[0],0],[r[1],.24],[r[2],.42],[r[3],.63]]).forEach(([v,a],k,all)=>say(v,x+3+a*(bw-5),yy,k===all.length-1?col:'#e8e2cc',narrow?3.8:fs-.4))});
+  sh(p,.07,()=>p.poly([[x+4,y],[x+bw*.3,y],[x+4,y+bh]],'#ffffff'))}
+ /* the route map with the planes on their way */
+ {const mw=narrow?44:66,mh=narrow?26:35,mx=narrow?4:cx-46,my=narrow?47:12;
+  if(narrow||mx>=Math.max(4,cx-166)+114){drop(p,mx,my,mw,mh,.4);box(p,mx-2,my-2,mw+4,mh+4,'#2b3342',{r:1.2});p.r(mx,my,mw,mh,'#153150');
+   clip(p,mx,my,mw,mh,()=>worldMap(p,mx,my,mw,mh));
+   const b=[mx+.3*mw,my+.56*mh];[[.26,.38],[.5,.22],[.18,.3],[.76,.24],[.86,.7]].forEach(([a,d],i)=>{const ex=mx+a*mw,ey=my+d*mh,qx=(b[0]+ex)/2,qy=Math.min(b[1],ey)-6;
+    c.save();c.setLineDash([1,1]);c.strokeStyle='#8f2c45';c.lineWidth=.45;c.beginPath();c.moveTo(...b);c.quadraticCurveTo(qx,qy,ex,ey);c.stroke();c.restore();p.ell(ex,ey,.9,.9,'#c62828');
+    const k=(t*.12+i*.23)%1,u=1-k;p.r(u*u*b[0]+2*u*k*qx+k*k*ex-.8,u*u*b[1]+2*u*k*qy+k*k*ey-.6,1.8,1.2,'#ffffff')});
+   p.ell(b[0],b[1],1.5,1.5,'#f2b84b');p.text('BOG',b[0]+2,b[1]+.5,'#10202c',narrow?3:3.8)}}
+ /* the Incoterms poster, large enough to read */
+ {const w=narrow?Math.min(52,cx-20):66,x=narrow?W-w-3:cx+28,y=narrow?8:10,h=narrow?47:56,fs=narrow?4:4.8;
+  drop(p,x,y,w,h,.45);box(p,x-2,y-2,w+4,h+4,'#8a6238',{r:1});p.r(x,y,w,h,'#f3ead3');const m=x+w/2;let yy=y+2.5;
+  const line=(s,col,size=fs,gap=1.6)=>{say(s,m,yy,col,size,'center');yy+=size+gap};
+  line('INCOTERMS 2020','#8f2c45',fs+(narrow?.6:1.4),2.4);line(es?'Cualquier modo':'Any mode','#1f5f94');line('EXW FCA CPT CIP','#2a241c');line('DAP DPU DDP','#2a241c');line(es?'Solo mar y río':'Sea & inland water','#1f5f94');line('FAS FOB CFR CIF','#2a241c');line(es?'Aéreo: nunca FOB':'Air: never FOB','#b02a20',fs,0)}
+ /* the clock with the player's time */
+ {const kx=narrow?cx-2:cx+112,ky=narrow?11:18,r=narrow?6:9,d=now||new Date();if(narrow?cx>74:kx+r<W){clock(p,kx,ky,t,r+1);p.ell(kx,ky,r-1,r-1,'#f4f1ea');
+  const hand=(a,l,col,w)=>{c.save();c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.beginPath();c.moveTo(kx,ky);c.lineTo(kx+Math.sin(a)*l,ky-Math.cos(a)*l);c.stroke();c.restore()};
+  hand((d.getHours()%12+d.getMinutes()/60)/12*Math.PI*2,r*.5,'#2a241c',1.2);hand(d.getMinutes()/60*Math.PI*2,r*.75,'#2a241c',.8);hand(d.getSeconds()/60*Math.PI*2,r*.8,'#c0392b',.4)}}
+ if(!narrow){/* rate screen, filing cabinets and the two consoles with their bookings */
+  {const x=cx+106,y=36,w=56;if(x+w<W-2){box(p,x-2,y-2,w+4,34,'#20242c',{r:1.4});p.r(x,y,w,30,'#0e1c16');['RATE MIA 2.05','SPACE 1,240 KG','COLD ROOM: YES','CUT-OFF 18:00'].forEach((s,i)=>say(s,x+3,y+2.5+i*6.4,'#a7e3b0',4.6));if((t*1.4)%1<.55)p.r(x+3,y+28,3,.8,'#a7e3b0');p.glow(x+w/2,y+15,30,'#38d0a0',.1)}}
+  fileCabinet(p,cx+170,floor,30,52,{col:'#7a8294'});fileCabinet(p,cx-188,floor,28,44,{col:'#7a8294'});
+  for(const [x,side] of [[cx-108,0],[cx+116,1]]){opsConsole(p,x,floor+4,62,{t,screens:2,seed:side*3.1});officeChair(p,x+(side?20:-20),floor+16,{col:side?'#3a4a6a':'#4a3a58',s:.9})}
+  {const x=cx-135,y=floor-48;box(p,x,y,52,14,'#141a22',{r:1});for(let i=0;i<3;i++){const on=((t*.7+i*.0)%4)>i;if(on)say('BK-4821'+(3+i)+' OK',x+3,y+1.5+i*4.1,'#7fe08a',3.6)}}
+  plant(p,cx+206,floor+2,1.1,'#3e7fb8',t)}
 }
 
 /* a cargo plane for the airport shots */
