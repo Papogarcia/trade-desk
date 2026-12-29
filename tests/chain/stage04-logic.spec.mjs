@@ -187,3 +187,11 @@ test('ronda 3: Japón pide el SGP solo si el producto lo tiene; dulces y rosal a
   if(k==='gulupa'){gsp++;expect(s('gsp')).toBe(100);expect(s('none')).toBe(85)}else if(k==='candy'||k==='fl_roseplant'){open++;expect(s('gsp')).toBe(100);expect(s('none')).toBe(100)}else{none++;expect(s('none')).toBe(100);expect(s('gsp')).toBe(85)}}
  expect(gsp+none+open).toBeGreaterThan(100)});
 test('ronda 3: una cantidad diez veces mayor es un error grave',()=>{for(let i=0;i<50;i++){const c=genCase4(i+1,i%5,B),a=perfect4(c);a.qty=String(c.qty*10);expect(grade4(c,a).serious).toBe(true)}});
+test('ronda 4: pedir una prueba que no aplica en Japón no habla de arancel pleno; «debería ser» vale en español',()=>{let n=0;
+ for(let i=0;i<1500;i++){const c=genCase4(i+1,i%6,B);if(c.dest==='jp'&&c.origin==='none'&&!['candy','fl_roseplant'].includes(c.product)){n++;const a=perfect4(c);a.origin='gsp';const g=grade4(c,a),it=g.items.find(x=>x.id==='origin');expect(it.why).toBe('originNone');expect(g.later).toContain('originNone');expect(g.later).not.toContain('origin')}
+  if(c.dest==='jp'&&c.origin==='gsp'){const a=perfect4(c);a.origin='none';expect(grade4(c,a).later).toContain('origin')}}
+ expect(n).toBeGreaterThan(20);
+ const c=full(),g=truth(c).awb.gross,w=c.pl.gross,d=c.mode==='air'?'la guía aérea':'el conocimiento de embarque';
+ for(const v of ['debería ser','debería decir','debe estar en','tiene que ser','sería'])expect(noteOk(c,`En ${d} el peso bruto dice ${w} kg pero ${v} ${g} kg. Por favor corrijan antes de emitir el definitivo.`,'es'),v).toBe(true);
+ expect(noteOk(c,`En ${d} el peso bruto dice ${g} kg pero debería ser ${w} kg. Por favor corrijan antes de emitir el definitivo.`,'es')).toBe(false);
+ expect(noteOk(c,`En ${d} el peso bruto no debería ser ${g} kg sino ${w} kg. Por favor corrijan antes de emitir el definitivo.`,'es')).toBe(false)});

@@ -63,9 +63,9 @@ El juego pedía el certificado SGP para todo envío a Japón. Consultado con Web
 - **Café verde 0901.11: libre** para todo origen. https://www.customs.go.jp/english/tariff/2026_01_01/data/e_09.htm
 - **Vestidos de baño 6112.41: 10,9 %, sin tarifa SGP.** https://www.customs.go.jp/english/tariff/2026_08_08/data/e_61.htm
 - **Flores cortadas: sin arancel** (JETRO). https://www.jetro.go.jp/ext_images/canada/resources/Ecut_flowers.pdf
-- **Maracuyá y afines (gulupa): con tarifa SGP; la lista no trae otras frutas de 0810.90** (manual de la UNCTAD, 1999/2000). https://unctad.org/system/files/official-document/poitcdtsbm42.en.pdf
+- **Maracuyá y afines (gulupa), 0810.90-210: general 10 %, OMC 5 %, SGP 2,5 %** (Japan Tariff Association, webTARIFF). https://www.kanzei.or.jp/statistical/tariff/detail/index/e/0810902105 · Las demás frutas de 0810.90 aparecen sin tarifa SGP en la guía de JETRO de 2011.
 - **Jabón de tocador 3401.11: libre** (fuente secundaria).
 
-**Pendiente de validación:** tarifa SGP vigente de la gulupa, dulces 1704.90 y plantas de rosal (el juego acepta las dos respuestas), y la subpartida colombiana del jabón.
+**Pendiente de validación:** tarifa SGP de dulces 1704.90 y plantas de rosal (el juego acepta las dos respuestas), y la subpartida colombiana del jabón.
 
 **Regla del juego:** donde hay acuerdo vigente, la empresa envía siempre su prueba de origen, aunque el producto ya entre libre.
