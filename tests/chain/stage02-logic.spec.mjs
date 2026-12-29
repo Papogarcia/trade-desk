@@ -17,6 +17,8 @@ import {grade00,perfect00,emptyAns00} from '../../src/chain/stage00/grade.js';
 import {LATER00} from '../../src/chain/stage00/data.js';
 import {carryLater,inheritedOf} from '../../src/chain/kit/inherit.js';
 import {num} from '../../src/chain/kit/num.js';
+import {ownSteps} from '../../src/chain/stage02/grade.js';
+import {insulting} from '../../src/chain/stage02/own.js';
 import {placeParse} from '../../src/chain/stage02/place.js';
 import {resultCode} from '../../src/chain/kit/code.js';
 import {readResultCode} from '../../src/chain/stage0/grade.js';
@@ -215,7 +217,7 @@ test('lugar: London City y los puertos no sirven en carga aérea',()=>{
  for(const [c,t] of [[l,'London City Airport'],[l,'LCY'],[m,'PortMiami'],[m,'Puerto de Miami'],[m,'Port of Miami']])expect([t,placeParse(c,t)]).toEqual([t,'other']);
  expect(placeParse(m,'Miami International Airport')).toBe('dest');expect(placeParse(m,'Aeropuerto de Miami')).toBe('dest')});
 test('la frase propia se revisa por cifra y condición',()=>{
- const c=tourCase2(),a=perfect2(c,'en'),m=a.mail,d=c.counter.d;expect(ownOk(c,a,m)).toBe(true);expect(ownOk(c,a,{...m,own:`Damos ${d} % si confirman un segundo pedido.`})).toBe(true);
+ const c=tourCase2(),a=perfect2(c,'en'),m=a.mail,d=c.counter.d;expect(ownOk(c,a,m)).toBe(true);expect(ownOk(c,{...a,elang:'es'},{...m,own:`Damos ${d} % si confirman un segundo pedido.`})).toBe(true);
  for(const own of ['',`We give ${d+1}% off if you confirm a second order.`,`We give ${d}% off to you.`,'ok'])expect([own,ownOk(c,a,{...m,own})]).toEqual([own,false])});
 test('el tono grosero anula la respuesta, reduce el pedido y es un error grave; FOB aéreo tampoco es «excelente»',()=>{
  const c=tourCase2(),a=perfect2(c,'en');a.mail.tone='blunt';const g=grade2(c,a);expect(g.score).toBe(91);expect(g.serious).toBe(true);expect(outcome(c,a).qty).toBeLessThan(c.qty);
@@ -233,3 +235,109 @@ test('cadena 0 → 1 → 2 con mercado de la etapa 0, 100 cajas en una proforma 
  const c3=genCase3(20270101,2,B,{from:g.handoff,inherit:['piBox']});expect(c3.piQty).toBe(c.qty+40);
  const h3=grade3(c3,perfect3(c3)).handoff,c4=genCase4(20270101,2,B,{from:h3});
  expect(c4.pi.unitFixed).toBe(true);expect(Math.abs(c4.pi.unitPrice*c4.qty-9999)).toBeLessThan(c4.qty*.006);expect(grade4(c4,perfect4(c4)).score).toBe(100)});
+
+/* round 4: the own sentence. [sentence, decision, condition, offered discount, language of the email] */
+const GOOD=[
+ ['We give 7% off if you order again within 60 days.','grant','vol'],
+ ['We can give 7% if you place one more order.','grant','vol'],
+ ['We offer a 7% discount with a repeat order.','grant','vol'],
+ ['You get 7% off when you reorder this month.','grant','vol'],
+ ['Seven percent off if you confirm a second order.','grant','vol'],
+ ["We'll give you 7 percent off on a second purchase order.",'grant','vol'],
+ ['If you buy again from us, we give 7% off.','grant','vol'],
+ ['We can offer 7%, as long as you place another order.','grant','vol'],
+ ['We cannot offer more than 7% and we need a second order.','grant','vol'],
+ ['We give 7% off with a 50% down payment.','grant','adv'],
+ ['We give 7% discount with a 50% deposit.','grant','adv'],
+ ['We can give 7% if you pay half in advance.','grant','adv'],
+ ['We give seven percent off if you pay fifty percent upfront.','grant','adv'],
+ ['A 7% discount applies if 50% is paid up front.','grant','adv'],
+ ['We give 7% if you prepay 50% before shipment.','grant','adv'],
+ ['We cannot reach 10%, but we can offer 7% if you order again.','partial','vol','7'],
+ ['We can offer five and a half percent with a second order.','partial','vol','5.5'],
+ ['Instead of 10%, we offer 7% if you order again.','partial','vol','7'],
+ ['Our price is firm and we hope to work with you.','reject','none'],
+ ['We are sorry, we cannot give a discount.','reject','none'],
+ ['We keep our price, with no discount.','reject','none'],
+ ['We are unable to offer any discount on this order.','reject','none'],
+ ["We can't lower our price, it is our best offer.",'reject','none'],
+ ['This is our final price for this order.','reject','none'],
+ ['We will maintain the price that we quoted.','reject','none'],
+ ['Damos 7 % de descuento si repiten el pedido.','grant','vol',null,'es'],
+ ['Les damos siete por ciento si confirman un segundo pedido.','grant','vol',null,'es'],
+ ['Ofrecemos 7 % de rebaja si hacen otra orden.','grant','vol',null,'es'],
+ ['Damos 7 % de descuento con un abono del 50 %.','grant','adv',null,'es'],
+ ['Damos 7 % si pagan la mitad por adelantado.','grant','adv',null,'es'],
+ ['No podemos llegar al 10 %, pero damos 7 % si vuelven a pedir.','partial','vol','7','es'],
+ ['Mantenemos el precio, sin descuento.','reject','none',null,'es'],
+ ['No podemos ofrecer un descuento sobre este pedido.','reject','none',null,'es'],
+ ['Nuestro precio es firme para este pedido.','reject','none',null,'es'],
+];
+const BAD=[
+ ['We do not give 7% even with a second order.','grant','vol'],
+ ['We cannot keep this price, take 20% off.','reject','none'],
+ ['You are thieves: 7% and another order.','grant','vol'],
+ ['We give 7% off, no second order needed.','grant','vol'],
+ ['We give 7% off, no deposit needed.','grant','adv'],
+ ['We give 7% off without any deposit.','grant','adv'],
+ ['No advance required, you get 7% off.','grant','adv'],
+ ['We will never give 7% for a second order.','grant','vol'],
+ ["We don't give 7% if you order again.",'grant','vol'],
+ ['We give 7% even if you do not order again.','grant','vol'],
+ ['Damos 7 % de descuento si confirman un segundo pedido.','grant','vol'],
+ ['Mantenemos el precio, sin descuento.','reject','none'],
+ ['We give 7% off to you.','grant','vol'],
+ ['We give 8% off if you confirm a second order.','grant','vol'],
+ ['We give 7% or 20% with a second order.','grant','vol'],
+ ['We give a discount with a second order.','grant','vol'],
+ ['We give 7% off with a 30% deposit.','grant','adv'],
+ ['Thank you for your second order request.','grant','vol'],
+ ['7 7 7 second order','grant','vol'],
+ ['You idiots can have 7% with a second order.','grant','vol'],
+ ['We give you 7% off, stupid, order again.','grant','vol'],
+ ['Our price is not firm, we can talk.','reject','none'],
+ ['We can give you a discount on this price.','reject','none'],
+ ['We keep our price but we offer 5% off.','reject','none'],
+ ['Thank you for your price request today.','reject','none'],
+ ['We cannot maintain our price this time.','reject','none'],
+ ['Take it or leave it, our price is final.','reject','none'],
+ ['We give 7% off if you confirm a second order.','grant','vol',null,'es'],
+ ['No damos 7 % ni con un segundo pedido.','grant','vol',null,'es'],
+ ['Damos 7 % de descuento sin anticipo.','grant','adv',null,'es'],
+ ['No podemos mantener el precio, lleven 20 % menos.','reject','none',null,'es'],
+ ['Son unos ladrones: 7 % y otro pedido.','grant','vol',null,'es'],
+ ['ok','grant','vol'],
+];
+const own=([s,dec,cond,offerD,lang])=>ownOk({counter:{d:7}},{dec,offerD:offerD||'',elang:lang||'en'},{own:s,cond});
+
+test('frase propia: acepta las variantes reales y rechaza negaciones, insultos, otro idioma y cifras que no son el trato',()=>{
+ expect(GOOD.length).toBeGreaterThanOrEqual(25);expect(BAD.length).toBeGreaterThanOrEqual(25);
+ expect(GOOD.filter(x=>!own(x)).map(x=>x[0])).toEqual([]);expect(BAD.filter(x=>own(x)).map(x=>x[0])).toEqual([])});
+
+test('un insulto en la frase propia es un tono grosero: anula la respuesta, es error grave y el comprador reacciona',()=>{
+ const c=tourCase2(),a=perfect2(c,'en');a.mail.own=`You are thieves: ${c.counter.d}% and another order.`;
+ const g=grade2(c,a);expect(insulting(a.mail.own)).toBe(true);expect(g.items.find(i=>i.id==='mail')).toMatchObject({pts:0,rude:true});expect(g.serious).toBe(true);expect(outcome(c,a).rude).toBe(true)});
+
+test('FOB en contenedor: la explicación del ítem es la del contenedor, no la de carga aérea',()=>{
+ let n=0;for(let i=0;i<200&&n<20;i++){const c=genCase2(900+i,i%9,B);const a=perfect2(c,'en');a.term='FOB';const it=grade2(c,a).items.find(x=>x.id==='term');
+  if(c.mode==='sea'){n++;expect(it.why).toBe('termSea');expect(WHY2[it.why][1]).toContain('contenedor');expect(WHY2[it.why][1]).not.toContain('aérea')}else expect(it.why).toBeUndefined()}
+ expect(n).toBe(20)});
+
+test('lugar en nuestra planta: «premises», «facility» e «instalaciones» valen; con la cuenta bien hecha da 100',()=>{
+ const c=genCase2(11,2,B,{product:'rose',want:'origin',qty:100,costBox:40});expect(c.mode).toBe('air');
+ for(const t of ['Our premises, Facatativá',"Seller's premises, Bogotá",'Our facility in Facatativá','Nuestras instalaciones, Facatativá'])expect([t,placeParse(c,t)]).toEqual([t,'farm']);
+ for(const t of ['Cargo facility, El Dorado Airport','El Dorado Airport facilities, Bogotá'])expect([t,placeParse(c,t)]).toEqual([t,'bog']);
+ const a=perfect2(c,'en');a.place=placeParse(c,'Our premises, Facatativá');a.exw=expected2(c).exw.toFixed(2);a.fca=(expected2(c).exw+c.export).toFixed(2);
+ const X=expected2(c),quote=num(a.fca),md=Math.floor((X.exw-X.floorPrice)/quote*1000)/10;a.maxD=String(md);if(a.dec==='partial')a.offerD=String(md);a.mail.own=ownSentence(c,a,a.mail);
+ const t=agreed(c,a.dec,a.offerD,quote),u=Math.round(t/c.qty*100)/100;a.piUnit=String(u);a.piTotal=(u*c.qty).toFixed(2);
+ expect(grade2(c,a).score).toBe(100)});
+
+test('hoja viva: cada sugerido sale del sugerido anterior (flete 500→900 sube CPT y CIP; EXW en 100 baja los tres)',()=>{
+ const c=genCase2(11,2,B,{product:'rose',want:'insured',qty:100,costBox:40}),a=perfect2(c,'en');
+ a.frt='500';const x=ownSteps(c,a,true);a.frt='900';const y=ownSteps(c,a,true);expect(y.cpt-x.cpt).toBeCloseTo(400,2);expect(y.cip).toBeGreaterThan(x.cip+399);
+ a.exw='100';const z=ownSteps(c,a,true);for(const k of ['fca','cpt','cip'])expect(z[k]).toBeLessThan(y[k]);
+ /* the figures the grade uses still start from what is written */
+ expect(ownSteps(c,a).cpt).not.toBe(z.cpt)});
+
+test('relevo: el plazo escrito en la proforma viaja aparte del plazo de operaciones',()=>{
+ const c=tourCase2(),a=perfect2(c,'en');a.piLead=String(c.lead+3)+' days';const h=grade2(c,a).handoff;expect(h.lead).toBe(c.lead);expect(h.piLead).toBe(c.lead+3)});

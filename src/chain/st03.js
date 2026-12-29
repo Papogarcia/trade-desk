@@ -13,7 +13,7 @@ import {CHAIN_STAGES} from './stage0/data.js';
 import {fmtDate,fmtDateEs} from './stage0/cases.js';
 import {PRODUCTS2,DESTS2,BUYERS2,PACK3,ROOMS3,SYMS3,SYM_ORDER3,PALLETS3,MARK_FAULTS,PLAN3,AQLS3,RULE3,WHY3,SRC3,RULE_SRC3,LATER3,tempRange,tempSrc,boxOf,SMALL3} from './stage03/data.js';
 import {genCase3,tourCase3,demoCase3,plan,okOffer,bestOffer,maxHOf} from './stage03/cases.js';
-import {grade3,emptyAns3,expected3,perfect3,MAX3,ORIGINS3,originOk,prOf3} from './stage03/grade.js';
+import {grade3,emptyAns3,expected3,perfect3,MAX3,ORIGINS3,originOk,prOf3,val,unread} from './stage03/grade.js';
 import {LESSONS3,CONCEPTS3,GLOSS3,TIPS3,CALL3,buyerMail,forwarderMail,MAILKIT3,mailText3,changeMail,countMail,inheritText3} from './stage03/lessons.js';
 import {makeDesk,DX,DXp,DT,LG,elOf,spend,num,money} from './kit/desk.js';
 import {makeStage} from './kit/stage.js';
@@ -32,13 +32,18 @@ const dec=(n,lg=LG())=>String(n).replace('.',lg==='es'?',':'.');
 const kg=n=>money(n,LG());
 
 /* ---------- the day's checklist ---------- */
-const f=(a,k)=>Number.isFinite(num(a[k]));
+const f=(a,k)=>Number.isFinite(val(a,k));
+/* the boxes of each step, so a figure that cannot be read is named in the hint */
+const BOXES={plan:['perLayer','layers','perPallet','pallets','full'],label:['lN','lGross','lNet','lL','lW','lH'],cold:['temp'],quality:['qN','qAc','qRe','qDef'],list:['plPallets','plNet','plGross']};
+const BOXN={perLayer:P2('Boxes per layer','Cajas por cama'),layers:P2('Layers','Camas'),perPallet:P2('Boxes per pallet','Cajas por estiba'),pallets:P2('Number of pallets','Número de estibas'),full:P2('Weight of a full pallet','Peso de una estiba llena'),
+ lN:P2('Package 1 of','Bulto 1 de'),lGross:P2('Gross weight','Peso bruto'),lNet:P2('Net weight','Peso neto'),lL:P2('Length','Largo'),lW:P2('Width','Ancho'),lH:P2('Height','Alto'),temp:P2('Set-point','Temperatura'),
+ qN:P2('Sample','Muestra'),qAc:P2('Ac','Ac'),qRe:P2('Re','Re'),qDef:P2('Defective units','Unidades defectuosas'),plPallets:P2('Pallets','Estibas'),plNet:P2('Total net weight','Peso neto total'),plGross:P2('Total gross weight','Peso bruto total')};
 function steps(S){const a=S.ans,u=S.ui;
  return [['read',P2('Read the mails','Leer los correos'),!!u.seen.buyer&&!!u.seen.fwd&&(!a.ev||!!u.seen.chg)&&(!S.c.piQty||!!u.seen.count)],
   ['pallet',P2('Pallet that complies','Estiba que cumple'),!!a.offer],
   ['plan',P2('Pallet plan','Plan de estiba'),['perLayer','layers','perPallet','pallets','full'].every(k=>f(a,k))],
   ['label',P2('Shipping marks','Rótulo'),!!a.lOrigin&&['lN','lGross','lNet','lL','lW','lH'].every(k=>f(a,k))&&String(a.lMark).trim()!==''&&String(a.lPO).trim()!==''&&String(a.lDest).trim()!==''&&(a.syms||[]).length>0],
-  ['cold',P2('Cold room','Cuarto frío'),!!a.room&&String(a.temp).trim()!==''],
+  ['cold',P2('Cold room','Cuarto frío'),!!a.room&&String(a.temp).trim()!==''&&!unread(a,'temp')],
   ['quality',P2('Sampling inspection','Inspección por muestreo'),String(a.qLetter).trim()!==''&&['qN','qAc','qRe','qDef'].every(k=>f(a,k))&&!!a.qDec],
   ['list',P2('Packing list and reply','Lista de empaque y respuesta'),['plPallets','plNet','plGross'].every(k=>f(a,k))&&!!(a.mail&&a.mail.res&&a.mail.act&&String(a.mail.def??'').trim()!==''&&String(a.mail.ac??'').trim()!=='')]]}
 const NOW={read:P2('Open the <b>mail</b> and read what is unread: the buyer\'s packing instructions, the forwarder\'s maximum height and any new notice.','Abre el <b>correo</b> y lee lo que no has abierto: las instrucciones de empaque del comprador, la altura máxima del agente y cualquier aviso nuevo.'),
@@ -48,6 +53,10 @@ const NOW={read:P2('Open the <b>mail</b> and read what is unread: the buyer\'s p
  cold:P2('In the <b>Cold room</b> panel, choose the room, the set-point and the logger.','En el tablero del <b>Cuarto frío</b>, escoge el cuarto, la temperatura y el registrador.'),
  quality:P2('In <b>Inspection</b>: the plan from the table on your desk, the defective units and your decision.','En <b>Inspección</b>: el plan de la tabla de tu escritorio, las unidades defectuosas y tu decisión.'),
  list:P2('Fill the <b>Packing list</b> and reply to the buyer with the result.','Llena la <b>Lista de empaque</b> y responde al comprador con el resultado.')};
+
+/* the hint of a step, naming first any box whose content is not a figure */
+for(const [step,keys] of Object.entries(BOXES)){const txt=NOW[step];Object.defineProperty(NOW,step,{get(){const S=store.ch,bad=S&&S.ans?keys.filter(k=>unread(S.ans,k)):[];
+ return bad.length?P2(`I cannot read <b>${bad.map(k=>BOXN[k][0]).join(', ')}</b> (marked in red): write only the figure.`,`No entiendo <b>${bad.map(k=>BOXN[k][1]).join(', ')}</b> (en rojo): escribe solo la cifra.`):txt}})}
 
 /* ---------- styles ---------- */
 const CSS3=`<style>
@@ -224,12 +233,14 @@ function wire(S,refresh){const a=S.ans,u=S.ui;
  /* it arrives once the plan is written and the student moves on to something else */
  if(pending(S)&&planDone(a)&&u.app&&u.app!=='plan')setTimeout(()=>{if(store.ch===S&&S.screen==='desk'&&pending(S)&&S.ui.app!=='plan')fireEvent(S)},0);
  document.querySelectorAll('[data-app-go]').forEach(b=>b.onclick=()=>{u.app=b.dataset.appGo;u.seen['app:'+u.app]=true;A.tick();render()});
- document.querySelectorAll('input.kIn[data-k]').forEach(i=>i.oninput=()=>{a[i.dataset.k]=i.value;if(i.dataset.k==='layers'){const el=document.getElementById('plH');if(el||i.value!=='')return render()}refresh()});
+ const mark=(i,k)=>i.classList.toggle('k-bad',unread(a,k));
+ document.querySelectorAll('input.kIn[data-k]').forEach(i=>{const k=i.dataset.k;if(Object.values(BOXES).some(x=>x.includes(k)))mark(i,k)});
+ document.querySelectorAll('input.kIn[data-k]').forEach(i=>i.oninput=()=>{a[i.dataset.k]=i.value;if(Object.values(BOXES).some(x=>x.includes(i.dataset.k)))mark(i,i.dataset.k);if(i.dataset.k==='layers'){const el=document.getElementById('plH');if(el||i.value!=='')return render()}refresh()});
  document.querySelectorAll('[data-offer]').forEach(b=>b.onclick=()=>{a.offer=b.dataset.offer;spend(S,2);A.tick();render()});
  document.querySelectorAll('[data-sym]').forEach(b=>b.onclick=()=>{const k=b.dataset.sym,s=new Set(a.syms||[]);s.has(k)?s.delete(k):s.add(k);a.syms=[...s];A.tick();render()});
  document.querySelectorAll('[data-room]').forEach(b=>b.onclick=()=>{a.room=b.dataset.room;spend(S,1);A.tick();render()});
  const ta=document.getElementById('tAmb');if(ta)ta.onclick=()=>{a.temp=a.temp==='amb'?'':'amb';A.tick();render()};
- const tt=document.getElementById('in_temp');if(tt)tt.oninput=()=>{a.temp=tt.value;refresh()};
+ const tt=document.getElementById('in_temp');if(tt){mark(tt,'temp');tt.oninput=()=>{a.temp=tt.value;mark(tt,'temp');refresh()}}
  const so=document.getElementById('selOrigin');if(so)so.onchange=()=>{a.lOrigin=so.value;A.tick();refresh()};
  const cc=document.getElementById('chkContents');if(cc)cc.onchange=()=>{a.lContents=cc.checked;A.tick();refresh()};
  const cl=document.getElementById('chkLogger');if(cl)cl.onchange=()=>{a.logger=cl.checked;A.tick();refresh()};
@@ -285,7 +296,7 @@ export const TOUR3=[
  {pane:'pc',tg:S=>appOr(S,'plan','[data-line="perLayer"]'),ti:P2('Boxes per layer','Cajas por cama'),what:S=>{const X=XT(S),bx=X.box;return P2(`${bx[0]} along 120 and ${bx[1]} along 100: ${X.o1}. Turned: ${X.o2}. Keep ${X.perLayer}.`,`${bx[0]} a lo largo de 120 y ${bx[1]} a lo largo de 100: ${X.o1}. Girada: ${X.o2}. Quédate con ${X.perLayer}.`)},todo:P2('Type the boxes per layer.','Escribe las cajas por cama.'),done:S=>num(S.ans.perLayer)===XT(S).perLayer},
  {pane:'pc',tg:()=>'[data-line="layers"]',ti:P2('Layers','Camas'),what:S=>{const X=XT(S);return P2(`(${S.c.maxH} − ${PALLETS3[X.pal].h}) ÷ ${X.box[2]} = ${((S.c.maxH-PALLETS3[X.pal].h)/X.box[2]).toFixed(2)}: down to ${X.layers}.`,`(${S.c.maxH} − ${PALLETS3[X.pal].h}) ÷ ${X.box[2]} = ${dec(((S.c.maxH-PALLETS3[X.pal].h)/X.box[2]).toFixed(2),'es')}: hacia abajo, ${X.layers}.`)},todo:P2('Type the layers.','Escribe las camas.'),done:S=>num(S.ans.layers)===XT(S).layers},
  {pane:'pc',tg:()=>'[data-line="pallets"]',ti:P2('Pallets','Estibas'),what:S=>{const X=XT(S);return P2(`${X.perLayer} × ${X.layers} = ${X.perPallet} per pallet; ${S.c.qty} ÷ ${X.perPallet} → ${X.pallets} pallets (always up).`,`${X.perLayer} × ${X.layers} = ${X.perPallet} por estiba; ${S.c.qty} ÷ ${X.perPallet} → ${X.pallets} estibas (siempre hacia arriba).`)},todo:P2('Type boxes per pallet and pallets.','Escribe cajas por estiba y estibas.'),done:S=>num(S.ans.perPallet)===XT(S).perPallet&&num(S.ans.pallets)===XT(S).pallets},
- {pane:'pc',tg:()=>'[data-line="full"]',ti:P2('Weight of a full pallet','Peso de una estiba llena'),what:S=>{const X=XT(S);return P2(`${X.perPallet} × ${PR(S.c).kg} + ${PALLETS3[X.pal].tare} = ${X.full} kg.`,`${X.perPallet} × ${dec(PR(S.c).kg,'es')} + ${PALLETS3[X.pal].tare} = ${dec(X.full,'es')} kg.`)},todo:P2('Type the gross weight of a full pallet.','Escribe el peso bruto de una estiba llena.'),done:S=>Math.abs(num(S.ans.full)-XT(S).full)<=1},
+ {pane:'pc',tg:()=>'[data-line="full"]',ti:P2('Weight of a full pallet','Peso de una estiba llena'),what:S=>{const X=XT(S);return P2(`${X.perPallet} × ${PR(S.c).kg} + ${PALLETS3[X.pal].tare} = ${X.full} kg.`,`${X.perPallet} × ${dec(PR(S.c).kg,'es')} + ${PALLETS3[X.pal].tare} = ${dec(X.full,'es')} kg.`)},todo:P2('Type the gross weight of a full pallet.','Escribe el peso bruto de una estiba llena.'),done:S=>Math.abs(val(S.ans,'full')-XT(S).full)<=1},
  {pane:'pc',tg:S=>appOr(S,'label','.lbl'),ck:['marks'],ti:P2('The shipping marks','El rótulo'),what:S=>P2(`Mark ${S.c.mark}, destination, order ${S.c.ref}, package 1 of ${S.c.qty}, weights, dimensions and «Product of Colombia». Nothing about the contents.`,`Marca ${S.c.mark}, destino, pedido ${S.c.ref}, bulto 1 de ${S.c.qty}, pesos, medidas y «Product of Colombia». Nada sobre el contenido.`),todo:P2('Fill every field of the marks and choose the origin.','Llena todas las casillas del rótulo y escoge el origen.'),done:S=>{const g=grade3(S.c,S.ans).items;return ['origin','contents','pkgs','weights','dims','ids'].every(id=>g.find(i=>i.id===id).ok)}},
  {pane:'pc',tg:()=>'.syms',ck:['syms'],ti:P2('Handling symbols','Pictogramas'),what:P2('Cape gooseberry is perishable and travels upright in clamshells: temperature limits and this way up. Nothing else.','La uchuva es perecedera y viaja derecha en bandejas: límites de temperatura y este lado arriba. Nada más.'),todo:P2('Choose only those two symbols.','Escoge solo esos dos pictogramas.'),done:S=>(S.ans.syms||[]).slice().sort().join()===XT(S).syms.join()},
  {pane:'pc',tg:S=>appOr(S,'cold','.rooms'),ck:['cold'],ti:P2('The cold room','El cuarto frío'),what:P2('Cape gooseberry goes to the fruit room, refrigerated (2–10 °C), with a logger.','La uchuva va al cuarto de frutas, refrigerada (2–10 °C), con registrador.'),todo:P2('Choose the fruit room, type a set-point in the range and place the logger.','Escoge el cuarto de frutas, escribe una temperatura del rango y pon el registrador.'),done:S=>{const g=grade3(S.c,S.ans).items;return ['room','temp','logger'].every(id=>g.find(i=>i.id===id).ok)}},
@@ -316,7 +327,8 @@ export const CINE3={id:'chain3',scene:{title:P2('Stage 3 · Packing and cold cha
 
 /* ---------- the stage ---------- */
 const OL={poc:'Product of Colombia',mic:'Made in Colombia',city:'Made in Bogotá D.C.',region:'Product of the Andes',none:'—'};
-function itemText(i,S){const c=S.c,X=S.g.exp,a=S.ans,bx=X.box;
+function itemText(i,S){return {title:esc(T(i.label)),...itemBody(i,S)}}
+function itemBody(i,S){const c=S.c,X=S.g.exp,a=S.ans,bx=X.box;
  const w=(k,v)=>L(`You wrote: <b>${esc(String(v??'')||'—')}</b>.`,`Escribiste: <b>${esc(String(v??'')||'—')}</b>.`);
  if(i.id==='perLayer')return {what:w(0,a.perLayer),right:L(`${bx[0]}×${bx[1]} gives ${X.o1}; turned gives ${X.o2}: <b>${X.perLayer}</b>.`,`${bx[0]}×${bx[1]} da ${X.o1}; girada da ${X.o2}: <b>${X.perLayer}</b>.`)};
  if(i.id==='layers')return {what:w(0,a.layers),right:L(`(${X.maxH} − ${PALLETS3[X.pal].h}) ÷ ${bx[2]}, down: <b>${X.layers}</b> (height ${X.height} cm)${X.maxH!==c.maxH?', with the new maximum':''}.`,`(${X.maxH} − ${PALLETS3[X.pal].h}) ÷ ${bx[2]}, hacia abajo: <b>${X.layers}</b> (alto ${X.height} cm)${X.maxH!==c.maxH?', con la máxima nueva':''}.`)};
@@ -329,20 +341,23 @@ function itemText(i,S){const c=S.c,X=S.g.exp,a=S.ans,bx=X.box;
  if(i.id==='weights')return {right:L(`Gross <b>${PR(c).kg} kg</b>, net <b>${KK(c).net} kg</b> per box.`,`Bruto <b>${dec(PR(c).kg,'es')} kg</b>, neto <b>${dec(KK(c).net,'es')} kg</b> por caja.`)};
  if(i.id==='dims')return {right:L(`<b>${bx.join(' × ')} cm</b>.`,`<b>${bx.join(' × ')} cm</b>.`)};
  if(i.id==='pkgs')return {right:L(`Package 1 of <b>${c.qty}</b> (boxes).`,`Bulto 1 de <b>${c.qty}</b> (cajas).`)};
- if(i.id==='ids')return {right:L(`Mark <b>${esc(c.mark)}</b> · order <b>${esc(c.ref)}</b> · destination <b>${esc(c.destPlace)}</b>.`,`Marca <b>${esc(c.mark)}</b> · pedido <b>${esc(c.ref)}</b> · destino <b>${esc(c.destPlace)}</b>.`)};
+ if(i.id==='ids')return {what:L(`You wrote: <b>${esc(a.lMark||'—')}</b> · <b>${esc(a.lPO||'—')}</b> · destination <b>${esc(a.lDest||'—')}</b>.`,`Escribiste: <b>${esc(a.lMark||'—')}</b> · <b>${esc(a.lPO||'—')}</b> · destino <b>${esc(a.lDest||'—')}</b>.`),right:L(`Mark <b>${esc(c.mark)}</b> · order <b>${esc(c.ref)}</b> · destination <b>${esc(c.destPlace)}</b>.`,`Marca <b>${esc(c.mark)}</b> · pedido <b>${esc(c.ref)}</b> · destino <b>${esc(c.destPlace)}</b>.`)};
  if(i.id==='syms')return {what:L(`You chose: ${(a.syms||[]).map(k=>'<b>'+esc(SYMS3[k].t[0])+'</b>').join(', ')||'—'}.`,`Escogiste: ${(a.syms||[]).map(k=>'<b>'+esc(SYMS3[k].t[1])+'</b>').join(', ')||'—'}.`),right:L(`Right: ${X.syms.map(k=>'<b>'+esc(SYMS3[k].t[0])+'</b>').join(', ')}.`,`Correcto: ${X.syms.map(k=>'<b>'+esc(SYMS3[k].t[1])+'</b>').join(', ')}.`)};
  if(i.id==='room')return {what:L(`You chose: <b>${a.room?esc(T(ROOMS3[a.room].t)):'—'}</b>.`,`Escogiste: <b>${a.room?esc(T(ROOMS3[a.room].t)):'—'}</b>.`),right:L(`Right: <b>${esc(T(ROOMS3[X.room].t))}</b>.`,`Correcto: <b>${esc(T(ROOMS3[X.room].t))}</b>.`)};
- if(i.id==='temp')return {what:L(`You set: <b>${a.temp==='amb'?'ambient':esc(a.temp||'—')+' °C'}</b>.`,`Fijaste: <b>${a.temp==='amb'?'ambiente':esc(a.temp||'—')+' °C'}</b>.`),right:X.temp?L(`Range: <b>${X.temp[0]}–${X.temp[1]} °C</b>.`,`Rango: <b>${X.temp[0]}–${X.temp[1]} °C</b>.`):L('Right: <b>ambient</b>.','Correcto: <b>ambiente</b>.')};
+ const shown=Number.isFinite(val(a,'temp'))?String(val(a,'temp')).replace('.',store.G.lang==='es'?',':'.'):a.temp||'—';
+ if(i.id==='temp')return {what:L(`You set: <b>${a.temp==='amb'?'ambient':esc(shown)+' °C'}</b>.`,`Fijaste: <b>${a.temp==='amb'?'ambiente':esc(shown)+' °C'}</b>.`),right:X.temp?L(`Range: <b>${X.temp[0]}–${X.temp[1]} °C</b>.`,`Rango: <b>${X.temp[0]}–${X.temp[1]} °C</b>.`):L('Right: <b>ambient</b>.','Correcto: <b>ambiente</b>.')};
  if(i.id==='plan')return {what:L(`You wrote: <b>${esc(a.qLetter||'—')}</b>, n = <b>${esc(a.qN||'—')}</b>.`,`Escribiste: <b>${esc(a.qLetter||'—')}</b>, n = <b>${esc(a.qN||'—')}</b>.`),right:L(`Lot ${c.lot}: letter <b>${X.qLetter}</b>, sample <b>${X.qN}</b>.`,`Lote ${c.lot}: letra <b>${X.qLetter}</b>, muestra <b>${X.qN}</b>.`)};
  if(i.id==='acre')return {right:L(`AQL ${c.aql}: <b>Ac ${X.qAc}, Re ${X.qRe}</b>.`,`AQL ${dec(c.aql,'es')}: <b>Ac ${X.qAc}, Re ${X.qRe}</b>.`)};
  if(i.id==='count')return {what:w(0,a.qDef),right:L(`${c.log.length} findings, but <b>${X.qDef}</b> units with a major one.`,`${c.log.length} hallazgos, pero <b>${X.qDef}</b> unidades con alguno mayor.`)};
  if(i.id==='dec')return {right:X.qDec==='accept'?L(`${X.qDef} ≤ Ac ${X.qAc}: <b>accept</b>.`,`${X.qDef} ≤ Ac ${X.qAc}: <b>se acepta</b>.`):L(`${X.qDef} ≥ Re ${X.qRe}: <b>reject</b>.`,`${X.qDef} ≥ Re ${X.qRe}: <b>se rechaza</b>.`)};
  if(['plPallets','plNet','plGross'].includes(i.id))return {what:w(0,a[i.id]),right:i.id==='plNet'?L(`${c.qty} boxes × ${KK(c).net} = <b>${X.totNet} kg</b>.`,`${c.qty} cajas × ${dec(KK(c).net,'es')} = <b>${dec(X.totNet,'es')} kg</b>.`):i.id==='plGross'?L(`${c.qty} boxes × ${PR(c).kg} + your ${X.plPallets} pallets × tare = <b>${X.plGross} kg</b>.`,`${c.qty} cajas × ${dec(PR(c).kg,'es')} + tus ${X.plPallets} estibas × tara = <b>${dec(X.plGross,'es')} kg</b>.`):L(`The list carries the pallets of your plan: <b>${X.plPallets}</b>.`,`La lista lleva las estibas de tu plan: <b>${X.plPallets}</b>.`)};
+ if(i.id==='mailFig'){const m=a.mail||{};return {what:L(`You wrote: <b>${esc(m.def||'—')}</b> defective units and Ac <b>${esc(m.ac||'—')}</b>.`,`Escribiste: <b>${esc(m.def||'—')}</b> unidades defectuosas y Ac <b>${esc(m.ac||'—')}</b>.`),right:L(`Right: <b>${c.defective}</b> defective units and Ac <b>${X.qAc}</b>.`,`Correcto: <b>${c.defective}</b> unidades defectuosas y Ac <b>${X.qAc}</b>.`)}}
  if(i.id==='mail')return {right:L(`The reply must say the lot ${X.qDec==='accept'?'passed and ships':'failed and is held'}.`,`La respuesta debe decir que el lote ${X.qDec==='accept'?'pasó y se despacha':'no pasó y se retiene'}.`)};
  return {}}
-function juanSays(g){const m=g.miss;
+function juanSays(g){const m=g.miss,short=g.items.some(i=>i.id==='layers'&&i.why==='layersLow');
  if(g.score===100)return P2('Perfect. The cargo leaves on time, legal, cold and checked.','Perfecto. La carga sale a tiempo, legal, fría y revisada.');
  if(m.includes('ispm'))return P2('That pallet would come back from destination. Check the whole mark: symbol, CO, producer code and HT, MB, DH or SF.','Esa estiba volvería de destino. Revisa la marca completa: símbolo, CO, código del productor y HT, MB, DH o SF.');
+ if(m.includes('layers')&&short)return P2('More layers fit under the maximum height: with fewer you pay pallets and freight you do not need.','Cabían más camas bajo la altura máxima: con menos pagas estibas y flete de más.');
  if(m.includes('layers'))return P2('Layers round down: one more layer and the pallet stays at the terminal.','Las camas se redondean hacia abajo: una cama de más y la estiba se queda en la terminal.');
  if(m.includes('aql'))return P2('Count units, not lines: a unit with two defects counts once, and minor ones do not count.','Cuenta unidades, no renglones: una unidad con dos defectos cuenta una vez, y los menores no cuentan.');
  if(m.includes('temp')||m.includes('eth'))return P2('Look at the cold chain sheet: each product, its room and its range.','Mira la hoja de cadena de frío: cada producto, su cuarto y su rango.');
@@ -365,6 +380,7 @@ function reviewQ(rule,r){const pk=a=>a[Math.floor(r()*a.length)];
 stage=makeStage({n:3,desk,genCase:genCase3,tourCase:tourCase3,demoCase:demoCase3,emptyAns:emptyAns3,grade:grade3,startTour:startTour3,MAX:MAX3,
  PARTS:[['plan',P2('Pallet plan','Plan de estiba')],['pallet',P2('Pallet and ISPM 15','Estiba y NIMF 15')],['label',P2('Shipping marks','Rótulo')],['cold',P2('Cold chain','Cadena de frío')],['quality',P2('Sampling inspection','Inspección por muestreo')],['list',P2('Packing list and reply','Lista y respuesta')]],
  RULE:RULE3,WHY:WHY3,SRC:SRC3,RULE_SRC:RULE_SRC3,LATER:LATER3,LESSONS:LESSONS3,GLOSS:GLOSS3,itemText,juanSays,reviewQ,prOf:prOf3,
+ extraResult:S=>!S.g.exp.temp&&S.ans.logger?`<div class="czCard" id="dryLogger" style="margin-top:14px"><p style="margin:0">${L('You placed a temperature logger on dry goods. It does not change your score, but nothing here needs it: it is one more cost of the shipment (game estimate).','Pusiste registrador de temperatura a mercancía seca. No cambia tu puntaje, pero aquí nada lo necesita: es un costo más del envío (estimado del juego).')}</p></div>`:'',
  slam:P2('PACKING LIST HANDED OVER','LISTA DE EMPAQUE ENTREGADA'),allRight:P2('Everything is right: pallet, plan, marks, cold chain, inspection and packing list.','Todo está bien: estiba, plan, rótulo, cadena de frío, inspección y lista de empaque.'),
  inductPitch:P2('In the <b>induction</b> Juan shows you the job on a real order: the pallet marks, the pallet plan, the shipping marks, the cold room and the sampling inspection. You do every step yourself (about 10 minutes).','En la <b>inducción</b> Juan te muestra el puesto sobre un pedido real: las marcas de las estibas, el plan de estiba, el rótulo, el cuarto frío y la inspección por muestreo. Tú haces cada paso (unos 10 minutos).'),
  summary:S=>L(`Packing: ${S.ans.pallets||'—'} pallets · lot ${S.ans.qDec||'—'}`,`Empaque: ${S.ans.pallets||'—'} estibas · lote ${S.ans.qDec==='accept'?'aceptado':S.ans.qDec==='reject'?'rechazado':'—'}`),

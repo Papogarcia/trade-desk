@@ -106,3 +106,14 @@ test('modo cadena con una proforma mala de la etapa 2: se anuncia arriba, llega 
  const lat=[{from:2,k:'piBox',st:3,t:['x','y']}];
  const e=await openGame(page,{storage:store({},'en','es',{lastHandoff:h,pendingLater:lat})});await openStage3(page,go);await go('#mChain');
  await expect(page.locator('#kInh')).toContainText('34 cajas');await P('pc');await go('[data-app="mail"]');await go('[data-mail="count"]');await expect(page.locator('.dkRead')).toContainText('24 boxes');expect(e).toEqual([])});
+
+test('evaluación ronda 2: casilla que no se entiende en rojo y nombrada; camas de menos, cifras de la respuesta, títulos cortos y registrador en seco',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob),P=pane(page,mob);
+ const e=await openGame(page,{storage:store({idx:2})});await openStage3(page,go);await go('#mPractice');await expect(page.locator('.dkScene canvas')).toBeVisible();
+ await page.evaluate(()=>{const S=window.__td.chainState();S.c.event=null;S.ans=window.__td.s03.perfect(S.c);S.ui.seen={buyer:true,fwd:true,count:true};S.ui.app='label';window.__td.render()});await P('pc');
+ await fill(page,'#in_lGross','abc');await expect(page.locator('#in_lGross')).toHaveClass(/k-bad/);await expect(page.locator('.dkNow')).toContainText('Peso bruto');await expect(page.locator('#seal')).toBeDisabled();
+ const {c,p}=await X(page);await fill(page,'#in_lGross',p.lGross+' kg');await expect(page.locator('#in_lGross')).not.toHaveClass(/k-bad/);await expect(page.locator('#seal')).toBeEnabled();
+ await page.evaluate(()=>{const S=window.__td.chainState(),a=S.ans,X=window.__td.s03.expected(S.c,a);const ly=X.layers-2,pp=X.perLayer*ly;a.layers=String(ly);a.perPallet=String(pp);a.pallets=a.plPallets=String(Math.ceil(S.c.qty/pp));a.mail={...a.mail,def:'99',ac:'98'};window.__td.render()});
+ await go('#seal');const res=page.locator('.z-items');await expect(res).toContainText('99',{timeout:6000});await expect(res).toContainText('98');await expect(res).toContainText('Cabían más camas');
+ await expect(page.locator('.czJuan')).toContainText('Cabían más camas');await expect(page.locator('.czJuan')).not.toContainText('una cama de más');
+ await expect(res.locator('h4').first()).toHaveText('Camas bajo la altura máxima');
+ await page.evaluate(()=>{const S=window.__td.chainState();S.g.exp.temp=null;S.ans.logger=true;window.__td.render()});await expect(page.locator('#dryLogger')).toContainText('registrador');expect(e).toEqual([])});

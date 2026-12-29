@@ -1,6 +1,7 @@
 /* Cadena exportadora · Etapa 4 «Documentos» — lecciones con Juan, conceptos, palabras nuevas, pistas, llamadas,
    los correos del agente de carga y de la agencia de aduanas, y la solicitud de corrección. */
 import {PRODUCTS2,DESTS2,BUYERS2} from './data.js';
+import {PAYMENTS2 as PAY4} from '../stage02/data.js';
 import {fmtDate,fmtDateEs} from '../stage0/cases.js';
 const P2=(en,es)=>[en,es];
 
@@ -56,15 +57,35 @@ export const TIPS4={
  inv:P2('Fill the <b>commercial invoice</b> from the pro forma and the packing list on your desk.','Llena la <b>factura comercial</b> con la proforma y la lista de empaque de tu escritorio.'),
  origin:P2('Choose the <b>proof of origin</b> with the agreements table and the value in euros.','Escoge la <b>prueba de origen</b> con la tabla de acuerdos y el valor en euros.'),
  review:P2('In <b>Draft review</b>, tap every value that does not match and write the right one.','En <b>Revisión de borradores</b>, toca cada valor que no cuadre y escribe el correcto.'),
- send:P2('Send the correction request.','Envía la solicitud de corrección.'),
+ send:P2('Write your own line (document, data, figure, by when) and send the request.','Escribe tu propia frase (documento, dato, cifra, para cuándo) y envía la solicitud.'),
  done:P2('All set: stamp and hand over the documents.','Todo listo: sella y entrega los documentos.')};
 export const CALL4={
  read:P2('Two drafts arrived: the forwarder\'s and the customs agency\'s. Do the invoice first; then check them against it.','Llegaron dos borradores: el del agente y el de la agencia. Haz primero la factura; luego revísalos contra ella.'),
  inv:P2('Copy the deal from the pro forma, not the first quote. Packages and weights come from the packing list. In CPT or CIP, freight and insurance go apart.','Copia el trato de la proforma, no la primera cotización. Bultos y pesos salen de la lista de empaque. En CPT o CIP, el flete y el seguro van aparte.'),
  origin:P2('United States: our own certification. Canada: BSF459. Europe or the UK: up to 6,000 euros on the invoice, above that EUR.1. Japan: the GSP certificate from DIAN.','Estados Unidos: nuestra propia certificación. Canadá: BSF459. Europa o Reino Unido: hasta 6.000 euros en la factura, por encima EUR.1. Japón: el certificado SGP de la DIAN.'),
  review:P2('Go field by field. Weights with swapped digits, an extra pallet, another airport, the net copied from the gross: those are the usual ones.','Ve dato por dato. Pesos con dígitos cambiados, una estiba de más, otro aeropuerto, el neto copiado del bruto: esos son los de siempre.'),
- send:P2('For each difference, the right value. Then send.','Para cada diferencia, el valor correcto. Luego envía.'),
+ send:P2('For each difference, the right value. Then one sentence of your own about the gross weight: which document, the figure, and before what. Then send.','Para cada diferencia, el valor correcto. Luego una frase tuya sobre el peso bruto: qué documento, la cifra y antes de qué. Luego envía.'),
  done:P2('Everything looks right. Stamp it.','Todo se ve bien. Séllalo.')};
+
+/* what each earlier mistake changes in this case, told as it happens here */
+export function inheritText4(x,c){const split=c.pi.term==='CPT'||c.pi.term==='CIP';
+ const rate=split?P2('The offer stayed open and the freight went up meanwhile: the total is kept, and the invoice and the declaration show the new freight (see the forwarder\'s mail).','La oferta quedó abierta y el flete subió entretanto: el total se respeta, y la factura y la declaración muestran el flete nuevo (mira el correo del agente).')
+  :P2('The offer stayed open and there is a newer price list: this order is still invoiced at the pro forma (see the sales mail).','La oferta quedó abierta y ya hay una lista de precios nueva: este pedido se factura igual con la proforma (mira el correo de ventas).');
+ return {longValid:rate,noValid:rate,
+  sig:P2('With the digital signature not in order, the agency typed our data by hand: check the exporter and NIT of the declaration.','Sin la firma digital en regla, la agencia digitó nuestros datos a mano: revisa el exportador y el NIT de la declaración.'),
+  ica:P2('Without the ICA registrations in order, the forwarder pre-booked from an early count of boxes: check the goods line of the transport draft.','Sin los registros ICA en regla, el agente reservó con un conteo preliminar de cajas: revisa la línea de mercancía del borrador de transporte.'),
+  piDiff:P2('The pro forma that went out has a wrong figure: invoice what the buyer\'s purchase order says (see the mail).','La proforma que salió tiene un dato errado: factura lo que dice la orden de compra del comprador (mira el correo).'),
+  weight:P2('The packing list did not match the scale: the terminal weighed again and that ticket rules (see the mail).','La lista de empaque no cuadró con la báscula: la terminal volvió a pesar y manda ese tiquete (mira el correo).')}[x.k]}
+
+/* the mails that only some cases have: the change mid-shift and what earlier mistakes bring */
+export function extraMails4(c,lg,midOn){const es=lg==='es',o=[],m=(id,from,sub,time,body)=>o.push({id,from,sub,time,body}),n=v=>money4(v,lg),k=c.inhKeys||[],split=c.pi.term==='CPT'||c.pi.term==='CIP';
+ if(c.piBad)m('po',BUYERS2.find(b=>b.id===c.buyer).co,(es?'Orden de compra · ':'Purchase order · ')+c.po,'08:40',es?`Esta es nuestra orden de compra ${c.po}, con lo acordado. La proforma que recibimos traía datos errados.\n\nCantidad: ${c.qty}\nPrecio unitario: USD ${n(c.pi.unitPrice)}\nTotal: USD ${n(c.pi.total)}\nPago: ${PAY4[c.pi.pay][1]}`:`Here is our purchase order ${c.po} with what we agreed. The pro forma we received had wrong figures.\n\nQuantity: ${c.qty}\nUnit price: USD ${n(c.pi.unitPrice)}\nTotal: USD ${n(c.pi.total)}\nPayment: ${PAY4[c.pi.pay][0]}`);
+ if(k.includes('longValid')||k.includes('noValid')){if(split)m('rate','Andrea Gómez · Carga Andina Logística',(es?'Flete actualizado · ':'Updated freight · ')+c.po,'08:50',es?`Desde que se envió la oferta el flete subió. El flete contratado para este pedido es USD ${n(c.pi.freight)} (no USD ${n(c.pi.oldFreight)}).`:`Freight has gone up since the offer was sent. The freight booked for this order is USD ${n(c.pi.freight)} (not USD ${n(c.pi.oldFreight)}).`);
+  else m('rate',es?'Ventas · Ruta Andina':'Sales · Ruta Andina',es?'Nueva lista de precios':'New price list','08:50',es?`La lista nueva daría USD ${n(c.newList)} por este pedido. Rige solo para ofertas nuevas: ${c.po} ya fue aceptado y se factura con su proforma.`:`The new list would give USD ${n(c.newList)} for this order. It applies to new offers only: ${c.po} is already accepted and is invoiced at its pro forma.`)}
+ if(c.weighed!=null)m('scale',es?'Terminal de carga':'Cargo terminal',(es?'Tiquete de báscula certificado · ':'Certified scale ticket · ')+c.po,'08:55',es?`Pesamos de nuevo la carga del pedido ${c.po}. Peso bruto: ${c.weighed} kg. La lista de empaque (${c.pl.gross} kg) no corresponde.`:`We weighed the cargo of order ${c.po} again. Gross weight: ${c.weighed} kg. The packing list (${c.pl.gross} kg) does not correspond.`);
+ if(c.mid&&midOn)m('wh',es?'Bodega y empaque':'Warehouse and packing',(es?'¡Cambio! Una caja reempacada · ':'Change! One box repacked · ')+c.po,'10:20',es?`Una caja del pedido ${c.po} llegó húmeda y la reempacamos. Las estibas y las cajas no cambian, pero el peso bruto total ahora es ${c.mid.gross} kg (volvimos a pesar). Los borradores se hicieron antes de este cambio.`:`One box of order ${c.po} got damp and we repacked it. Pallets and boxes do not change, but the total gross weight is now ${c.mid.gross} kg (weighed again). The drafts were typed before this change.`);
+ return o}
+const money4=(v,lg)=>Number(v).toLocaleString(lg==='es'?'es-CO':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 
 export function fwdMail(c,lg){const es=lg==='es';return es?`Buen día:\n\nAdjunto el borrador de la ${c.mode==='air'?'guía aérea':'conocimiento de embarque'} del pedido ${c.po}. Por favor revísenlo y confírmenlo antes de las 3 p. m. para emitir el definitivo.\n\nSaludos,\nAndrea Gómez\nCarga Andina Logística`
  :`Good morning,\n\nAttached is the draft ${c.mode==='air'?'air waybill':'bill of lading'} for order ${c.po}. Please check it and confirm before 3 p.m. so we can issue the final one.\n\nRegards,\nAndrea Gómez\nCarga Andina Logística`}

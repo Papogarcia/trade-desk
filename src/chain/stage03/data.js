@@ -114,6 +114,7 @@ export const RULE3={
 export const WHY3={
  layer:P2('A badly oriented box wastes space: more pallets, more freight.','Una caja mal orientada desperdicia espacio: más estibas y más flete.'),
  layers:P2('The aircraft or container has a height limit; an over-height pallet is rebuilt at the terminal.','El avión o el contenedor tienen un límite de altura; una estiba muy alta se rehace en la terminal.'),
+ layersLow:P2('More layers fit under the maximum height: with fewer you pay for more pallets and more freight than needed.','Cabían más camas bajo la altura máxima: con menos pagas más estibas y más flete de lo necesario.'),
  pallets:P2('Documents and the booking are made with these numbers.','Los documentos y la reserva se hacen con estos números.'),
  ispm:P2('Untreated wood can carry pests across borders; without the mark the importing country can treat, destroy or send it back.','La madera sin tratar puede llevar plagas; sin la marca el país importador puede tratarla, destruirla o devolverla.'),
  cheap:P2('Packing is a cost of the sale: paying more than needed eats the margin.','El empaque es un costo de la venta: pagar de más se come el margen.'),

@@ -64,7 +64,7 @@ export const GLOSS3={
  'temperature logger':['A small device that records the temperature during the trip.','"A temperature logger is placed in each pallet."','Registrador de temperatura: aparato que guarda la temperatura durante el viaje.']};
 
 export const TIPS3={
- read:P2('Read the <b>mails</b>: the buyer\'s packing instructions, the forwarder\'s maximum height and any new notice.','Lee los <b>correos</b>: las instrucciones de empaque del comprador y la altura máxima del agente de carga.'),
+ read:P2('Read the <b>mails</b>: the buyer\'s packing instructions, the forwarder\'s maximum height and any new notice.','Lee los <b>correos</b>: las instrucciones de empaque del comprador, la altura máxima del agente de carga y cualquier aviso nuevo.'),
  pallet:P2('Open the <b>pallet catalog</b>: check each mark and buy the cheapest pallet that complies.','Abre el <b>catálogo de estibas</b>: revisa cada marca y compra la estiba más barata que cumpla.'),
  plan:P2('Fill the <b>pallet plan</b>: boxes per layer, layers, boxes per pallet, pallets and gross weight of a full pallet.','Llena el <b>plan de estiba</b>: cajas por cama, camas, cajas por estiba, estibas y peso bruto de una estiba llena.'),
  label:P2('Build the <b>shipping marks</b>: every field, origin in English and only the symbols that apply.','Arma el <b>rótulo</b>: todas las casillas, el origen en inglés y solo los pictogramas que aplican.'),

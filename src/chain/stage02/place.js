@@ -6,10 +6,13 @@ const WRONG=/\b(gatwick|lgw|stansted|stn|luton|ltn|haneda|hnd|opa.?locka|opf|for
 export function placeParse(c,txt){const t=String(txt||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');if(!t.trim())return '';let u=t;for(const [re,v] of ALIAS)u=u.replace(re,v);
  if(WRONG.test(u)&&!(WRONG.exec(u)[0]&&c.destPlace.toLowerCase().includes(WRONG.exec(u)[0])))return 'other';
  const D=c.destPlace.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),code=(D.match(/\(([a-z]{3})\)/)||[])[1],city=D.split(/[,(]/)[0].trim();
- if(/\bbog\b|dorado|bogota/.test(t)&&!/planta|plant|farm|finca/.test(t))return c.mode==='air'?'bog':'other';
+ /* our plant: «seller's premises» is the usual term; a «facility» or «instalaciones» at the airport or port is not ours */
+ const ours=/planta|plant\b|farm|finca|premises/.test(t)||/facility|facilities|instalaciones/.test(t)&&!/airport|aeropuerto|dorado|\bbog\b|cargo|terminal|\bport\b|puerto/.test(t);
+ if(/\bbog\b|dorado|bogota/.test(t)&&!ours)return c.mode==='air'?'bog':'other';
+ if(ours&&!/airport|aeropuerto|dorado|\bport\b|puerto/.test(t))return 'farm';
  if(/cartagena|\bctg\b/.test(t))return c.mode==='sea'?'ctg':'other';if(/buenaventura|\bbun\b/.test(t))return c.mode==='sea'?'bun':'other';
  /* cargo by air never names a seaport */
  if(c.mode==='air'&&/\b(port|puerto|seaport)\b|portmiami/.test(u))return 'other';
  const words=city.split(/\s+/).filter(w=>w.length>=5&&!/^(port|airport|aeropuerto|puerto)$/.test(w));
  if((code&&new RegExp('\\b'+code+'\\b').test(u))||(city&&u.includes(city))||words.some(w=>u.includes(w)))return 'dest';
- if(/planta|plant|farm|finca|fabrica|factory|warehouse|bodega/.test(t))return 'farm';return 'other'}
+ if(ours||/fabrica|factory|warehouse|bodega/.test(t))return 'farm';return 'other'}

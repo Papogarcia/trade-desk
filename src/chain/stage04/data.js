@@ -23,7 +23,7 @@ export const AGREE4={us:P2('Colombia–US Trade Promotion Agreement (in force)',
  jp:P2('No agreement in force (EPA negotiation reactivated in August 2026), but Colombia is a beneficiary of Japan\'s GSP','Sin acuerdo vigente (negociación del EPA reactivada en agosto de 2026), pero Colombia es beneficiaria del SGP de Japón')};
 
 /* words a clear commercial description must carry, by product (English) */
-export const DESC4={rose:[/\broses?\b/],gulupa:[/passion ?fruit|gulupa/],physalis:[/gooseberr|physalis|golden ?berr|uchuva/],cosmetic:[/soap/],coffee:[/coffee/],candy:[/cand(y|ies)|lollipop/],swim:[/swim/],
+export const DESC4={rose:[/\broses?\b/],gulupa:[/passion ?fruit|gulupa/],physalis:[/gooseberr|physalis|golden ?berr|uchuva/],cosmetic:[/soap/],coffee:[/coffee|arabica/],candy:[/cand(y|ies)|lollipop/],swim:[/swim|bathing/],
  fl_carnMini:[/carnation/],fl_carn:[/carnation/],fl_pompon:[/chrysanthemum|pompon/],fl_disbud:[/chrysanthemum|disbud/],fl_alstro:[/alstroemeria/],fl_gyp:[/gypsophila|baby'?s ?breath/],fl_hydr:[/hydrangea/],fl_preserved:[/preserved/,/roses?/],fl_roseplant:[/plants?|cuttings?/,/roses?/]};
 export const FRESH4=p=>/^(rose|gulupa|physalis)$/.test(p)||(p.startsWith('fl_')&&!['fl_preserved','fl_roseplant'].includes(p));
 
@@ -41,6 +41,7 @@ export const RULE4={
  split:P2('When the price includes freight (CPT) or freight and insurance (CIP), show them apart from the value of the goods.','Cuando el precio incluye flete (CPT) o flete y seguro (CIP), se muestran aparte del valor de la mercancía.'),
  origin:P2('The proof of origin depends on the destination and the agreement: US self-certification, Canada BSF459, EU and UK invoice declaration up to EUR 6,000 (EUR.1 above, if not an approved exporter), and for Japan the GSP certificate issued by DIAN (the game assumes the product is covered by Japan\'s GSP: pending validation).','La prueba de origen depende del destino y del acuerdo: autocertificación para EE. UU., BSF459 para Canadá, declaración en factura para la UE y el Reino Unido hasta 6.000 euros (EUR.1 por encima, sin ser exportador autorizado) y para Japón el certificado SGP que expide la DIAN (el juego supone que el producto está cubierto por el SGP de Japón: pendiente de validación).'),
  review:P2('Check every field of a third-party draft against the invoice and the packing list; ask for each correction with the right value.','Revisa cada dato del borrador de un tercero contra la factura y la lista de empaque; pide cada corrección con el valor correcto.'),
+ note:P2('Write the request in your own words: the document, the data, the right figure and a condition (by when, or what happens before the final one).','Escribe la solicitud con tus palabras: el documento, el dato, la cifra correcta y una condición (para cuándo, o qué debe pasar antes del definitivo).'),
  alarm:P2('Flag only real differences: a false alarm delays the shipment for nothing.','Marca solo diferencias reales: una falsa alarma demora el embarque por nada.')};
 export const WHY4={
  inv:P2('The bank, the buyer and both customs compare the invoice with the pro forma: any difference stops the payment or the goods.','El banco, el comprador y las dos aduanas comparan la factura con la proforma: cualquier diferencia frena el pago o la mercancía.'),
@@ -50,6 +51,7 @@ export const WHY4={
  split:P2('Customs values the goods; if freight and insurance are mixed in, it may use its own criterion.','La aduana valora la mercancía; si el flete y el seguro van mezclados, puede usar su propio criterio.'),
  origin:P2('Without the right proof the buyer pays the full duty instead of the preferential one.','Sin la prueba correcta el comprador paga el arancel pleno en vez del preferencial.'),
  review:P2('A draft that does not match travels as a document that does not match: the cargo is held.','Un borrador que no cuadra viaja como un documento que no cuadra: la carga se retiene.'),
+ note:P2('The forwarder acts on what you write: without the figure or the condition, the final document comes out wrong or late.','El agente hace lo que escribes: sin la cifra o la condición, el documento definitivo sale mal o tarde.'),
  alarm:P2('Every correction request costs a day with the forwarder or the agency.','Cada solicitud de corrección cuesta un día con el agente o la agencia.')};
 export const SRC4={
  cfr:P2('19 CFR 141.86, Contents of invoices and general requirements. ecfr.gov — consulted 28 Dec. 2026','19 CFR 141.86, contenido de las facturas. ecfr.gov — consultado el 28 dic. 2026'),
@@ -59,13 +61,39 @@ export const SRC4={
  job:P2('Real job offers in Colombia for export analysts (elempleo: «make and review export documents: commercial invoices, packing lists, certificates of origin»; magneto365, 15 Jul. 2026: «make and review export documents… transport documents such as BL») — consulted 28 Dec. 2026. Same task as level 1 of the story mode.','Ofertas reales en Colombia para analistas de exportaciones (elempleo: «elaboración y revisión de documentos de exportación: facturas comerciales, listas de empaque, certificados de origen»; magneto365, 15 jul. 2026: «elaborar y revisar la documentación de exportación… documentos de transporte como BL») — consultado el 28 dic. 2026. La misma tarea del nivel 1 del modo historia.'),
  dex:P2('DIAN, export declaration form 600 (DEX): box 108 «Valor FOB US $», boxes 119–120 freight and insurance, box 122 total — consulted 28 Dec. 2026','DIAN, formulario 600 de la declaración de exportación (DEX): casilla 108 «Valor FOB US $», casillas 119–120 fletes y seguros, casilla 122 total — consultado el 28 dic. 2026'),
  game:P2('Exchange rate of the day and invoice numbering: game estimate (fictional company)','Tasa de cambio del día y numeración de facturas: estimado del juego (empresa ficticia)')};
-export const RULE_SRC4={inv:'pi',port:'cfr',desc:'cfr',pl:'pi',split:'fedex',origin:'origin',review:'job',alarm:'job'};
+export const RULE_SRC4={inv:'pi',port:'cfr',desc:'cfr',pl:'pi',split:'fedex',origin:'origin',review:'job',note:'job',alarm:'job'};
+/* one consequence per cause (the generic keys are kept for the stages that already read them) */
+const at=(st,en,es)=>({st,t:P2(en,es)});
 export const LATER4={
- inv:{st:8,t:P2('The bank or the buyer objects to the invoice and the payment is delayed.','El banco o el comprador objeta la factura y el pago se demora.')},
- port:{st:9,t:P2('Customs at destination asks for the port of entry before receiving the goods.','La aduana de destino pide el puerto de entrada antes de recibir la mercancía.')},
- desc:{st:9,t:P2('Customs at destination holds the goods to ask what they are.','La aduana de destino retiene la mercancía para preguntar qué es.')},
- pl:{st:6,t:P2('Export customs stops the cargo: invoice, packing list and scale do not match.','La aduana de salida detiene la carga: factura, lista de empaque y báscula no cuadran.')},
- split:{st:9,t:P2('Customs at destination may value the goods with freight and insurance inside.','La aduana de destino puede valorar la mercancía con el flete y el seguro adentro.')},
- origin:{st:9,t:P2('The buyer pays the full duty instead of the preferential one, or loses time with a proof that does not apply.','El comprador paga el arancel pleno en vez del preferencial, o pierde tiempo con una prueba que no aplica.')},
- review:{st:7,t:P2('The cargo travels with a document that does not match and is held at the terminal or at destination.','La carga viaja con un documento que no cuadra y se retiene en la terminal o en destino.')},
- alarm:{st:5,t:P2('A correction asked for nothing delays the booking one day.','Una corrección pedida por nada demora un día la reserva.')}};
+ inv:at(8,'The invoice total or quantity is not the agreed one: the bank or the buyer objects and the payment is delayed.','El total o la cantidad de la factura no son los pactados: el banco o el comprador objeta y el pago se demora.'),
+ invNo:at(8,'The invoice number repeats or skips one: the bank and the buyer cannot match the payment to this shipment.','El número de factura se repite o salta uno: el banco y el comprador no pueden cruzar el pago con este envío.'),
+ term:at(9,'The invoice names another Incoterm or place: at destination nobody agrees who pays which leg.','La factura nombra otro Incoterm o lugar: en destino no hay acuerdo sobre quién paga cada tramo.'),
+ pay:at(8,'The payment terms on the invoice are not the agreed ones: collection is made the wrong way.','La forma de pago de la factura no es la pactada: el cobro se hace por la vía equivocada.'),
+ hsInv:at(6,'The subheading on the invoice does not match the goods: the export declaration is questioned.','La subpartida de la factura no corresponde a la mercancía: la declaración de exportación queda en duda.'),
+ port:at(9,'Customs at destination asks for the port of entry before receiving the goods.','La aduana de destino pide el puerto de entrada antes de recibir la mercancía.'),
+ desc:at(9,'Customs at destination holds the goods to ask what they are.','La aduana de destino retiene la mercancía para preguntar qué es.'),
+ pl:at(6,'Export customs stops the cargo: invoice, packing list and scale do not match.','La aduana de salida detiene la carga: factura, lista de empaque y báscula no cuadran.'),
+ split:at(9,'Customs at destination may value the goods with freight and insurance inside.','La aduana de destino puede valorar la mercancía con el flete y el seguro adentro.'),
+ origin:at(9,'The buyer pays the full duty instead of the preferential one, or loses time with a proof that does not apply.','El comprador paga el arancel pleno en vez del preferencial, o pierde tiempo con una prueba que no aplica.'),
+ awb_shipper:at(7,'The transport document names the wrong shipper and has to be reissued at the terminal.','El documento de transporte nombra mal al exportador y hay que reemitirlo en la terminal.'),
+ awb_consignee:at(7,'The transport document consigns the cargo to another company.','El documento de transporte consigna la carga a otra empresa.'),
+ awb_from:at(7,'The transport document shows another point of departure: the terminal does not receive the cargo against it.','El documento de transporte muestra otro punto de salida: la terminal no recibe la carga con él.'),
+ awb_to:at(7,'The cargo is routed to another airport or port.','La carga sale dirigida a otro aeropuerto o puerto.'),
+ awb_pieces:at(7,'The terminal counts the pallets and they do not match the transport document.','La terminal cuenta las estibas y no coinciden con el documento de transporte.'),
+ awb_gross:at(7,'The terminal weighs the cargo and it does not match the transport document.','La terminal pesa la carga y no coincide con el documento de transporte.'),
+ awb_goods:at(7,'The transport document declares another quantity of goods.','El documento de transporte declara otra cantidad de mercancía.'),
+ dex_exporter:at(6,'The export declaration carries a wrong NIT: it is not in our name.','La declaración de exportación lleva un NIT errado: no queda a nuestro nombre.'),
+ dex_buyer:at(6,'The export declaration names another buyer than the invoice.','La declaración de exportación nombra un comprador distinto al de la factura.'),
+ dex_country:at(6,'The export declaration sends the goods to another country.','La declaración de exportación envía la mercancía a otro país.'),
+ dex_hs:at(6,'The export declaration classifies the goods in another subheading.','La declaración de exportación clasifica la mercancía en otra subpartida.'),
+ dex_qty:at(6,'The quantity declared to customs does not match the cargo.','La cantidad declarada a la aduana no coincide con la carga.'),
+ dex_net:at(6,'The net weight declared to customs does not match the packing list.','El peso neto declarado a la aduana no coincide con la lista de empaque.'),
+ dex_gross:at(6,'The gross weight declared to customs does not match the scale.','El peso bruto declarado a la aduana no coincide con la báscula.'),
+ dex_invNo:at(6,'The export declaration cites another invoice.','La declaración de exportación cita otra factura.'),
+ dex_value:at(6,'The FOB value declared to customs is wrong: the export figures do not match what is paid.','El valor FOB declarado a la aduana queda mal: las cifras de exportación no cuadran con lo que se cobra.'),
+ dex_freight:at(6,'The freight declared to customs is not the one of the shipment.','El flete declarado a la aduana no es el del envío.'),
+ dex_ins:at(6,'The insurance declared to customs is not the one of the shipment.','El seguro declarado a la aduana no es el del envío.'),
+ review:at(7,'The cargo travels with a document that does not match and is held at the terminal or at destination.','La carga viaja con un documento que no cuadra y se retiene en la terminal o en destino.'),
+ fixBad:at(7,'The forwarder or the agency types the value you asked for, and the final document still does not match.','El agente o la agencia escribe el valor que pediste y el documento definitivo sigue sin cuadrar.'),
+ note:at(5,'The forwarder does not understand what to change and writes back to ask: the booking waits.','El agente no entiende qué cambiar y escribe para preguntar: la reserva espera.'),
+ alarm:at(5,'A correction asked for nothing delays the booking one day.','Una corrección pedida por nada demora un día la reserva.')};

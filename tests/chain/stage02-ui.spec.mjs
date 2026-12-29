@@ -177,3 +177,12 @@ test('respuesta grosera y razón equivocada: el resultado cita la frase, da la c
  await expect(page.locator('.z-score h2')).toContainText(/error grave/);await expect(page.locator('#outRes')).toContainText(/grosera/);
  const it=page.locator('.z-item',{hasText:'No tenemos'}).or(page.locator('.z-item',{hasText:'We have no time'}));await expect(it.first()).toContainText(/Correcta:/);await expect(it.first()).toContainText(/Thank you for your reply/);
  expect(e).toEqual([])});
+
+test('evaluación ronda 4: FOB en contenedor explica el contenedor, el resultado trae una frase modelo y las notas dicen 0,5 kg en letra clara',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob),P=pane(page,mob);
+ const e=await openGame(page,{storage:store({idx:2})});await openStage2(page,go);await go('#mPractice');await expect(page.locator('.dkScene canvas')).toBeVisible();
+ const set=(mode,own)=>page.evaluate(([mode,own])=>{const S=window.__td.chainState(),c=S.c;Object.assign(c,mode==='sea'?{mode,port:'ctg',portName:'Cartagena (Colombia)',destPlace:'Port Everglades',ctr:20,thc:200,rate:1800,upd:null}:{mode,port:'bog',portName:'Bogotá, El Dorado Airport (BOG)',destPlace:'Miami (MIA)',rate:2.1,upd:null});
+  S.ans=window.__td.s02.perfect(c,'en');if(own){S.ans.term='FOB';S.ans.mail.own=own;S.ui.seen.rfq=S.ui.seen.counter=true}window.__td.render()},[mode,own]);
+ await set('air');await P('desk');await go('[data-obj="notes"]');await expect(page.locator('.notes b',{hasText:'0,5 kg'})).toBeVisible();
+ await set('sea','You are thieves: no deal, another order.');
+ await go('#seal');const res=page.locator('.z-items');await expect(res).toContainText('contenedor',{timeout:6000});await expect(res).not.toContainText('La carga aérea se cotiza');await expect(res).toContainText('Tu frase insulta');
+ await expect(page.locator('#modelOwn')).toContainText('%');expect(e).toEqual([])});

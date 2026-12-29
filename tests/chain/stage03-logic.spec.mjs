@@ -2,6 +2,7 @@
    Responde con pruebas la sección G de la etapa 3 en docs/RUBRICA-ETAPAS.md que no necesita pantalla (G2–G5). */
 import {test,expect} from '@playwright/test';
 import {genCase3,tourCase3,demoCase3,plan,planWith,okOffer,bestOffer} from '../../src/chain/stage03/cases.js';
+import {val,unread,destOk} from '../../src/chain/stage03/grade.js';
 import {grade3,perfect3,emptyAns3,expected3,MAX3} from '../../src/chain/stage03/grade.js';
 import {PRODUCTS2,PACK3,PALLETS3,PLAN3,planFor,RULE3,WHY3,SRC3,RULE_SRC3,LATER3,tempRange,roomOf} from '../../src/chain/stage03/data.js';
 import {genCase2} from '../../src/chain/stage02/cases.js';
@@ -82,7 +83,7 @@ test('un solo envío: la etapa 3 toma producto, cajas, comprador, destino, fecha
  const h=g3.handoff;for(const k of ['product','qty','pallets','palletType','totNet','totGross','dims','released','ispmOk','tempOk','ref'])expect(h[k]).not.toBeUndefined();
  expect(h.pallets).toBe(plan(c3).pallets);expect(h.released).toBe(c3.defective<=c3.plan.ac)});
 
-import {changeMail,countMail,buyerMail,inheritText3} from '../../src/chain/stage03/lessons.js';
+import {TIPS3,changeMail,countMail,buyerMail,inheritText3} from '../../src/chain/stage03/lessons.js';
 import {inheritedOf,carryLater} from '../../src/chain/kit/inherit.js';
 import {tempSrc} from '../../src/chain/stage03/data.js';
 import {genCase4} from '../../src/chain/stage04/cases.js';
@@ -126,3 +127,36 @@ test('relevo a la etapa 4: estibas, pesos y medidas escritos por el estudiante, 
  const c4=genCase4(1,1,'2027-01-15',{from:h});expect(c4.pl).toMatchObject({pallets:7,net:111,gross:222})});
 
 test('ningún texto de la etapa 3 enseña que solo valen HT o MB',async()=>{const fs=await import('node:fs');for(const f of ['cases','data','grade','lessons'].map(x=>`src/chain/stage03/${x}.js`).concat('src/chain/st03.js'))expect(fs.readFileSync(f,'utf8')).not.toMatch(/HT o MB|HT or MB|HT<\/b> (heat|calor) (or|o) <b>MB/)});
+
+/* round 2 of the evaluation */
+test('destino del rótulo: se compara con el del envío (ciudad, aeropuerto o código); otra ciudad o un puerto fallan',()=>{
+ let c;for(let i=0;i<400;i++){c=genCase3(100+i,i%6,'2027-01-11');if(c.destPlace.includes('LHR'))break}
+ expect(c.destPlace).toContain('LHR');const a=perfect3(c);
+ for(const t of ['Heathrow','LHR','London Heathrow (LHR)','Londres']){a.lDest=t;expect([t,grade3(c,a).score]).toEqual([t,100])}
+ for(const t of ['Paris','Port of London','Gatwick','MIA','']){a.lDest=t;expect([t,item(grade3(c,a),'ids').ok]).toEqual([t,false])}
+ for(let i=0;i<2000;i++){const d=genCase3(7000+i,i%8,'2027-01-11');expect([d.destPlace,destOk(d,d.destPlace)]).toEqual([d.destPlace,true])}});
+
+test('unidades junto a la cifra: «8 °C», «9.5 kg» y «50 cm» valen; lo que no es cifra queda señalado',()=>{
+ const c=tourCase3(),a=perfect3(c),X=expected3(c,a);
+ a.temp=a.temp+' °C';for(const k of ['lGross','lNet','full','plNet','plGross'])a[k]=a[k]+' kg';for(const k of ['lL','lW','lH'])a[k]=a[k]+' cm';
+ const g=grade3(c,a);expect(g.score).toBe(100);expect(g.handoff.temp).not.toContain('°');expect(g.handoff.totGross).toBeCloseTo(X.totGross,1);
+ expect(val({temp:'8 °C'},'temp')).toBe(8);expect(val({lGross:'9,5 kg'},'lGross')).toBe(9.5);
+ for(const [k,v] of [['temp','abc'],['lGross','8 cm'],['lL','50 kg'],['qN','n']])expect([k,v,unread({[k]:v},k)]).toEqual([k,v,true]);
+ expect(unread({temp:'amb'},'temp')).toBe(false);expect(unread({temp:''},'temp')).toBe(false)});
+
+test('un error de camas con lo demás coherente falla solo en camas; la explicación dice que cabían más y nunca repite lo escrito',()=>{
+ const c=tourCase3(),a=perfect3(c),X=expected3(c,a),ly=X.layers-2,pp=X.perLayer*ly,pa=Math.ceil(c.qty/pp);
+ Object.assign(a,{layers:String(ly),perPallet:String(pp),pallets:String(pa),full:String(pp*PRODUCTS2[c.product].kg+PALLETS3[X.pal].tare),plPallets:String(pa)});
+ a.plGross=String(c.qty*PRODUCTS2[c.product].kg+pa*PALLETS3[X.pal].tare);
+ const g=grade3(c,a);expect(g.items.filter(i=>!i.ok).map(i=>i.id)).toEqual(['layers']);expect(g.score).toBe(95);expect(item(g,'layers').why).toBe('layersLow');expect(WHY3.layersLow).toBeTruthy();
+ if(pa!==X.pallets)expect(g.later).toContain('count');
+ /* a figure that is neither right nor coherent still fails, and the right one differs from it */
+ a.perPallet=String(pp+1);const h=grade3(c,a);expect(item(h,'perPallet').ok).toBe(false);expect(h.exp.perPallet).not.toBe(pp+1)});
+
+test('errores graves: estiba sin marca, lote malo liberado, origen inválido o estiba sobre la altura no son «excelente»',()=>{
+ const c=tourCase3(),X=expected3(c,perfect3(c));expect(grade3(c,perfect3(c)).serious).toBe(false);
+ const bad=c.offers.find(o=>!okOffer(o));
+ for(const f of [a=>{a.offer=bad.id},a=>{a.lOrigin='city'},a=>{a.layers=String(X.layers+1)},a=>{a.room='rose'}]){const a=perfect3(c);f(a);if(c.product!=='gulupa'&&a.room==='rose')continue;expect(grade3(c,a).serious).toBe(true)}
+ let n=0;for(let i=0;i<400&&n<5;i++){const d=genCase3(300+i,i%6,'2027-01-11'),a=perfect3(d);if(a.qDec!=='reject')continue;n++;a.qDec='accept';expect(grade3(d,a).serious).toBe(true)}expect(n).toBe(5)});
+
+test('la pista en español menciona los avisos nuevos',()=>{expect(TIPS3.read[1]).toContain('aviso nuevo')});
