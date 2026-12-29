@@ -9164,23 +9164,23 @@
    "provider": "kokoro"
   },
   {
-   "id": "a666ec24",
+   "id": "3956370f",
    "who": "narrator",
-   "text": "Then one sentence of your own with the figure and the condition.",
+   "text": "Then fill the four blanks of your own sentence, for example: «give the discount», «8», «a second order», «60 days».",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": "voice/chain02-narr-en/a666ec24.mp3",
-   "dur": 3.58,
+   "file": "voice/chain02-narr-en/3956370f.mp3",
+   "dur": 6.89,
    "provider": "kokoro"
   },
   {
-   "id": "c0250c73",
+   "id": "5fe1b2de",
    "who": "narrator",
-   "text": "Your turn: Complete the sentence (air, FCA, FOB), type the lead time, choose one line in each other part and write your own sentence with the discount figure and «a second order».",
+   "text": "Your turn: Complete the sentence (air, FCA, FOB), type the lead time, choose one line in each other part and fill the four blanks of your sentence: what we do, the discount, what we ask for and its figure.",
    "pack": "chain02-narr-en",
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
-   "file": "voice/chain02-narr-en/c0250c73.mp3",
-   "dur": 11.48,
+   "file": "voice/chain02-narr-en/5fe1b2de.mp3",
+   "dur": 12.89,
    "provider": "kokoro"
   },
   {
@@ -9821,6 +9821,16 @@
    "packTitle": "Chain · stage 2 sales · tutorials (English)",
    "file": "voice/chain02-narr-en/edb09f8e.mp3",
    "dur": 3.14,
+   "provider": "kokoro"
+  },
+  {
+   "id": "681c8d67",
+   "who": "narrator",
+   "text": "Your sentence: what we do, figure, condition and its figure.",
+   "pack": "chain02-narr-en",
+   "packTitle": "Chain · stage 2 sales · tutorials (English)",
+   "file": "voice/chain02-narr-en/681c8d67.mp3",
+   "dur": 3.58,
    "provider": "kokoro"
   },
   {
@@ -11334,13 +11344,13 @@
    "provider": "kokoro"
   },
   {
-   "id": "987059c7",
+   "id": "3a849bea",
    "who": "juan",
-   "text": "Write your own line (document, data, figure, by when) and send the request.",
+   "text": "Write your own line about one difference (document, data, right value, by when) and send the request.",
    "pack": "chain04-tips",
    "packTitle": "Chain · stage 4 documents · Juan",
-   "file": "voice/chain04-tips/987059c7.mp3",
-   "dur": 4.8,
+   "file": "voice/chain04-tips/3a849bea.mp3",
+   "dur": 6.74,
    "provider": "kokoro"
   },
   {
@@ -11464,13 +11474,13 @@
    "provider": "kokoro"
   },
   {
-   "id": "360fd72a",
+   "id": "dd7d0099",
    "who": "juan",
-   "text": "Then one sentence of your own about the gross weight: which document, the figure, and before what.",
+   "text": "Then one sentence of your own about one of them: which document, what data, the right value, and before what.",
    "pack": "chain04-tips",
    "packTitle": "Chain · stage 4 documents · Juan",
-   "file": "voice/chain04-tips/360fd72a.mp3",
-   "dur": 6.14,
+   "file": "voice/chain04-tips/dd7d0099.mp3",
+   "dur": 7.27,
    "provider": "kokoro"
   },
   {
@@ -11924,13 +11934,13 @@
    "provider": "kokoro"
   },
   {
-   "id": "f21c3d49",
+   "id": "8e3b08c6",
    "who": "narrator",
-   "text": "Consignee: Thistle & Co. Imports Ltd · Subheading: 3401.11 Your turn: Type each right value, then one sentence of your own in English: the gross weight of the air waybill, the figure, and «before you issue the final one».",
+   "text": "Consignee: Thistle & Co. Imports Ltd · Subheading: 3401.11.00.00 Your turn: Type each right value, then one sentence of your own in English about one of them: the document, the data, the right value, and «before you issue the final one».",
    "pack": "chain04-narr-en",
    "packTitle": "Chain · stage 4 documents · tutorials (English)",
-   "file": "voice/chain04-narr-en/f21c3d49.mp3",
-   "dur": 16.73,
+   "file": "voice/chain04-narr-en/8e3b08c6.mp3",
+   "dur": 19.71,
    "provider": "kokoro"
   },
   {

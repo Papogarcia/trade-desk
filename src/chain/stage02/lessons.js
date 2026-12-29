@@ -3,6 +3,7 @@
 import {PRODUCTS2,DESTS2,BUYERS2,PROFILES2,POLICY2,WANTS2,TERM_NAME} from './data.js';
 import {prices,shuf} from './cases.js';
 import {fmtDate,fmtDateEs} from '../stage0/cases.js';
+import {ownText} from './own.js';
 const we=co=>co.replace(/\.$/,'');
 const P2=(en,es)=>[en,es];
 const usd=(n,lg)=>'USD '+n.toLocaleString(lg==='es'?'es-CO':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -121,7 +122,7 @@ export function mailText2(c,m,a,lg){const B=BUYERS2.find(b=>b.id===c.buyer),es=l
  if(m.term==='fix'&&m.tMode){const why=m.reason?reasons(c)[m.reason][k]:'…';parts.push(es?`Como la mercancía viaja por ${m.tMode}, cotizamos ${m.tRule} en lugar de ${m.tAsk}: ${why}`:`As the goods travel by ${m.tMode}, we quote ${m.tRule} instead of ${m.tAsk}: ${why}`)}
  parts.push(MAILKIT2.pos[m.pos][k]+fig+(m.pos==='reject'?'.':' '+(m.cond?MAILKIT2.cond[m.cond][k]:'')));
  if(m.lead)parts.push(es?`Plazo de despacho: ${parseInt(m.lead,10)||m.lead} días desde la confirmación del pedido. Esta oferta está sujeta a confirmación final.`:`Lead time: ${parseInt(m.lead,10)||m.lead} days from order confirmation. This offer is subject to final confirmation.`);
- if(m.own&&m.own.trim())parts.push(m.own.trim());
+ {const o=ownText(m,es);if(o)parts.push(o)}
  if(m.valid&&m.valid!=='none')parts.push(MAILKIT2.valid[m.valid][k]);
  parts.push('',es?'Saludos cordiales,':'Kind regards,','[Your name]'.replace('Your name',es?'Tu nombre':'Your name'),'Ruta Andina Export S.A.S.');return parts.join('\n')}
 export {WANTS2,PROFILES2,POLICY2,TERM_NAME};

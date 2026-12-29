@@ -117,3 +117,15 @@ test('evaluación ronda 2: casilla que no se entiende en rojo y nombrada; camas 
  await expect(page.locator('.czJuan')).toContainText('Cabían más camas');await expect(page.locator('.czJuan')).not.toContainText('una cama de más');
  await expect(res.locator('h4').first()).toHaveText('Camas bajo la altura máxima');
  await page.evaluate(()=>{const S=window.__td.chainState();S.g.exp.temp=null;S.ans.logger=true;window.__td.render()});await expect(page.locator('#dryLogger')).toContainText('registrador');expect(e).toEqual([])});
+
+test('evaluación ronda 3: Juan habla del error que hubo, plan y lista distintos se avisan y retener un lote bueno no es «excelente»',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob);
+ const e=await openGame(page,{storage:store({idx:0})});await openStage3(page,go);await go('#mPractice');await expect(page.locator('.dkScene canvas')).toBeVisible();
+ await page.evaluate(()=>{const S=window.__td.chainState();S.c.event=null;S.c.defective=S.c.plan.ac;window.__base=JSON.stringify(window.__td.s03.perfect(S.c))});
+ const run=async mut=>{await page.evaluate(src=>{const S=window.__td.chainState(),a=JSON.parse(window.__base);new Function('a',src)(a);S.g=null;S.stamping=false;S.screen='desk';S.ans=a;S.ui.seen={buyer:true,fwd:true,count:true};S.ui.app='list';window.__td.render()},mut);await go('#seal');await expect(page.locator('.z-score .z-big')).toBeVisible({timeout:6000})};
+ const J=page.locator('.czJuan');
+ await run("a.qDec='reject';a.mail.res='fail';a.mail.act='hold'");await expect(J).toContainText('Retuviste un lote que cumplía');await expect(J).not.toContainText('renglones');await expect(page.locator('.z-score h2')).toContainText('error grave');await expect(page.locator('#heldLot')).toBeVisible();
+ await run("a.qLetter='A'");await expect(J).toContainText('tabla de muestreo');await expect(J).not.toContainText('renglones');
+ await run("a.mail.def='99'");await expect(J).toContainText('registro de inspección');await expect(J).not.toContainText('renglones');
+ await run("a.qDef='99'");await expect(J).toContainText('renglones');
+ await run("a.pallets=String(+a.pallets+1)");await expect(page.locator('#planList')).toContainText('el de tu lista');await expect(page.locator('.z-item')).toHaveCount(1);
+ expect(e).toEqual([])});

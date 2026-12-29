@@ -29,7 +29,7 @@ test('primer día de la etapa 2: la inducción explica el puesto, el estudiante 
  await stepIs(page,13);await go('[data-app="nego"]');await go('input[name=cls][value=counter]');
  await stepIs(page,14);await fill(page,'#in_maxD',p.maxD);
  await stepIs(page,15);await go('input[name=dec][value=grant]');
- await stepIs(page,16);await fill(page,'#in_lead',p.mail.lead);await fill(page,'#in_tMode','air');await fill(page,'#in_tRule','FCA');await fill(page,'#in_tAsk','FOB');await fill(page,'#in_own',p.mail.own);for(const k of ['reason:right','tone:polite','pos:grant','cond:vol','valid:30'])await go(`[data-km="${k}"]`);
+ await stepIs(page,16);await fill(page,'#in_lead',p.mail.lead);await fill(page,'#in_tMode','air');await fill(page,'#in_tRule','FCA');await fill(page,'#in_tAsk','FOB');for(const k of ['oDec','oPct','oCond','oFig'])await fill(page,'#in_'+k,p.mail[k]);for(const k of ['reason:right','tone:polite','pos:grant','cond:vol','valid:30'])await go(`[data-km="${k}"]`);
  await stepIs(page,17);await go('[data-app="pi"]');await fill(page,'#in_piLead',p.piLead);await fill(page,'#in_piQty',p.piQty);await fill(page,'#in_piUnit',p.piUnit);await fill(page,'#in_piTotal',p.piTotal);
  await page.locator('#selPiPay').selectOption('oa');await page.locator('#selPiValid').selectOption(p.piValid);
  await stepIs(page,18);await go('#tSeal');
@@ -52,7 +52,7 @@ test('práctica de la etapa 2: caso completo con errores; cada error trae su reg
  await go('[data-app="credit"]');await go(`input[name=pay][value=${p.pay}]`);
  await go('[data-app="mail"]');await go('[data-mail="counter"]');await go('[data-app="nego"]');await go('input[name=cls][value=counter]');await fill(page,'#in_maxD',p.maxD);await go(`input[name=dec][value=${p.dec}]`);
  if(p.dec==='partial')await fill(page,'#in_offerD',p.offerD);
- for(const k of ['tMode','tRule','tAsk','lead','own'])if(await page.locator('#in_'+k).count())await fill(page,'#in_'+k,p.mail[k]);
+ for(const k of ['tMode','tRule','tAsk','lead','oDec','oPct','oCond','oFig'])if(await page.locator('#in_'+k).count())await fill(page,'#in_'+k,p.mail[k]);
  for(const [k,v] of Object.entries(p.mail))if(await page.locator(`[data-km="${k}:${v}"]`).count())await go(`[data-km="${k}:${v}"]`);
  await go('[data-app="pi"]');await fill(page,'#in_piQty',p.piQty);await fill(page,'#in_piUnit',p.piUnit);await fill(page,'#in_piTotal',p.piTotal);await fill(page,'#in_piLead',p.piLead);await page.locator('#selPiPay').selectOption(p.piPay);await page.locator('#selPiValid').selectOption(p.piValid);
  await expect(page.locator('#seal')).toBeEnabled();await go('#seal');
@@ -167,7 +167,8 @@ test('notas sin ligaduras, hoja viva por renglón, calculadora con miles y merca
  await go('[data-obj="notes"]');expect(await page.locator('.notes').evaluate(n=>getComputedStyle(n).fontVariantLigatures)).toBe('none');await expect(page.locator('.notes')).not.toContainText(/cargo mínimo|minimum charge/);
  await P('desk');await go('[data-obj="calc"]');await fill(page,'#calcIn','3.320,00÷0,75');await go('[data-cal="="]');await expect(page.locator('#calcIn')).toHaveValue(/^4426\.66/);
  await P('pc');await go('[data-app="sheet"]');await fill(page,'#in_exw','1000');await fill(page,'#in_fca','1500');await fill(page,'#in_frt','500');await fill(page,'#in_cpt','2000');
- await expect(page.locator('#own_cpt')).toContainText(/2[.,]000[.,]00/);await fill(page,'#in_frt','900');await expect(page.locator('#own_cpt')).toContainText(/2[.,]400[.,]00/);await expect(page.locator('#in_cpt')).toHaveValue('2000');
+ const sug=async k=>{const t=await page.locator('#own_'+k+' b').textContent();return +t.replace(/\./g,'').replace(',','.')};
+ const c1=await sug('cpt');await fill(page,'#in_frt','900');expect(await sug('cpt')).toBeCloseTo(c1+400,2);await expect(page.locator('#in_cpt')).toHaveValue('2000');
  expect(e).toEqual([])});
 
 test('respuesta grosera y razón equivocada: el resultado cita la frase, da la correcta y no dice «excelente»',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob),P=pane(page,mob);
@@ -181,8 +182,46 @@ test('respuesta grosera y razón equivocada: el resultado cita la frase, da la c
 test('evaluación ronda 4: FOB en contenedor explica el contenedor, el resultado trae una frase modelo y las notas dicen 0,5 kg en letra clara',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob),P=pane(page,mob);
  const e=await openGame(page,{storage:store({idx:2})});await openStage2(page,go);await go('#mPractice');await expect(page.locator('.dkScene canvas')).toBeVisible();
  const set=(mode,own)=>page.evaluate(([mode,own])=>{const S=window.__td.chainState(),c=S.c;Object.assign(c,mode==='sea'?{mode,port:'ctg',portName:'Cartagena (Colombia)',destPlace:'Port Everglades',ctr:20,thc:200,rate:1800,upd:null}:{mode,port:'bog',portName:'Bogotá, El Dorado Airport (BOG)',destPlace:'Miami (MIA)',rate:2.1,upd:null});
-  S.ans=window.__td.s02.perfect(c,'en');if(own){S.ans.term='FOB';S.ans.mail.own=own;S.ui.seen.rfq=S.ui.seen.counter=true}window.__td.render()},[mode,own]);
+  S.ans=window.__td.s02.perfect(c,'en');if(own){S.ans.term='FOB';S.ans.mail.oDec=own;S.ui.seen.rfq=S.ui.seen.counter=true}window.__td.render()},[mode,own]);
  await set('air');await P('desk');await go('[data-obj="notes"]');await expect(page.locator('.notes b',{hasText:'0,5 kg'})).toBeVisible();
- await set('sea','You are thieves: no deal, another order.');
+ await set('sea','give the discount, thieves');
  await go('#seal');const res=page.locator('.z-items');await expect(res).toContainText('contenedor',{timeout:6000});await expect(res).not.toContainText('La carga aérea se cotiza');await expect(res).toContainText('Tu frase insulta');
  await expect(page.locator('#modelOwn')).toContainText('%');expect(e).toEqual([])});
+
+const ready=async(page,go,P,idx,mut,sim='en')=>{await openStage2(page,go);await go('#mPractice');await expect(page.locator('.dkScene canvas')).toBeVisible();
+ await page.evaluate(([mut,sim])=>{const S=window.__td.chainState();S.ans={...S.ans,...window.__td.s02.perfect(S.c,sim),placeTxt:null,upd:true,elang:sim};S.ui.seen.rfq=S.ui.seen.counter=S.ui.seen.upd=true;for(const k of mut.clear||[])S.ans.mail[k]='';if(mut.own!=null)S.ans.mail.own=mut.own;S.ui.app='nego';window.__td.render()},[mut,sim]);await P('pc')};
+const wide=page=>page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+
+for(const [name,sim] of [['correo en inglés','en'],['correo en español','es']])test('frase con huecos ('+name+'): se escribe, sale en el correo, cabe a 390 px y el resultado dice qué hueco falló',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob),P=pane(page,mob);
+ if(mob)await page.setViewportSize({width:390,height:844});const S4=['oDec','oPct','oCond','oFig'];
+ const e=await openGame(page,{storage:store({idx:0},sim,'es')});await ready(page,go,P,0,{clear:S4},sim);const p=await page.evaluate(s=>window.__td.s02.perfect(window.__td.chainState().c,s),sim);
+ await expect(page.locator('.ownIn')).toHaveCount(4);for(const k of S4)await fill(page,'#in_'+k,p.mail[k]);
+ await expect(page.locator('#mprev')).toContainText(p.mail.oDec);await expect(page.locator('#mprev')).toContainText(p.mail.oCond);expect(await wide(page)).toBeLessThanOrEqual(0);
+ for(const k of S4){const b=await page.locator('#in_'+k).boundingBox();expect(b.x).toBeGreaterThanOrEqual(0);expect(b.x+b.width).toBeLessThanOrEqual(page.viewportSize().width)}
+ const bad=sim==='es'?'subimos el precio':'raise the price';await fill(page,'#in_oDec',bad);await fill(page,'#in_oFig',p.mail.oPct+' %');
+ await go('#seal');await expect(page.locator('.z-score .z-big')).toHaveText('99',{timeout:6000});await expect(page.locator('.ownFix li')).toHaveCount(2);
+ await expect(page.locator('.ownFix [data-slot=oDec]')).toContainText(bad);await expect(page.locator('.ownFix [data-slot=oDec]')).toContainText(p.mail.oDec);await expect(page.locator('.ownFix [data-slot=oFig]')).toContainText('otro hueco');
+ await expect(page.locator('#modelOwn')).toContainText(p.mail.oCond);expect(await wide(page)).toBeLessThanOrEqual(0);expect(e).toEqual([])});
+
+test('partida guardada con la frase libre vieja: se ve, se puede sellar y no se rompe',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob),P=pane(page,mob);
+ const e=await openGame(page,{storage:store({idx:0})});await ready(page,go,P,0,{clear:['oDec','oPct','oCond','oFig'],own:'We give it if you order again.'});
+ await expect(page.locator('#oldOwn')).toContainText('order again');await expect(page.locator('#mprev')).toContainText('order again');await go('#seal');await expect(page.locator('.z-score .z-big')).toHaveText('100',{timeout:6000});expect(e).toEqual([])});
+
+test('cascada de precios en pantalla: el flete sube CPT y CIP; el EXW baja los tres; lo escrito no se borra',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob),P=pane(page,mob);
+ if(mob)await page.setViewportSize({width:390,height:844});
+ const e=await openGame(page,{storage:store({idx:2})});await openStage2(page,go);await go('#mPractice');await expect(page.locator('.dkScene canvas')).toBeVisible();await page.evaluate(()=>{const S=window.__td.chainState();S.ans.upd=true;S.ui.seen.rfq=true});await P('pc');await go('[data-app="sheet"]');
+ for(const [k,v] of [['exw','5000'],['fca','5400'],['frt','500'],['cpt','5900'],['cip','5930']])await fill(page,'#in_'+k,v);
+ const sug=async()=>{const o={};for(const k of ['fca','cpt','cip'])o[k]=+(await page.locator('#own_'+k+' b').textContent()).replace(/\./g,'').replace(',','.');return o};
+ const x=await sug();await fill(page,'#in_frt','900');const y=await sug();expect(y.fca).toBe(x.fca);expect(y.cpt).toBeCloseTo(x.cpt+400,2);expect(y.cip).toBeGreaterThan(x.cip+399);
+ await fill(page,'#in_exw','100');const z=await sug();for(const k of ['fca','cpt','cip'])expect(z[k]).toBeCloseTo(y[k]-4900,-2);for(const k of ['fca','cpt','cip'])expect(z[k]).toBeLessThan(y[k]);
+ await expect(page.locator('#in_cip')).toHaveValue('5930');await expect(page.locator('#in_cpt')).toHaveValue('5900');expect(e).toEqual([])});
+
+test('modo cadena: la nota del mercado dice por qué el pedido va a Miami y da el arancel de EE. UU. de los datos',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob),P=pane(page,mob);
+ const e=await openGame(page,{storage:store({},'en','es',{lastHandoff:{stage:0,product:'rose',boxes:40,hs:'0603.11.00.00',market0:'uk'}})});await openStage2(page,go);await go('#mChain');await P('pc');await go('[data-app="sheet"]');
+ const n=page.locator('#mktNote');await expect(n).toContainText('Reino Unido');await expect(n).toContainText('etapa 1');await expect(n).toContainText('expansión de la empresa');await expect(n).toContainText('Estados Unidos');await expect(n).toContainText('sección 301');expect(e).toEqual([])});
+
+test('salir de la etapa 1 antes de la llamada inicial no lanza error ni suena con el caso de otra etapa',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob);
+ const e=await openGame(page,{storage:store()});await go('#press');await go('#chainBtn');await go('.czSt[data-st="1"]');await go('#mPractice');await expect(page.locator('#dkArr')).toBeVisible();
+ /* the arrival card has just been closed (the call is due in a moment) and the desk already belongs to stage 2 */
+ await page.evaluate(()=>{document.getElementById('dkArr').click();const S=window.__td.chainState();S.stg=2;const c={...S.c};delete c.order;delete c.buyer;c.product='swim';S.c=c});
+ await expect(page.locator('#dkArr')).toHaveCount(0);await page.waitForTimeout(300);await expect(page.locator('.dkCall')).toHaveCount(0);expect(e).toEqual([])});

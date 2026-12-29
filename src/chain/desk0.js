@@ -417,7 +417,8 @@ function callJuan(S){const u=S.ui;A.phone();spend(S,3);const n=steps(S).find(x=>
  modal(`<div class="dkCall"><span class="czAv" aria-hidden="true">${sp('boss',4)}</span><div><h2 style="margin:0 0 6px">${L('Call with Juan','Llamada con Juan')}</h2><p style="margin:0">«${esc(T(t))}» ${sayBtn(T(t))}${sayEn(t[0])}</p></div></div>`,L('Hang up','Colgar'))}
 
 /* the call that opens the day */
-export function ringPhone(){const S=st();if(!S.c||S.demo||S.tour||S.screen!=='desk')return;const c=S.c,P=productOf(c),g=c.guided&&S.mode==='practice';try{A.phone()}catch(e){}
+/* only on this desk: leaving before the call must not ring with the case of another stage */
+export function ringPhone(){const S=st();if(!S.c||S.demo||S.tour||S.screen!=='desk'||S.stg!==1||!S.c.order)return;const c=S.c,P=productOf(c),g=c.guided&&S.mode==='practice';try{A.phone()}catch(e){}
  const t=g?P2(`Good morning! I'm Juan, the export manager. Miami wants ${P.name[0].toLowerCase()} for ${fd(c.order.ship)}. Your job today: make sure we can really ship it. Start with the mail on your computer. Anything you need, pick up the phone.`,`¡Buenos días! Soy Juan, el gerente de exportaciones. Miami quiere ${P.name[1].toLowerCase()} para el ${fd(c.order.ship)}. Tu trabajo hoy: asegurarte de que de verdad podemos despacharlo. Empieza por el correo del computador. Si necesitas algo, levanta el teléfono.`)
   :P2(`New order from ${c.buyer.city}: ${P.name[0].toLowerCase()}, shipping ${fd(c.order.ship)}. Check everything before we say yes.`,`Pedido nuevo de ${c.buyer.city}: ${P.name[1].toLowerCase()}, despacho el ${fd(c.order.ship)}. Revisa todo antes de decir que sí.`);
  modal(`<div class="dkCall"><span class="czAv" aria-hidden="true">${sp('boss',4)}</span><div><h2 style="margin:0 0 6px">📞 ${L('Juan is calling','Llama Juan')}</h2><p style="margin:0">«${esc(T(t))}» ${sayBtn(T(t))}${sayEn(t[0])}</p></div></div>`,L('Get to work','A trabajar'))}

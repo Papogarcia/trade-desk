@@ -8,7 +8,10 @@ export {PRODUCTS2,DESTS2,BUYERS2,prod5};
 const P2=(en,es)=>[en,es];
 
 /* the right subheading of each product: the ten national digits for the flowers of stage 1, else the HS digits of the game */
-export const hsOf6=id=>{const f=PRODUCTS0.find(p=>p.id===String(id).replace(/^fl_/,''));return f?f.code:(PRODUCTS2[id]||prod5(id)||{}).hs||''};
+// Colombian 10-digit subheadings, checked 28 Dec 2026 (search results, not the full tariff text): gulupa, Decreto 2646/2007 and Analdex fruit report 2022; uchuva, Analdex 2024;
+// green coffee, Analdex/DIAN Feb-Sep 2026; candies, Analdex/DANE 2024; women's swimwear, Analdex clothing report 2024; soap, Andean NANDINA code as used by SUNAT (Peru): Colombian text still to be read by a person
+export const HS10CO={gulupa:'0810.90.10.30',physalis:'0810.90.50.00',coffee:'0901.11.90.00',candy:'1704.90.10.00',swim:'6112.41.00.00',cosmetic:'3401.11.00.00'};
+export const hsOf6=id=>{const f=PRODUCTS0.find(p=>p.id===String(id).replace(/^fl_/,''));return f?f.code:HS10CO[id]||(PRODUCTS2[id]||prod5(id)||{}).hs||''};
 
 /* the supporting documents of the file; which ones a product needs (vegetal: ICA phytosanitary; coffee: also FNC) */
 export const DOCS6={

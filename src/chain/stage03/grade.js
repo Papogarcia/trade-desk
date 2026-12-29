@@ -10,7 +10,7 @@ export const originOk=o=>o==='poc'||o==='mic';
 export function emptyAns3(){return {perLayer:'',layers:'',perPallet:'',pallets:'',full:'',offer:'',lMark:'',lDest:'',lPO:'',lN:'',lGross:'',lNet:'',lL:'',lW:'',lH:'',lOrigin:'',lContents:false,syms:[],room:'',temp:'',logger:false,qLetter:'',qN:'',qAc:'',qRe:'',qDef:'',qDec:'',plPallets:'',plNet:'',plGross:'',mail:{},ev:false}}
 
 /* a figure may carry its own unit («8 °C», «9.5 kg», «50 cm»): each box takes only the unit it asks for */
-const UNIT3={temp:/(\d)\s*(°\s*c|º\s*c|℃|°|º|c|celsius|grados)\.?$/i,lGross:/(\d)\s*(kgs?|kilos?|kilogramos?)\.?$/i,lL:/(\d)\s*(cms?|cent[ií]metros?)\.?$/i};
+const UNIT3={temp:/(\d)\s*(°\s*c|º\s*c|℃|°|º|c|celsius|(?:grados|degrees?|deg\.?)(?:\s*(?:c|celsius|cent[ií]grados?|centigrade))?)\.?$/i,lGross:/(\d)\s*(kgs?|kilos?|kilogramos?|kilogram(?:me)?s?)\.?$/i,lL:/(\d)\s*(cms?|cent[ií]metros?|centimet(?:er|re)s?)\.?$/i};
 for(const k of ['lNet','full','plNet','plGross'])UNIT3[k]=UNIT3.lGross;UNIT3.lW=UNIT3.lH=UNIT3.lL;
 export const val=(a,k)=>{const v=String(a[k]??'').trim();return num(UNIT3[k]?v.replace(UNIT3[k],'$1'):v)};
 /* something was typed that cannot be read as a figure: the box is marked and the hint names it */
@@ -46,38 +46,48 @@ export function grade3(c,a){const X=expected3(c,a),items=[],miss=new Set(),later
  add('pallet','ispm',10,comp,'ispm',['A pallet that complies with ISPM 15','Una estiba que cumple la NIMF 15'],null,null,'ispm');
  add('pallet','cheap',5,comp&&off.price===X.best.price,'cheap',['The cheapest pallet that complies','La estiba más barata que cumple'],null,null,'cost');
  /* 3 · shipping marks */
- add('label','origin',5,originOk(a.lOrigin),c.dest==='us'?'origin':'marks',['Country of origin in English','País de origen en inglés'],null,null,c.dest==='us'?'origin':'marks');
- add('label','contents',2,!a.lContents&&has(a,'lMark'),'marks',['No description of the contents on the outer box','Sin describir el contenido en la caja'],null,null,'marks');
- add('label','pkgs',2,num(a.lN)===X.lN,'marks',['Package count "1 of N"','Número de bultos «1 de N»'],null,null,'marks');
- add('label','weights',4,near(val(a,'lGross'),X.lGross,.5)&&near(val(a,'lNet'),X.lNet,.5)&&val(a,'lGross')>val(a,'lNet'),'marks',['Gross and net weight per box','Pesos bruto y neto por caja'],null,null,'boxWeight');
+ add('label','origin',5,originOk(a.lOrigin),c.dest==='us'?'origin':'marks',['Country of origin in English','País de origen en inglés'],c.dest==='us'?null:'originAny',null,c.dest==='us'?'origin':'noOrigin');
+ add('label','contents',2,!a.lContents&&has(a,'lMark'),'marks',['No description of the contents on the outer box','Sin describir el contenido en la caja'],'contents',null,a.lContents?'contents':'marks');
+ add('label','pkgs',2,num(a.lN)===X.lN,'marks',['Package count "1 of N"','Número de bultos «1 de N»'],'pkgs',null,'marks');
+ add('label','weights',4,near(val(a,'lGross'),X.lGross,.5)&&near(val(a,'lNet'),X.lNet,.5)&&val(a,'lGross')>val(a,'lNet'),'marks',['Gross and net weight per box','Pesos bruto y neto por caja'],'boxW',null,'boxWeight');
  const dims=['lL','lW','lH'].map(k=>val(a,k)),dimsOk=dims.every(Number.isFinite)&&dims.slice().sort((x,y)=>x-y).join()===[X.lL,X.lW,X.lH].sort((x,y)=>x-y).join();
- add('label','dims',2,dimsOk,'marks',['Box dimensions in cm','Medidas de la caja en cm'],null,null,'marks');
- add('label','ids',2,same(a.lMark,X.lMark)&&same(a.lPO,X.lPO)&&destOk(c,a.lDest),'marks',['Buyer\'s mark, order number and destination','Marca del comprador, pedido y destino'],null,null,'marks');
+ add('label','dims',2,dimsOk,'marks',['Box dimensions in cm','Medidas de la caja en cm'],'dims',null,'boxDims');
+ const destBad=!destOk(c,a.lDest);
+ add('label','ids',2,same(a.lMark,X.lMark)&&same(a.lPO,X.lPO)&&destOk(c,a.lDest),'marks',['Buyer\'s mark, order number and destination','Marca del comprador, pedido y destino'],destBad?'dest':'ids',null,destBad?'dest':'marks');
  const got=(a.syms||[]).slice().sort().join(),symOk=got===X.syms.join();
  add('label','syms',3,symOk,'syms',['Handling symbols that apply','Pictogramas que aplican'],null,null,'syms');
  /* 4 · cold chain */
  const R=X.temp,t=String(a.temp??'').trim();
  /* passion fruit gives off ethylene; roses and the other fresh cut flowers are sensitive: they never share a room */
  const flower=c.product==='rose'||(c.product.startsWith('fl_')&&c.product!=='fl_preserved'),eth=(c.product==='gulupa'&&a.room==='rose')||(flower&&a.room==='fruit');
- add('cold','room',5,a.room===X.room,eth?'eth':'temp',['Storage room','Cuarto de almacenamiento'],null,eth?'compat':tempSrc(c.product),eth?'eth':perish?'temp':'dry');
+ /* the reason that fits: ethylene, a perishable left in the dry warehouse, dry goods in a cold room, or the wrong cold room */
+ const coldWhy=eth?'eth':!perish?'dryRoom':a.room==='dry'?'warmRoom':'coldRoom';
+ add('cold','room',5,a.room===X.room,eth?'eth':'temp',['Storage room','Cuarto de almacenamiento'],coldWhy,eth?'compat':tempSrc(c.product),eth?'eth':perish?'temp':'dry');
  const tv=val(a,'temp'),tOk=perish?Number.isFinite(tv)&&tv>=R[0]&&tv<=R[1]:t==='amb';
- add('cold','temp',7,tOk,'temp',['Set-point inside the range of the product','Temperatura dentro del rango del producto'],null,tempSrc(c.product),perish?'temp':'dry');
+ add('cold','temp',7,tOk,'temp',['Set-point inside the range of the product','Temperatura dentro del rango del producto'],perish?null:'dryRoom',tempSrc(c.product),perish?'temp':'dry');
  add('cold','logger',3,perish?!!a.logger:a.room!=='','logger',['Temperature logger on a perishable load','Registrador de temperatura en carga perecedera'],null,null,'logger');
  /* 5 · quality inspection */
- add('quality','plan',4,same(a.qLetter,X.qLetter)&&num(a.qN)===X.qN,'aql',['Code letter and sample size','Letra código y tamaño de muestra'],null,null,'sampling');
- add('quality','acre',4,num(a.qAc)===X.qAc&&num(a.qRe)===X.qRe,'aql',['Acceptance and rejection numbers','Números de aceptación y rechazo'],null,null,'sampling');
- add('quality','count',6,num(a.qDef)===X.qDef,'aql',['Defective units counted (not defects)','Unidades defectuosas contadas (no defectos)'],null,null,'sampling');
+ add('quality','plan',4,same(a.qLetter,X.qLetter)&&num(a.qN)===X.qN,'aql',['Code letter and sample size','Letra código y tamaño de muestra'],'aqlTable',null,'sampling');
+ add('quality','acre',4,num(a.qAc)===X.qAc&&num(a.qRe)===X.qRe,'aql',['Acceptance and rejection numbers','Números de aceptación y rechazo'],'aqlTable',null,'sampling');
+ add('quality','count',6,num(a.qDef)===X.qDef,'aql',['Defective units counted (not defects)','Unidades defectuosas contadas (no defectos)'],'aqlCount',null,'sampling');
  const decOk=a.qDec===X.qDec;
  add('quality','dec',6,decOk,'aql',['Decision on the lot','Decisión sobre el lote'],null,null,!decOk&&a.qDec?(a.qDec==='accept'?'badLot':'goodLot'):(a.qDec?null:'badLot'));
  /* 6 · packing list handed to documents (built from the student's own pallet count) */
- const pq=Number.isFinite(pa)?pa:X.pallets,tare=off?PALLETS3[off.type].tare:PALLETS3[X.pal].tare,wantGross=Math.round((c.qty*PRODUCTS2[c.product].kg+pq*tare)*100)/100;
- X.plPallets=pq;X.plGross=wantGross;
- add('list','plPallets',1,num(a.plPallets)===pq,'pallets',['Pallets on the packing list','Estibas en la lista de empaque'],null,null,'weight');
- add('list','plNet',1,near(val(a,'plNet'),X.totNet,Math.max(1,X.totNet*.005)),'pallets',['Total net weight','Peso neto total'],null,null,'weight');
- add('list','plGross',1,near(val(a,'plGross'),wantGross,Math.max(1,wantGross*.005)),'pallets',['Total gross weight','Peso bruto total'],null,null,'weight');
+ /* the list may carry the true number of pallets or the one of the student's own plan; its gross weight follows either */
+ const tare=off?PALLETS3[off.type].tare:PALLETS3[X.pal].tare,grossOf=n=>Math.round((c.qty*PRODUCTS2[c.product].kg+n*tare)*100)/100,planN=pa>0?pa:X.pallets;
+ const lq=num(a.plPallets),listOk=lq===X.pallets||lq===planN,pq=listOk?lq:X.pallets,nearG=n=>near(val(a,'plGross'),grossOf(n),Math.max(1,grossOf(n)*.005)),grossOk=nearG(pq)||nearG(X.pallets)||!listOk&&nearG(planN);
+ X.plPallets=X.pallets;X.plGross=grossOf(pq);X.plN=pq;
+ /* plan and list with different numbers: said apart, and a true list is never called wrong */
+ const mismatch=Number.isFinite(pa)&&Number.isFinite(lq)&&pa!==lq?{plan:pa,list:lq,right:X.pallets}:null,listTrue=lq===X.pallets&&nearG(X.pallets);
+ add('list','plPallets',1,listOk,'pallets',['Pallets on the packing list','Estibas en la lista de empaque'],'listWhy',null,'weight');
+ add('list','plNet',1,near(val(a,'plNet'),X.totNet,Math.max(1,X.totNet*.005)),'pallets',['Total net weight','Peso neto total'],'listWhy',null,'weight');
+ add('list','plGross',1,grossOk,'pallets',['Total gross weight','Peso bruto total'],'listWhy',null,'weight');
+ /* the booking and the documents read the list: with a true list, a wrong number of pallets or weight in the plan stays in
+    the plan (a badly stacked pallet still costs) */
+ if(listTrue){if(!['perLayer','layers'].some(id=>!items.find(i=>i.id===id).ok))later.delete('count');if(items.find(i=>i.id==='plNet').ok)later.delete('weight')}
  const m=a.mail||{},want=X.qDec==='accept'?['pass','ship']:['fail','hold'];
- add('list','mail',1,m.res===want[0]&&m.act===want[1],'aql',['Reply to the buyer with the true result','Respuesta al comprador con el resultado real'],null,null,'badMail');
- add('list','mailFig',1,num(m.def)===c.defective&&num(m.ac)===X.qAc,'aql',['The figures in the reply (defective units and Ac)','Las cifras de la respuesta (defectuosas y Ac)'],null,null,'figures');
+ add('list','mail',1,m.res===want[0]&&m.act===want[1],'aql',['Reply to the buyer with the true result','Respuesta al comprador con el resultado real'],'aqlMail',null,'badMail');
+ add('list','mailFig',1,num(m.def)===c.defective&&num(m.ac)===X.qAc,'aql',['The figures in the reply (defective units and Ac)','Las cifras de la respuesta (defectuosas y Ac)'],'aqlMail',null,'figures');
  for(const k of Object.keys(MAX3))parts[k]=items.filter(i=>i.part===k).reduce((s,i)=>s+i.pts,0);
  const score=Object.values(parts).reduce((s,v)=>s+v,0);
  const pal=off?PALLETS3[off.type]:null,palletDims=pal&&Number.isFinite(ly)?[...pal.base,pal.h+ly*boxOf(c.product)[2]]:null;
@@ -85,8 +95,9 @@ export function grade3(c,a){const X=expected3(c,a),items=[],miss=new Set(),later
   pallets:Number.isFinite(num(a.plPallets))?num(a.plPallets):Number.isFinite(pa)?pa:null,palletBase:off?PALLETS3[off.type].base:null,palletType:off?off.type:null,totNet:val(a,'plNet'),totGross:val(a,'plGross'),dims:dims,maxH:X.maxH,
   heightOk:!over,ispmOk:comp,originOk:originOk(a.lOrigin),symsOk:symOk,tempOk:tOk&&!eth,released:a.qDec==='accept',lotOk:decOk,room:a.room,temp:Number.isFinite(val(a,'temp'))?String(val(a,'temp')):a.temp,logger:!!a.logger,marks:{mark:a.lMark,dest:a.lDest,po:a.lPO,origin:a.lOrigin,syms:(a.syms||[]).slice()},carry:c.carry||null,pi:c.pi||null,mark:c.mark,boxDims:boxOf(c.product),netBox:PACK3[c.product].net,grossBox:PRODUCTS2[c.product].kg,po:c.ref};
  /* errors that no total can hide behind «excellent» */
- const serious=!comp||!decOk&&a.qDec==='accept'||eth||!originOk(a.lOrigin)||over;
- return {score,max:100,parts,items,miss:[...miss],later:[...later],exp:X,handoff,serious}}
+ const held=!decOk&&a.qDec==='reject',tempBad=perish&&(!tOk||a.room==='dry');
+ const serious=!comp||!decOk&&!!a.qDec||eth||!originOk(a.lOrigin)||over||tempBad;
+ return {score,max:100,parts,items,miss:[...miss],later:[...later],exp:X,handoff,serious,mismatch,held,tempBad}}
 
 /* the answers a perfect coordinator gives (for tests and for the solution) */
 export function perfect3(c){const X=expected3(c,{offer:bestOffer(c).id,ev:!!c.event});

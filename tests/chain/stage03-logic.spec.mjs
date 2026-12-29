@@ -47,11 +47,11 @@ test('las respuestas equivalentes se aceptan: coma o punto, «Made in Colombia»
 test('cada error se detecta, se explica con su regla y deja su consecuencia en la etapa donde explota',()=>{
  const c=tourCase3(),X=expected3(c,{offer:bestOffer(c).id});const err=(mod,id,lat)=>{const a=perfect3(c);mod(a);const g=grade3(c,a);expect(item(g,id).ok).toBe(false);if(lat)expect(g.later).toContain(lat);expect(g.score).toBeLessThan(100)};
  err(a=>a.layers=String(X.layers+1),'layers','height');err(a=>a.layers=String(X.layers-1),'layers','count');
- err(a=>a.perLayer=String(X.o1===X.perLayer?X.o2:X.o1),'perLayer','count');err(a=>a.pallets=String(c.qty/X.perPallet).split('.')[0],'pallets','count');
- err(a=>a.full=String(X.perPallet*PRODUCTS2[c.product].kg),'full','weight');
+ err(a=>a.perLayer=String(X.o1===X.perLayer?X.o2:X.o1),'perLayer','count');err(a=>{a.pallets=a.plPallets=String(c.qty/X.perPallet).split('.')[0]},'pallets','count');
+ err(a=>{a.full=String(X.perPallet*PRODUCTS2[c.product].kg);a.plGross='1'},'full','weight');
  const bad=c.offers.find(o=>o.type==='wood'&&o.fault!=='none');err(a=>a.offer=bad.id,'ispm','ispm');
  const dear=c.offers.filter(okOffer).sort((x,y)=>y.price-x.price)[0];err(a=>a.offer=dear.id,'cheap','cost');
- err(a=>a.lOrigin='city','origin');err(a=>a.lOrigin='none','origin');err(a=>a.lContents=true,'contents','marks');
+ err(a=>a.lOrigin='city','origin');err(a=>a.lOrigin='none','origin');err(a=>a.lContents=true,'contents','contents');
  err(a=>a.syms=[...a.syms,'fragile'],'syms','syms');err(a=>a.syms=a.syms.slice(1),'syms','syms');
  err(a=>a.temp='0','temp','temp');err(a=>a.temp='amb','temp','temp');err(a=>a.room='dry','room','temp');err(a=>a.logger=false,'logger','logger');
  err(a=>a.qDef=String(c.log.length),'count');err(a=>a.qDec='reject','dec','goodLot');err(a=>a.qAc=String(X.qAc+1),'acre');
@@ -160,3 +160,31 @@ test('errores graves: estiba sin marca, lote malo liberado, origen inválido o e
  let n=0;for(let i=0;i<400&&n<5;i++){const d=genCase3(300+i,i%6,'2027-01-11'),a=perfect3(d);if(a.qDec!=='reject')continue;n++;a.qDec='accept';expect(grade3(d,a).serious).toBe(true)}expect(n).toBe(5)});
 
 test('la pista en español menciona los avisos nuevos',()=>{expect(TIPS3.read[1]).toContain('aviso nuevo')});
+
+/* round 3 of the evaluation */
+const planPlus=(c,a)=>{const X=expected3(c,a);a.pallets=String(X.pallets+1);return X};
+test('lista verdadera con una estiba de más en el plan: falla solo el plan, se avisa la incoherencia y la reserva no se culpa',()=>{
+ let n=0;for(let i=0;i<300;i++){const c=genCase3(1200+i,i%9,B),a=perfect3(c),X=planPlus(c,a),g=grade3(c,a);n++;
+  expect(g.items.filter(x=>!x.ok).map(x=>x.id)).toEqual(['pallets']);expect(g.mismatch).toEqual({plan:X.pallets+1,list:X.pallets,right:X.pallets});expect(g.exp.plPallets).toBe(X.pallets);expect(g.later).toEqual([]);expect(g.handoff.pallets).toBe(X.pallets);
+  /* the list that follows the own plan is not charged again; a third number is wrong and the right one is the true one */
+  a.plPallets=a.pallets;a.plGross=String(c.qty*PRODUCTS2[c.product].kg+(X.pallets+1)*PALLETS3[X.pal].tare);const h=grade3(c,a);expect(item(h,'plPallets').ok&&item(h,'plGross').ok).toBe(true);expect(h.mismatch).toBe(null);expect(h.later).toContain('count');
+  a.plPallets=String(X.pallets+5);const k=grade3(c,a);expect(item(k,'plPallets').ok).toBe(false);expect(k.exp.plPallets).toBe(X.pallets)}
+ expect(n).toBe(300);const c=tourCase3();expect(grade3(c,perfect3(c)).mismatch).toBe(null)});
+test('graves de temperatura y de lote: perecedero fuera de rango o en bodega seca, y retener un lote bueno',()=>{
+ const c=tourCase3();for(const f of [a=>{a.temp='25'},a=>{a.room='dry'}]){const a=perfect3(c);f(a);const g=grade3(c,a);expect(g.serious).toBe(true);expect(g.tempBad).toBe(true)}
+ const a=perfect3(c);a.qDec='reject';a.mail={...a.mail,res:'fail',act:'hold'};const g=grade3(c,a);expect(g.held).toBe(true);expect(g.serious).toBe(true);
+ const d=genCase3(9,1,B,{product:'coffee'}),b=perfect3(d);b.temp='18';expect(grade3(d,b).tempBad).toBe(false)});
+test('cada error del rótulo, del cuarto, de la inspección y de la lista trae su propio porqué y una consecuencia que le corresponde',()=>{
+ const dry=genCase3(9,1,B,{product:'cosmetic'}),fr=tourCase3();const why=(c,f)=>{const a=perfect3(c);f(a);const g=grade3(c,a),i=g.items.find(x=>!x.ok);expect(WHY3[i.why]).toBeTruthy();for(const k of g.later)expect(LATER3[k]).toBeTruthy();return [i.why,g.later]};
+ expect(why(dry,a=>{a.room='fruit'})).toEqual(['dryRoom',['dry']]);expect(WHY3.dryRoom.join()).not.toMatch(/fruta|fruit/);
+ expect(why(fr,a=>{a.room='dry'})[0]).toBe('warmRoom');
+ expect(why(fr,a=>{a.lDest='Paris'})).toEqual(['dest',['dest']]);expect(why(fr,a=>{a.lPO='X'})).toEqual(['ids',['marks']]);
+ expect(why(fr,a=>{a.lContents=true})).toEqual(['contents',['contents']]);expect(why(fr,a=>{a.lGross='99'})).toEqual(['boxW',['boxWeight']]);expect(why(fr,a=>{a.lL='99'})).toEqual(['dims',['boxDims']]);expect(why(fr,a=>{a.lN='1'})[0]).toBe('pkgs');
+ for(const k of ['boxW','dims','dest','ids','pkgs','originAny'])expect(WHY3[k][1]).not.toMatch(/robo/);
+ const nus=fr.dest==='us'?genCase3(4,1,B,{buyer:'b3'}):fr;expect(why(nus,a=>{a.lOrigin='city'})).toEqual(['originAny',['noOrigin']]);
+ expect(why(fr,a=>{a.qAc='99'})[0]).toBe('aqlTable');expect(why(fr,a=>{a.mail={...a.mail,def:'99'}})[0]).toBe('aqlMail')});
+test('unidades en inglés: kilograms, centimeters, degrees',()=>{
+ for(const [k,v,w] of [['lGross','9.5 kilograms',9.5],['lNet','9 kilogrammes',9],['lL','50 centimeters',50],['lW','40 centimetres',40],['temp','8 degrees',8],['temp','8 degrees Celsius',8],['temp','8 deg C',8],['temp','8 grados centígrados',8]])expect([v,val({[k]:v},k)]).toEqual([v,w]);
+ expect(unread({temp:'46 degrees F'},'temp')).toBe(true)});
+test('destino del rótulo: Pearson International vale; London (Ontario) y un aeropuerto en carga marítima no',()=>{
+ expect(destOk({mode:'air',destPlace:'Toronto (YYZ)'},'Pearson International Airport')).toBe(true);expect(destOk({mode:'air',destPlace:'London Heathrow (LHR)'},'London, Ontario')).toBe(false);expect(destOk({mode:'sea',destPlace:'Montreal, QC'},'Montreal Airport')).toBe(false)});

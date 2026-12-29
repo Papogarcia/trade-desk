@@ -1,7 +1,7 @@
 /* Cadena exportadora · etapa 4 (documentos): lógica pura, sin navegador. Sección G de la etapa 4 que no necesita pantalla. */
 import {test,expect} from '@playwright/test';
-import {genCase4,tourCase4,demoCase4,truth,gw,INH4} from '../../src/chain/stage04/cases.js';
-import {grade4,perfect4,emptyAns4,expected4,fixOk,descOk,noteOk,share4} from '../../src/chain/stage04/grade.js';
+import {genCase4,tourCase4,demoCase4,truth,gw,INH4,fobOf,hsRight,hsDex} from '../../src/chain/stage04/cases.js';
+import {grade4,perfect4,emptyAns4,expected4,fixOk,descOk,noteOk,share4,noteParts,noteFor,noteKeys} from '../../src/chain/stage04/grade.js';
 import {RULE4,WHY4,SRC4,RULE_SRC4,LATER4,originFor} from '../../src/chain/stage04/data.js';
 import {genCase3} from '../../src/chain/stage03/cases.js';
 import {grade3,perfect3} from '../../src/chain/stage03/grade.js';
@@ -25,7 +25,7 @@ test('la prueba de origen depende del destino y del valor en euros',()=>{
 
 test('2.000 casos: todo bien da 100, todo vacío da 0, siempre hay 2 o 3 diferencias reales sembradas y todas las pruebas de origen salen',()=>{
  const org=new Set();for(let i=0;i<2000;i++){const c=genCase4(300+i,i%9,B);org.add(c.origin);expect(grade4(c,perfect4(c)).score).toBe(100);expect(grade4(c,emptyAns4()).score).toBe(0);
-  expect(c.errs.length).toBeGreaterThanOrEqual(2);expect(c.errs.length).toBeLessThanOrEqual(c.mid?5:3);const T=truth(c);for(const k of c.errs){const [d,f]=k.split('.');expect(c.wrong[d][f]).not.toBe(T[d][f])}}
+  expect(c.errs.length).toBeGreaterThanOrEqual(2);expect(c.errs.length).toBeLessThanOrEqual(3);const T=truth(c);for(const k of c.errs){const [d,f]=k.split('.');expect(c.wrong[d][f]).not.toBe(T[d][f])}}
  expect([...org].sort()).toEqual(['apc','bsf459','eur1','gsp','invDecl'])});
 
 test('cada error se detecta y deja su consecuencia: proforma vieja, pesos, flete sin separar, origen, diferencia no vista y falsa alarma',()=>{
@@ -84,7 +84,7 @@ test('cada error heredado cambia el caso, se cuenta con sus palabras y se puede 
    const ids=extraMails4(c,'en',true).map(m=>m.id);if(c.piBad)expect(ids).toContain('po');if(c.weighed!=null)expect(ids).toContain('scale')}}
  expect([...seen].sort()).toEqual([...INH4].sort())});
 test('dificultad por escalones: primero dos diferencias, luego un cambio a mitad del turno, luego tres; los puntos siguen sumando 100',()=>{
- for(let i=0;i<100;i++){const a=genCase4(10+i,0,B),b=genCase4(10+i,1,B),d=genCase4(10+i,5,B);expect(a.mid).toBeFalsy();expect(a.errs.length).toBe(2);
+ for(let i=0;i<100;i++){const a=genCase4(10+i,0,B),b=genCase4(10+i,1,B,{mid:true}),d=genCase4(10+i,5,B);expect(a.mid).toBeFalsy();expect(a.errs.length).toBe(2);
   expect(b.mid).toBeTruthy();expect(d.errs.length).toBeGreaterThanOrEqual(3);expect(b.errs).toEqual(expect.arrayContaining(['awb.gross','dex.gross']));
   expect(grade4(b,{...perfect4(b),gross:String(b.pl.gross)}).items.find(x=>x.id==='weights').ok).toBe(Math.abs(b.pl.gross-gw(b))<=.5);
   const g=grade4(d,perfect4(d));expect(g.items.reduce((s,x)=>s+x.max,0)).toBe(100);for(const x of g.items)expect(Number.isInteger(x.pts)).toBe(true)}
@@ -100,3 +100,75 @@ test('ninguna estrategia fija rinde y los bordes del borrador son reales',()=>{l
   for(const k of c.errs){const [d,f]=k.split('.');expect(fixOk(T[d][f],c.wrong[d][f],null,f),k+' '+c.wrong[d][f]).toBe(false)}
   if(c.dest==='uk'||c.dest==='nl'){eu++;if(c.eur>=5400&&c.eur<=6600)near6++}}
  expect(flagAll/1000).toBeLessThan(45);expect(near6/eu).toBeGreaterThan(.3)});
+
+/* ---------- arreglos de la ronda 2 ---------- */
+const full=()=>{const c=genCase4(3,1,B,{product:'rose',buyer:'b1',mid:true});return c};
+const perfectWith=(c,mod)=>{const a=perfect4(c);mod(a);return grade4(c,a)};
+
+test('R2-1 correcciones equivalentes: unidad junto al número, nombres sin puntos, US/USA/UK; otra unidad no',()=>{
+ for(const [w,g,f] of [['612','612 kg','gross'],['612','612kg','net'],['80','80 boxes','qty'],['80','80 cajas','qty'],['3','3 estibas','pieces'],['United Kingdom','UK','country'],['United States','USA','country'],['United States','US','country'],['United States','EE. UU.','country'],
+  ['Sakura Select K.K.','Sakura Select KK','consignee'],['Thistle & Co. Imports Ltd','Thistle & Co Imports Ltd','buyer'],['5000.00','5000','value']])expect(fixOk(w,g,null,f),`${f} ${g}`).toBe(true);
+ for(const [w,g,f] of [['612','612 lb','gross'],['80','80 pallets','qty'],['612','abc','gross'],['United Kingdom','US','country']])expect(fixOk(w,g,null,f),`${f} ${g}`).toBe(false);
+ const c=full();expect(perfectWith(c,a=>{a.net+=' kg';a.gross+=' kg';a.boxes+=' boxes';a.qty+=' boxes';a.pallets+=' pallets';a.fix['awb.gross']+=' kg'}).score).toBe(100)});
+
+test('R2-2 la línea de mercancía compara todos los números',()=>{const w='24 boxes · Fresh cut roses';
+ for(const g of ['24 boxes of fresh roses','24 boxes','24','24 cajas de rosas frescas','24 boxes, not 22 boxes'])expect(fixOk(w,g,null,'goods'),g).toBe(true);
+ for(const g of ['99 boxes · Fresh cut roses','124 boxes fresh roses','24 pallets of roses','24 boxes of carnations','4 boxes','boxes'])expect(fixOk(w,g,null,'goods'),g).toBe(false)});
+
+test('R2-3 y 10 la frase propia trata de una diferencia real, con su documento, dato y valor',()=>{const c=full(),g=gw(c),old=c.pl.gross,
+ ok=[`Please amend the gross weight on the air waybill to ${g} kg before you issue the final one.`,`The gross weight on the air waybill should be ${g} kg. Please send the corrected draft by Friday.`,
+  `The gross weight on the air waybill should be ${g} kg. Please send us the corrected draft today.`,`The gross weight on the air waybill should be ${g} kg. Please correct it no later than 3 p.m.`,
+  `The gross weight on the air waybill should be ${g} kg. Do not issue the final document yet.`,`Please change the gross weight on the AWB, ${g} kg instead of ${old} kg, before issuing it.`],
+ es=[`El peso bruto de la guía debe quedar en ${g} kg. Lo necesitamos corregido para las 3 p. m.`,`El peso bruto de la guía es ${g} kg, no ${old} kg. Corríjanlo hoy mismo.`],
+ bad=[`Please amend the net weight on the air waybill to ${g} kg before you issue the final one.`,`Please amend the gross weight on the air waybill to ${g} lb before you issue it.`,`Do not change the gross weight on the air waybill to ${g} kg before you issue it.`,
+  `Please amend the gross weight on the air waybill from ${g} to ${old} kg before you issue it.`,`The gross weight of ${g} kg on the air waybill is wrong, please correct it before issuing.`,`Please amend the gross weight on the export declaration and air waybill to ${g} kg before issuing.`,
+  `You idiots, amend the gross weight on the air waybill to ${g} kg before you issue it.`,`Please amend the gross weight on the bill of lading to ${g} kg before you issue it.`];
+ for(const t of ok)expect(noteOk(c,t,'en'),t).toBe(true);for(const t of es)expect(noteOk(c,t,'es'),t).toBe(true);for(const t of bad)expect(noteOk(c,t,'en'),t).toBe(false);
+ expect(noteOk(c,`Por favor corrijan el peso neto de la guía aérea a ${g} kg antes de emitir la definitiva.`,'es')).toBe(false);
+ /* any real difference of any case can be written about, in both languages; a figure that already matches cannot */
+ const fields=new Set();for(let i=0;i<1500;i++){const k=genCase4(i+1,i%9,B);for(const e of noteKeys(k)){fields.add(e);for(const lg of ['en','es'])expect(noteOk(k,noteFor(k,lg,e),lg),`${lg} ${noteFor(k,lg,e)} ${JSON.stringify(noteParts(k,noteFor(k,lg,e),lg))}`).toBe(true)}
+  if(!k.errs.includes('awb.gross')){const d=k.mode==='air'?'air waybill':'bill of lading';expect(noteOk(k,`Please amend the ${d}: the gross weight must be ${gw(k)} kg before you issue the final one.`,'en')).toBe(false)}}
+ expect(fields.size).toBeGreaterThanOrEqual(11);
+ for(let i=0;i<60;i++){const {h}=chain(i),k=genCase4(i+1,0,B,{from:h,inherit:['sig','ica']});for(const e of ['dex.exporter','awb.goods'])for(const lg of ['en','es'])expect(noteOk(k,noteFor(k,lg,e),lg),noteFor(k,lg,e)).toBe(true)}});
+
+test('R2-4 el total se califica solo contra la proforma; un unitario recalculado lleva decimales',()=>{
+ const c3=genCase3(31,1,'2027-01-13',{product:'gulupa'}),h=grade3(c3,perfect3(c3)).handoff;h.qty=400;h.pi={total:11941.6,unitPrice:14.58,term:'FCA',placeTxt:'Bogotá',pay:'cia',freight:0,premium:0,hs:'0810.90'};
+ const c=genCase4(5,1,B,{from:h});expect(c.pi.unitPrice).toBe(29.854);expect(grade4(c,perfect4(c)).score).toBe(100);
+ for(const unit of ['29.85','29,854','29.854'])expect(item(perfectWith(c,a=>a.unit=unit),'qtyunit').ok,unit).toBe(true);
+ const g=perfectWith(c,a=>a.qty='40');expect(g.items.filter(x=>!x.ok).map(x=>x.id)).toEqual(['qtyunit'])});
+
+test('R2-6 cada caso lleva 2 o 3 diferencias; la bodega cambia en cerca de la mitad desde el segundo',()=>{let mid=0,n=0;
+ for(let i=0;i<2000;i++){const idx=1+i%8,c=genCase4(i+1,idx,B);n++;if(c.mid){mid++;expect(c.errs.length).toBe(3);expect(c.errs).toEqual(expect.arrayContaining(['awb.gross','dex.gross']))}
+  else expect(c.errs.includes('dex.gross')).toBe(false);expect([2,3]).toContain(c.errs.length)}
+ expect(mid/n).toBeGreaterThan(.4);expect(mid/n).toBeLessThan(.6);
+ for(let i=0;i<60;i++){const {h}=chain(i);for(const inherit of [INH4,['sig','ica','longValid'],['sig','weight']]){const c=genCase4(i+1,1+i%3,B,{from:h,inherit});expect(c.errs.length).toBeLessThanOrEqual(3);expect(c.errs.length).toBeGreaterThanOrEqual(2);expect(grade4(c,perfect4(c)).score).toBe(100)}}});
+
+test('R2-8 cada producto muestra la subpartida colombiana de diez dígitos y sus seis primeros son los de la proforma',()=>{for(let i=0;i<500;i++){const c=genCase4(i+1,i%5,B),h=hsDex(c).replace(/\D/g,'');expect(h.length).toBe(10);if(!c.piBad)expect(h.slice(0,6)).toBe(String(c.pi.hs).replace(/\D/g,'').slice(0,6))}});
+
+test('R2-9 con total, Incoterm, pago, consignatario sin ver o muchas falsas alarmas no es «excelente»; marcar todo no rinde',()=>{
+ let seen=0;for(let i=0;i<600;i++){const c=genCase4(i+1,i%5,B);expect(grade4(c,perfect4(c)).serious).toBe(false);
+  for(const mod of [a=>a.total='1',a=>a.term='EXW',a=>a.pay=c.pi.pay==='lc'?'oa':'lc'])expect(perfectWith(c,mod).serious).toBe(true);
+  if(c.errs.includes('awb.consignee')){seen++;expect(perfectWith(c,a=>{delete a.flags['awb.consignee']}).serious).toBe(true)}
+  const T=truth(c),g=perfectWith(c,a=>{for(const d of ['awb','dex'])for(const f in T[d]){a.flags[d+'.'+f]=true;a.fix[d+'.'+f]=T[d][f]}});
+  expect(g.serious).toBe(true);expect(g.score).toBeLessThan(70);expect(g.later).toContain('alarm');
+  expect(g.items.reduce((s,x)=>s+x.max,0)).toBe(100)}
+ expect(seen).toBeGreaterThan(20)});
+
+test('R2-11 la descripción rechaza otras mercancías y acepta café sin tostar',()=>{
+ for(const [p,d] of [['swim','Swimming pools'],['coffee','Coffee mugs'],['coffee','Roasted coffee beans'],['coffee','Coffee beans'],['cosmetic','Soap dispenser'],['rose','Plastic roses, cut'],['rose','Dried cut roses'],['rose','Fresh cut roses not included'],['candy','Candy machines'],['gulupa','Fresh passion fruit pulp, frozen']])expect(descOk({product:p},d),d).toBe(false);
+ for(const [p,d] of [['coffee','Coffee beans, not roasted'],['coffee','Green Arabica beans, washed'],['swim','Bikinis for women'],['cosmetic','Natural cosmetic creams, gift sets'],['candy','Sugar confectionery'],['rose','Fresh-cut Colombian roses']])expect(descOk({product:p},d),d).toBe(true)});
+
+test('R2-12 el neto del borrador nunca supera su bruto',()=>{for(let i=0;i<3000;i++){const c=genCase4(i+1,i%9,B),T=truth(c),net=Number(c.wrong.dex.net??T.dex.net),gross=Number(c.wrong.dex.gross??T.dex.gross);expect(net).toBeLessThanOrEqual(gross)}});
+
+test('R2-13 no ver el reempaque es un solo aviso y los puntos siguen sumando 100',()=>{const c=full(),old=String(c.pl.gross),g=perfectWith(c,a=>{a.gross=old;delete a.flags['awb.gross'];delete a.flags['dex.gross']});
+ expect(g.items.filter(x=>!x.ok&&x.id!=='note').map(x=>x.id)).toEqual(['mid']);expect(g.items.reduce((s,x)=>s+x.max,0)).toBe(100);expect(g.items.reduce((s,x)=>s+x.pts,0)).toBe(g.score)});
+
+test('R2-14 en la cadena con CIF o DAP el FOB no es el total: flete (y seguro) van aparte',()=>{const c3=genCase3(31,1,'2027-01-13',{product:'rose'}),h=grade3(c3,perfect3(c3)).handoff;
+ for(const [term,freight,premium] of [['CIF',300,20],['DAP',300,0],['CIF',0,0],['DAP',0,0],['FOB',0,0]]){h.pi={total:5000,unitPrice:5000/h.qty,term,placeTxt:'Miami (MIA)',pay:'cia',freight,premium,hs:'0603.11'};
+  const c=genCase4(5,0,B,{from:h}),f=term==='FOB'?0:freight||500,i=term==='CIF'?premium||22.5:0;
+  expect(fobOf(c)).toBeCloseTo(5000-f-i,2);expect(Number(truth(c).dex.freight)).toBeCloseTo(f,2);expect(Number(truth(c).dex.ins)).toBeCloseTo(i,2);expect(grade4(c,perfect4(c)).score).toBe(100)}});
+
+test('R2-16 una corrección en blanco tiene su propia consecuencia',()=>{const c=full(),g=perfectWith(c,a=>a.fix={});expect(g.later).toContain('fixBlank');expect(g.later).not.toContain('fixBad');expect(LATER4.fixBlank.t[1]).toContain('sin el valor')});
+
+test('R2-5 subpartida errada desde antes: se marca como tal y no manda copiar la proforma',()=>{const c3=genCase3(31,1,'2027-01-13',{product:'rose'}),h=grade3(c3,perfect3(c3)).handoff;h.product='fl_carn';h.pi={total:5000,unitPrice:5000/h.qty,term:'FCA',placeTxt:'Bogotá',pay:'cia',freight:0,premium:0,hs:'0603.11'};
+ const c=genCase4(5,0,B,{from:h});expect(hsRight(c)).toBe('0603.12.90.00');const g=perfectWith(c,a=>a.hs=c.pi.hs);expect(g.exp.hsBad).toBe(true);expect(item(g,'hs').why).toBe('hs');expect(WHY4.hs[1]).not.toMatch(/copia/i)});

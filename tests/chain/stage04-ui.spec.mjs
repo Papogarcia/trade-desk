@@ -92,3 +92,13 @@ test('en la cadena: los errores de antes cambian el caso, la caja reempacada obl
  await go('[data-app="send"]');for(const k of c.errs)await fill(page,`input[data-fix="${k}"]`,p.fix[k]);await expect(page.locator('#mprev4')).not.toContainText(/Piezas|Peso/);
  await go('#sendFix');await expect(page.locator('#seal')).toBeDisabled();await fill(page,'#note4',p.note);await expect(page.locator('#seal')).toBeEnabled();await go('#seal');
  await expect(page.locator('.z-score .z-big')).toHaveText('100',{timeout:6000});await expect(page.locator('#inhRes')).toContainText(/purchase order|orden de compra/);expect(e).toEqual([])});
+
+test('ronda 2: solo la casilla que no se entiende lleva aviso, las cifras largas se leen completas y la unidad no estorba',async({page},ti)=>{const mob=!!ti.project.use.hasTouch,go=tap(page,mob),P=pane(page,mob);
+ const e=await openGame(page,{storage:store()});await open4(page,go);await go('#mPractice');await P('pc');await go('[data-app="inv"]');
+ await expect(page.locator('.kBad:visible')).toHaveCount(0);const {p}=await X(page);
+ await fill(page,'#in_gross','612 lb');await expect(page.locator('#bad_in_gross')).toBeVisible();await expect(page.locator('.kBad:visible')).toHaveCount(1);
+ await fill(page,'#in_gross',p.gross+' kg');await expect(page.locator('.kBad:visible')).toHaveCount(0);
+ await fill(page,'#in_hs','0603.11.00.00');await fill(page,'#in_total','45826.00');await fill(page,'#in_unit','11941.60');
+ for(const w of mob?[390]:[1280,1366,1920]){if(!mob)await page.setViewportSize({width:w,height:900});
+  expect(await page.evaluate(()=>['in_hs','in_total','in_unit','in_qty'].filter(id=>{const i=document.getElementById(id);return i.scrollWidth>i.clientWidth+1})),'ancho '+w).toEqual([])}
+ expect(e).toEqual([])});
