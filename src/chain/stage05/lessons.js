@@ -89,3 +89,6 @@ export function confMail(c,lg,S,lb,isTime){const es=lg==='es',w=h=>whenOf(c.base
 export function amendText(c,a,lb,lg){const es=lg==='es',keys=Object.keys(a.flags||{}).filter(k=>a.flags[k]);
  if(!keys.length)return es?`Buen día:\n\nConfirmamos la reserva ${c.bkNo}: todo está correcto.\n\nRuta Andina Export S.A.S.`:`Good morning,\n\nWe confirm booking ${c.bkNo}: everything is correct.\n\nRuta Andina Export S.A.S.`;
  return (es?`Buen día:\n\nPor favor corrijan en la reserva ${c.bkNo}:\n\n`:`Good morning,\n\nPlease amend the following in booking ${c.bkNo}:\n\n`)+keys.map(k=>`• ${lb(k)}: ${String((a.fix||{})[k]||'…')}`).join('\n')+(es?'\n\nEl resto está correcto. Gracias.\n\nRuta Andina Export S.A.S.':'\n\nEverything else is correct. Thank you.\n\nRuta Andina Export S.A.S.')}
+
+/* what earlier stages left wrong, told with what this stage really receives */
+export function inheritText5(x){return x.k==='count'?P2('The pallets or kilos were wrong in stage 3. The terminal already corrected them: use the figures of this shipment as they are.','Las estibas o los kilos quedaron mal en la etapa 3. La terminal ya los corrigió: usa las cifras de este envío tal como están.'):null}

@@ -1,7 +1,7 @@
 /* Kit común de las etapas 2 a 9: guardado, relevo por etapa, botón Atrás, cursor y código del profesor.
    Sale de los sabotajes de las etapas 3 y 4 (docs/sabotaje/ETAPA-3-RONDA-1.md y ETAPA-4-RONDA-1.md). */
 import {test,expect} from '@playwright/test';import {openGame} from '../helpers/game.mjs';
-import {keepHandoff,adoptOld,findHandoff} from '../../src/chain/kit/inherit.js';import {wipOf,putWip,dropWip} from '../../src/chain/kit/wip.js';
+import {keepHandoff,adoptOld,findHandoff,inheritedOf} from '../../src/chain/kit/inherit.js';import {wipOf,putWip,dropWip} from '../../src/chain/kit/wip.js';
 import {readResultCode} from '../../src/chain/stage0/grade.js';import {resultCode} from '../../src/chain/kit/code.js';
 const store=(chain={},s06={})=>({'tradeDesk.game':JSON.stringify({lang:'es',chainSim:'es',mute:true,music:false,storySeen:true,slots:[null,null],chain:{induct:'2026-12-01',s00:{induct:'2026-12-01'},s06:{induct:'2026-12-01',cine:'2026-12-01',...s06},...chain}})});
 const tap=(page,mob)=>async sel=>{const el=page.locator(sel).locator('visible=true').first();if(mob)await el.tap();else await el.click()};
@@ -62,7 +62,7 @@ test('panel del profesor: un código manipulado no entra y uno repetido se recha
 test('lógica: partidas viejas adoptan su último relevo y se sabe qué etapa falta',()=>{const C={lastHandoff:{stage:2,po:'A'}};adoptOld(C);expect(findHandoff(C,3).h.po).toBe('A');expect(findHandoff(C,5)).toEqual({h:null,back:2});expect(findHandoff(C,2)).toEqual({h:null,back:0});
  const D={lastHandoff:{stage:0,ref:'B'}};adoptOld(D);expect(findHandoff(D,2).h.ref).toBe('B');adoptOld({});expect(findHandoff({},4)).toEqual({h:null,back:0})});
 test('lógica: el código se lee aunque venga dentro de un correo o partido en dos líneas',()=>{const c=enc({k:'tdc',v:2,st:'d3',n:'Ana',sc:70,p:{},m:[],s:9});
- for(const t of [c,` ${c}\n`,`"${c}"`,`Profe, este es mi código: ${c} gracias`,c.slice(0,30)+'\n'+c.slice(30)])expect(readResultCode(t),t).toMatchObject({sc:70})});
+ for(const t of [c,` ${c}\n`,`"${c}"`,`Profe, este es mi código: ${c} gracias`,c.slice(0,30)+'\n'+c.slice(30)+'\nGracias,\nAna','> '+c.slice(0,30)+'\n> '+c.slice(30)+'\n> Ana',c.slice(0,30)+'\n'+c.slice(30)])expect(readResultCode(t),t).toMatchObject({sc:70})});
 test('Atrás en «¿Sigues donde ibas?» y en «¿Es tu primer día?» no decide nada',async({page},ti)=>{const go=tap(page,!!ti.project.use.hasTouch);
  await openGame(page,{storage:store()});await open(page,go);await go('#mChain');await desk(page);const r=await ref(page);await leave(page,go);
  await go('#mChain');await expect(page.locator('.modal h2')).toContainText('Sigues donde ibas');await expect(page.locator('.modal')).not.toContainText('Ojo');await page.evaluate(()=>history.back());await expect(page.locator('.modal')).toHaveCount(0);await expect(page.locator('#mPractice')).toBeVisible();
@@ -73,4 +73,13 @@ test('saltarse una etapa avisa y ofrece la que falta; repetir la anterior se not
  const h={stage:3,product:'rose',qty:100,dest:'us',buyer:'b1',mode:'air',po:'PO-1',pallets:3,totNet:500,totGross:620,pi:{total:4000,unitPrice:40,term:'FCA',pay:'cia'}};
  await openGame(page,{storage:store({...S4,handoffs:{3:h},handAt:{3:1},lastHandoff:h})});await open(page,go,6);await go('#mChain');await expect(page.locator('.modal')).toContainText('Falta pasar por la 4');await go('#mOk');await desk(page);
  await expect(page.locator('.dkRoom')).toHaveAttribute('data-stage','4');await leave(page,go);
- await page.evaluate(()=>{window.__td.G.chain.handAt[3]=99});await go('#mChain');await expect(page.locator('.modal')).toContainText('cerraste otra vez')});
+ await page.evaluate(()=>{window.__td.G.chain.handAt[3]=99});await go('#mChain');await expect(page.locator('.modal')).toContainText('cerraste otra vez');await go('#mX');
+ await page.evaluate(()=>{window.__td.G.chain.handoffs={2:{stage:2,po:'PO-1'}}});await go('#mChain');await expect(page.locator('.modal')).toContainText('repetiste una etapa anterior')});
+test('lógica: con otro envío no se heredan los errores del que se dejó atrás',()=>{const t=['a','b'],lat=[{from:2,k:'x',st:5,t},{from:4,k:'y',st:5,t},{from:2,k:'z',st:3,t}];
+ expect(inheritedOf(lat,5).map(x=>x.k)).toEqual(['x','y']);expect(inheritedOf(lat,5,4).map(x=>x.k)).toEqual(['y']);expect(inheritedOf(lat,3,4).map(x=>x.k)).toEqual(['z'])});
+test('otro envío: el caso queda marcado y la etapa siguiente no acusa errores ajenos',async({page},ti)=>{test.skip(!!ti.project.use.hasTouch,'mismo código en los dos');const go=tap(page,false);
+ const h={stage:2,product:'rose',qty:100,dest:'us',buyer:'b1',mode:'air',po:'PO-1'},late=[{from:2,k:'term',st:5,t:['OLD','AJENO']}];
+ await openGame(page,{storage:store({...S4,handoffs:{2:h},handAt:{2:1},lastHandoff:h,pendingLater:late})});await open(page,go,4);await go('#mChain');await expect(page.locator('.modal')).toContainText('Falta pasar por la 3');await go('#mNo');await desk(page);
+ expect(await page.evaluate(()=>window.__td.chainState().c.fresh)).toBe(true);
+ await page.evaluate(()=>{const S=window.__td.chainState();S.ans=window.__td.s04.perfect(S.c);for(const k of ['buyer','ops','fwd','agency','app:review','rvDex','rvAwb'])S.ui.seen[k]=true;S.ans.sent=true;S.ans.midOn=true;S.ui.arrived=true;window.__td.render()});await go('#seal');await expect(page.locator('#rcode')).toBeVisible({timeout:8000});
+ await page.evaluate(()=>{window.__td.G.chain.s05={induct:'2026-12-01',cine:'2026-12-01'}});await go('#czNextSt');await expect(page.locator('.dkRoom')).toHaveAttribute('data-stage','5');await expect(page.locator('body')).not.toContainText('AJENO')});

@@ -130,7 +130,10 @@ export function modelEmailEs(c){const P=productOf(c),g=c.defects.map(d=>d[0]),B=
 export function resultCode(name,c,g,when,secs,md){const o={k:'tdc',v:2,st:0,n:String(name||'').slice(0,40),sc:g.score,p:g.parts,m:g.miss,pr:c.product.id,d:when,s:secs|0};if(md)o.md=md;
  const b=btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return 'TDC1-'+b}
 export function readResultCode(s){/* it may come from a mail: with text around it, quotes or a line break in the middle */
- const t=String(s||''),ms=[t,t.replace(/\s+/g,'')].map(x=>x.match(/TDC1-([A-Za-z0-9_-]+)/)).filter(Boolean);for(const m of ms){const o=decode(m);if(o)return o}return null}
+ const t=String(s||''),i=t.indexOf('TDC1-');if(i<0)return null;let acc='';
+ /* join the pieces one by one (dropping the «>» of a quoted mail) until they make a whole code: a signature below is ignored */
+ for(const x of t.slice(i).split(/\s+/).map(y=>y.replace(/^[>|]+/,'')).filter(Boolean).slice(0,40)){acc+=x;const m=acc.match(/^TDC1-([A-Za-z0-9_-]+)/),o=m&&decode(m);if(o)return o}
+ return null}
 function decode(m){try{const o=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')))));return cleanCode(o)}catch(e){return null}}
 /* the code comes from outside: only known stages, scores from 0 to 100, numeric parts and a list of short rule names get in */
 function cleanCode(o){if(!o||typeof o!=='object'||o.k!=='tdc')return null;const st=o.st==null?0:o.st;if(!(st===0||/^d[0-9]$/.test(String(st))))return null;

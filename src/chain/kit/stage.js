@@ -43,7 +43,7 @@ export function makeStage(def){
  const prevOf=()=>{const C=chainData();adoptOld(C);return findHandoff(C,def.n).h};
  const poOf=h=>h&&(h.po||h.ref)||'';
  /* '' = the case matches what the previous stage handed over; 'new' = another shipment arrived; 'redone' = that stage was closed again */
- const oldWip=w=>{if(w.mode!=='chain')return '';const C=chainData(),p=prevOf(),mine=[w.c.po,w.c.ref].filter(Boolean);if(!p||!poOf(p)||!mine.length)return '';
+ const oldWip=w=>{if(w.mode!=='chain')return '';const C=chainData(),p=prevOf(),mine=[w.c.po,w.c.ref].filter(Boolean);if(!p)return w.c.fromAt?'gone':'';if(!poOf(p)||!mine.length)return '';
   if(!mine.includes(poOf(p)))return 'new';const at=(C.handAt||{})[def.n-1];return at&&w.c.fromAt&&at!==w.c.fromAt?'redone':''};
  function start(mode,fresh,skip){const D=data(),S=st(),flag='asked'+key;
   if((mode==='chain'||mode==='practice')&&!D.induct&&!S[flag]){A.select();
@@ -52,7 +52,7 @@ export function makeStage(def){
   if(def.cine&&mode!=='demo'&&!D.cine&&!store.G.noCine){D.cine=today();saveG();playCinematic(def.cine.id,{onEnd:()=>{S.screen='hub';go('chain');start(mode)},back:'chain'});return}
   /* a case left half done: continue it or start a new one (one saved case per mode; closing the window decides nothing) */
   if((mode==='practice'||mode==='chain')&&!fresh){const w=wipOf(D,mode);if(w){A.select();
-   modal(`<h2>${L('Continue where you left off?','¿Sigues donde ibas?')}</h2><p>${L('You have a case of this stage half done. Your answers are saved.','Tienes un caso de esta etapa a medio hacer. Tus respuestas están guardadas.')}${w.c.ref?` <b>${esc(w.c.ref)}</b>`:''}</p>${{new:`<p>${L('Careful: a newer shipment has already arrived from the previous stage. If you continue this one, it takes its place in the chain.','Ojo: ya llegó un envío más nuevo de la etapa anterior. Si sigues este, toma su lugar en la cadena.')}</p>`,redone:`<p>${L('Careful: you closed the previous stage again. This case still uses the old version; to work with the corrected one, start a new one.','Ojo: cerraste otra vez la etapa anterior. Este caso usa la versión vieja; para trabajar con la corregida, empieza uno nuevo.')}</p>`}[oldWip(w)]||''}`,L('Continue the case','Seguir el caso'),()=>{try{
+   modal(`<h2>${L('Continue where you left off?','¿Sigues donde ibas?')}</h2><p>${L('You have a case of this stage half done. Your answers are saved.','Tienes un caso de esta etapa a medio hacer. Tus respuestas están guardadas.')}${w.c.ref?` <b>${esc(w.c.ref)}</b>`:''}</p>${{new:`<p>${L('Careful: a newer shipment has already arrived from the previous stage. If you continue this one, it takes its place in the chain.','Ojo: ya llegó un envío más nuevo de la etapa anterior. Si sigues este, toma su lugar en la cadena.')}</p>`,redone:`<p>${L('Careful: you closed the previous stage again. This case still uses the old version; to work with the corrected one, start a new one.','Ojo: cerraste otra vez la etapa anterior. Este caso usa la versión vieja; para trabajar con la corregida, empieza uno nuevo.')}</p>`,gone:`<p>${L(`Careful: you closed an earlier stage again. This case still uses the old version; the corrected shipment must still go through stage ${def.n-1} before it reaches this one.`,`Ojo: repetiste una etapa anterior. Este caso usa la versión vieja; el envío corregido todavía debe pasar por la etapa ${def.n-1} para llegar aquí.`)}</p>`}[oldWip(w)]||''}`,L('Continue the case','Seguir el caso'),()=>{try{
     Object.assign(S,{stg:def.n,screen:'desk',mode:w.mode,c:w.c,ans:{...def.emptyAns(EL()),...w.ans},ui:{...def.desk.newUi(),...w.ui,seen:{...def.desk.newUi().seen,...((w.ui||{}).seen||{})}},g:null,demo:null,keep:null,t0:Date.now()-Math.max(0,(w.saved||Date.now())-(w.t0||Date.now())),calls:w.calls||0,spent:w.spent||0});render()}
     catch(e){dropWip(D,mode);saveG();S.c=null;S.screen='hub';render();toast(L('That saved case was damaged and could not be opened. Start a new one.','Ese caso guardado estaba dañado y no se pudo abrir. Empieza uno nuevo.'))}},L('Start a new one','Empezar uno nuevo'));
    const no=document.getElementById('mNo');if(no)no.onclick=()=>{document.getElementById('layer').innerHTML='';dropWip(D,mode);saveG();start(mode,true)};return}}
@@ -64,11 +64,11 @@ export function makeStage(def){
    if(!F.h&&def.n>1)setTimeout(()=>toast(L('No shipment has arrived from the previous stage: this one is a new example.','No ha llegado ningún envío de la etapa anterior: este es un ejemplo nuevo.')),store.RM?800:3000)}
  const base=today(),prev=prevOf();let c;
   /* what earlier stages of this same shipment left wrong and shows up here (each stage saves it when it closes) */
-  let inh=mode==='chain'&&prev?inheritedOf(chainData().pendingLater,def.n):[];
+  let inh=mode==='chain'&&prev?inheritedOf(chainData().pendingLater,def.n,chainData().freshFrom):[];
   if(mode==='chain'){const seed=20270101+D.runs.length,lv=Math.max(1,D.runs.filter(r=>r.mode==='chain').length+1);
    try{c=def.genCase(seed,lv,base,{from:prev,inherit:inh.map(x=>x.k)})}
    catch(e){inh=[];c=def.genCase(seed,lv,base,{});toast(L('The shipment of the previous stage was damaged: here is a new one.','El envío de la etapa anterior estaba dañado: aquí va uno nuevo.'))}
-   c.inherit=inh;const at=prev&&(chainData().handAt||{})[def.n-1];if(at)c.fromAt=at}
+   c.inherit=inh;const at=prev&&(chainData().handAt||{})[def.n-1];if(at)c.fromAt=at;if(!prev)c.fresh=true}
   else if(mode==='demo')c=def.demoCase();
   else if(mode==='tour')c=def.tourCase();
   else c=def.genCase((Date.now()%100000)+7,D.idx,base,{});
@@ -89,7 +89,7 @@ export function makeStage(def){
   const D=data(),guided=S.mode==='tour';if(S.mode==='practice')D.idx++;if(!guided)for(const r of g.miss)D.nb[r]=(D.nb[r]||0)+1;
   if(!guided)D.best=Math.max(D.best,g.score);D.runs.push({d:today(),mode:S.mode,sc:g.score,m:g.miss,secs:S.secs,hints:S.ui.hints|0});if(D.runs.length>200)D.runs=D.runs.slice(-200);
   if(S.tour){D.induct=today();D.idx=Math.max(D.idx,1);endTour(S)}
-  S.newBadges=guided?[]:award(D,S,g);S.guided=guided;if(S.mode==='chain'){const C=chainData();C.lastHandoff=g.handoff;C.lastStage=def.n;keepHandoff(C,def.n,g.handoff);carryLater(C,def.n,g.later.map(k=>({k,st:def.LATER[k].st,t:def.LATER[k].t})))}
+  S.newBadges=guided?[]:award(D,S,g);S.guided=guided;if(S.mode==='chain'){const C=chainData();C.lastHandoff=g.handoff;C.lastStage=def.n;/* a shipment that starts here does not carry the mistakes of the one left behind */if(S.c.fresh)C.freshFrom=def.n;else if((C.freshFrom|0)>=def.n)delete C.freshFrom;keepHandoff(C,def.n,g.handoff);carryLater(C,def.n,g.later.map(k=>({k,st:def.LATER[k].st,t:def.LATER[k].t})))}
   D.last={d:today(),mode:S.mode,sc:g.score,ref:S.c.ref||'',st:'d'+def.n,p:g.parts,m:g.miss,secs:S.secs,pr:def.prOf?def.prOf(S.c):'',md:guided?'tour':undefined};
   saveG();setTimeout(()=>{o.remove();S.stamping=false;S.screen='result';render();window.scrollTo(0,0)},store.RM?350:1100)}
 

@@ -372,3 +372,6 @@ test('S2-11 y 12 correcciones honestas con rótulo, unidad o país escrito de ot
   ['country','United States','Canada',['Estados Unidos de América','EUA','E.U.A.','U.S.A.','United States (USA)'],['Canada','United States or Canada','United States (Canada)','América']]]){for(const v of ok)expect(fixOk(want,v,wrong,f),`${f}: ${v}`).toBe(true);for(const v of no)expect(fixOk(want,v,wrong,f),`${f}: ${v}`).toBe(false)}
  for(let i=0;i<50;i++){const c=genCase4(i+1,i%6,B);for(const p of ['','N.º ','Factura ','Factura n.º ','Invoice ','Invoice no. ','No. ','Nº ','#','Factura comercial N.º ','Invoice number: '])expect(item(perfectWith(c,a=>a.invNo=p+c.invNo),'invNo').ok,p).toBe(true);
   for(const v of [c.prevInv,'Factura '+c.prevInv,'Factura',c.invNo+' o '+c.prevInv])expect(item(perfectWith(c,a=>a.invNo=v),'invNo').ok,v).toBe(false)}});
+test('ronda 3: los sabores después de la coma valen en los dulces; otra mercancía no',()=>{const c={product:'candy'};
+ for(const d of ['Fruit-flavoured hard candy, strawberry and orange','Hard candies (mango, lemon and orange)','Hard candy: strawberry'])expect(descOk(c,d),d).toBe(true);
+ for(const d of ['Fruit hard candies and coffee beans','Hard candies, fresh strawberries and shoes','Hard candies, shoes'])expect(descOk(c,d),d).toBe(false)});

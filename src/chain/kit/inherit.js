@@ -3,7 +3,8 @@
 /* closing stage n replaces what n (or a later stage of an earlier attempt) had left */
 export function carryLater(C,n,list){const lat=Array.isArray(C.pendingLater)?C.pendingLater:[];
  C.pendingLater=[...lat.filter(x=>x&&x.from<n),...(list||[]).filter(x=>x&&x.st>n).map(x=>({from:n,k:x.k,st:x.st,t:x.t}))];return C.pendingLater}
-export const inheritedOf=(lat,n)=>(Array.isArray(lat)?lat:[]).filter(x=>x&&x.st===n&&x.from<n&&Array.isArray(x.t)&&x.t.length===2);
+/* fresh = the stage where another shipment started: later stages ignore what came from before it */
+export const inheritedOf=(lat,n,fresh)=>(Array.isArray(lat)?lat:[]).filter(x=>x&&x.st===n&&x.from<n&&!(fresh&&n>fresh&&x.from<fresh)&&Array.isArray(x.t)&&x.t.length===2);
 /* each stage keeps the shipment it handed over (C.handoffs[n], closed at C.handAt[n]); closing stage n again discards what later stages did with the old one */
 const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
 export function keepHandoff(C,n,h){const H=obj(C.handoffs),A=obj(C.handAt);for(const k of Object.keys(H))if(+k>=n)delete H[k];for(const k of Object.keys(A))if(+k>=n)delete A[k];H[n]=h;A[n]=Date.now();C.handoffs=H;C.handAt=A;return H}

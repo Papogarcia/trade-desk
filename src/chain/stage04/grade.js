@@ -100,6 +100,8 @@ export function otherGoods(p,t0){const own=famsOf(p),mine=FAM.filter(f=>own.incl
  /* «carnations, rose colour»: any goods may have the colour, the print or the variety name of another */
  cut(`\\b${list(only)}(?: ${TRAIT})+\\b`);cut(`\\bcolou?rs?(?: :)? ${list(only)}(?![a-z])`);
  if(FRESH4(p))return alien.test(t.replace(/\btea roses?\b/g,' '));
+ /* sweets: the fruits after the comma are the flavours («hard candy, strawberry and orange») */
+ if(p==='candy')cut(`(?<=(?:${mine})(?: [a-z]+){0,2} (?:,|:|-|\\() ?)(?:strawberr(?:y|ies)|blueberr(?:y|ies)|raspberr(?:y|ies)|oranges?|lemons?|limes?|mango(?:e?s)?|pineapples?|peach(?:es)?|grapes?|bananas?|papayas?|passion ?fruits?)(?:(?: ,| and| or| &| , and) (?:strawberr(?:y|ies)|blueberr(?:y|ies)|raspberr(?:y|ies)|oranges?|lemons?|limes?|mango(?:e?s)?|pineapples?|peach(?:es)?|grapes?|bananas?|papayas?|passion ?fruits?))*(?= ?(?:\\)|,|$))`);
  if(p==='swim')return alien.test(t.replace(new RegExp(` , ${list(only)}$`),' '));
  /* an ingredient or a scent: after «with», «filled with», «notes of»…, or as the kind of soap, candy or coffee */
  if(p!=='fl_preserved'&&p!=='fl_roseplant'){if(p!=='coffee')cut(`\\b${INTRO} ${list(only)}(?![a-z])`);else cut(`\\b(?:notes?|hints?|aromas?|taste|flavou?rs?|free|without|no)(?: of)? ${list(item.replace(`|${mine}`,''))}(?![a-z])`);

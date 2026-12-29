@@ -13,7 +13,7 @@ import {fmtDate,fmtDateEs,addDays} from './stage0/cases.js';
 import {prod5,EQUIP5,EQUIP_ORDER5,SHC5,SHC_ORDER5,CONF_AIR5,CONF_SEA5,RULE5,WHY5,SRC5,RULE_SRC5,LATER5,DESTS2,BUYERS2,DEPOT5,STUFF5,FREE5,MARGIN5} from './stage05/data.js';
 import {genCase5,tourCase5,demoCase5,whenOf,volOf,chargeOf,bestOpt,okOpt,COMPANY5} from './stage05/cases.js';
 import {grade5,emptyAns5,expected5,perfect5,MAX5,prOf5,optOf,confShown,requestTruth,timeKeys5,tareOf,hh,reqComplete,effErrs} from './stage05/grade.js';
-import {LESSONS5,CONCEPTS5,GLOSS5,TIPS5,CALL5,handoverMail,fwdOptionsMail,confMail,amendText} from './stage05/lessons.js';
+import {LESSONS5,CONCEPTS5,GLOSS5,TIPS5,CALL5,handoverMail,fwdOptionsMail,confMail,amendText,inheritText5} from './stage05/lessons.js';
 import {makeDesk,DX,DXp,LG,elOf,spend,num,money} from './kit/desk.js';
 import {makeStage} from './kit/stage.js';
 import {startTour,tourLine} from './tour0.js';
@@ -196,7 +196,7 @@ const desk=makeDesk({n:5,scene:'logistics',role:P2('Export Logistics Coordinator
  views:{pl:viewPl,sched:viewSched},appViews:{mail:appMail,board:appBoard,weight:appWeight,req:appReq,review:appReview,truck:appTruck},css:CSS5,
  emptyDesk:P2('The packing list, the times of the yard and the phone. Open the mail on the computer to start.','La lista de empaque, los tiempos del patio y el teléfono. Abre el correo en el computador para empezar.'),
  steps,now:NOW,doneLine:P2('<b>Everything is ready:</b> stamp and hand over the booking.','<b>Todo listo:</b> sella y entrega la reserva.'),tips:TIPS5,calls:CALL5,wire,seal:()=>stage.seal(),chainData:()=>stage.chainData(),
- sealLabel:P2('STAMP · HAND OVER BOOKING','SELLAR · ENTREGAR RESERVA'),demoSteps,phases:PHASES,emptyAns:emptyAns5,demoSeen:['hand','fwd'],
+ sealLabel:P2('STAMP · HAND OVER BOOKING','SELLAR · ENTREGAR RESERVA'),demoSteps,inheritText:inheritText5,phases:PHASES,emptyAns:emptyAns5,demoSeen:['hand','fwd'],
  rules:['party','weight','cut','late','cold','cap','cheap','req','reefer','review','alarm','vgm','truck'],RULE:RULE5,WHY:WHY5,SRC:SRC5,RULE_SRC:RULE_SRC5,
  rulesNote:P2('The company, carriers, vessels, schedules, rates, tares and yard times are fictional. The chargeable weight, the VGM, the reefer settings and the cut-offs follow real rules (checked 28 December 2026).','La empresa, los transportadores, las motonaves, los itinerarios, las tarifas, las taras y los tiempos del patio son ficticios. El peso cobrable, la VGM, los datos del refrigerado y los cierres siguen reglas reales (revisadas el 28 de diciembre de 2026).'),
  help:P2('<p>The documents are ready. You find out <b>who books</b>, work out the <b>weight</b> the carrier needs, choose the <b>departure</b>, send the <b>booking request</b>, check the <b>confirmation</b> and plan the <b>truck</b>.</p><p>Everything is on the desk and the computer.</p>','<p>Los documentos están listos. Averiguas <b>quién reserva</b>, calculas el <b>peso</b> que necesita el transportador, escoges la <b>salida</b>, envías la <b>solicitud de reserva</b>, revisas la <b>confirmación</b> y programas el <b>camión</b>.</p><p>Todo está en el escritorio y el computador.</p>')});

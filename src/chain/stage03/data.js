@@ -178,7 +178,7 @@ export const LATER3={
  eth:{st:9,t:P2('Flowers stored with passion fruit arrive wilted by ethylene.','Las flores guardadas con gulupa llegan marchitas por el etileno.')},
  logger:{st:9,t:P2('Without the temperature record the claim cannot be proved.','Sin el registro de temperatura no se puede probar el reclamo.')},
  badLot:{st:9,t:P2('A lot over the rejection number reaches the buyer: quality claim.','Un lote sobre el número de rechazo llega al comprador: reclamo de calidad.')},
- goodLot:{st:5,t:P2('A lot that complied was held: the booking is lost and repacking is paid.','Se retuvo un lote que cumplía: se pierde la reserva y se paga reempaque.')},
+ goodLot:{st:5,t:P2('A lot that complied was held: a second inspection is paid and the shipment loses time.','Se retuvo un lote que cumplía: se paga otra inspección y el envío pierde tiempo.')},
  dry:{st:9,t:P2('Dry goods stored in the wrong conditions reach the buyer with condensation or heat damage.','La mercancía seca guardada en malas condiciones llega al comprador con condensación o daño por calor.')},
  boxWeight:{st:7,t:P2('The weights printed on the boxes do not match the scale: the terminal weighs the cargo again.','Los pesos impresos en las cajas no cuadran con la báscula: la terminal vuelve a pesar la carga.')},
  sampling:{st:9,t:P2('The inspection record does not match the sampling plan: if the buyer claims, we cannot defend the result.','El registro de inspección no cuadra con el plan de muestreo: si el comprador reclama, no podemos defender el resultado.')},

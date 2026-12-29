@@ -337,7 +337,7 @@ export function seal(){const S=st();if(S.stamping||!S.c)return;S.stamping=true;t
  C.best=Math.max(C.best,g.score);C.runs.push({d:today(),mode:S.mode,sc:g.score,pr:S.c.product.id,m:g.miss,secs:S.secs,hints:S.ui.hints|0,eh:S.ans.emailHelp?1:0});if(C.runs.length>200)C.runs=C.runs.slice(-200);
  S.guided=!!S.tour;if(S.tour){C.induct=today();C.idx=Math.max(C.idx,1);endTour(S)}
  S.newBadges=awardBadges(C,S,g);if(S.mode==='chain'){/* the market chosen in stage 0 travels on to the sales desk */
-  C.lastHandoff={...g.handoff,market0:(C.s00&&C.s00.lastHandoff&&C.s00.lastHandoff.market)||null};keepHandoff(C,1,C.lastHandoff);carryLater(C,1,g.later.map(x=>({k:x.id,st:x.st,t:x.t})))}saveG();
+  C.lastHandoff={...g.handoff,market0:(C.s00&&C.s00.lastHandoff&&C.s00.lastHandoff.market)||null};keepHandoff(C,1,C.lastHandoff);delete C.freshFrom;carryLater(C,1,g.later.map(x=>({k:x.id,st:x.st,t:x.t})))}saveG();
  setTimeout(()=>{o.remove();S.stamping=false;S.screen='result';render();window.scrollTo(0,0)},store.RM?350:1100)}
 /* badges of the trade (saved apart from the story) */
 export const BADGES0={perfect:['Perfect file','Expediente perfecto','100 points in one case','100 puntos en un caso'],eagle:['Eagle eye','Ojo de águila','Found every problem, no false alarms (2 or more problems)','Encontró todos los problemas sin falsas alarmas (2 o más)'],
