@@ -91,7 +91,7 @@ function occurrences(c,t,doc,f){const T=truth(c)[doc][f],W=((c.wrong||{})[doc]||
  return {right:figs.filter(x=>Math.abs(x.v-want)<=tol).map(x=>x.at),old:figs.filter(x=>was.some(v=>Math.abs(x.v-v)<=tol)).map(x=>x.at)}}
 function partsFor(c,t,es,k){const [doc,f]=k.split('.'),F=FIELD4[f],{right,old}=occurrences(c,t,doc,f),other=(f==='gross'?FIELD4.net:f==='net'?FIELD4.gross:null);
  const neg=es?/\bno( es| son| seria| (debe|deberia|deben|deberian|tiene que|tendria que) (ser|decir|estar en|estar))?\s*(usd )?$/:/\bnot( be| to| to be| read| say)?\s*(usd )?$/;
- const leads=es?/(\ba|\bpor|\bes|\bson|\ben|\bcomo|(debe|deberia|deben|deberian|tiene que|tendria que|ha de) (ser|decir|estar en|estar|figurar|aparecer|quedar en|quedar|leerse|ir)|\bseria|sea de|\b(lista de empaque|nuestra lista|la carga|pesamos|pesa)( (tiene|dice|muestra|pesa|pesan))?|:)\s*((el|la) )?((aero)?puerto de )?(usd )?$/:/(\bto|\bbe|\bread|\bshow|\bsay|\bis|\bare|\bas|\b(replace|substitute|change|swap|correct|amend)\b.*\b(with|for|by)|\b(packing list|list|cargo|we|pallets|warehouse|scale) (has|have|shows?|says?|reads?|weighs?|weighed)|:)\s*(now )?(the )?((air)?port of )?(usd )?$/;
+ const leads=es?/(\ba|\bpor|\bes|\bson|\ben|\bcomo|(debe|deberia|deben|deberian|tiene que|tendria que|ha de) (ser|decir|estar en|estar|figurar|aparecer|quedar en|quedar|leerse|ir)|\bseria|\bsino|debia ser|debio ser|sea de|\b(lista de empaque|nuestra lista|la carga|pesamos|pesa)( (tiene|dice|muestra|pesa|pesan))?|:)\s*((el|la) )?((aero)?puerto de )?(usd )?$/:/(\bto|\bbe|should have been|\bread|\bshow|\bsay|\bis|\bare|\bas|\b(replace|substitute|change|swap|correct|amend)\b.*\b(with|for|by)|\b(packing list|list|cargo|we|pallets|warehouse|scale) (has|have|shows?|says?|reads?|weighs?|weighed)|:)\s*(now )?(the )?((air)?port of )?(usd )?$/;
  const unit='(?:\\s*(?:kgs?|kilos?|kilograms?|kilogramos?|usd|boxes|cajas|bags|sacos|pallets|estibas))?';
  const instead=new RegExp(`^${unit}\\s*,?\\s*(instead of|rather than|and not|not\\b|en vez de|en lugar de|y no|no\\b)`);
  const wrongSaid=new RegExp(`^${unit}(\\s+(on|in|of|en|de) [a-z0-9\\s/'-]{0,40}?)?\\s+(is|looks|seems|esta|es)\\s+(wrong|incorrect|a mistake|mal\\b|errad|equivocad|incorrect)`);
@@ -145,7 +145,7 @@ export function grade4(c,a){const X=expected4(c),items=[],miss=new Set(),later=n
  const f=num(a.freight),i=num(a.ins),fz=v=>!Number.isFinite(v)||v===0;
  add('inv','split','split',5,5,X.split?near(f,X.freight,1)&&near(num(a.goods),X.goods,1)&&(hasI(c.pi.term)?near(i,X.ins,1):fz(i)):Number.isFinite(t)&&fz(f)&&fz(i),{got:[a.freight,a.ins,a.goods].some(v=>String(v??'').trim())?`${a.freight||'—'} / ${a.ins||'—'} / ${a.goods||'—'}`:'—'});
  /* 2 · proof of origin */
- add('origin','origin','origin',15,15,originOk4(c,a.origin),{got:a.origin,...(X.origin==='none'&&a.origin&&a.origin!=='none'?{why:'originNone',lat:'originNone'}:{})});
+ add('origin','origin','origin',15,15,originOk4(c,a.origin),{got:a.origin,...(X.origin==='none'&&a.origin&&a.origin!=='none'?{why:'originNone',lat:'originNone'}:c.dest!=='jp'&&/^(coffee|cosmetic)$/.test(c.product)?{why:'originPolicy',lat:'originPolicy'}:{})});
  /* 3 · review of the third-party drafts: each real difference found (7) and corrected with the right value (4); false alarms cost */
  const flags=Object.keys(a.flags||{}).filter(k=>a.flags[k]),fx=a.fix||{};
  const sh=share4(X.errs.length),fa=flags.filter(k=>!X.errs.includes(k)),room=39-sh.reduce((x,[f,p])=>x+f+p,0);

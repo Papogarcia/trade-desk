@@ -195,3 +195,8 @@ test('ronda 4: pedir una prueba que no aplica en Japón no habla de arancel plen
  for(const v of ['debería ser','debería decir','debe estar en','tiene que ser','sería'])expect(noteOk(c,`En ${d} el peso bruto dice ${w} kg pero ${v} ${g} kg. Por favor corrijan antes de emitir el definitivo.`,'es'),v).toBe(true);
  expect(noteOk(c,`En ${d} el peso bruto dice ${g} kg pero debería ser ${w} kg. Por favor corrijan antes de emitir el definitivo.`,'es')).toBe(false);
  expect(noteOk(c,`En ${d} el peso bruto no debería ser ${g} kg sino ${w} kg. Por favor corrijan antes de emitir el definitivo.`,'es')).toBe(false)});
+test('ronda 5: el café con acuerdo vigente enviado sin prueba no habla de arancel pleno; «no debe ser W sino V» vale',()=>{let n=0;
+ for(let i=0;i<1500;i++){const c=genCase4(i+1,i%6,B);if(!['coffee','cosmetic'].includes(c.product)||c.dest==='jp')continue;n++;for(const v of ['none','gsp','']){const a=perfect4(c);a.origin=v;const g=grade4(c,a);expect(g.items.find(x=>x.id==='origin').why).toBe('originPolicy');expect(g.later).not.toContain('origin')}}
+ expect(n).toBeGreaterThan(100);const c=full(),g=truth(c).awb.gross,w=c.pl.gross,d=c.mode==='air'?'la guía aérea':'el conocimiento de embarque';
+ expect(noteOk(c,`En ${d} el peso bruto no debe ser ${w} kg sino ${g} kg. Corrijan antes de emitir el definitivo.`,'es')).toBe(true);
+ expect(noteOk(c,`En ${d} el peso bruto no debe ser ${g} kg sino ${w} kg. Corrijan antes de emitir el definitivo.`,'es')).toBe(false)});
