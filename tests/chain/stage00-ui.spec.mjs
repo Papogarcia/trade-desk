@@ -16,7 +16,7 @@ test('primer día de la etapa 0: la inducción explica cada parte, el estudiante
  for(let i=1;i<=4;i++){await stepIs(page,i);await nx()}
  await stepIs(page,5);await go('[data-app="mail"]');await go('[data-mail="brief"]');
  await stepIs(page,6);await expect(page.locator('.dkRead')).toContainText('18,000');await nx();
- const {c,X,q}=await caseInfo(page);expect(X.ready).toBe('yes');expect(c.valid).toBe('us');
+ const {c,X,q}=await caseInfo(page);expect(X.ready).toBe('yes');expect(c.valid).toBe('ca');
  await stepIs(page,7);await go('[data-obj="folder"]');
  /* a wrong box shows the warning and keeps the step */
  const f0=c.internal[0];await go(`[data-fx="${f0}"]`);await go(`.dkPop [data-q="${q[f0]==='F'?'D':'F'}"]`);await expect(page.locator('.tWarn')).toBeVisible();
@@ -81,7 +81,7 @@ test('la etapa 0 sigue a la etapa 1 en «Jugar la cadena»',async({page},ti)=>{t
  const e=await openGame(page,{storage:store()});await openChain(page,tap(page,false));
  await page.locator('#mChain').click();await page.locator('.modal button').first().click();
  const ans=await page.evaluate(()=>{const S=window.__td.chainState();S.ans=window.__td.s00.perfect(S.c,'en');S.ui.seen.brief=true;return window.__td.s00.expected(S.c)});
- expect(ans.market).toBe('us');await page.evaluate(()=>window.__td.render());await page.locator('#seal').click();
+ expect(['ca','uk']).toContain(ans.market);await page.evaluate(()=>window.__td.render());await page.locator('#seal').click();
  await expect(page.locator('.z-score .z-big')).toHaveText('100',{timeout:6000});await expect(page.locator('body')).toContainText(/pasa a la etapa 1|goes on to stage 1/);
  await page.locator('#czNextSt').click();await expect(page.locator('.dkPlaque .role b')).toContainText(/comercio exterior|Foreign Trade/i,{timeout:6000});
  expect(e).toEqual([])});

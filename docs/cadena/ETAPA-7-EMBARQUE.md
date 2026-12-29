@@ -30,7 +30,7 @@ Documento de transporte (número, tipo, consignatario, fecha de embarque, origin
 ## Errores típicos y lo que cuestan
 | Error | Consecuencia creíble más adelante |
 |---|---|
-| Embarcar carga retenida o sin autorización | Infracción aduanera; la carga se devuelve (etapa 9). |
+| Embarcar carga retenida o sin autorización | Infracción aduanera (Ley 2586 de 2026; artículo exacto **pendiente de validación**); en el juego la carga se baja y pierde la salida (estimado del juego). |
 | Consignar la guía al comprador cuando hay carta de crédito a la orden del banco | El banco rechaza los documentos por discrepancia (etapa 8). |
 | Flete «al cobro» en CPT/CIP o «prepagado» en FCA | Cobro doble o carga detenida en destino (etapas 8 y 9). |
 | B/L negociable para una cuenta abierta | El comprador no puede retirar la carga sin los originales (etapa 9). |
@@ -46,7 +46,15 @@ Documento de transporte (número, tipo, consignatario, fecha de embarque, origin
 | T5 | UNCTAD / UN/CEFACT, Recomendación 12 (conocimientos negociables emitidos en juego de originales; sea waybill no negociable con consignatario nombrado). https://digitallibrary.un.org/record/267006/files/%5BE_ECE_%5DTRADE_CEFACT_1999_12-EN.pdf | B/L y originales |
 | T6 | Práctica del oficio (recepción, rótulos, precinto) — **estimado del juego, pendiente de validación**. | Recepción |
 | T7 | ICC, Incoterms® 2020 (misma fuente de las etapas 2 y 5): en CPT y CIP el vendedor contrata y paga el transporte principal; en FCA, el comprador. | Prepagado / al cobro |
+| T8 | Ley 2586 de 2026, régimen sancionatorio y de decomiso aduanero. Rige desde el 19 de junio de 2026 y deroga el Decreto Ley 920 de 2023 (art. 114). https://normograma.dian.gov.co/dian/compilacion/docs/ley_2586_2026.htm | Infracciones |
 
-## A verificar antes de programar
-- Consignatario de la guía aérea cuando hay carta de crédito (práctica: consignar al banco emisor) — confirmar con UCP 600 art. 23 o una fuente bancaria.
-- Plazo de presentación de la DEX después de la certificación.
+## Dudas resueltas (28 dic. 2026, según el informe de correcciones; falta la validación de un experto)
+- **¿Desde cuándo corren las 24 horas del manifiesto?** Desde el embarque, que incluye el cargue y también la salida del puerto o aeropuerto (Resolución 46 de 2019, art. 398, par. 2, citado en el Oficio 30378 de 2019).
+- **Plazo de la DEX tras la certificación:** con datos provisionales, tres meses desde el embarque (Decreto 1165 de 2019, art. 365). Con datos definitivos no se encontró un plazo único: no ponerlo como regla.
+- **Régimen sancionatorio:** se cita la Ley 2586 de 2026, nunca el Decreto Ley 920 de 2023 (derogado). El artículo de Analdex de 2023 se retiró como fuente.
+
+## A verificar antes de programar (pendiente de validación)
+- Qué artículo de la Ley 2586 de 2026 corresponde a cada infracción de la etapa (los artículos no son los mismos del decreto derogado).
+- Consignatario de la guía aérea cuando hay carta de crédito: no se encontró una fuente que lo cierre.
+- La tolerancia de báscula de 1 % (estimado del juego).
+- Si ya es definitivo el proyecto de la DIAN de septiembre de 2026 que modifica la Resolución 46 de 2019.

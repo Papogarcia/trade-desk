@@ -7,7 +7,7 @@ import {go} from './router.js';
 import {modal,phone} from './modals.js';
 /* ================= HELP: NEXT STEP, HINTS, MEANINGS, HOW TO PLAY ================= */
 export const EASY_ERR=['qty','gross','dest','pieces','consignee','math'];
-export const DOCN={sum:['order summary','order summary'],inv:['commercial invoice','factura comercial (commercial invoice)'],pl:['packing list','lista de empaque (packing list)'],awb:['air waybill (AWB)','guía aérea (AWB)'],dex:['export declaration (DEX)','declaración de exportación (DEX)']};
+export const DOCN={sum:['order summary','order summary'],inv:['commercial invoice','factura comercial (commercial invoice)'],pl:['packing list','lista de empaque (packing list)'],awb:['air waybill (AWB)','guía aérea (AWB)'],dex:['draft for DIAN (SAE → DEX)','borrador para la DIAN (SAE → DEX)']};
 export function l2Day(){return store.S.day-(store.S.l2Start??store.S.day)+1}
 export function step2Text(s){const f=s.form||{};
  if(!f.ch)return L('<b>1/4</b> Read the email and work out the <b>chargeable weight</b>: the higher of gross and volumetric (L×W×H ÷ 6000 per box), rounded up to the next 0.5 kg. Type it in the form.','<b>1/4</b> Lee el correo y calcula el <b>peso cobrable</b>: el mayor entre el bruto y el volumétrico (L×A×H ÷ 6000 por caja), redondeado al siguiente 0,5 kg. Escríbelo en el formulario.');

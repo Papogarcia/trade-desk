@@ -69,7 +69,7 @@ export const REVGEN={
 };
 /* official source for each rule (V5.1) */
 export const SRC={
- qty:['DIAN, Decree 1165 of 2019: invoice and packing list are supporting documents and must agree.','DIAN, Decreto 1165 de 2019: factura y lista de empaque son documentos soporte y deben coincidir.'],
+ qty:['Trade practice: the invoice and the packing list describe the same cargo. Decree 1165 of 2019 (art. 349) requires keeping the document that proves the transaction.','Control del oficio: la factura y la lista de empaque describen la misma carga. El Decreto 1165 de 2019 (art. 349) exige conservar el documento que acredita la operación.'],
  gross:['IATA Resolution 600a (Air Waybill): weight must match the cargo tendered.','IATA, Resolución 600a (guía aérea): el peso debe coincidir con la carga entregada.'],
  pieces:['IATA Resolution 600a (Air Waybill): number of pieces as tendered.','IATA, Resolución 600a (guía aérea): número de piezas tal como se entregan.'],
  charge:['IATA TACT Rules: volume divisor 6,000 cm³/kg; charge on the higher weight.','IATA, reglas TACT: divisor volumétrico 6.000 cm³/kg; se cobra el peso mayor.'],
@@ -78,10 +78,10 @@ export const SRC={
  cipins:['ICC, Incoterms® 2020: CIP requires Institute Cargo Clauses (A), at least 110%.','CCI, Incoterms® 2020: CIP exige cobertura Institute Cargo Clauses (A), mínimo 110 %.'],
  dexfob:['DIAN, Form 600 (Export Declaration), box «Valor FOB US$»; Decree 1165 of 2019.','DIAN, Formulario 600 (Declaración de Exportación), casilla «Valor FOB US$»; Decreto 1165 de 2019.'],
  hs:['Colombian Customs Tariff, Decree 1881 of 2021 (WCO Harmonized System), heading 06.03.','Arancel de Aduanas, Decreto 1881 de 2021 (Sistema Armonizado de la OMA), partida 06.03.'],
- math:['DIAN, Decree 1165 of 2019: the commercial invoice supports the declared value.','DIAN, Decreto 1165 de 2019: la factura comercial soporta el valor declarado.'],
+ math:['Decree 1165 of 2019, art. 349: the document that proves the export transaction is kept; here, the commercial invoice.','Decreto 1165 de 2019, art. 349: se conserva el documento que acredita la operación de exportación; aquí, la factura comercial.'],
  consignee:['IATA Resolution 600a (Air Waybill): consignee as named by the shipper.','IATA, Resolución 600a (guía aérea): consignatario indicado por el embarcador.'],
  dest:['IATA Resolution 600a (Air Waybill): airport of destination.','IATA, Resolución 600a (guía aérea): aeropuerto de destino.'],
- cold:['IATA Perishable Cargo Regulations (PCR), chapter 12: cut flowers.','IATA, Regulaciones de Carga Perecedera (PCR), capítulo 12: flores cortadas.'],
+ cold:['IATA, Perishable Cargo Regulations (PCR), current edition: perishable cargo, cut flowers.','IATA, Perishable Cargo Regulations (PCR), edición vigente: carga perecedera, flores cortadas.'],
  cap:['Airline booking conditions: only confirmed space flies (airlines in the game are fictional).','Condiciones de reserva de la aerolínea: solo vuela el espacio confirmado (aerolíneas ficticias).'],
  late:['Sales contract: delivery time agreed with the buyer.','Contrato de compraventa: hora de entrega acordada con el comprador.'],
  cut:['Airline booking conditions: cargo must be delivered before the cut-off.','Condiciones de reserva de la aerolínea: la carga se entrega antes del corte.']

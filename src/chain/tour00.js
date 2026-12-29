@@ -1,5 +1,5 @@
 /* Cadena exportadora · Etapa 0 — la inducción («primer día»), con el mismo motor de la etapa 1 (tour0.js).
-   Juan presenta cada parte del puesto sobre un caso fijo (primer mercado directo; EE. UU. es el que cumple).
+   Juan presenta cada parte del puesto sobre un caso fijo (primer mercado directo; Canadá es el que cumple: EE. UU. cobra 12,5 % adicional).
    En los pasos de «mirar» se pulsa «Entendido»; en los de «hacer» el estudiante hace la acción y el paso avanza solo. */
 import {store} from '../core/store.js';
 import {MARKETS00,INTERNAL00,EXTERNAL00,GOALS00} from './stage00/data.js';

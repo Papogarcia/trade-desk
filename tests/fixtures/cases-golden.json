@@ -6,7 +6,7 @@
     "name": "Fresh cut carnations",
     "bot": "Dianthus caryophyllus",
     "hs": "0603.12",
-    "hs10": "0603.12.00.00",
+    "hs10": "0603.12.90.00",
     "len": "standard grade",
     "vars": [
      [
@@ -160,7 +160,7 @@
     "awb.hs": "HS 0603.12",
     "awb.dvc": "11,358.00",
     "dex.exporter": "Sabana Petals S.A.S., NIT 901.234.567-1",
-    "dex.hs": "0603.12.00.00",
+    "dex.hs": "0603.12.90.00",
     "dex.dest": "United States of America",
     "dex.mode": "Air (4)",
     "dex.boxes": "80 boxes",
@@ -178,7 +178,7 @@
     "name": "Fresh cut carnations",
     "bot": "Dianthus caryophyllus",
     "hs": "0603.12",
-    "hs10": "0603.12.00.00",
+    "hs10": "0603.12.90.00",
     "len": "standard grade",
     "vars": [
      [
@@ -351,7 +351,7 @@
     "awb.hs": "HS 0603.12",
     "awb.dvc": "11,309.49",
     "dex.exporter": "Sabana Petals S.A.S., NIT 901.234.567-1",
-    "dex.hs": "0603.12.00.00",
+    "dex.hs": "0603.12.90.00",
     "dex.dest": "United States of America",
     "dex.mode": "Air (4)",
     "dex.boxes": "77 boxes",
@@ -396,7 +396,7 @@
     "name": "Fresh cut hydrangeas",
     "bot": "Hydrangea macrophylla",
     "hs": "0603.19",
-    "hs10": "0603.19.90.00",
+    "hs10": "0603.19.90.10",
     "len": "select grade",
     "vars": [
      [
@@ -527,7 +527,7 @@
     "awb.hs": "HS 0603.19",
     "awb.dvc": "4,628.38",
     "dex.exporter": "Andes Bloom Export S.A.S., NIT 900.123.456-7",
-    "dex.hs": "0603.19.90.00",
+    "dex.hs": "0603.19.90.10",
     "dex.dest": "United States of America",
     "dex.mode": "Air (4)",
     "dex.boxes": "50 boxes",
@@ -545,7 +545,7 @@
     "name": "Fresh cut carnations",
     "bot": "Dianthus caryophyllus",
     "hs": "0603.12",
-    "hs10": "0603.12.00.00",
+    "hs10": "0603.12.90.00",
     "len": "standard grade",
     "vars": [
      [
@@ -718,7 +718,7 @@
     "awb.hs": "HS 0603.12",
     "awb.dvc": "12,935.40",
     "dex.exporter": "Andes Bloom Export S.A.S., NIT 900.123.456-7",
-    "dex.hs": "0603.12.00.00",
+    "dex.hs": "0603.12.90.00",
     "dex.dest": "United States of America",
     "dex.mode": "Air (4)",
     "dex.boxes": "92 boxes",
@@ -790,7 +790,7 @@
     "name": "Fresh cut carnations",
     "bot": "Dianthus caryophyllus",
     "hs": "0603.12",
-    "hs10": "0603.12.00.00",
+    "hs10": "0603.12.90.00",
     "len": "standard grade",
     "vars": [
      [
@@ -925,7 +925,7 @@
     "awb.hs": "HS 0603.12",
     "awb.dvc": "4,997.69",
     "dex.exporter": "Oriente Flowers S.A.S., NIT 900.765.432-5",
-    "dex.hs": "0603.12.00.00",
+    "dex.hs": "0603.12.90.00",
     "dex.dest": "United States of America",
     "dex.mode": "Air (4)",
     "dex.boxes": "38 boxes",
@@ -1668,7 +1668,7 @@
     "name": "Fresh cut hydrangeas",
     "bot": "Hydrangea macrophylla",
     "hs": "0603.19",
-    "hs10": "0603.19.90.00",
+    "hs10": "0603.19.90.10",
     "len": "select grade",
     "vars": [
      [
@@ -1818,7 +1818,7 @@
     "awb.hs": "HS 0603.19",
     "awb.dvc": "7,291.80",
     "dex.exporter": "Andes Bloom Export S.A.S., NIT 900.123.456-7",
-    "dex.hs": "0603.19.90.00",
+    "dex.hs": "0603.19.90.10",
     "dex.dest": "United States of America",
     "dex.mode": "Air (4)",
     "dex.boxes": "77 boxes",
@@ -2270,7 +2270,7 @@
     "name": "Fresh cut hydrangeas",
     "bot": "Hydrangea macrophylla",
     "hs": "0603.19",
-    "hs10": "0603.19.90.00",
+    "hs10": "0603.19.90.10",
     "len": "select grade",
     "vars": [
      [
@@ -2420,7 +2420,7 @@
     "awb.hs": "HS 0603.19",
     "awb.dvc": "6,065.37",
     "dex.exporter": "Andes Bloom Export S.A.S., NIT 900.123.456-7",
-    "dex.hs": "0603.19.90.00",
+    "dex.hs": "0603.19.90.10",
     "dex.dest": "United States of America",
     "dex.mode": "Air (4)",
     "dex.boxes": "64 boxes",
@@ -2920,7 +2920,7 @@
     "name": "Fresh cut carnations",
     "bot": "Dianthus caryophyllus",
     "hs": "0603.12",
-    "hs10": "0603.12.00.00",
+    "hs10": "0603.12.90.00",
     "len": "standard grade",
     "vars": [
      [
@@ -3055,7 +3055,7 @@
     "awb.hs": "HS 0603.12",
     "awb.dvc": "6,029.40",
     "dex.exporter": "Sabana Petals S.A.S., NIT 901.234.567-1",
-    "dex.hs": "0603.12.00.00",
+    "dex.hs": "0603.12.90.00",
     "dex.dest": "United States of America",
     "dex.mode": "Air (4)",
     "dex.boxes": "44 boxes",
@@ -3128,7 +3128,7 @@
     "name": "Fresh cut carnations",
     "bot": "Dianthus caryophyllus",
     "hs": "0603.12",
-    "hs10": "0603.12.00.00",
+    "hs10": "0603.12.90.00",
     "len": "standard grade",
     "vars": [
      [
@@ -3301,7 +3301,7 @@
     "awb.hs": "HS 0603.11",
     "awb.dvc": "15,741.40",
     "dex.exporter": "Sabana Petals S.A.S., NIT 901.234.567-1",
-    "dex.hs": "0603.12.00.00",
+    "dex.hs": "0603.12.90.00",
     "dex.dest": "United States of America",
     "dex.mode": "Air (4)",
     "dex.boxes": "104 boxes",
@@ -3346,7 +3346,7 @@
     "name": "Fresh cut hydrangeas",
     "bot": "Hydrangea macrophylla",
     "hs": "0603.19",
-    "hs10": "0603.19.90.00",
+    "hs10": "0603.19.90.10",
     "len": "select grade",
     "vars": [
      [
@@ -3477,7 +3477,7 @@
     "awb.hs": "HS 0603.19",
     "awb.dvc": "6,442.40",
     "dex.exporter": "Andes Bloom Export S.A.S., NIT 900.123.456-7",
-    "dex.hs": "0603.19.90.00",
+    "dex.hs": "0603.19.90.10",
     "dex.dest": "United States of America",
     "dex.mode": "Air (4)",
     "dex.boxes": "68 boxes",
@@ -3726,7 +3726,7 @@
     "name": "Fresh cut carnations",
     "bot": "Dianthus caryophyllus",
     "hs": "0603.12",
-    "hs10": "0603.12.00.00",
+    "hs10": "0603.12.90.00",
     "len": "standard grade",
     "vars": [
      [
@@ -3861,7 +3861,7 @@
     "awb.hs": "HS 0603.12",
     "awb.dvc": "7,057.72",
     "dex.exporter": "Tocancipa Gardens S.A.S., NIT 901.555.010-3",
-    "dex.hs": "0603.12.00.00",
+    "dex.hs": "0603.12.90.00",
     "dex.dest": "United States of America",
     "dex.mode": "Air (4)",
     "dex.boxes": "48 boxes",
@@ -3932,7 +3932,7 @@
     "name": "Fresh cut hydrangeas",
     "bot": "Hydrangea macrophylla",
     "hs": "0603.19",
-    "hs10": "0603.19.90.00",
+    "hs10": "0603.19.90.10",
     "len": "select grade",
     "vars": [
      [
@@ -4063,7 +4063,7 @@
     "awb.hs": "HS 0603.19",
     "awb.dvc": "952.00",
     "dex.exporter": "Andes Bloom Export S.A.S., NIT 900.123.456-7",
-    "dex.hs": "0603.19.90.00",
+    "dex.hs": "0603.19.90.10",
     "dex.dest": "United States of America",
     "dex.mode": "Air (4)",
     "dex.boxes": "25 boxes",
@@ -4352,7 +4352,7 @@
     "name": "Fresh cut carnations",
     "bot": "Dianthus caryophyllus",
     "hs": "0603.12",
-    "hs10": "0603.12.00.00",
+    "hs10": "0603.12.90.00",
     "len": "standard grade",
     "vars": [
      [
@@ -4487,7 +4487,7 @@
     "awb.hs": "HS 0603.12",
     "awb.dvc": "5,400.00",
     "dex.exporter": "Oriente Flowers S.A.S., NIT 900.765.432-5",
-    "dex.hs": "0603.12.00.00",
+    "dex.hs": "0603.12.90.00",
     "dex.dest": "United States of America",
     "dex.mode": "Air (4)",
     "dex.boxes": "56 boxes",
@@ -4741,7 +4741,7 @@
     "name": "Fresh cut hydrangeas",
     "bot": "Hydrangea macrophylla",
     "hs": "0603.19",
-    "hs10": "0603.19.90.00",
+    "hs10": "0603.19.90.10",
     "len": "select grade",
     "vars": [
      [
@@ -4965,7 +4965,7 @@
     "name": "Fresh cut carnations",
     "bot": "Dianthus caryophyllus",
     "hs": "0603.12",
-    "hs10": "0603.12.00.00",
+    "hs10": "0603.12.90.00",
     "len": "standard grade",
     "vars": [
      [
@@ -5193,7 +5193,7 @@
     "name": "Fresh cut carnations",
     "bot": "Dianthus caryophyllus",
     "hs": "0603.12",
-    "hs10": "0603.12.00.00",
+    "hs10": "0603.12.90.00",
     "len": "standard grade",
     "vars": [
      [
@@ -5953,7 +5953,7 @@
     "name": "Fresh cut carnations",
     "bot": "Dianthus caryophyllus",
     "hs": "0603.12",
-    "hs10": "0603.12.00.00",
+    "hs10": "0603.12.90.00",
     "len": "standard grade",
     "vars": [
      [
@@ -6082,7 +6082,7 @@
     "name": "Fresh cut hydrangeas",
     "bot": "Hydrangea macrophylla",
     "hs": "0603.19",
-    "hs10": "0603.19.90.00",
+    "hs10": "0603.19.90.10",
     "len": "select grade",
     "vars": [
      [

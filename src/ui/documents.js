@@ -5,7 +5,7 @@ import {L,TL,es} from '../i18n/i18n.js';
 import {APT} from '../data/trade.js';
 import {MTITLE} from './views/shift.js';
 export const F=(d,id,fl)=>`<span class="f ${fl.includes(id)?'fl':''}" data-f="${id}" tabindex="0" role="button">${esc(d[id])}</span>`;
-export const PTITLE={sum:'Order summary',inv:'Commercial invoice',pl:'Packing list',awb:'Air waybill',dex:'Export declaration (DEX)'};
+export const PTITLE={sum:'Order summary',inv:'Commercial invoice',pl:'Packing list',awb:'Air waybill',dex:'Draft for DIAN (SAE → DEX)'};
 export function body(id,c,fl){const d=c.d;
  if(id==='sum')return `<table class="kv">
  <tr><th>${TL('Order / PO')}</th><td>${c.order} / ${c.po}</td></tr><tr data-k="exporter"><th>${TL('Exporter')}</th><td>${esc(c.ex.n)}, ${esc(c.ex.city)}</td></tr>

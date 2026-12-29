@@ -25,7 +25,7 @@ import {showMean} from '../help.js';
 import {deskItems,deskStamps,fitDesk,shelfHTML} from '../../scene/items.js';
 import {deskProps} from '../../scene/booth.js';
 /* ================= SHIFT VIEW ================= */
-export const MTITLE={sum:['ORDER SUMMARY','Resumen'],inv:['INVOICE','Factura'],pl:['PACKING LIST','Lista de empaque'],awb:['AIR WAYBILL','Guía aérea'],dex:['DEX','Declaración'],};
+export const MTITLE={sum:['ORDER SUMMARY','Resumen'],inv:['INVOICE','Factura'],pl:['PACKING LIST','Lista de empaque'],awb:['AIR WAYBILL','Guía aérea'],dex:['DRAFT FOR DIAN','Borrador (SAE → DEX)'],};
 export const MINI=.26,miniPos=id=>{const sf=$('#surf'),H=sf?sf.clientHeight:640,g=Math.max(70,Math.min(112,(H-220)/4));return [14,10+PAPERS.indexOf(id)*g]};
 export function defaultPos(W){const sx=196,x0=sx+390*store.G.zoom+18;return {sum:[sx,14],inv:[x0,14],pl:[x0,14],awb:[x0,14],dex:[x0,14]}}
 export function isOpen(id){const s=store.S.cur;s.open=s.open||['sum'];return s.open.includes(id)}
@@ -195,12 +195,12 @@ export function repaint(pid){const s=store.S.cur,c=s.cases[s.i];
  if($('#surf')){const el=$('#surf').querySelector(`.paper[data-p="${pid}"]`);const tmp=document.createElement('div');tmp.innerHTML=paperHTML(pid,c,s.flags);const nw=tmp.firstElementChild;
   nw.style.cssText=el.style.cssText;nw.className=el.className;el.replaceWith(nw);wirePaper(nw)}else paintStack();applyHL();flagInfo()}
 export function paintStack(){const s=store.S.cur,c=s.cases[s.i];
- $('#tabs').innerHTML=PAPERS.map(id=>{const n=s.flags.filter(f=>f.startsWith(id+'.')).length;const lab={sum:L('Summary','Resumen'),inv:L('Invoice','Factura'),pl:L('Packing list','Empaque'),awb:'AWB',dex:'DEX'}[id];return `<button class="${s.tab===id?'on':''}" data-t="${id}">${lab}${n?` <span class="cnt">${n}</span>`:''}</button>`}).join('');
+ $('#tabs').innerHTML=PAPERS.map(id=>{const n=s.flags.filter(f=>f.startsWith(id+'.')).length;const lab={sum:L('Summary','Resumen'),inv:L('Invoice','Factura'),pl:L('Packing list','Empaque'),awb:'AWB',dex:L('DIAN draft','Borrador DIAN')}[id];return `<button class="${s.tab===id?'on':''}" data-t="${id}">${lab}${n?` <span class="cnt">${n}</span>`:''}</button>`}).join('');
  $('#docArea').innerHTML=(s.tab!=='sum'?stripHTML(c):'')+paperHTML(s.tab,c,s.flags,true);{const st=$('#sumStrip'),hd=document.querySelector('header');if(st&&hd)st.style.top=hd.offsetHeight+'px';const sh=$('#ssH');if(sh)sh.onclick=()=>{store.G.strip=store.G.strip===false;saveG();paintStack()}}s.seen=s.seen||[];if(!s.seen.includes(s.tab))s.seen.push(s.tab);
  document.querySelectorAll('#tabs [data-t]').forEach(b=>b.onclick=()=>{if(s.tab!==b.dataset.t){A.paper();s.tab=b.dataset.t;paintStack()}});
  wireFlags($('#docArea'));applyHL();flagInfo()}
 export function flagInfo(){const s=store.S.cur,n=s.flags.length,el=$('#flagInfo');if(!el)return;
- let miss='',ms='';if(!$('#surf')){s.seen=s.seen||[];const m=PAPERS.filter(p=>p!=='sum'&&!s.seen.includes(p)).map(p=>({inv:L('Invoice','Factura'),pl:L('Packing list','Empaque'),awb:'AWB',dex:'DEX'})[p]);if(m.length){miss=' <span style="color:var(--gold)">'+L('Still to check: ','Te falta revisar: ')+m.join(', ')+'.</span>';ms=' <span style="color:var(--gold)">'+L('To check: ','Falta: ')+m.join(', ')+'</span>'}}
+ let miss='',ms='';if(!$('#surf')){s.seen=s.seen||[];const m=PAPERS.filter(p=>p!=='sum'&&!s.seen.includes(p)).map(p=>({inv:L('Invoice','Factura'),pl:L('Packing list','Empaque'),awb:'AWB',dex:L('DIAN draft','Borrador DIAN')})[p]);if(m.length){miss=' <span style="color:var(--gold)">'+L('Still to check: ','Te falta revisar: ')+m.join(', ')+'.</span>';ms=' <span style="color:var(--gold)">'+L('To check: ','Falta: ')+m.join(', ')+'</span>'}}
  const long=n?L(`${n} flagged. Finish checking the other papers, then stamp <b>REJECTED</b>.`,`Llevas ${n} marcado(s). Termina de revisar los demás papeles y luego sella <b>REJECTED</b>.`):L('Compare each paper with the green <b>order summary</b>. Tap any value that does not match. All good? Stamp <b>APPROVED</b>.','Compara cada papel con el <b>order summary</b> verde. Toca el valor que no coincida. ¿Todo bien? Sella <b>APPROVED</b>.');
  const short=n?L(`${n} flagged → check the rest, then <b>REJECTED</b>.`,`${n} marcado(s) → revisa el resto y sella <b>REJECTED</b>.`):L('Compare with the <b>summary</b>. Tap what doesn\'t match.','Compara con el <b>resumen</b>. Toca lo que no coincida.');
  el.innerHTML='<span class="nsl">'+L('What now?','¿Qué hago?')+'</span> <span class="nsLong">'+long+miss+'</span><span class="nsShort">'+short+ms+'</span>'}

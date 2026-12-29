@@ -12,7 +12,7 @@ import {sayBtn} from '../voice/speech.js';
 import {CHAIN_STAGES} from './stage0/data.js';
 import {fmtDate,fmtDateEs,addDays,rng} from './stage0/cases.js';
 import {PRODUCTS2,DESTS2,BUYERS2,PROFILES2,POLICY2,PAYMENTS2,PAY_ORDER2,TERMS2,SEA_ONLY,TERM_NAME,WANTS2,RULE2,WHY2,SRC2,RULE_SRC2,LATER2,KEEP2,LEAVE2,termsOk,payOk} from './stage02/data.js';
-import {MARKETS00} from './stage00/data.js';
+import {MARKETS00,dutyTxt} from './stage00/data.js';
 import {genCase2,tourCase2,demoCase2,prices,chargeable,shuf} from './stage02/cases.js';
 import {grade2,days as daysOf,ownSteps,ownOk,ownSentence,condOk,emptyAns2,expected2,perfect2,lines,agreed,MAX2,placeOk,prOf2,ownQuote,fixOk,pct,outcome} from './stage02/grade.js';
 import {LESSONS2,CONCEPTS2,GLOSS2,TIPS2,CALL2,rfqMail,counterMail,MAILKIT2,mailText2,reasons,reasonOrder,toneOrder,inheritText2} from './stage02/lessons.js';
@@ -159,8 +159,8 @@ function appMail(S){const u=S.ui,M=mails(S);
 
 function placeOpts(c){const D=DESTS2[c.dest];return [['',L('— choose the place —','— escoge el lugar —')],[c.mode==='air'?'bog':c.port,c.portName],...(c.mode==='sea'?[[c.port==='ctg'?'bun':'ctg',c.port==='ctg'?'Buenaventura (Colombia)':'Cartagena (Colombia)']]:[]),['dest',c.destPlace],['farm',`${L('Our plant','Nuestra planta')}, ${T(PR(c).origin)}`]]}
 /* what stage 0 chose and looked up: it never goes into the CIP price */
-function marketNote(c){const M=c.market0&&MARKETS00[c.market0];if(!M)return '';const same=c.market0===c.dest,pref=String(M.pref).replace('.',LG()==='es'?',':'.');
- return `<p class="kNote" id="mktNote">${L(`Stage 0: you chose <b>${M.name[0]}</b>; duty for Colombian roses there: ${pref}%.`,`Etapa 0: elegiste <b>${M.name[1]}</b>; arancel para la rosa colombiana allí: ${pref} %.`)} ${L('The buyer pays the import duty: it is not added to our price.','El arancel de importación lo paga el comprador: no se suma a nuestro precio (ni al CIP).')}${same?'':L(` This order is not for that market: it goes to ${esc(c.destPlace)}.`,` Este pedido no es para ese mercado: va a ${esc(c.destPlace)}.`)}</p>`}
+function marketNote(c){const M=c.market0&&MARKETS00[c.market0];if(!M)return '';const same=c.market0===c.dest,du=dutyTxt(M);
+ return `<p class="kNote" id="mktNote">${L(`Stage 0: you chose <b>${M.name[0]}</b>; duty for Colombian roses there: ${du[0]}.`,`Etapa 0: elegiste <b>${M.name[1]}</b>; arancel para la rosa colombiana allí: ${du[1]}.`)} ${L('The buyer pays the import duty: it is not added to our price.','El arancel de importación lo paga el comprador: no se suma a nuestro precio (ni al CIP).')}${same?'':L(` This order is not for that market: it goes to ${esc(c.destPlace)}.`,` Este pedido no es para ese mercado: va a ${esc(c.destPlace)}.`)}</p>`}
 function appSheet(S){const c=S.c,a=S.ans,p=PR(c),ch=p.box?chargeable(p,c.qty):null,need=lines(c).map(x=>x[0]),dep=c.upd&&a.upd?(c.upd.k==='inland'?['fca']:['frt','cpt','cip']):[],inp=(k,lab,step,hint)=>`<div class="qsRow${dep.includes(k)?' dep':''}" data-line="${k}"><span><span class="qsStep">${step}</span><b>${lab}</b>${hint?`<small>${hint}</small>`:''}<small class="ownD" id="own_${k}">${ownTxt(S,k)}</small>${dep.includes(k)?`<small class="depT">⟳ ${L('Depends on the rate that changed','Depende de la tarifa que cambió')}</small>`:''}</span><input class="kIn" id="in_${k}" data-k="${k}" inputmode="decimal" value="${esc(a[k])}" placeholder="0.00" aria-label="${esc(String(lab).replace(/<[^>]+>/g,''))}" ${S.demo?'readonly':''}></div>`;
  return `<div class="dkForm" style="padding:10px">
  <div class="kGrid2"><div><b>${DXp(p.name)}</b><br><span class="kNote">${c.qty} ${esc(T(p.unit))} · ${c.mode==='air'?'✈ '+L('air','aéreo'):'🚢 '+L('sea','marítimo')} · ${L('to','a')} ${esc(c.destPlace)}</span></div>

@@ -14,7 +14,7 @@ export const SRC00={
  dofa:P2('Strategic planning method (PCI, POAM, SWOT) used in Colombian export plans (EAFIT, USTA, UIS): strengths and weaknesses are internal; opportunities and threats are external.','Método de planeación estratégica (PCI, POAM, DOFA) usado en planes exportadores colombianos (EAFIT, USTA, UIS): fortalezas y debilidades son internas; oportunidades y amenazas, externas.'),
  cross:P2('Cross SWOT matrix: SO offensive, ST defensive, WO reorientation, WT survival strategies (Government of Mendoza, SWOT training, 2020; UGC).','Matriz DOFA cruzada: estrategias FO ofensivas, FA defensivas, DO de reorientación, DA de supervivencia (Gobierno de Mendoza, capacitación FODA, 2020; UGC).'),
  lang:P2('ICEX Export Potential Self-diagnosis: is there permanent communication capacity in the languages needed?','Autodiagnóstico de Potencial Exportador del ICEX: ¿hay capacidad de comunicación permanente en los idiomas necesarios?'),
- us:P2('Portafolio, 17 Dec 2026: the U.S. removed the 12.5% tariff on Colombian flowers; Colombia supplies about 60% of U.S. flower imports, Ecuador under 20%. U.S. general (MFN) duty on roses: 6.8% (USITC HTS).','Portafolio, 17 dic. 2026: EE. UU. eliminó el arancel de 12,5 % a las flores colombianas; Colombia aporta cerca del 60 % de las flores que importa EE. UU., Ecuador menos del 20 %. Arancel general (NMF) de EE. UU. para rosas: 6,8 % (USITC HTS).'),
+ us:P2('White House joint statement (16 Dec 2026), MinCIT and Thursd (22 Dec 2026): U.S.: 0% under the trade agreement (TPA), plus an additional 12.5% (Section 301) since 24 July 2026. On 16 December 2026 a deal was announced that would remove it for flowers; it is not in force yet. General (MFN) duty on roses: 6.8% (USITC HTS). Portafolio, 17 Dec 2026: Colombia supplies about 60% of U.S. flower imports, Ecuador under 20%. How the additional charge is shown in the official HTS: pending expert validation.','Declaración conjunta de la Casa Blanca (16 dic. 2026), MinCIT y Thursd (22 dic. 2026): EE. UU.: 0 % por el TLC, más 12,5 % adicional (sección 301) desde el 24 de julio de 2026. El 16 de diciembre de 2026 se anunció un acuerdo que lo quitaría para las flores; aún no está vigente. Arancel general (NMF) para rosas: 6,8 % (USITC HTS). Portafolio, 17 dic. 2026: Colombia aporta cerca del 60 % de las flores que importa EE. UU., Ecuador menos del 20 %. Cómo aparece el cargo adicional en el HTS oficial: pendiente de validación.'),
  ca:P2('Canada Border Services Agency, Customs Tariff 2027, chapter 6: 0603.11 roses, MFN 10.5%; COLT (Colombia): free.','Agencia de Fronteras de Canadá (CBSA), Arancel 2027, capítulo 6: 0603.11 rosas, NMF 10,5 %; COLT (Colombia): libre.'),
  uk:P2('GOV.UK, Andean Countries preferential tariff v1.8 (2025): Colombia, chapter 06 at 0.00%; UK Global Tariff for roses: 8%.','GOV.UK, Arancel preferencial países andinos v1.8 (2025): Colombia, capítulo 06 al 0,00 %; arancel general del Reino Unido para rosas: 8 %.'),
  eu:P2('EU–Colombia/Peru trade agreement, Annex I, EU schedule: 0603 11 00 roses, category 0 (duty-free from entry into force); EU general duty 8.5% (Jan–May, Nov–Dec) or 12% (Jun–Oct).','Acuerdo comercial UE–Colombia/Perú, Anexo I, lista de la UE: 0603 11 00 rosas, categoría 0 (libre desde la entrada en vigor); arancel general de la UE 8,5 % (ene.–may., nov.–dic.) o 12 % (jun.–oct.).'),
@@ -31,11 +31,12 @@ export const SRC00={
 };
 
 /* ---------- candidate markets (fresh cut roses, 0603.11) ----------
-   mfn: general duty (for the EU the low season rate; mfnHi the high season); pref: duty for Colombian roses today;
+   mfn: general duty (for the EU the low season rate; mfnHi the high season); pref: duty for Colombian roses under the agreement;
+   extra: an additional charge on top of it, a different collection (the U.S. Section 301 duty); chk: date this row was checked (24 Dec 2026 if missing);
    share: % of Colombian flower exports in 2025 (MinCIT; null = inside «others»); en: English is an official language */
 export const MARKETS00={
- us:{name:P2('United States','Estados Unidos'),city:'Miami',flag:'🇺🇸',mfn:6.8,pref:0,share:77,en:true,lang:P2('English','inglés'),
-  basis:P2('U.S.–Colombia agreement: the 12.5% charge was removed in Dec 2026','Acuerdo EE. UU.–Colombia: el cobro de 12,5 % se eliminó en dic. 2026'),src:'us'},
+ us:{name:P2('United States','Estados Unidos'),city:'Miami',flag:'🇺🇸',mfn:6.8,pref:0,extra:12.5,chk:'2026-12-28',share:77,en:true,lang:P2('English','inglés'),
+  basis:P2('0% under the TPA, plus an additional 12.5% (Section 301) since 24 July 2026; deal to remove it announced, not in force','0 % por el TLC, más 12,5 % adicional (sección 301) desde el 24 jul. 2026; acuerdo para quitarlo anunciado, aún no vigente'),src:'us'},
  ca:{name:P2('Canada','Canadá'),city:'Toronto',flag:'🇨🇦',mfn:10.5,pref:0,share:3,en:true,lang:P2('English and French','inglés y francés'),
   basis:P2('Canada–Colombia FTA (in force since 2011)','TLC Canadá–Colombia (vigente desde 2011)'),src:'ca'},
  uk:{name:P2('United Kingdom','Reino Unido'),city:'London',flag:'🇬🇧',mfn:8,pref:0,share:3,en:true,lang:P2('English','inglés'),
@@ -47,16 +48,21 @@ export const MARKETS00={
  ae:{name:P2('United Arab Emirates','Emiratos Árabes Unidos'),city:'Dubai',flag:'🇦🇪',mfn:5,pref:5,share:null,en:false,lang:P2('Arabic','árabe'),
   basis:P2('GCC common tariff, 5% of CIF value; CEPA signed in 2024, not yet in force','Arancel común del CCG, 5 % del valor CIF; CEPA firmado en 2024, aún no vigente'),src:'ae'}
 };
+/* what a Colombian rose really pays today: the duty under the agreement plus any additional charge */
+export const dutyNow=m=>Math.round((m.pref+(m.extra||0))*10)/10;
+export const chkOf=m=>m.chk||'2026-12-24';
+/* the same in words: «0% under the agreement + 12.5% additional» */
+export const dutyTxt=m=>m.extra?P2(`${m.pref}% under the trade agreement + ${m.extra}% additional (Section 301)`,`${m.pref} % por el TLC + ${String(m.extra).replace('.',',')} % adicional (sección 301)`):P2(`${m.pref}%`,`${String(m.pref).replace('.',',')} %`);
 export const MKT_ORDER=['us','ca','uk','nl','jp','ae'];
 
 /* ---------- the board's goal: criteria that leave exactly one valid market among the three candidates ---------- */
 export const GOALS00={
  first:{t:P2('First direct export market','Primer mercado de exportación directa'),
   crit:[P2('0% duty for Colombian roses today','Arancel 0 % para la rosa colombiana hoy'),P2('English is an official language there (the team will negotiate in English)','El inglés es idioma oficial allá (el equipo negociará en inglés)')],
-  ok:m=>m.pref===0&&m.en},
+  ok:m=>dutyNow(m)===0&&m.en},
  diversify:{t:P2('Diversify: a second market, not the U.S.','Diversificar: un segundo mercado, distinto de EE. UU.'),
   crit:[P2('Not the United States','Que no sea Estados Unidos'),P2('0% duty for Colombian roses today','Arancel 0 % para la rosa colombiana hoy'),P2('English is an official language there','El inglés es idioma oficial allá')],
-  ok:(m,id)=>id!=='us'&&m.pref===0&&m.en},
+  ok:(m,id)=>id!=='us'&&dutyNow(m)===0&&m.en},
  proven:{t:P2('A proven route: where Colombian flowers already go','Una ruta probada: a donde ya van las flores colombianas'),
   crit:[P2('Not the United States','Que no sea Estados Unidos'),P2('0% duty for Colombian roses today','Arancel 0 % para la rosa colombiana hoy'),P2('The largest share of Colombian flower exports in 2025 among the rest','La mayor participación en las exportaciones colombianas de flores de 2025 entre los demás')],
   ok:null /* decided by bestProven() */}
@@ -85,7 +91,7 @@ export const EXCLUSIVE00=[['eng','noeng'],['cost','nocost']];
 /* ---------- findings: external (real news and data, with source) ----------
    mk: the market it talks about (shown only when that market is a candidate; '*' = any case) */
 export const EXTERNAL00={
- usfree:{q:'O',mk:'us',t:P2('The U.S. removed in December 2026 the 12.5% tariff that Colombian flowers were paying.','EE. UU. eliminó en diciembre de 2026 el arancel de 12,5 % que pagaban las flores colombianas.'),short:P2('0% in the U.S. again','el 0 % de nuevo en EE. UU.'),src:'us'},
+ usfree:{q:'O',mk:'us',t:P2('On 16 December 2026 the U.S. and Colombia announced a deal that would remove the additional 12.5% on flowers. It is not in force yet (checked 28 Dec 2026).','El 16 de diciembre de 2026 EE. UU. y Colombia anunciaron un acuerdo que quitaría el 12,5 % adicional a las flores. Aún no está vigente (dato del 28 dic. 2026).'),short:P2('the deal announced with the U.S., not in force yet','el acuerdo anunciado con EE. UU., sin vigencia todavía'),src:'us'},
  uscost:{q:'A',mk:'us',t:P2('Between April 2025 and October 2026, U.S. tariffs cost the Colombian flower sector about US$303.4 million.','Entre abril de 2025 y octubre de 2026, los aranceles de EE. UU. le costaron al sector floricultor unos US$303,4 millones.'),short:P2('changing U.S. tariffs','aranceles cambiantes en EE. UU.'),src:'tar25'},
  ecu:{q:'A',mk:'us',t:P2('Ecuador competes in the U.S.: it supplies almost 20% of the flowers the U.S. imports.','Ecuador compite en EE. UU.: aporta casi el 20 % de las flores que importa EE. UU.'),short:P2('competition from Ecuador','la competencia de Ecuador'),src:'us'},
  conc:{q:'A',mk:'*',t:P2('77% of Colombia\'s flower exports went to a single country in 2025: the U.S.','El 77 % de las flores que exportó Colombia en 2025 fue a un solo país: EE. UU.'),short:P2('dependence on one destination','depender de un solo destino'),src:'share'},
@@ -114,7 +120,7 @@ export const RULE00=P2({dofa:'SWOT matrix',cap:'Available capacity',mkt:'Market 
 export const WHY00={
  dofa:P2('Internal facts (production, team, costs, clients) are strengths or weaknesses; facts about the outside world (tariffs, agreements, competitors, the dollar) are opportunities or threats. A good thing outside the company is an opportunity, not a strength.','Los hechos internos (producción, equipo, costos, clientes) son fortalezas o debilidades; los del mundo exterior (aranceles, acuerdos, competencia, el dólar) son oportunidades o amenazas. Algo bueno fuera de la empresa es una oportunidad, no una fortaleza.'),
  cap:P2('Free capacity = stable weekly production × (100% − % already committed). Offer only what you can produce stably every week.','Capacidad libre = producción semanal estable × (100 % − % ya comprometido). Se ofrece solo lo que se puede producir de forma estable cada semana.'),
- mkt:P2('The preference margin is the general (MFN) duty minus the duty for Colombia. An agreement that is signed but not in force gives no preference yet.','El margen de preferencia es el arancel general (NMF) menos el arancel para Colombia. Un acuerdo firmado pero no vigente todavía no da preferencia.'),
+ mkt:P2('The preference margin is the general (MFN) duty minus the duty for Colombia under the agreement. An agreement that is announced or signed but not in force gives nothing yet, and an additional charge (like the U.S. Section 301 duty) is paid on top.','El margen de preferencia es el arancel general (NMF) menos el arancel para Colombia por el acuerdo. Un acuerdo anunciado o firmado pero no vigente todavía no da nada, y un cargo adicional (como el de la sección 301 de EE. UU.) se paga aparte.'),
  strat:P2('SO uses a strength to seize an opportunity; ST uses a strength against a threat; WO fixes a weakness to seize an opportunity; WT reduces a weakness so a threat hurts less.','FO usa una fortaleza para aprovechar una oportunidad; FA usa una fortaleza contra una amenaza; DO corrige una debilidad para aprovechar una oportunidad; DA reduce una debilidad para que una amenaza golpee menos.'),
  ready:P2('Not yet if the free capacity does not reach the importer\'s weekly program. Yes, with an improvement plan, if it reaches but a weakness blocks the sale (no export price, or nobody to negotiate in the market\'s language). Yes, otherwise.','Todavía no si la capacidad libre no alcanza el programa semanal del importador. Sí, con plan de mejora, si alcanza pero una debilidad bloquea la venta (sin precio de exportación o sin quien negocie en el idioma del mercado). Sí, en los demás casos.'),
  market:P2('Apply every criterion of the board to every candidate, with the data table: only one market meets all of them.','Aplica cada criterio de la junta a cada candidato, con la tabla de datos: solo un mercado los cumple todos.'),

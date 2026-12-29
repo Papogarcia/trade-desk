@@ -34,6 +34,8 @@ export function genCase(){
  d['dex.boxes']=m0(boxes)+' boxes';d['dex.net']=m1(net)+' kg';d['dex.gross']=m1(gross)+' kg';d['dex.fob']=m2(goods);d['dex.awb']=c.awb;d['dex.inv']=c.inv;
  c.d=d;c.errors=[];return c;
 }
+/* real 10-digit codes of the Colombian tariff (Decree 1881 of 2021, heading 06.03): a wrong code is always the real code of another flower */
+const HS10={'0603.11':'0603.11.00.00','0603.12':'0603.12.90.00','0603.14':'0603.14.10.00','0603.19':'0603.19.90.10'};
 export const ERR=[
  {id:'qty',name:['Stem count mismatch','Diferencia en tallos'],term:'mismatch',ok:c=>true,apply(c,d){const i=rnd(0,c.lines.length-1),L0=c.lines[i],bad=L0.stems-Math.round(c.p.per/2);d['pl.l'+i+'.stems']=m0(bad);d['pl.stems']=m0(c.stems-Math.round(c.p.per/2));
   return{f:['pl.l'+i+'.stems','pl.stems','inv.l'+i+'.stems'],x:[`The packing list shows ${m0(bad)} stems of ${L0.v}, but the invoice and the order summary show ${m0(L0.stems)}. U.S. inspectors open boxes and compare them with the packing list, so this can delay the release.`,`La lista de empaque dice ${m0(bad)} tallos de ${L0.v}, pero la factura y el order summary dicen ${m0(L0.stems)}. Los inspectores de EE. UU. abren cajas y comparan con la lista, así que esto puede retrasar la liberación.`],
@@ -52,7 +54,7 @@ export const ERR=[
   memo:`The DEX shows USD ${m2(c.total)}, which includes freight${c.ins?' and insurance':''}. The FOB value should be USD ${m2(c.goods)}. Kindly ask the customs agency to correct it before filing.`}}},
  {id:'hs',name:['Wrong HS code','Código HS equivocado'],term:'HS code',ok:c=>true,apply(c,d){const onAwb=Math.random()<.5,sea=false;
   const w6=pick(['0603.11','0603.12','0603.14','0603.19'].filter(x=>x!==c.p.hs));
-  if(onAwb)d['awb.hs']='HS '+w6;else d['dex.hs']=w6+'.00.00';
+  if(onAwb)d['awb.hs']='HS '+w6;else d['dex.hs']=HS10[w6];
   return{f:[onAwb?'awb.hs':'dex.hs'],x:[`The ${onAwb?'air waybill':'DEX'} shows HS ${w6}, but this product is ${c.p.hs}. ${sea?'Heading 0306 is crustaceans (seafood), not flowers.':'That is a different flower subheading.'}`,`${onAwb?'La guía aérea':'La DEX'} dice HS ${w6}, pero este producto es ${c.p.hs}. ${sea?'La partida 0306 es de crustáceos (mariscos), no de flores.':'Esa es otra subpartida de flores.'}`],
   memo:`The ${onAwb?'AWB':'DEX'} shows HS code ${w6}. The correct code for ${c.p.name.toLowerCase()} is ${c.p.hs}. Please correct it so all documents match.`}}},
  {id:'math',name:['Invoice line does not add up','Una línea de la factura no da'],term:'unit price',ok:c=>true,apply(c,d){const i=rnd(0,c.lines.length-1),L0=c.lines[i],bad=r2(L0.amt+pick([100,-50,250,-90]));d['inv.l'+i+'.amt']=m2(bad);
@@ -79,7 +81,7 @@ export function tweakNum(v,avoid){const m=String(v).match(/\d[\d,]*(?:\.\d+)?/);
 export function mkFix(id,f,good,bad,c){let third=null;const av=[good,bad];
  if(id==='incoterm'){const k=['FCA','DAP','CFR','FAS'].filter(x=>!good.startsWith(x)&&!bad.startsWith(x));third=good.replace(/^\w+/,pick(k))}
  else if(id==='dest'){third=pick(Object.values(APT).filter(x=>!av.includes(x)&&!/BOG|MDE/.test(x)))}
- else if(id==='hs'){const cur=(good.match(/0603\.\d\d/)||[''])[0],codes=['0603.11','0603.12','0603.14','0603.19'].filter(x=>x!==cur&&!bad.includes(x));third=codes.length?good.replace(cur,pick(codes)):null}
+ else if(id==='hs'){const cur=(good.match(/0603\.\d\d/)||[''])[0],codes=['0603.11','0603.12','0603.14','0603.19'].filter(x=>x!==cur&&!bad.includes(x));const k=codes.length?pick(codes):null;third=k?(/^0603\.\d\d\.\d/.test(good)?HS10[k]:good.replace(cur,k)):null}
  else if(id==='consignee'){third=pick(IMPORTERS.map(x=>x.n).filter(x=>!av.includes(x)))}
  else third=tweakNum(good,av);
  const o=shuffle([good,bad].concat(third&&!av.includes(third)?[third]:[]));return{f,good,o,k:o.indexOf(good)}}

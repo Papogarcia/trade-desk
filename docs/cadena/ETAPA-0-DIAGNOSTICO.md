@@ -3,7 +3,7 @@
 **Cargo:** Analista de inteligencia de mercados · **Empresa:** Ruta Andina Export S.A.S. (ficticia), Facatativá.
 **Lugar en la cadena:** primera etapa. Antes de clasificar, registrarse y negociar, la empresa decide **si está lista para exportar y a qué mercado**. La etapa que antes era la 0 («Antes de exportar», asistente de comercio exterior) pasa a ser la **etapa 1**; el resto se corre un número (10 etapas en total).
 
-Datos de mercado y reglas revisados el **24 de diciembre de 2026**. Empresas, personas y cifras internas de la empresa son ficticias; las reglas y los datos de mercado son reales y cada uno lleva su fuente en el juego.
+Datos de mercado y reglas revisados el **24 de diciembre de 2026**; la fila de Estados Unidos, el **28 de diciembre de 2026** (la tabla del juego muestra la fecha de cada fila). Empresas, personas y cifras internas de la empresa son ficticias; las reglas y los datos de mercado son reales y cada uno lleva su fuente en el juego.
 
 ## 1. Por qué esta etapa va primero (fuentes)
 
@@ -25,12 +25,15 @@ Ni la DIAN ni el Ministerio exigen un DOFA: es una herramienta de planeación. E
 
 | Mercado | Arancel general (NMF) | Arancel para Colombia hoy | Base | Fuente |
 |---|---|---|---|---|
-| Estados Unidos | 6,8 % | **0 %** (desde dic. 2026; antes 12,5 %) | Acuerdo EE. UU.–Colombia | Portafolio, 17 dic. 2026 |
+| Estados Unidos | 6,8 % | **12,5 %**: 0 % por el TLC **más 12,5 % adicional** (sección 301) desde el 24 jul. 2026 | TLC Colombia–EE. UU. y sección 301. El 16 dic. 2026 se anunció un acuerdo que quitaría el cargo a las flores; **aún no está vigente** | Casa Blanca, declaración conjunta (16 dic. 2026): https://www.whitehouse.gov/briefings-statements/2026/12/joint-statement-on-framework-for-united-states-colombia-agreement-on-reciprocal-trade/ · Thursd (22 dic. 2026): https://thursd.com/articles/colombian-flowers-tariff · revisado el 28 dic. 2026 |
 | Canadá | 10,5 % | **0 %** | TLC Canadá–Colombia (COLT) | CBSA, arancel 2027, cap. 6 |
 | Reino Unido | 8 % | **0 %** | Acuerdo Reino Unido–países andinos | GOV.UK, preferencias andinas v1.8 (cap. 06: 0 %) |
 | Países Bajos (UE) | 8,5 % (ene.–may., nov.–dic.) / 12 % (jun.–oct.) | **0 %** | Acuerdo UE–Colombia, categoría 0 | Arancel UE (SKAT); Lista de la UE, Anexo I del acuerdo |
 | Japón | **0 %** para todos | 0 % | Arancel de Japón | Japan Customs, 3 dic. 2026 |
 | Emiratos Árabes Unidos | 5 % sobre valor CIF | **5 %** (CEPA firmado en abril de 2024, aún no vigente) | Arancel común del CCG | Dubai Customs (u.ae); La República, 7 nov. 2026 |
+
+**Corrección del 28 dic. 2026 (informe de correcciones, n.º 1).** El juego decía que EE. UU. ya cobraba 0 %. No es así: el acuerdo está anunciado, no vigente. En el código (`stage00/data.js`) el 0 % del TLC (`pref`) y el cargo adicional (`extra`) van en campos aparte, porque son cobros distintos; `dutyNow()` los suma. Consecuencias: EE. UU. ya no cumple «arancel 0 % hoy»; el caso guiado y el modo cadena ahora los gana Canadá o Reino Unido, con EE. UU. como candidato que no cumple; la pregunta «¿en cuál paga arancel hoy?» sale solo si hay una única respuesta. El pedido de la etapa 1 sigue siendo de Miami y la etapa 2 lo aclara.
+**Pendiente de validación:** cómo se muestra el cargo de 12,5 % frente al 0 % del TLC con el HTS oficial a la vista.
 
 Participación de cada destino en las exportaciones colombianas de flores en 2025 (MinCIT, 4 may. 2026): EE. UU. 77 %, Países Bajos 4 %, Reino Unido 3 %, Japón 3 %, Canadá 3 %, otros 10 %. El sector exportó US$2.439,5 millones; el 94 % salió por vía aérea.
 

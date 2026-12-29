@@ -1,6 +1,6 @@
 /* Cadena exportadora · Etapa 0 — calificación (funciones puras: no tocan la pantalla, el estado ni el sonido).
    100 puntos: matriz DOFA 30, capacidad 15, mercados 15, DOFA cruzada 10, decisión 15, informe 15. */
-import {MARKETS00,INTERNAL00,EXTERNAL00,GOALS00} from './data.js';
+import {MARKETS00,INTERNAL00,EXTERNAL00,GOALS00,dutyNow} from './data.js';
 import {freeCap} from './cases.js';
 
 export const MAX00={dofa:30,cap:15,mkt:15,strat:10,dec:15,report:15};
@@ -73,7 +73,7 @@ export function kit00(c,name,lang='en'){const X=expected00(c),M=MARKETS00[X.mark
  const act={noeng:es?'capacitar o contratar a alguien que negocie en inglés':'train or hire someone to negotiate in English',nocost:es?'calcular el precio de exportación con el costo por tallo':'calculate the export price from the cost per stem',
   peak:es?'reservar volumen para el nuevo cliente desde ya':'reserve volume for the new client from now on',client:es?'diversificar clientes para no depender de uno solo':'diversify clients so we do not depend on just one',
   noexp:es?'apoyarnos en ProColombia y en un agente de carga con experiencia':'rely on ProColombia and an experienced freight forwarder',cash:es?'negociar pago anticipado o una carta de crédito':'negotiate advance payment or a letter of credit'}[dk]||(es?'corregirlo con un plan':'fix it with a plan');
- const fig=M.pref===0&&M.mfn>0?(es?`allá la rosa colombiana paga 0 % y los demás pagan ${fmtPct(M.mfn,'es')} %`:`Colombian roses pay 0% there, while others pay ${fmtPct(M.mfn,'en')}%`):M.pref===0?(es?'allá la rosa paga 0 % de arancel':'roses pay a 0% duty there'):(es?`allá se paga ${fmtPct(M.pref,'es')} %`:`a ${fmtPct(M.pref,'en')}% duty applies there`);
+ const fig=dutyNow(M)===0&&M.mfn>0?(es?`allá la rosa colombiana paga 0 % y los demás pagan ${fmtPct(M.mfn,'es')} %`:`Colombian roses pay 0% there, while others pay ${fmtPct(M.mfn,'en')}%`):dutyNow(M)===0?(es?'allá la rosa paga 0 % de arancel':'roses pay a 0% duty there'):(es?`allá se paga ${fmtPct(dutyNow(M),'es')} %`:`a ${fmtPct(dutyNow(M),'en')}% duty applies there`);
  const cap=es?`tenemos ${fmtN(X.free,'es')} tallos libres por semana frente a ${fmtN(c.M,'es')} que piden los importadores`:`we have ${fmtN(X.free,'en')} free stems a week against the ${fmtN(c.M,'en')} that importers ask for`;
  if(es)return {greet:['Estimados miembros de la junta:','Buenos días, estimada junta:','Estimados señores de la junta:'],
   diag:X.ready==='yes'?[`Ruta Andina está lista para exportar: ${cap}.`,`El diagnóstico muestra que la empresa está lista para exportar, porque ${cap}.`,`Estamos listos para exportar: ${cap}.`]

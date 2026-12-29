@@ -2,7 +2,7 @@
 import {test,expect} from '@playwright/test';
 import {genCase00,tourCase00,demoCase00,validMarkets,freeCap,bestProven} from '../../src/chain/stage00/cases.js';
 import {grade00,perfect00,emptyAns00,expected00,kit00,kitText00,checkReport,reportPoints,resultCode00,quadOf,num,MAX00} from '../../src/chain/stage00/grade.js';
-import {MARKETS00,INTERNAL00,EXTERNAL00,GOALS00,SRC00,EXCLUSIVE00} from '../../src/chain/stage00/data.js';
+import {MARKETS00,INTERNAL00,EXTERNAL00,GOALS00,SRC00,EXCLUSIVE00,dutyNow,dutyTxt,chkOf} from '../../src/chain/stage00/data.js';
 import {readResultCode} from '../../src/chain/stage0/grade.js';
 import {CHAIN_STAGES} from '../../src/chain/stage0/data.js';
 test.beforeEach(({},ti)=>{test.skip(ti.project.name!=='escritorio','no depende del navegador')});
@@ -23,7 +23,7 @@ test('los datos de mercado son los revisados (dic. 2026) y cada uno tiene su fue
 test('el mismo caso sale igual con la misma semilla; el primero es guiado; los casos fijos no cambian',()=>{
  expect(genCase00(77,3,'2026-12-24')).toEqual(genCase00(77,3,'2026-12-24'));
  const g=genCase00(5,0,'2026-12-24');expect(g.guided).toBe(true);expect(g.goal).toBe('first');expect(expected00(g).ready).toBe('yes');
- const t=tourCase00();expect(t.valid).toBe('us');expect(expected00(t).ready).toBe('yes');
+ const t=tourCase00();expect(t.valid).toBe('ca');expect(t.cands).toContain('us');expect(expected00(t).ready).toBe('yes');
  const d=demoCase00();expect(d.goal).toBe('diversify');expect(d.valid).toBe('uk');expect(expected00(d).ready).toBe('plan');expect(expected00(d).blocks).toEqual(['nocost'])});
 
 test('1.500 casos: siempre un solo mercado válido, 10 hallazgos sin contradicciones, todas las decisiones posibles',()=>{
@@ -35,7 +35,7 @@ test('1.500 casos: siempre un solo mercado válido, 10 hallazgos sin contradicci
   const qs=[...c.internal,...c.external].map(quadOf);for(const q of 'FDOA')expect(qs).toContain(q);
   expect(X.ready).toBe(c.want);expect(X.free).toBe(freeCap(c.P,c.U));
   expect(c.strats.map(x=>x.k).sort()).toEqual(['DA','DO','FA','FO'])}
- expect(Object.values(seen).every(n=>n>150)).toBe(true);expect(Object.keys(goals).sort()).toEqual(['diversify','first','proven']);expect(Object.keys(valid).sort()).toEqual(['ca','nl','uk','us'])});
+ expect(Object.values(seen).every(n=>n>150)).toBe(true);expect(Object.keys(goals).sort()).toEqual(['diversify','first','proven']);expect(Object.keys(valid).sort()).toEqual(['ca','nl','uk'])});
 
 test('«todavía no» cuando la capacidad libre no alcanza; «con plan» cuando una debilidad bloquea la venta',()=>{
  const c=genCase00(9,2,'2026-12-24',{ready:'notyet'});expect(freeCap(c.P,c.U)).toBeLessThan(c.M);expect(expected00(c).ready).toBe('notyet');
@@ -65,3 +65,11 @@ test('el informe: las seis partes con ayuda valen 15; un texto sin contenido no 
 test('el código del profesor (TDC1, etapa d0) se lee con el mismo lector de la etapa 1',()=>{
  const c=tourCase00(),g=grade00(c,perfect00(c));const code=resultCode00('Valeria',c,g,'2026-12-24',300);
  expect(code.startsWith('TDC1-')).toBe(true);const o=readResultCode(code);expect(o).toMatchObject({st:'d0',n:'Valeria',sc:100,pr:'first'})});
+
+test('EE. UU. paga hoy 0 % del TLC más 12,5 % adicional: no cumple «0 % hoy» y la pregunta del arancel tiene una sola respuesta (informe de correcciones, 1)',()=>{
+ expect(MARKETS00.us).toMatchObject({pref:0,extra:12.5});expect(dutyNow(MARKETS00.us)).toBe(12.5);expect(dutyNow(MARKETS00.ae)).toBe(5);expect(dutyNow(MARKETS00.ca)).toBe(0);expect(dutyTxt(MARKETS00.us)[1]).toContain('12,5 % adicional');expect(chkOf(MARKETS00.us)).toBe('2026-12-28');
+ for(const g of ['first','diversify','proven'])expect(validMarkets(g,['us','ca','ae'])).not.toContain('us');
+ expect(EXTERNAL00.usfree.t[1]).toMatch(/anunciaron.*Aún no está vigente/);expect(EXTERNAL00.usfree.q).toBe('O');expect(SRC00.us[1]).toContain('aún no está vigente');expect(JSON.stringify([SRC00,EXTERNAL00,MARKETS00])).not.toMatch(/eliminó|removed/);
+ let both=0,us=0;for(let s=1;s<=2000;s++){const c=genCase00(s,s%7,'2026-12-24'),pay=c.cands.filter(id=>dutyNow(MARKETS00[id])>0);if(pay.length===2)both++;if(c.q2.kind==='pays'){expect(pay).toEqual([c.q2.a]);if(c.q2.a==='us')us++}else expect(pay.length).not.toBe(1);expect(c.q1.mk).not.toBe('us')}
+ expect(both).toBeGreaterThan(20);expect(us).toBeGreaterThan(20);
+ const ch=genCase00(20270101,1,'2026-12-24',{goal:'first',also:'us'});expect(ch.cands).toContain('us');expect(['ca','uk']).toContain(ch.valid)});

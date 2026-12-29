@@ -8,7 +8,7 @@ import {A} from '../audio/audio.js';
 import {render} from '../ui/router.js';
 import {guideCss,wireGuide} from '../ui/views/guide.js';
 import {sayEn} from './desk0.js';
-import {MARKETS00,MKT_ORDER,SRC00,WHY00,RULE00,RULE_SRC00,REVIEWED} from './stage00/data.js';
+import {MARKETS00,MKT_ORDER,SRC00,WHY00,RULE00,RULE_SRC00,REVIEWED,dutyNow,dutyTxt} from './stage00/data.js';
 import {LESSONS00,CONCEPTS00} from './stage00/lessons.js';
 import {MAX00,fmtPct} from './stage00/grade.js';
 const T=p=>p[ix()?1:0],P2=(en,es)=>[en,es];
@@ -50,7 +50,7 @@ export function guide00(S,sg){const sec=(id,title,body)=>`<section class="gs" id
   ${sec('rules',L('Rules of the job','Reglas del cargo'),LESSONS00.map((l,i)=>card(esc(T(l.t)),`<p class="gnote">${esc(T(l.sub))}</p>${l.body[ix()?1:0].map(p=>`<p>${p}</p>`).join('')}${SRC00[l.src]?`<p class="gnote">${L('Source','Fuente')}: ${esc(T(SRC00[l.src]))}</p>`:''}<button class="btn2" data-les="${i}" style="margin-top:6px">${L('Do this lesson with its question','Hacer esta lección con su pregunta')} ›</button>`)).join('')
    +card(L('The rules, one by one','Las reglas, una por una'),['dofa','cap','mkt','strat','ready','market','report'].map(k=>`<p><b>${esc(T(RULE00)[k])}.</b> ${esc(T(WHY00[k]))}<br><span class="gnote">${L('Source','Fuente')}: ${esc(T(SRC00[RULE_SRC00[k]]))}</span></p>`).join('')))}
   ${sec('markets',L('Market data: fresh cut roses (0603.11)','Datos de mercado: rosas frescas cortadas (0603.11)'),`<p class="gnote">${L('Checked on','Revisados el')} ${REVIEWED}. ${L('Tariffs change: check the source before using a figure outside the game.','Los aranceles cambian: revisa la fuente antes de usar un dato fuera del juego.')}</p><div class="scroll"><table class="gt"><tr><th>${L('Market','Mercado')}</th><th>${L('General (MFN)','General (NMF)')}</th><th>${L('Colombia today','Colombia hoy')}</th><th>${L('Share 2025','Participación 2025')}</th><th>${L('Basis and source','Base y fuente')}</th></tr>
-   ${MKT_ORDER.map(id=>{const m=MARKETS00[id];return `<tr><td>${m.flag} ${esc(T(m.name))}</td><td>${pct(m.mfn)}${m.mfnHi?' / '+pct(m.mfnHi):''}</td><td>${pct(m.pref)}</td><td>${m.share==null?'—':pct(m.share)}</td><td>${esc(T(m.basis))}<br><span class="gnote">${esc(T(SRC00[m.src]))}</span></td></tr>`}).join('')}</table></div><p class="gnote">${esc(T(SRC00.share))}</p>`)}
+   ${MKT_ORDER.map(id=>{const m=MARKETS00[id];return `<tr><td>${m.flag} ${esc(T(m.name))}</td><td>${pct(m.mfn)}${m.mfnHi?' / '+pct(m.mfnHi):''}</td><td>${pct(dutyNow(m))}${m.extra?`<br><span class="gnote">${esc(T(dutyTxt(m)))}</span>`:''}</td><td>${m.share==null?'—':pct(m.share)}</td><td>${esc(T(m.basis))}<br><span class="gnote">${esc(T(SRC00[m.src]))}</span></td></tr>`}).join('')}</table></div><p class="gnote">${esc(T(SRC00.share))}</p>`)}
  </div>`;
  window.scrollTo(0,0);wireGuide(app);
  document.getElementById('gBk').onclick=()=>{A.select();S.screen='hub';render()};

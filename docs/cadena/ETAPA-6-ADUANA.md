@@ -1,6 +1,6 @@
 # Etapa 6 · Trámite aduanero — ficha del cargo
 
-**Estado:** construida el 28 dic. 2026 (solo en el build de pruebas); preguntas revisadas por un agente aparte. Pendiente de validación por expertos. Confirmado el art. 347 del Decreto 1165 de 2019 (A7). Siguen a verificar: el uso de la reserva como documento soporte y los plazos de los datos provisionales (el juego usa solo embarque único con datos definitivos).
+**Estado:** construida el 28 dic. 2026 (solo en el build de pruebas); preguntas revisadas por un agente aparte. Pendiente de validación por expertos. Confirmado el art. 347 del Decreto 1165 de 2019 (A7). Sigue a verificar: el uso de la reserva como documento soporte. Los puntos cerrados el 28 dic. 2026 están en «Dudas resueltas».
 
 ## Cargo
 **Auxiliar de agencia de aduanas** de una agencia ficticia (Agencia de Aduanas Altiplano, la misma de los borradores de la etapa 4) que representa a Ruta Andina Export S.A.S. ante la DIAN. Arma la solicitud de autorización de embarque, revisa los documentos soporte y los vistos buenos, atiende la inspección y sigue el envío hasta que la solicitud se vuelve declaración de exportación.
@@ -37,7 +37,7 @@ Embarque autorizado (o retenido), número de SAE y de DEX, valor FOB declarado (
 | A1 | DIAN, oficio 6626 de 2026 (normograma): el trámite de exportación inicia con la SAE (art. 347 del Decreto 1165 de 2019). https://normograma.dian.gov.co/dian/compilacion/docs/oficio_dian_6626_2026.htm | Inicio del trámite |
 | A2 | MinCIT, «Cómo exportar bienes»: vistos buenos antes de la DEX; el sistema determina inspección física, automática o documental. https://www.mincit.gov.co/mincomercioexterior/como-exportar/bienes | Vistos buenos e inspección |
 | A3 | Gobernación de Cundinamarca, «Ruta exportadora · productos agroindustriales»: inspección documental o física, planilla de traslado a zona primaria, inspección de la Policía Antinarcóticos. https://cundinet.cundinamarca.gov.co/portal/asuntos-internacionales/documentos/1170-ruta-exportadora-productos-agroindustriales.pdf | Carga agrícola |
-| A4 | Decreto 1530 de 2008 (modificó el 2685 de 1999, hoy derogado por el 1165 de 2019): autorizado el embarque, embarcada la mercancía y certificado el embarque, la SAE se convierte en declaración de exportación. https://colombia.justia.com/nacionales/decretos/decreto-no-1530/gdoc — **a verificar el artículo equivalente vigente en el Decreto 1165 de 2019.** | SAE → DEX |
+| A4 | **Retirada el 28 dic. 2026:** el Decreto 1530 de 2008 es norma derogada. Lo reemplazan los arts. 347, 362 y 363 del Decreto 1165 de 2019. https://normograma.dian.gov.co/DIAN/compilacion/docs/decreto_1165_2019.htm | SAE → DEX |
 | V1 | ProColombia, «Guía para la solicitud del certificado fitosanitario para exportación ante el ICA» (requisito para exportar mercancías de origen vegetal). https://co-nectados.procolombia.co/system/files/2024-05/guia_fitosanitario_0.pdf | Fitosanitario |
 | V2 | ICA, Resolución 2191 de 2024 (registro de exportador de flores) y Resolución 824 de 2022 (registro de lugares de producción, exportadores y empacadoras de vegetales frescos). https://normograma.invima.gov.co/normograma/compilacion/docs/resolucion_ica_2191_2024.htm · https://normograma.invima.gov.co/compilacion/docs/resolucion_ica_0824_2022.htm | Registros ICA |
 | V3 | Federación Nacional de Cafeteros y ProColombia, «Aspectos de café» (registro de exportador, anuncio de exportación, contribución cafetera, certificado de repeso, muestra de calidad). https://federaciondecafeteros.org/app/uploads/2025/09/cartilla-procolombia-aspectos-de-cafe.pdf | Café |
@@ -51,6 +51,18 @@ Embarque autorizado (o retenido), número de SAE y de DEX, valor FOB declarado (
 | A10 | MinCIT, folleto SIIS 2025 de la VUCE: para la solicitud se requiere registro en la VUCE, SAE y registro en el módulo de la Policía Antinarcóticos. https://www.vuce.gov.co (Ayuda, SIIS) · Circular 028 de 2020 https://normatividad.vuce.gov.co/_documents/pubs/Circular-028-2020.pdf | Inscripción antinarcóticos |
 
 Fuentes A8–A10 consultadas el 28 dic. 2026 por búsqueda (fragmentos de los documentos, no el texto completo).
+
+## Dudas resueltas (28 dic. 2026, según el informe de correcciones; falta la validación de un experto)
+| Punto | Respuesta | Fuente |
+|---|---|---|
+| Arts. 349 a 352 | 349: documentos soporte, que se conservan cinco años. 350 y 351: causales para no aceptar la solicitud y aceptación. 352: la autorización vale un mes | Decreto 1165 de 2019 |
+| ¿El pago de cuotas de fomento es soporte de la SAE? | Sí: la contribución cafetera y las cuotas de fomento que apliquen, agregadas al art. 349 por el Decreto 659 de 2024. **Pendiente de validación:** si el aguacate Hass debe soportar una cuota | Decreto 1165 de 2019, art. 349 |
+| SAE → DEX | Arts. 347, 362 y 363 | Decreto 1165 de 2019 |
+| Plazo de la DEX | Con datos provisionales, tres meses desde el embarque (art. 365). Con datos definitivos no se encontró un plazo único: **no ponerlo como regla** | Decreto 1165 de 2019 |
+| La inspección encuentra otra cantidad | Si hay menos, se embarca lo verificado. Si hay más, solo lo autorizado; el exceso necesita otra solicitud | Decreto 1165 de 2019, art. 359 |
+| Duración de la inspección | Termina a más tardar el día hábil siguiente, salvo ampliación. Las horas del juego (una en aeropuerto, dos en puerto) siguen siendo un estimado del juego | Decreto 1165 de 2019, art. 357 |
+
+**Pendiente de validación:** la tolerancia de báscula de 1 % (estimado del juego). **Vigilar:** el proyecto de la DIAN de septiembre de 2026 que modifica la Resolución 46 de 2019; revisar si ya es definitivo antes de abrir las etapas 6 y 7.
 
 ## Cómo quedó en el juego (28 dic. 2026)
 - **Expediente:** el estudiante marca los soportes de la SAE entre siete documentos (factura, mandato, fitosanitario ICA, trámites de la Federación, visto bueno INVIMA, certificado de origen, licencia de importación). En el expediente del escritorio aparecen además documentos que existen pero no soportan la SAE (certificado de origen; a veces un certificado de venta libre del INVIMA pedido por el comprador).
